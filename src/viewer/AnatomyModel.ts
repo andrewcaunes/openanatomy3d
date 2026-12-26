@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { DecodedSystem, Manifest, PartEntry, PartInfo, SystemEntry } from '../types';
-import { makeMaterial, matForSystem, MAT, type SharedUniforms } from './materials';
+import { COAT, makeMaterial, matForSystem, MAT, type SharedUniforms } from './materials';
 import DecodeWorker from './decode.worker?worker';
 
 // ---------------------------------------------------------------------------------------------
@@ -223,6 +223,7 @@ export class AnatomyModel {
       texture: s.texture ?? null,
       hasUv: !!d.uv,
       hasFiber: !!d.fib,
+      coat: COAT[this.manifest.coat ?? 'plain'] ?? 0,
     };
     s.opaque = new THREE.Mesh(g, makeMaterial(this.shared, 0, opts));
     s.ghost = new THREE.Mesh(g, makeMaterial(this.shared, 1, opts));

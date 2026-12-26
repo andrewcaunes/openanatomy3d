@@ -273,6 +273,15 @@ MODELS = {
 # ---------------------------------------------------------------------------------------------
 
 
+# animal coats: fur pattern (shader) and base colour
+COATS = {"cat": ("tabby", "#8c7760"), "dog": ("plain", "#6f5843"), "horse": ("plain", "#5a3a26"),
+         "cow": ("patches", "#efe9df")}
+
+MISFILED_MUSCLE = re.compile(
+    r"\b(tibialis|fibularis|peroneus|tensor fasciae latae|calcaneal tendon|iliotibial tract|intermediate tendon)\b|"
+    r"^tendon of |\bmuscle\b(?!.*ligament)", re.I)
+
+
 def part_depths(parts: list[Part]) -> np.ndarray:
     """How deep each structure lies under the body surface (median distance of its vertices to the
     skin, metres): drives the deep-to-superficial layer sliders. Uses the skin when the model has
@@ -301,6 +310,14 @@ def build_model(model_id: str) -> dict:
     parts, meta = spec["loader"]()
     parts = [p for p in parts if len(p.indices) >= 3 and len(p.positions) >= 3]
     print(f"[{model_id}] {len(parts)} parts loaded ({time.time()-t0:.1f}s)")
+    if model_id in COATS:
+        for p in parts:
+            if p.system == "integumentary":
+                p.color = COATS[model_id][1]
+    for p in parts:
+        # the sources file some muscles and their tendons under connective tissue or bone
+        if p.system in ("connective", "skeletal") and MISFILED_MUSCLE.search(p.name):
+            p.system = "muscular"
     hypertrophy.compute(parts)
 
     allp = np.concatenate([p.positions for p in parts])
@@ -388,6 +405,7 @@ def build_model(model_id: str) -> dict:
         "id": model_id,
         "title": spec["title"],
         "kind": meta["kind"],
+        **({"coat": COATS[model_id][0]} if model_id in COATS else {}),
         "units": "m",
         "up": [0, 1, 0],
         "front": meta["front"],

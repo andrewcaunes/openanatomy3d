@@ -365,11 +365,21 @@ void main() {
     if (strand < k * 0.9 + 0.08) discard;
     alphaFur = 1.0;
   }
+  base = part;                           // coat colour comes from the species (pipeline)
   float band = fbm(vObj * vec3(9.0, 14.0, 9.0));
-  float stripes = smoothstep(0.35, 0.65, sin(dot(vObj, vec3(0.0, 1.0, 0.25)) * 90.0 + band * 6.0) * 0.5 + 0.5);
-  vec3 c1 = base;
-  vec3 c2 = base * vec3(0.45, 0.40, 0.36);
-  base = mix(c1, c2, stripes * 0.55) * (0.75 + 0.5 * strand) * (0.55 + 0.45 * k);
+#if COAT == 1
+  // tabby: narrow dark mackerel stripes running down the flanks
+  float stripes = smoothstep(0.55, 0.8, sin(dot(vObj, vec3(1.0, 0.25, 1.0)) * 230.0 + band * 9.0) * 0.5 + 0.5);
+  base = mix(base, base * vec3(0.38, 0.33, 0.29), stripes * 0.6);
+#elif COAT == 2
+  // piebald patches (Holstein-like)
+  float pat = fbm(vObj * vec3(3.2, 3.6, 3.2) + 7.0);
+  base = mix(base, vec3(0.025, 0.022, 0.02), smoothstep(0.47, 0.53, pat));
+#else
+  // plain coat: gentle shading variation, darker along the back
+  base *= 0.9 + 0.2 * band;
+#endif
+  base *= (0.8 + 0.4 * strand) * (0.6 + 0.4 * k);
   specK = 0.05; shin = 10.0; wrap = 0.5; rimK = 0.06;
 #endif
 
@@ -433,7 +443,10 @@ export interface MaterialOptions {
   hasFiber?: boolean;
   shell?: number;      // fur shell offset (m)
   shellK?: number;     // fur shell index 0..1
+  coat?: number;       // fur pattern: 0 plain, 1 tabby, 2 patches (see COAT)
 }
+
+export const COAT: Record<string, number> = { plain: 0, tabby: 1, patches: 2 };
 
 export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, o: MaterialOptions) {
   const defines: Record<string, number> = { PASS: pass, MAT: o.mat };
@@ -441,6 +454,7 @@ export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, o: Materia
   if (o.hasDelta && o.hasNeg) defines.HAS_DNEG = 1;
   if (o.hasUv) defines.HAS_UV = 1;
   if (o.hasFiber) defines.HAS_FIBER = 1;
+  if (o.mat === MAT.fur) defines.COAT = o.coat ?? 0;
   const m = new THREE.RawShaderMaterial({
     glslVersion: THREE.GLSL3,
     vertexShader: VERT,

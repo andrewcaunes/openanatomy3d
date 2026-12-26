@@ -50,6 +50,8 @@ export interface Manifest {
   id: string;
   title: string;
   kind: 'human' | 'animal';
+  /** fur pattern of the skin layer (animals): plain | tabby | patches */
+  coat?: string;
   front: [number, number, number];
   quant: { lo: [number, number, number]; extent: number };
   bounds: [[number, number, number], [number, number, number]];
