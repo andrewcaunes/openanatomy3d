@@ -28,7 +28,17 @@ export interface SharedUniforms {
   uTime: { value: number };
   uLightDir: { value: THREE.Vector3 };
   uFillDir: { value: THREE.Vector3 };
+  /** per segment: rotation quaternion, dual part (dual-quaternion skinning) */
+  uBones: { value: THREE.Vector4[] };
+  /** pose correctives: texture, its width, and per global dof (sample lo, sample hi, fraction) */
+  uCorr: { value: THREE.Texture };
+  uCorrW: { value: number };
+  uDofs: { value: THREE.Vector4[] };
 }
+
+export const MAX_DOFS = 32;
+
+export const MAX_SEGMENTS = 24;
 
 export const MAT = {
   generic: 0,
@@ -93,6 +103,17 @@ uniform float uHover;
 uniform float uShell;
 in vec4 position;
 in vec4 normal;
+#ifdef HAS_CORR
+in uint corr;
+uniform sampler2D uCorr;
+uniform int uCorrW;
+uniform vec4 uDofs[${MAX_DOFS}];
+vec4 corrAt(uint i) { return texelFetch(uCorr, ivec2(int(i % uint(uCorrW)), int(i / uint(uCorrW))), 0); }
+#endif
+#ifdef HAS_SKIN
+in vec4 skin;
+uniform vec4 uBones[${MAX_SEGMENTS * 2}];
+#endif
 #ifdef HAS_DELTA
 in vec4 delta;
 in vec4 dnormal;
@@ -139,6 +160,38 @@ void main() {
   p += delta.xyz * (uDeltaScale * m);
 #endif
   n = normalize(mix(n, dnormal.xyz, clamp(m, 0.0, 1.0)));
+#endif
+#ifdef HAS_CORR
+  if (corr > 0u) {
+    // baked soft-tissue shape for the current joint angles (rest space, before skinning)
+    int nb = int(corrAt(corr).x + 0.5);
+    uint ptr = corr + 1u;
+    for (int b = 0; b < 4; b++) {
+      if (b >= nb) break;
+      vec4 hd = corrAt(ptr);
+      vec4 st = uDofs[int(hd.x + 0.5)];
+      int lo = int(st.x + 0.5), hi = int(st.y + 0.5);
+      vec3 dl = lo > 0 ? corrAt(ptr + uint(lo)).xyz : vec3(0.0);
+      vec3 dh = hi > 0 ? corrAt(ptr + uint(hi)).xyz : vec3(0.0);
+      p += mix(dl, dh, st.z);
+      ptr += 1u + uint(hd.y + 0.5);
+    }
+  }
+#endif
+#ifdef HAS_SKIN
+  {
+    // dual-quaternion blend of the two segments (rigid bones, volume-preserving joints)
+    int b0 = int(skin.x + 0.5), b1 = int(skin.y + 0.5);
+    float wb = skin.z / 255.0;
+    vec4 r0 = uBones[2 * b0], d0 = uBones[2 * b0 + 1];
+    vec4 r1 = uBones[2 * b1], d1 = uBones[2 * b1 + 1];
+    if (dot(r0, r1) < 0.0) { r1 = -r1; d1 = -d1; }
+    vec4 r = wb * r0 + (1.0 - wb) * r1, d = wb * d0 + (1.0 - wb) * d1;
+    float l = length(r);
+    r /= l; d /= l;
+    p += 2.0 * cross(r.xyz, cross(r.xyz, p) + r.w * p) + 2.0 * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz));
+    n += 2.0 * cross(r.xyz, cross(r.xyz, n) + r.w * n);
+  }
 #endif
 #if MAT == 8
   p += normalize(n) * uShell;          // fur shells
@@ -446,6 +499,8 @@ export interface MaterialOptions {
   texture?: THREE.Texture | null;
   hasUv?: boolean;
   hasFiber?: boolean;
+  hasSkin?: boolean;
+  hasCorr?: boolean;
   shell?: number;      // fur shell offset (m)
   shellK?: number;     // fur shell index 0..1
   coat?: number;       // fur pattern: 0 plain, 1 tabby, 2 patches (see COAT)
@@ -459,6 +514,8 @@ export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, o: Materia
   if (o.hasDelta && o.hasNeg) defines.HAS_DNEG = 1;
   if (o.hasUv) defines.HAS_UV = 1;
   if (o.hasFiber) defines.HAS_FIBER = 1;
+  if (o.hasSkin) defines.HAS_SKIN = 1;
+  if (o.hasCorr) defines.HAS_CORR = 1;
   if (o.mat === MAT.fur) defines.COAT = o.coat ?? 0;
   const m = new THREE.RawShaderMaterial({
     glslVersion: THREE.GLSL3,

@@ -7,6 +7,8 @@ One gzip file per (model, system). Inside, meshopt-encoded streams:
   dnm  int8   x4 : (optional) normal of the displaced surface
   dln  int8   x4 : (optional) displacement at muscularity -1, quantised to ±deltaScaleNeg
   uv   uint16 x2 : (optional) texture coordinates; (65535, 65535) = untextured vertex
+  skn  uint8  x4 : (optional) articulation: segment a, segment b, weight of a (0-255), unused
+  cix  uint32    : (optional) index of the vertex's pose-corrective record in corr.bin.gz (0 = none)
   idx  uint32    : triangle list, indices relative to the system's vertex buffer
 """
 from __future__ import annotations
@@ -44,18 +46,32 @@ def optimise_part(p: Part) -> Part:
     p.positions, p.normals = pick(p.positions), pick(p.normals)
     p.delta, p.delta_normals = pick(p.delta), pick(p.delta_normals)
     p.delta_neg, p.uv = pick(p.delta_neg), pick(p.uv)
-    for k in ("_weld", "_interior", "_nocollide", "_catw", "_pushmax"):
+    for k in ("_weld", "_interior", "_nocollide", "_catw", "_pushmax", "_segw", "_skin"):
         if k in p.info:
             p.info[k] = p.info[k][order]
+    if "_corr" in p.info:
+        newpos = np.empty(len(order), np.int64)
+        newpos[order] = np.arange(len(order))
+        keep = remap != 0xFFFFFFFF
+        out = {}
+        for g, (idx, D) in p.info["_corr"].items():
+            ok = keep[idx]
+            ni = remap[idx[ok]].astype(np.int64)
+            out[g] = (ni, D[:, ok])
+        p.info["_corr"] = out
     p.indices = remap[opt].astype(np.uint32)
     return p
 
 
-def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, path, with_delta: bool) -> dict:
+def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, path, with_delta: bool, corr=None) -> dict:
     """parts: list of (global part index, Part). Returns the system's manifest entry fields."""
     pos_l, nrm_l, dlt_l, dnm_l, idx_l, dln_l, uv_l = [], [], [], [], [], [], []
     with_neg = with_delta and any(p.delta_neg is not None for _, p in parts)
     with_uv = any(p.uv is not None for _, p in parts)
+    with_skin = any("_skin" in p.info for _, p in parts)
+    skn_l = []
+    with_corr = corr is not None and any(p.info.get("_corr") for _, p in parts)
+    cix_l = []
     base = 0
     for gi, p in parts:
         n = len(p.positions)
@@ -81,6 +97,11 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
             if p.uv is not None:
                 uq[:] = np.clip(np.round(p.uv * 65535.0), 0, 65534)
             uv_l.append(uq)
+        if with_skin:
+            sk = p.info.get("_skin")
+            skn_l.append(np.tile(np.array([0, 0, 255, 0], np.uint8), (n, 1)) if sk is None else sk)
+        if with_corr:
+            cix_l.append(corr.add_part(p.info.get("_corr"), n))
         idx_l.append(p.indices.astype(np.uint32) + base)
         base += n
     pos = np.concatenate(pos_l)
@@ -108,6 +129,10 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
         streams["dln"] = mo.encode_vertex_buffer(dq, nv, 4)
     if with_uv:
         streams["uv"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(uv_l)), nv, 4)
+    if with_skin:
+        streams["skn"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(skn_l)), nv, 4)
+    if with_corr:
+        streams["cix"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(cix_l)), nv, 4)
     streams["idx"] = mo.encode_index_buffer(idx, ni, nv)
     layout, blob, off = {}, bytearray(), 0
     for k, b in streams.items():

@@ -1,5 +1,6 @@
 import type { ModelIndexEntry, PartEntry } from './types';
 import { AnatomyModel } from './viewer/AnatomyModel';
+import type { Pose } from './viewer/pose';
 import { Viewer, type ViewName } from './viewer/Viewer';
 import { h } from './ui/dom';
 import { wikiSummary } from './ui/wiki';
@@ -24,10 +25,41 @@ interface HashState {
   model?: string;
   m?: number;
   sel?: string;
+  pose?: Pose;
 }
 function readHash(): HashState {
   const p = new URLSearchParams(location.hash.slice(1));
-  return { model: p.get('model') ?? undefined, m: p.has('m') ? Number(p.get('m')) : undefined, sel: p.get('sel') ?? undefined };
+  let pose: Pose | undefined;
+  if (p.has('pose')) {
+    pose = {};
+    for (const kv of p.get('pose')!.split(',')) {
+      const [k, v] = kv.split(':');
+      if (k && v && isFinite(Number(v))) pose[k] = Number(v);
+    }
+  }
+  return { model: p.get('model') ?? undefined, m: p.has('m') ? Number(p.get('m')) : undefined, sel: p.get('sel') ?? undefined, pose };
+}
+
+/** Whole-body poses (degrees); `*` = both sides. */
+const POSE_PRESETS: [string, Pose][] = [
+  ['Anatomical', {}],
+  ['Arms up', { 'shoulder.*/abd': 170, 'elbow.*/flex': 10 }],
+  ['T-pose', { 'shoulder.*/abd': 90 }],
+  ['Biceps', { 'shoulder.*/abd': 90, 'shoulder.*/rot': 80, 'elbow.*/flex': 120, 'wrist.*/flex': 20 }],
+  ['Reach', { 'shoulder.*/flex': 90, 'shoulder.*/rot': -20, 'elbow.*/flex': 15, 'wrist.*/flex': -10 }],
+  ['Sitting', { 'hip.*/flex': 90, 'knee.*/flex': 90, 'shoulder.*/flex': 15, 'elbow.*/flex': 60 }],
+  ['Squat', { 'hip.*/flex': 110, 'hip.*/abd': 15, 'hip.*/rot': 15, 'knee.*/flex': 125, 'ankle.*/flex': 18, 'shoulder.*/flex': 90 }],
+  ['Stride', { 'hip.L/flex': 35, 'knee.L/flex': 10, 'hip.R/flex': -15, 'knee.R/flex': 20, 'ankle.R/flex': -15, 'shoulder.L/flex': -25, 'shoulder.R/flex': 30, 'elbow.*/flex': 30 }],
+];
+function expandPose(p: Pose): Pose {
+  const out: Pose = {};
+  for (const [k, v] of Object.entries(p)) {
+    if (k.includes('.*')) {
+      out[k.replace('.*', '.L')] = v;
+      out[k.replace('.*', '.R')] = v;
+    } else out[k] = v;
+  }
+  return out;
 }
 
 export class App {
@@ -58,6 +90,7 @@ export class App {
     muscleSlider: h('input', { type: 'range', min: -0.5, max: 1.5, step: 0.01, value: 0 }) as HTMLInputElement,
     muscleVal: h('span.val'),
     presets: h('div.presets'),
+    posePanel: h('div.pose', { style: { display: 'none' } }),
     explode: h('input', { type: 'range', min: 0, max: 1.2, step: 0.01, value: 0, title: 'Explode' }) as HTMLInputElement,
     clipAxis: h('select', { title: 'Cross-section' }, h('option', { value: '' }, 'No section'), h('option', { value: 'x' }, 'Sagittal'), h('option', { value: 'z' }, 'Coronal'), h('option', { value: 'y' }, 'Transverse')) as HTMLSelectElement,
     clipPos: h('input', { type: 'range', min: 0, max: 1, step: 0.002, value: 0.5, title: 'Section position', disabled: true }) as HTMLInputElement,
@@ -86,6 +119,7 @@ export class App {
     for (const [name, v] of MUSCLE_PRESETS)
       el.presets.append(h('button', { onclick: () => this.setMuscularity(v, true), 'data-v': v }, name));
     el.muscleSlider.addEventListener('input', () => this.setMuscularity(Number(el.muscleSlider.value)));
+    el.musclePanel.append(el.posePanel);
     // toolbar
     const viewBtn = (label: string, v: ViewName, key: string) => h('button.icon-btn', { onclick: () => this.viewer.setView(v), title: `${label} view (${key})` }, label);
     const toolbar = h(
@@ -151,6 +185,7 @@ export class App {
     const hasM = model.manifest.muscularity;
     this.el.musclePanel.style.display = hasM ? '' : 'none';
     this.setMuscularity(hasM ? (st.m ?? this.muscularity) : 0);
+    this.buildPosePanel(st.pose ?? {});
     const total = model.manifest.systems.filter((s) => s.visible).reduce((a, s) => a + s.gzipBytes, 0);
     let done = 0;
     model.onSystemLoaded = (s) => {
@@ -179,6 +214,96 @@ export class App {
   }
 
   // ---------------------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------------------
+  // Pose panel: joint picker, one slider per degree of freedom, mirror, whole-body presets
+  private poseJoint = 'shoulder';
+  private poseMirror = true;
+
+  private buildPosePanel(initial: Pose) {
+    const m = this.model!;
+    const box = this.el.posePanel;
+    box.replaceChildren();
+    const rig = m.manifest.rig;
+    if (!rig) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = '';
+    m.setPose(initial);
+    const kinds = [...new Set(rig.joints.map((j) => j.id.split('.')[0]))];
+    const label = (k: string) => k[0].toUpperCase() + k.slice(1);
+    const sel = h('select', { title: 'Joint' }, ...kinds.map((k) => h('option', { value: k }, label(k)))) as HTMLSelectElement;
+    sel.value = kinds.includes(this.poseJoint) ? this.poseJoint : kinds[0];
+    const mirror = h('label.chk', { title: 'Move left and right together' }, h('input', { type: 'checkbox', checked: this.poseMirror }), 'Mirror') as HTMLElement;
+    const sliders = h('div.dofs');
+    const presets = h('div.presets');
+    for (const [name, p] of POSE_PRESETS) presets.append(h('button', { onclick: () => this.animatePose(expandPose(p)) }, name));
+    const render = () => {
+      this.poseJoint = sel.value;
+      sliders.replaceChildren();
+      const sides = this.poseMirror ? ['L'] : ['L', 'R'];
+      for (const side of sides) {
+        const j = rig.joints.find((x) => x.id === `${sel.value}.${side}`);
+        if (!j) continue;
+        if (!this.poseMirror) sliders.append(h('div.side', {}, side === 'L' ? 'Left' : 'Right'));
+        for (const d of j.dofs) {
+          const key = `${j.id}/${d.id}`;
+          const val = h('span.val');
+          const inp = h('input', { type: 'range', min: d.min, max: d.max, step: 1, value: m.pose[key] ?? 0 }) as HTMLInputElement;
+          const show = () => (val.textContent = `${Math.round(Number(inp.value))}°`);
+          show();
+          inp.addEventListener('input', () => {
+            const v = Number(inp.value);
+            const next = { ...m.pose, [key]: v };
+            if (this.poseMirror) next[key.replace('.L/', '.R/')] = v;
+            m.setPose(next);
+            show();
+            this.viewer.requestRender();
+          });
+          inp.addEventListener('change', () => this.writeHash());
+          inp.addEventListener('dblclick', () => {
+            inp.value = '0';
+            inp.dispatchEvent(new Event('input'));
+            this.writeHash();
+          });
+          sliders.append(h('div.dof', { title: `${d.label} (double-click: 0°)` }, h('span.lbl', {}, d.label), inp, val));
+        }
+      }
+    };
+    sel.addEventListener('change', render);
+    (mirror.querySelector('input') as HTMLInputElement).addEventListener('change', (e) => {
+      this.poseMirror = (e.target as HTMLInputElement).checked;
+      render();
+    });
+    this.renderPoseSliders = render;
+    box.append(h('div.row', {}, h('label', {}, '🦴 Pose'), sel, mirror), sliders, presets);
+    render();
+  }
+
+  private renderPoseSliders = () => {};
+
+  private animatePose(target: Pose) {
+    const m = this.model!;
+    const from = { ...m.pose };
+    const keys = new Set([...Object.keys(from), ...Object.keys(target)]);
+    const t0 = performance.now(),
+      dur = 700;
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / dur);
+      const e = k * k * (3 - 2 * k);
+      const p: Pose = {};
+      for (const key of keys) p[key] = (from[key] ?? 0) + ((target[key] ?? 0) - (from[key] ?? 0)) * e;
+      m.setPose(p);
+      this.viewer.requestRender();
+      if (k < 1) requestAnimationFrame(step);
+      else {
+        this.renderPoseSliders();
+        this.writeHash();
+      }
+    };
+    step();
+  }
+
   private setMuscularity(v: number, animate = false) {
     if (!this.model) return;
     const u = this.model.shared.uMuscle;
@@ -670,6 +795,8 @@ export class App {
     p.set('model', m.manifest.id);
     if (m.manifest.muscularity && Math.abs(this.muscularity) > 0.005) p.set('m', this.muscularity.toFixed(2));
     if (m.selected.size === 1) p.set('sel', m.parts[[...m.selected][0]].id);
+    const pose = Object.entries(m.pose).filter(([, v]) => Math.abs(v) >= 0.5);
+    if (pose.length) p.set('pose', pose.map(([k, v]) => `${k}:${Math.round(v)}`).join(','));
     history.replaceState(null, '', '#' + p.toString());
   }
 

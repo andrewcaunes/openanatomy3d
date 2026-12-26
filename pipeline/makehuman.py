@@ -711,7 +711,14 @@ def build_body(sex: str, anatomy: list[Part], skin_part: Part) -> Part:
         _, j = cKDTree(vp).query(vp_all[rest], workers=-1)
         full[rest] = vp_all[rest] + (fit[j] - vp[j])
     interior_uv = np.unique(np.concatenate([obj.faces_uv[i] for i in interior_faces])) if interior_faces else np.zeros(0, int)
-    return Body(fit, faces, faces_uv, obj.vt, dp, dn, extra=dict(posed=vp, full=full, landmarks=L, interior_uv=interior_uv, head=hw, neck=nw, catw=_category_weights(W[used], names)))
+    return Body(fit, faces, faces_uv, obj.vt, dp, dn, extra=dict(posed=vp, full=full, landmarks=L, segw=_segment_weights(W[used], names), interior_uv=interior_uv, head=hw, neck=nw, catw=_category_weights(W[used], names)))
+
+
+def _segment_weights(W: sp.csr_matrix, names: list[str]) -> np.ndarray:
+    """Per-vertex weight of each articulation segment (see rig.SEGMENTS)."""
+    import rig
+    skel, _ = _skeleton()
+    return np.asarray((W @ rig.mh_segment_matrix(names, skel["bones"])), np.float32)
 
 
 def _category_weights(W: sp.csr_matrix, names: list[str]) -> np.ndarray:
@@ -880,13 +887,14 @@ def make_skin_part(sex: str, anatomy: list[Part], skin_part: Part, levels: int =
     head = body.extra["head"]
     catw = body.extra["catw"]
     neck = body.extra["neck"]
+    segw = body.extra["segw"]
     # interior faces (mouth cavity): tracked through subdivision (each face -> its child quads)
     int_uv = set(body.extra["interior_uv"].tolist())
     face_int = np.array([all(u in int_uv for u in f) for f in faces_uv])
     for _ in range(levels):
         S, quads, _ = catmull_clark(faces, len(pos))
         uv, quads_uv = subdivide_uv(faces_uv, uv)
-        pos, dp, dn, head, catw, neck = S @ pos, S @ dp, S @ dn, S @ head, S @ catw, S @ neck
+        pos, dp, dn, head, catw, neck, segw = S @ pos, S @ dp, S @ dn, S @ head, S @ catw, S @ neck, S @ segw
         face_int = np.repeat(face_int, [len(f) for f in faces])
         faces, faces_uv = quads, quads_uv
     tris_int = np.repeat(face_int, [len(f) - 2 for f in faces])
@@ -918,7 +926,7 @@ def make_skin_part(sex: str, anatomy: list[Part], skin_part: Part, levels: int =
         normals=nrm_w[pi],
         indices=inv.ravel().astype(np.uint32),
         color="#ffffff",
-        info={"fixed_morph": True, "_weld": pi, "_interior": interior, "_nocollide": (head[pi] + neck[pi]) > 0.25, "_catw": catw[pi], "_pushmax": pushmax[pi], "concepts": ["integument", "body surface"]},
+        info={"fixed_morph": True, "_weld": pi, "_interior": interior, "_nocollide": (head[pi] + neck[pi]) > 0.25, "_catw": catw[pi], "_pushmax": pushmax[pi], "_segw": segw[pi], "concepts": ["integument", "body surface"]},
     )
     p.delta = dp[pi].astype(np.float32)
     p.delta_neg = dn[pi].astype(np.float32)

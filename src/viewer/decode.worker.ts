@@ -51,6 +51,18 @@ self.onmessage = async (ev: MessageEvent<Job>) => {
       out[k] = a;
       transfer.push(a.buffer);
     }
+    if (system.streams.skn) {
+      const a = new Uint8Array(n * 4);
+      MeshoptDecoder.decodeVertexBuffer(a, n, 4, seg('skn'));
+      out.skn = a;
+      transfer.push(a.buffer);
+    }
+    if (system.streams.cix) {
+      const a = new Uint32Array(n);
+      MeshoptDecoder.decodeVertexBuffer(new Uint8Array(a.buffer), n, 4, seg('cix'));
+      out.cix = a;
+      transfer.push(a.buffer);
+    }
     if (system.streams.uv) {
       const a = new Uint16Array(n * 2);
       MeshoptDecoder.decodeVertexBuffer(new Uint8Array(a.buffer), n, 4, seg('uv'));

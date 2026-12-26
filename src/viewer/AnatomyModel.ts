@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import type { DecodedSystem, Manifest, PartEntry, PartInfo, SystemEntry } from '../types';
-import { COAT, makeMaterial, matForSystem, MAT, type SharedUniforms } from './materials';
+import { COAT, makeMaterial, matForSystem, MAT, MAX_DOFS, type SharedUniforms } from './materials';
 import DecodeWorker from './decode.worker?worker';
+import { computeBones, computeDofs, identityBones, type Pose } from './pose';
 
 // ---------------------------------------------------------------------------------------------
 // Worker pool shared by all models.
@@ -138,6 +139,10 @@ export class AnatomyModel {
       uTime: { value: 0 },
       uLightDir: { value: new THREE.Vector3(0.3, 0.8, 0.6) },
       uFillDir: { value: new THREE.Vector3(0.6, 0.2, 0.5) },
+      uBones: { value: identityBones() },
+      uCorr: { value: new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType) },
+      uCorrW: { value: 1 },
+      uDofs: { value: Array.from({ length: MAX_DOFS }, () => new THREE.Vector4()) },
     };
     for (const s of manifest.systems) this.systems.set(s.id, { entry: s, state: 'idle', ghostCount: 0 });
     this.flush();
@@ -146,8 +151,29 @@ export class AnatomyModel {
   static async load(baseUrl: string): Promise<AnatomyModel> {
     const res = await fetch(`${baseUrl}/manifest.json`);
     if (!res.ok) throw new Error(`Cannot load ${baseUrl}/manifest.json (${res.status})`);
-    return new AnatomyModel(await res.json(), baseUrl);
+    const model = new AnatomyModel(await res.json(), baseUrl);
+    await model.loadCorrectives();
+    return model;
   }
+
+  private async loadCorrectives() {
+    const c = this.manifest.rig?.corr;
+    if (!c) return;
+    const r = await fetch(`${this.baseUrl}/${c.file}`);
+    if (!r.ok) return;
+    const raw = new Uint8Array(await r.arrayBuffer());
+    const bytes =
+      raw[0] === 0x1f && raw[1] === 0x8b
+        ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+        : raw;
+    const tex = new THREE.DataTexture(new Uint16Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 2), c.width, c.height, THREE.RGBAFormat, THREE.HalfFloatType);
+    tex.needsUpdate = true;
+    this.shared.uCorr.value = tex;
+    this.shared.uCorrW.value = c.width;
+    this.hasCorr = true;
+  }
+
+  private hasCorr = false;
 
   /** Load every system that is currently visible (others load lazily when shown). */
   loadVisible(): Promise<void> {
@@ -210,6 +236,13 @@ export class AnatomyModel {
     if (d.dln) attr('dneg', new THREE.BufferAttribute(d.dln, 4, true));
     if (d.uv) attr('uv', new THREE.BufferAttribute(d.uv, 2, true));
     if (d.fib) attr('fiber', new THREE.BufferAttribute(d.fib, 4, true));
+    if (d.skn) attr('skin', new THREE.BufferAttribute(d.skn, 4, false));
+    const hasCorr = this.hasCorr && !!d.cix;
+    if (hasCorr) {
+      const a = new THREE.BufferAttribute(d.cix!, 1, false);
+      a.gpuType = THREE.IntType;
+      attr('corr', a);
+    }
     const index = new THREE.BufferAttribute(d.idx, 1);
     index.onUpload(free);
     g.setIndex(index);
@@ -223,6 +256,8 @@ export class AnatomyModel {
       texture: s.texture ?? null,
       hasUv: !!d.uv,
       hasFiber: !!d.fib,
+      hasSkin: !!d.skn,
+      hasCorr,
       coat: COAT[this.manifest.coat ?? 'plain'] ?? 0,
     };
     s.opaque = new THREE.Mesh(g, makeMaterial(this.shared, 0, opts));
@@ -250,6 +285,20 @@ export class AnatomyModel {
     this.group.add(s.opaque, s.ghost);
     this.pickGroup.add(s.pick);
     this.updateGhostVisibility();
+  }
+
+  // ---- pose ----------------------------------------------------------------------------------
+
+  /** Current joint angles (degrees); empty = anatomical position. */
+  pose: Pose = {};
+
+  setPose(pose: Pose) {
+    this.pose = { ...pose };
+    if (this.manifest.rig) {
+      computeBones(this.manifest.rig, this.pose, this.shared.uBones.value);
+      computeDofs(this.manifest.rig, this.pose, this.shared.uDofs.value);
+    }
+    this.onChange();
   }
 
   // ---- state ---------------------------------------------------------------------------------

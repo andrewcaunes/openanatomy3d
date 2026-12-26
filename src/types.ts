@@ -20,7 +20,7 @@ export interface SystemEntry {
   visible: boolean;
   vertexCount: number;
   indexCount: number;
-  streams: Record<'pos' | 'nrm' | 'idx', [number, number]> & Partial<Record<'dlt' | 'dnm' | 'dln' | 'uv' | 'fib', [number, number]>>;
+  streams: Record<'pos' | 'nrm' | 'idx', [number, number]> & Partial<Record<'dlt' | 'dnm' | 'dln' | 'uv' | 'fib' | 'skn' | 'cix', [number, number]>>;
   bytes: number;
   gzipBytes: number;
   deltaScale: number;
@@ -53,6 +53,8 @@ export interface Manifest {
   /** fur pattern of the skin layer (animals): plain | tabby | patches */
   coat?: string;
   front: [number, number, number];
+  /** articulation rig (humans): body segments and the joints that rotate them */
+  rig?: Rig;
   quant: { lo: [number, number, number]; extent: number };
   bounds: [[number, number, number], [number, number, number]];
   muscularity: boolean;
@@ -79,4 +81,32 @@ export interface DecodedSystem {
   dln?: Int8Array;
   uv?: Uint16Array;
   fib?: Int8Array;
+  skn?: Uint8Array;
+  cix?: Uint32Array;
+}
+
+export interface RigDof {
+  id: string;
+  label: string;
+  /** rotation axis (model space, rest pose); positive angle = the second motion in the label */
+  axis: [number, number, number];
+  min: number;
+  max: number;
+}
+
+export interface RigJoint {
+  id: string;
+  label: string;
+  /** segment rotated by this joint (about the segment's pivot) */
+  seg: number;
+  dofs: RigDof[];
+  /** scapulohumeral rhythm: segment taking a fraction k of the elevation */
+  rhythm?: { seg: number; k: number };
+}
+
+export interface Rig {
+  segments: { name: string; parent: number | null; pivot: [number, number, number] }[];
+  joints: RigJoint[];
+  /** baked soft-tissue correctives (see pipeline/posebake.py) */
+  corr?: { file: string; width: number; height: number; dofs: { g: number; joint: string; dof: string; angles: number[] }[] };
 }

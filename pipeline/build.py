@@ -20,6 +20,8 @@ import numpy as np
 import hypertrophy
 import makehuman
 import zanatomy
+import rig
+import posebake
 from common import cached, OUT, SOURCES, Part, base_name, side_of, vertex_normals
 from encode import encode_system, optimise_part, write_json
 from read_glb import GLB
@@ -319,6 +321,14 @@ def build_model(model_id: str) -> dict:
         if p.system in ("connective", "skeletal") and MISFILED_MUSCLE.search(p.name):
             p.system = "muscular"
     hypertrophy.compute(parts)
+    rig_desc = rig.compute(parts) if meta["kind"] == "human" else None
+    corr = None
+    if rig_desc:
+        t1 = time.time()
+        lats = posebake.lattice_weights(parts, rig_desc)
+        table = posebake.bake(parts, rig_desc, lats=lats)
+        corr = posebake.CorrTexture()
+        print(f"  pose correctives: {len(table)} dofs baked ({time.time()-t1:.1f}s)")
 
     allp = np.concatenate([p.positions for p in parts])
     lo, hi = allp.min(0).astype(np.float64), allp.max(0).astype(np.float64)
@@ -374,7 +384,7 @@ def build_model(model_id: str) -> dict:
         members = [(gi, optimise_part(p)) for gi, p in enumerate(parts) if p.system == s]
         with_delta = any(p.delta is not None for _, p in members)
         fname = f"{s}.bin.gz"
-        enc = encode_system(members, lo, extent, out / fname, with_delta)
+        enc = encode_system(members, lo, extent, out / fname, with_delta, corr)
         total_gz += enc["gzipBytes"]
         tex = next((p.texture for _, p in members if p.texture is not None), None)
         if tex is not None:
@@ -395,6 +405,13 @@ def build_model(model_id: str) -> dict:
             }
         )
 
+    if corr is not None and corr.size > 1:
+        import gzip
+        data, cw, ch = corr.finish()
+        (out / "corr.bin.gz").write_bytes(gzip.compress(data.tobytes(), compresslevel=9, mtime=0))
+        rig_desc["corr"] = {"file": "corr.bin.gz", "width": cw, "height": ch, "dofs": table}
+        total_gz += (out / "corr.bin.gz").stat().st_size
+        print(f"  corrective texture {cw}x{ch} ({(out / 'corr.bin.gz').stat().st_size/1e6:.1f} MB gz)")
     info = {}
     for p in parts:
         d = {k: v for k, v in p.info.items() if k in ("latin", "summary", "keyPoints", "concepts") and v}
@@ -409,6 +426,7 @@ def build_model(model_id: str) -> dict:
         "units": "m",
         "up": [0, 1, 0],
         "front": meta["front"],
+        **({"rig": rig_desc} if rig_desc else {}),
         "quant": {"lo": [round(float(v), 6) for v in lo], "extent": extent},
         "bounds": [allp.min(0).round(4).tolist(), allp.max(0).round(4).tolist()],
         "muscularity": any(s["deltaScale"] > 0 for s in systems),
