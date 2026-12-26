@@ -273,6 +273,28 @@ MODELS = {
 # ---------------------------------------------------------------------------------------------
 
 
+def part_depths(parts: list[Part]) -> np.ndarray:
+    """How deep each structure lies under the body surface (median distance of its vertices to the
+    skin, metres): drives the deep-to-superficial layer sliders. Uses the skin when the model has
+    one, else the convex hull of the whole model."""
+    from scipy.spatial import ConvexHull, cKDTree
+    skin = [p for p in parts if p.system == "integumentary"]
+    if skin:
+        tree = cKDTree(np.vstack([p.positions for p in skin]))
+        dist = lambda x: tree.query(x, workers=-1)[0]
+    else:
+        allp = np.vstack([p.positions for p in parts])
+        eq = ConvexHull(allp[:: max(1, len(allp) // 200000)]).equations
+        dist = lambda x: np.maximum(-(x @ eq[:, :3].T + eq[:, 3]).max(1), 0)
+    out = np.zeros(len(parts))
+    for i, p in enumerate(parts):
+        if p.system == "integumentary":
+            continue
+        x = p.positions[:: max(1, len(p.positions) // 400)].astype(np.float64)
+        out[i] = float(np.median(dist(x)))
+    return out
+
+
 def build_model(model_id: str) -> dict:
     spec = MODELS[model_id]
     t0 = time.time()
@@ -300,6 +322,7 @@ def build_model(model_id: str) -> dict:
         if p.system not in SYSTEMS:
             p.system = "other"
 
+    depth = part_depths(parts)
     manifest_parts = []
     for gi, p in enumerate(parts):
         c = p.positions.mean(0)
@@ -325,6 +348,7 @@ def build_model(model_id: str) -> dict:
             entry["src"] = p.info["src"]
         if "alpha" in p.info:
             entry["a"] = int(p.info["alpha"])
+        entry["d"] = int(round(depth[gi] * 1000))
         manifest_parts.append(entry)
 
     systems = []

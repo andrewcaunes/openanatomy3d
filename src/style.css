@@ -131,3 +131,6 @@ main.stage canvas { display: block; width: 100%; height: 100%; touch-action: non
   .muscle-panel { top: 8px; left: 8px; right: 8px; width: auto; min-width: 0; }
 }
 @media (min-width: 761px) { .only-mobile { display: none !important; } }
+
+.depth { display: flex; align-items: center; gap: 6px; padding: 0 12px 4px 30px; font-size: 10px; color: var(--muted); }
+.depth input[type=range] { flex: 1; min-width: 0; height: 14px; accent-color: var(--accent); cursor: pointer; }

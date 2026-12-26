@@ -42,6 +42,8 @@ export interface PartEntry {
   src?: number;
   /** default opacity when shown (see-through structures such as the cornea) */
   a?: number;
+  /** depth under the body surface (mm): orders the deep-to-superficial layer sliders */
+  d?: number;
 }
 
 export interface Manifest {

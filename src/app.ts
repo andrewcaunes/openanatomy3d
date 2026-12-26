@@ -248,9 +248,29 @@ export class App {
         h('button.tog', { class: mode === 'hidden' ? '' : 'on', title: 'Show / hide layer', onclick: (e: Event) => (e.stopPropagation(), this.toggleSystem(s.id, 'eye')) }, mode === 'hidden' ? '○' : mode === 'mixed' ? '◐' : '●'),
       );
       L.append(row);
+      if (n > 3) L.append(this.depthSlider(s.id));
       if (open) L.append(this.renderGroups(s.id));
     }
     L.scrollTop = scroll;
+  }
+
+  /** Deep-to-superficial slider: 0 = nothing, 1 = the whole layer, adding structures from the deepest. */
+  private depthSlider(sys: string) {
+    const m = this.model!;
+    const input = h('input', {
+      type: 'range',
+      min: '0',
+      max: '1000',
+      step: '1',
+      value: String(Math.round(m.depthLevel(sys) * 1000)),
+      title: 'Build the layer up from the deepest structures to the most superficial',
+      'aria-label': 'Layer depth',
+    }) as HTMLInputElement;
+    input.addEventListener('pointerdown', () => this.pushUndo());
+    input.addEventListener('keydown', () => this.pushUndo());
+    input.addEventListener('input', () => m.setDepthLevel(sys, Number(input.value) / 1000));
+    input.addEventListener('change', () => this.renderLayers());
+    return h('div.depth', {}, h('span', { title: 'deep' }, 'deep'), input, h('span', { title: 'superficial' }, 'surface'));
   }
 
   private renderGroups(sys: string) {

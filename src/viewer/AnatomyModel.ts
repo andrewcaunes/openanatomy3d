@@ -323,6 +323,36 @@ export class AnatomyModel {
     this.flush();
   }
 
+  private depthOrders = new Map<string, number[]>();
+
+  /** Parts of a system from deepest to most superficial. */
+  depthOrder(id: string): number[] {
+    let o = this.depthOrders.get(id);
+    if (!o) {
+      const [s, e] = this.systems.get(id)!.entry.parts;
+      o = Array.from({ length: e - s }, (_, k) => s + k);
+      o.sort((x, y) => (this.parts[y].d ?? 0) - (this.parts[x].d ?? 0) || x - y);
+      this.depthOrders.set(id, o);
+    }
+    return o;
+  }
+
+  /** Fraction (0..1) of a system's parts shown, counted from the deepest. */
+  depthLevel(id: string): number {
+    const o = this.depthOrder(id);
+    let n = 0;
+    for (const i of o) if (this.alpha[i] > 0) n++;
+    return o.length ? n / o.length : 0;
+  }
+
+  /** Show the deepest fraction t of a system's parts and hide the rest (dissection in reverse). */
+  setDepthLevel(id: string, t: number) {
+    const o = this.depthOrder(id);
+    const k = Math.round(Math.max(0, Math.min(1, t)) * o.length);
+    o.forEach((i, j) => (this.alpha[i] = j < k ? this.defaultAlpha(i) : 0));
+    this.flush();
+  }
+
   /** opacity of part i when its layer is shown */
   defaultAlpha(i: number) {
     return this.parts[i].a ?? OPAQUE;
