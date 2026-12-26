@@ -1,9 +1,11 @@
-# Anatomy 3D
+# OpenAnatomy3D
 
-A fast, free 3D anatomy explorer in the browser.
+A fast, free, open-data 3D anatomy explorer in the browser.
 
-- **Human male & female**: about 2,300 selectable structures each (bones, muscles, vessels, nerves, organs, skin), from BodyParts3D 4.0 and the Human Reference Atlas.
+- **Human male & female**: about 2,300 selectable structures each (bones, muscles, vessels, nerves, organs, skin), from BodyParts3D 4.0 and the Human Reference Atlas, plus the head and neck muscles (masseter, temporalis, facial expression muscles...) from Z-Anatomy.
+- **Textured skin**: a MakeHuman body surface with a CC0 skin texture, fitted around the anatomy.
 - **Bodybuilder morph**: one slider takes the body from *Skinny* to *Mr. Olympia*. Muscles grow procedurally on the GPU, the skin follows, and subcutaneous fat shrinks.
+- **Tissue shading**: each system has its own look (striated muscle with pale tendons, ivory bone, glossy vessels and organs, skin, fur for animals).
 - **Animals**: cat, dog, horse and cow (skeleton, muscles, organs, skin).
 - **Explore**: toggle or x-ray whole systems, click any structure to read about it, peel layers away (Alt+click), isolate, explode, cut cross-sections, search, and share the view through the URL.
 
@@ -12,18 +14,19 @@ It's built for speed. A model opens in a second or two, idles at ~0 % GPU, and s
 ## Quick start (local development)
 
 Requirements: Node.js ≥ 20 and Python ≥ 3.11 (with [uv](https://docs.astral.sh/uv/), or plain pip).
+The generated models are committed in `public/models/`, so steps 2–4 are only needed to rebuild them.
 
 ```bash
 # 1. JavaScript dependencies
 npm install
 
-# 2. Python env for the asset pipeline
-uv venv .venv && uv pip install --python .venv/bin/python -r pipeline/requirements.txt
+# 2. Python env for the asset pipeline (build.py also uses Pillow for the skin texture)
+uv venv .venv && uv pip install --python .venv/bin/python -r pipeline/requirements.txt pillow
 
-# 3. Fetch the source datasets (~150 MB, into .cache/, not committed)
+# 3. Fetch the source datasets (into .cache/, not committed; see "Source data" below)
 ./pipeline/fetch_sources.sh
 
-# 4. Build the optimised models into public/models/ (~2 min)
+# 4. Build the optimised models into public/models/
 npm run models            # or: .venv/bin/python pipeline/build.py male cat
 
 # 5. Run the dev server, then open http://localhost:5173
@@ -33,6 +36,31 @@ npm run dev
 > This machine ships Node 12, which is too old. A local Node 22 lives in `.tools/node`
 > (not committed). Put it on your PATH for the session with `export PATH=$PWD/.tools/node/bin:$PATH`,
 > or install Node properly with [nvm](https://github.com/nvm-sh/nvm): `nvm install 22`.
+
+### Source data
+
+Everything lives under `.cache/` (git-ignored):
+
+| Path | What | How |
+|---|---|---|
+| `.cache/sources/human-atlas` | BodyParts3D 4.0 + HRA female meshes | `pipeline/fetch_sources.sh` |
+| `.cache/sources/vet-atlas` | cat, dog, horse, cow | `pipeline/fetch_sources.sh` |
+| `.cache/sources/mh` | MakeHuman repo (`makehuman/data`: base mesh, targets, skeleton, weights) | `git clone --depth 1 https://github.com/makehumancommunity/makehuman.git .cache/sources/mh` |
+| `.cache/dl/mh_assets` | MakeHuman system assets (skin textures) | unzip the MakeHuman assets archive there |
+| `.cache/dl/zanat/muscles.npz` | Z-Anatomy head and neck muscles | exported once with Blender, below |
+
+The Z-Anatomy export is the only step that needs **Blender** (a portable 4.2 build unpacked into
+`.cache/dl/blender` is enough). Download `Z-Anatomy.zip` from
+[Z-Anatomy/Models-of-human-anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy), unzip it
+into `.cache/dl/zanat/`, then run once:
+
+```bash
+blender -b .cache/dl/zanat/Z-Anatomy/Startup.blend --python pipeline/zanatomy_export.py -- .cache/dl/zanat/muscles.npz
+```
+
+If `muscles.npz` is missing the build still works, without the head muscles. Slow stages (the
+skin fit, the Z-Anatomy import) are cached in `.cache/build/` and recomputed only when their code
+or input files change.
 
 ## Controls
 
@@ -52,10 +80,14 @@ npm run dev
 pipeline/            Python asset pipeline (runs offline, once)
   build.py           entry point: sources → public/models/<model>/
   read_human_atlas.py, read_glb.py   source readers (meshopt-compressed inputs)
+  makehuman.py       MakeHuman skin: posed and fitted around the BodyParts3D anatomy
+  zanatomy.py        Z-Anatomy head and neck muscles, aligned on the skull
+  zanatomy_export.py Blender script: Z-Anatomy .blend → muscles.npz (run once)
   hypertrophy.py     the procedural bodybuilder morph
+  common.py          shared types and helpers (incl. the disk cache)
   encode.py          quantise + meshopt-encode + gzip into the viewer format
 src/                 the web app (TypeScript, Three.js, no UI framework)
-  viewer/            renderer, GPU picking, shaders, model loading (web workers)
+  viewer/            renderer, GPU picking, tissue shaders, model loading (web workers)
   ui/                small DOM helpers, Wikipedia lookups
   app.ts             UI, interactions, URL state
 public/models/       generated model files (committed so the site deploys without Python)
@@ -71,16 +103,19 @@ explains it step by step.
 
 ## Credits & licences
 
-- Code: MIT (see `LICENSE`).
-- **Human models**: [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) (DBCLS, CC BY 4.0), as optimised by
-  [Human Atlas](https://github.com/ingibanezcarrasco/human-atlas) (CC BY 4.0 data). The female model combines BodyParts3D with the
-  [Human Reference Atlas](https://humanatlas.io/) (HuBMAP/NIH, CC BY 4.0).
+- Code: MIT (see `LICENSE`). The model data in `public/models/` keeps the licences of its sources:
+- **Human anatomy**: [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) (DBCLS, CC BY 4.0), as optimised by
+  [Human Atlas](https://github.com/ingibanezcarrasco/human-atlas) (CC BY 4.0 data). The female model (`united-female`) combines
+  BodyParts3D with the [Human Reference Atlas](https://humanatlas.io/) (HuBMAP/NIH, CC BY 4.0).
+- **Skin**: [MakeHuman](http://www.makehumancommunity.org/) base mesh, shape targets, skeleton and skin textures (CC0 1.0).
+- **Head and neck muscles**: [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) by Gauthier Kervyn and
+  Marcin Zielinski (CC BY-SA 4.0). **Note:** share-alike applies to the model data derived from it (the human
+  `muscular` and `connective` system files that contain these muscles).
 - **Animal models & texts**: assembled by [Vet Atlas](https://github.com/ketbome/vet-atlas). Source models are mostly CC BY 4.0
   (sculpts by *westerly*, *Lova Dahn*, RISD Nature Lab, Cornell and others); the per-model list is in the app's **?** dialog and in
   each `public/models/<model>/manifest.json`. Texts are CC BY-SA 4.0. **Note:** some dog parts come from
   CC BY-NC-ND 4.0 / CC BY-NC-SA 4.0 sources, so the dog model is for non-commercial use only.
 - Human descriptions are fetched live from **Wikipedia** (CC BY-SA 4.0).
-- Inspired by [Z-Anatomy](https://github.com/Z-Anatomy) (CC BY-SA 4.0).
 - The bodybuilder morph is procedural: an artistic approximation, not scanned anatomy.
 
 Educational use only, not for diagnosis.

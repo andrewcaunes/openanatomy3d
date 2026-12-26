@@ -27,6 +27,9 @@ class Part:
     # Filled by the hypertrophy step (bodybuilder morph). Zero / None for unaffected parts.
     delta: np.ndarray | None = None  # (n, 3) float32 displacement at muscularity 1
     delta_normals: np.ndarray | None = None  # (n, 3) normals of the displaced surface
+    delta_neg: np.ndarray | None = None  # (n, 3) displacement at muscularity -1 (default: -delta)
+    uv: np.ndarray | None = None  # (n, 2) texture coordinates (top-down), for textured parts
+    texture: Path | None = None  # source image of the system texture
 
 
 SIDE_RE = [
@@ -67,3 +70,25 @@ def vertex_normals(pos: np.ndarray, idx: np.ndarray) -> np.ndarray:
     ln = np.linalg.norm(n, axis=1, keepdims=True)
     n = np.where(ln > 1e-20, n / np.maximum(ln, 1e-20), np.array([0.0, 1.0, 0.0]))
     return n.astype(np.float32)
+
+
+def cached(name: str, deps: list[Path], fn):
+    """Disk cache for slow, deterministic pipeline stages (skin fit, Z-Anatomy import...).
+    Invalidated when any dependency file (code or data) changes."""
+    import hashlib
+    import pickle
+    h = hashlib.sha1(name.encode())
+    for d in deps:
+        st = Path(d).stat()
+        h.update(f"{d}:{st.st_mtime_ns}:{st.st_size}".encode())
+    f = ROOT / ".cache" / "build" / f"{name}-{h.hexdigest()[:12]}.pkl"
+    if f.exists():
+        with open(f, "rb") as fh:
+            return pickle.load(fh)
+    out = fn()
+    f.parent.mkdir(parents=True, exist_ok=True)
+    for old in f.parent.glob(f"{name}-*.pkl"):
+        old.unlink()
+    with open(f, "wb") as fh:
+        pickle.dump(out, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    return out

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { AnatomyModel } from './AnatomyModel';
+import { PostFX } from './PostFX';
 
 export type ViewName = 'front' | 'back' | 'left' | 'right' | 'top' | 'bottom';
 
@@ -22,6 +23,18 @@ export class Viewer {
   private pickBuf = new Uint8Array(4);
   private tween: { t0: number; dur: number; fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3 } | null = null;
   private lightLocal = new THREE.Vector3(-0.45, 0.65, 0.65).normalize();
+  private fillLocal = new THREE.Vector3(0.7, -0.1, 0.5).normalize();
+  /** atlas-style post pass (depth AO + contour lines); see PostFX */
+  readonly post = new PostFX();
+  private _postFX = true;
+  /** toggle the illustration post pass (AO + outlines). Default on. */
+  get postFX() {
+    return this._postFX;
+  }
+  set postFX(on: boolean) {
+    this._postFX = on;
+    this.requestRender();
+  }
 
   constructor(readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
@@ -94,8 +107,9 @@ export class Viewer {
     const u = this.model.shared;
     u.uTime.value = t / 1000;
     u.uLightDir.value.copy(this.lightLocal).applyQuaternion(this.camera.quaternion);
+    u.uFillDir.value.copy(this.fillLocal).applyQuaternion(this.camera.quaternion);
     const t0 = performance.now();
-    this.renderer.render(this.scene, this.camera);
+    this.draw();
     this.stats.frames++;
     this.stats.lastFrameMs = performance.now() - t0;
     this.onFrame?.();
@@ -202,8 +216,14 @@ export class Viewer {
     this.requestRender();
   }
 
+  /** draw the main scene to the screen (through the post pass when enabled) */
+  private draw() {
+    if (this._postFX) this.post.render(this.renderer, this.scene, this.camera);
+    else this.renderer.render(this.scene, this.camera);
+  }
+
   screenshot(): string {
-    this.renderer.render(this.scene, this.camera);
+    this.draw();
     return this.renderer.domElement.toDataURL('image/png');
   }
 }

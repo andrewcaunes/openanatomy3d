@@ -18,7 +18,9 @@ from pathlib import Path
 import numpy as np
 
 import hypertrophy
-from common import OUT, SOURCES, Part, base_name, side_of, vertex_normals
+import makehuman
+import zanatomy
+from common import cached, OUT, SOURCES, Part, base_name, side_of, vertex_normals
 from encode import encode_system, optimise_part, write_json
 from read_glb import GLB
 from read_human_atlas import read_atlas
@@ -90,6 +92,40 @@ def human_region(c: np.ndarray, H: float) -> str:
 
 def load_human(atlas: str) -> tuple[list[Part], dict]:
     manifest, parts = read_atlas(atlas)
+    sex = "female" if "female" in atlas else "male"
+    here = Path(__file__).resolve().parent
+    from read_human_atlas import DIR as ATLAS_DIR
+    atlas_file = ATLAS_DIR / atlas
+
+    def _za():
+        za_parts, za_src = zanatomy.add_head_muscles(parts)
+        zanatomy.lift_off_bone(parts, za_parts)
+        return za_parts, za_src
+
+    za_parts, za_src = cached(f"zanatomy-{sex}", [here / "zanatomy.py", zanatomy.NPZ, atlas_file], _za)
+    for p in za_parts:
+        if re.search(r"aponeurosis", p.name, re.I):
+            p.system = "connective"
+    parts += za_parts
+    old_skin = next(p for p in parts if p.system == "integumentary" and p.name == "Skin")
+    # the anatomy is never deformed to fit the skin: the skin (MakeHuman) is fitted around it
+    body = cached(f"mhskin-{sex}", [here / "makehuman.py", atlas_file],
+                  lambda: makehuman.make_skin_part(sex, parts, old_skin))
+    gen = makehuman.genital_skin(parts, old_skin, body)
+    eye_colors = {r"sclera": "#efebe6", r"iris": "#5b3a22", r"\blens\b": "#1a1414", r"cornea": "#ffffff",
+                  r"anterior chamber": "#ffffff", r"choroid": "#3a2020", r"retina": "#c96b5a"}
+    for p in parts:
+        for rx, col in eye_colors.items():
+            if p.system == "sensory" and re.search(rx, p.name, re.I):
+                p.color = col
+                if rx in ("cornea", "anterior chamber"):
+                    p.info["alpha"] = 30
+    keep_integ = re.compile(r"labium majus", re.I)
+    for p in parts:
+        if p.system == "integumentary" and keep_integ.search(p.name):
+            p.color = "#d9a38c"
+    parts = [p for p in parts if p.system != "integumentary" or keep_integ.search(p.name)]
+    parts += [body] + ([gen] if gen else [])
     for p in parts:
         # mammary gland internals are glandular tissue, not skin: keep the Skin layer clean
         if p.system == "integumentary" and re.search(r"mammary|lactiferous|suspensory ligament", p.name, re.I):
@@ -110,6 +146,18 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
             },
         ],
     }
+    meta["sources"].append(
+        {
+            "name": "MakeHuman base mesh, shape targets, skeleton and skin textures",
+            "url": "http://www.makehumancommunity.org/",
+            "license": "CC0 1.0",
+        }
+    )
+    body.info["src"] = len(meta["sources"]) - 1
+    if za_src:
+        meta["sources"].append(za_src)
+        for p in za_parts:
+            p.info["src"] = len(meta["sources"]) - 1
     if "female" in atlas:
         meta["sources"].append(
             {
@@ -242,7 +290,7 @@ def build_model(model_id: str) -> dict:
     H = float(np.max(allp.max(0) - allp.min(0)))
     out = OUT / model_id
     out.mkdir(parents=True, exist_ok=True)
-    for f in out.glob("*.bin.gz"):
+    for f in [*out.glob("*.bin.gz"), *out.glob("*.jpg")]:
         f.unlink()
 
     order = list(SYSTEMS)
@@ -275,6 +323,8 @@ def build_model(model_id: str) -> dict:
             entry["fma"] = p.info["fma"]
         if "src" in p.info:
             entry["src"] = p.info["src"]
+        if "alpha" in p.info:
+            entry["a"] = int(p.info["alpha"])
         manifest_parts.append(entry)
 
     systems = []
@@ -285,6 +335,13 @@ def build_model(model_id: str) -> dict:
         fname = f"{s}.bin.gz"
         enc = encode_system(members, lo, extent, out / fname, with_delta)
         total_gz += enc["gzipBytes"]
+        tex = next((p.texture for _, p in members if p.texture is not None), None)
+        if tex is not None:
+            from PIL import Image
+            tname = f"{s}.jpg"
+            Image.open(tex).convert("RGB").save(out / tname, quality=88, optimize=True, progressive=True)
+            enc["texture"] = tname
+            total_gz += (out / tname).stat().st_size
         systems.append(
             {
                 "id": s,

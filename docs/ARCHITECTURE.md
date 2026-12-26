@@ -11,6 +11,8 @@ All heavy work happens once, at build time, never in the browser:
 | Step | What | Why |
 |---|---|---|
 | Read sources | BodyParts3D (via Human Atlas) and Vet Atlas GLBs, decoded with meshoptimizer | Reuse the best open, already-simplified meshes |
+| Head muscles | `zanatomy.py` imports Z-Anatomy's head and neck muscles | BodyParts3D lacks them (masseter, temporalis, facial muscles...) |
+| Skin | `makehuman.py` fits a MakeHuman body around the anatomy | BodyParts3D's own skin is a coarse, crumpled scan |
 | Bodybuilder morph | `hypertrophy.py` computes a per-vertex displacement and morphed normal | The slider then costs one shader uniform, with no CPU work at runtime |
 | Vertex cache + fetch reorder | meshoptimizer | Faster GPU vertex processing, better compression |
 | Quantisation | positions → uint16 (≈ 40 µm steps), normals and morph → int8 | 3–4× less memory and bandwidth than float32 |
@@ -18,6 +20,29 @@ All heavy work happens once, at build time, never in the browser:
 
 One file per (model, system): the browser downloads only the systems that are visible.
 For example, the skin isn't downloaded until you turn it on.
+
+Slow, deterministic stages (the skin fit, the Z-Anatomy import) go through `common.cached`: the
+result is pickled to `.cache/build/<name>-<hash>.pkl`, keyed on the modification time and size of
+the stage's code and input files, so a rebuild only redoes what changed.
+
+### MakeHuman skin layer
+
+The anatomy is never deformed to fit the skin; the skin is fitted around the untouched
+BodyParts3D anatomy. `makehuman.py` loads the MakeHuman base mesh (CC0) with macro targets for sex
+and build, poses it with the MakeHuman skeleton (linear blend skinning) so the limbs follow the
+BodyParts3D bones, then runs a Laplacian-regularised non-rigid ICP onto the BodyParts3D outer
+skin. The muscularity morph of the skin is MakeHuman's own muscle/weight target carried through the
+same skinning, and one Catmull-Clark subdivision is applied to positions and morphs alike. The mesh
+keeps MakeHuman's UVs and skin texture (shipped as `integumentary.jpg`).
+
+### Z-Anatomy head muscles
+
+Z-Anatomy's meshes also derive from BodyParts3D, so they nearly line up with our skeleton. They are
+exported once from the Z-Anatomy Blender file (`zanatomy_export.py`), then a similarity transform
+(rotation, translation, uniform scale) is fitted by ICP on the skull bones. Each muscle is oriented
+away from the nearest bone and lifted off it (`lift_off_bone`: vertices too close to or inside the
+outermost bone surface are pushed out radially from the skull centre), so no bone shows through
+thin muscle sheets.
 
 ## 2. Loading (browser)
 
@@ -47,7 +72,13 @@ Other choices:
   Exact, constant cost, with no CPU raycasting or BVH memory.
 - **Cross-section**: one clip plane in the fragment shader; back faces are shaded as the cut surface.
 - **Bodybuilder morph**: `position += delta * muscularity` and the normal is blended toward the
-  precomputed morphed normal, all in the vertex shader.
+  precomputed morphed normal, all in the vertex shader. Systems with a separate skinny shape
+  (the MakeHuman skin) use a second displacement (`dln`) for negative values.
+- **Tissue shaders**: one GLSL shader family (`materials.ts`), specialised per system by a `MAT`
+  define (muscle, bone, skin, vessel, nerve, organ, connective, fur, generic): striated muscle with
+  pale glossy tendon ends, ivory bone, glossy vessels and organs, textured skin with soft
+  subsurface light, fur for animals. The branch is resolved at compile time, so it costs nothing
+  per fragment.
 
 ## 4. Why these technologies
 

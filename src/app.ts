@@ -72,7 +72,7 @@ export class App {
       'header',
       {},
       h('button.icon-btn.only-mobile', { onclick: () => document.body.classList.toggle('side-open'), title: 'Layers' }, '☰'),
-      h('div.brand', {}, 'Anatomy', h('span', {}, '3D')),
+      h('div.brand', {}, 'OpenAnatomy', h('span', {}, '3D')),
       el.models,
       h('div.spacer'),
       h('button.icon-btn', { onclick: () => this.showHelp(), title: 'Help & credits' }, '?'),
@@ -448,7 +448,7 @@ export class App {
     const m = this.model!;
     this.pushUndo();
     const defaults = new Map(m.manifest.systems.map((s) => [s.id, s.visible]));
-    m.parts.forEach((p, i) => (m.alpha[i] = defaults.get(p.sys) ? OPAQUE : 0));
+    m.parts.forEach((p, i) => (m.alpha[i] = defaults.get(p.sys) ? m.defaultAlpha(i) : 0));
     m.flush();
     this.el.explode.value = '0';
     m.shared.uExplode.value = 0;
@@ -675,7 +675,7 @@ export class App {
       h(
         'div.card',
         {},
-        h('h2', {}, 'Anatomy 3D'),
+        h('h2', {}, 'OpenAnatomy3D'),
         h('p', {}, 'A fast anatomy explorer. Toggle layers on the left, click structures to read about them, peel them away to look underneath. On human models, the muscularity slider morphs the body from skinny to Mr. Olympia.'),
         h('table', {}, keys.map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v)))),
         h('h2', {}, 'Credits & licences'),

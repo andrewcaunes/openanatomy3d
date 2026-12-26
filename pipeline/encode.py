@@ -5,6 +5,8 @@ One gzip file per (model, system). Inside, meshopt-encoded streams:
   nrm  int8   x4 : normal xyz, w unused
   dlt  int8   x4 : (optional) bodybuilder displacement, quantised to ±deltaScale
   dnm  int8   x4 : (optional) normal of the displaced surface
+  dln  int8   x4 : (optional) displacement at muscularity -1, quantised to ±deltaScaleNeg
+  uv   uint16 x2 : (optional) texture coordinates; (65535, 65535) = untextured vertex
   idx  uint32    : triangle list, indices relative to the system's vertex buffer
 """
 from __future__ import annotations
@@ -41,13 +43,19 @@ def optimise_part(p: Part) -> Part:
 
     p.positions, p.normals = pick(p.positions), pick(p.normals)
     p.delta, p.delta_normals = pick(p.delta), pick(p.delta_normals)
+    p.delta_neg, p.uv = pick(p.delta_neg), pick(p.uv)
+    for k in ("_weld", "_interior", "_nocollide", "_catw", "_pushmax"):
+        if k in p.info:
+            p.info[k] = p.info[k][order]
     p.indices = remap[opt].astype(np.uint32)
     return p
 
 
 def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, path, with_delta: bool) -> dict:
     """parts: list of (global part index, Part). Returns the system's manifest entry fields."""
-    pos_l, nrm_l, dlt_l, dnm_l, idx_l = [], [], [], [], []
+    pos_l, nrm_l, dlt_l, dnm_l, idx_l, dln_l, uv_l = [], [], [], [], [], [], []
+    with_neg = with_delta and any(p.delta_neg is not None for _, p in parts)
+    with_uv = any(p.uv is not None for _, p in parts)
     base = 0
     for gi, p in parts:
         n = len(p.positions)
@@ -63,6 +71,16 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
             dn = np.zeros((n, 4), dtype=np.int8)
             dn[:, :3] = _q_unit(p.normals if p.delta_normals is None else p.delta_normals, 127.0, np.int8)
             dnm_l.append(dn)
+        if with_neg:
+            if p.delta_neg is not None:
+                dln_l.append(p.delta_neg)
+            else:
+                dln_l.append(np.zeros((n, 3), np.float32) if p.delta is None else -p.delta)
+        if with_uv:
+            uq = np.full((n, 2), 65535, np.uint16)          # (1, 1) = "not textured"
+            if p.uv is not None:
+                uq[:] = np.clip(np.round(p.uv * 65535.0), 0, 65534)
+            uv_l.append(uq)
         idx_l.append(p.indices.astype(np.uint32) + base)
         base += n
     pos = np.concatenate(pos_l)
@@ -81,6 +99,15 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
         dq[:, :3] = _q_unit(d / delta_scale, 127.0, np.int8)
         streams["dlt"] = mo.encode_vertex_buffer(dq, nv, 4)
         streams["dnm"] = mo.encode_vertex_buffer(np.concatenate(dnm_l), nv, 4)
+    delta_scale_neg = 0.0
+    if with_neg:
+        d = np.concatenate(dln_l)
+        delta_scale_neg = float(np.abs(d).max()) or 1e-6
+        dq = np.zeros((nv, 4), dtype=np.int8)
+        dq[:, :3] = _q_unit(d / delta_scale_neg, 127.0, np.int8)
+        streams["dln"] = mo.encode_vertex_buffer(dq, nv, 4)
+    if with_uv:
+        streams["uv"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(uv_l)), nv, 4)
     streams["idx"] = mo.encode_index_buffer(idx, ni, nv)
     layout, blob, off = {}, bytearray(), 0
     for k, b in streams.items():
@@ -98,6 +125,7 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
         "bytes": len(blob),
         "gzipBytes": len(gz),
         "deltaScale": delta_scale,
+        **({"deltaScaleNeg": delta_scale_neg} if with_neg else {}),
     }
 
 

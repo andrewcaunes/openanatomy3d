@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { DecodedSystem, Manifest, PartEntry, PartInfo, SystemEntry } from '../types';
-import { makeMaterial, type SharedUniforms } from './materials';
+import { makeMaterial, matForSystem, MAT, type SharedUniforms } from './materials';
 import DecodeWorker from './decode.worker?worker';
 
 // ---------------------------------------------------------------------------------------------
@@ -59,6 +59,8 @@ export interface SystemRuntime {
   opaque?: THREE.Mesh;
   ghost?: THREE.Mesh;
   pick?: THREE.Mesh;
+  shells?: THREE.Mesh[];
+  texture?: THREE.Texture;
   ghostCount: number;
   load?: Promise<void>;
 }
@@ -110,7 +112,7 @@ export class AnatomyModel {
     this.parts.forEach((p, i) => {
       tmp.set(p.color);
       this.stateData.set([tmp.r * 255, tmp.g * 255, tmp.b * 255], i * 4);
-      this.alpha[i] = sysVisible.get(p.sys) ? OPAQUE : 0;
+      this.alpha[i] = sysVisible.get(p.sys) ? (p.a ?? OPAQUE) : 0;
       this.centerData.set([p.c[0], p.c[1], p.c[2], 0], i * 4);
     });
     this.stateTex = new THREE.DataTexture(this.stateData, this.width, h, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -135,6 +137,7 @@ export class AnatomyModel {
       uSelColor: { value: new THREE.Color('#41d1ff').convertSRGBToLinear() },
       uTime: { value: 0 },
       uLightDir: { value: new THREE.Vector3(0.3, 0.8, 0.6) },
+      uFillDir: { value: new THREE.Vector3(0.6, 0.2, 0.5) },
     };
     for (const s of manifest.systems) this.systems.set(s.id, { entry: s, state: 'idle', ghostCount: 0 });
     this.flush();
@@ -156,10 +159,14 @@ export class AnatomyModel {
     const s = this.systems.get(id)!;
     if (s.load) return s.load;
     s.state = 'loading';
-    s.load = pool!
-      .decode(new URL(`${this.baseUrl}/${s.entry.file}`, location.href).href, s.entry, priority)
-      .then((data) => {
-        if (this.disposed) return;
+    const tex = s.entry.texture ? this.loadTexture(`${this.baseUrl}/${s.entry.texture}`) : Promise.resolve(null);
+    s.load = Promise.all([pool!.decode(new URL(`${this.baseUrl}/${s.entry.file}`, location.href).href, s.entry, priority), tex])
+      .then(([data, texture]) => {
+        if (this.disposed) {
+          texture?.dispose();
+          return;
+        }
+        if (texture) s.texture = texture;
         this.buildSystem(s, data);
         s.state = 'ready';
         this.onSystemLoaded(s);
@@ -171,6 +178,16 @@ export class AnatomyModel {
         this.onSystemLoaded(s);
       });
     return s.load;
+  }
+
+  private loadTexture(url: string): Promise<THREE.Texture> {
+    return new THREE.TextureLoader().loadAsync(url).then((t) => {
+      t.flipY = false;
+      t.colorSpace = THREE.NoColorSpace; // the shader linearises
+      t.anisotropy = 8;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      return t;
+    });
   }
 
   private buildSystem(s: SystemRuntime, d: DecodedSystem) {
@@ -190,14 +207,40 @@ export class AnatomyModel {
       attr('delta', new THREE.BufferAttribute(d.dlt!, 4, true));
       attr('dnormal', new THREE.BufferAttribute(d.dnm!, 4, true));
     }
+    if (d.dln) attr('dneg', new THREE.BufferAttribute(d.dln, 4, true));
+    if (d.uv) attr('uv', new THREE.BufferAttribute(d.uv, 2, true));
+    if (d.fib) attr('fiber', new THREE.BufferAttribute(d.fib, 4, true));
     const index = new THREE.BufferAttribute(d.idx, 1);
     index.onUpload(free);
     g.setIndex(index);
     g.boundingSphere = new THREE.Sphere(this.center.clone(), this.size);
-    const ds = s.entry.deltaScale;
-    s.opaque = new THREE.Mesh(g, makeMaterial(this.shared, 0, hasDelta, ds));
-    s.ghost = new THREE.Mesh(g, makeMaterial(this.shared, 1, hasDelta, ds));
-    s.pick = new THREE.Mesh(g, makeMaterial(this.shared, 2, hasDelta, ds));
+    const opts = {
+      mat: matForSystem(s.entry.id, this.manifest.kind === 'animal'),
+      hasDelta,
+      deltaScale: s.entry.deltaScale,
+      hasNeg: !!d.dln,
+      deltaScaleNeg: s.entry.deltaScaleNeg,
+      texture: s.texture ?? null,
+      hasUv: !!d.uv,
+      hasFiber: !!d.fib,
+    };
+    s.opaque = new THREE.Mesh(g, makeMaterial(this.shared, 0, opts));
+    s.ghost = new THREE.Mesh(g, makeMaterial(this.shared, 1, opts));
+    s.pick = new THREE.Mesh(g, makeMaterial(this.shared, 2, { ...opts, mat: MAT.generic }));
+    if (opts.mat === MAT.fur) {
+      // fur: a few offset shells drawn over the skin, strands discarded per shell
+      const N = 12;
+      const len = this.size * 0.006;
+      s.shells = [];
+      for (let k = 1; k <= N; k++) {
+        const m = new THREE.Mesh(g, makeMaterial(this.shared, 0, { ...opts, shell: (len * k) / N, shellK: k / N }));
+        m.frustumCulled = false;
+        m.matrixAutoUpdate = false;
+        m.renderOrder = 1;
+        s.shells.push(m);
+        this.group.add(m);
+      }
+    }
     for (const m of [s.opaque, s.ghost, s.pick]) {
       m.frustumCulled = false;
       m.matrixAutoUpdate = false;
@@ -237,6 +280,7 @@ export class AnatomyModel {
       s.ghostCount = ghosts;
       if (s.ghost) s.ghost.visible = ghosts > 0;
       if (s.opaque) s.opaque.visible = opaque > 0;
+      if (s.shells) for (const m of s.shells) m.visible = opaque > 0;
       if (s.pick) s.pick.visible = opaque > 0;
     }
   }
@@ -274,12 +318,18 @@ export class AnatomyModel {
 
   setSystemAlpha(id: string, a: number) {
     const [s, e] = this.systems.get(id)!.entry.parts;
-    this.alpha.fill(a, s, e);
+    // parts that are see-through by nature (cornea...) stay so when their layer is shown
+    for (let i = s; i < e; i++) this.alpha[i] = a === OPAQUE ? (this.parts[i].a ?? OPAQUE) : a;
     this.flush();
   }
 
+  /** opacity of part i when its layer is shown */
+  defaultAlpha(i: number) {
+    return this.parts[i].a ?? OPAQUE;
+  }
+
   showAll() {
-    this.alpha.fill(OPAQUE);
+    for (let i = 0; i < this.alpha.length; i++) this.alpha[i] = this.defaultAlpha(i);
     const skin = this.systems.get('integumentary');
     if (skin) this.alpha.fill(0, ...skin.entry.parts);
     this.flush();
@@ -347,7 +397,8 @@ export class AnatomyModel {
     for (const s of this.systems.values()) {
       if (!s.opaque) continue;
       s.opaque.geometry.dispose();
-      for (const m of [s.opaque, s.ghost!, s.pick!]) (m.material as THREE.Material).dispose();
+      for (const m of [s.opaque, s.ghost!, s.pick!, ...(s.shells ?? [])]) (m.material as THREE.Material).dispose();
+      s.texture?.dispose();
     }
     this.stateTex.dispose();
     this.centerTex.dispose();

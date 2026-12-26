@@ -7,6 +7,10 @@ import * as THREE from 'three';
  *
  *   uState   RGBA8   rgb = colour, a = opacity (0 hidden, 255 opaque, else ghost)
  *   uCenters RGBA32F xyz = part centre (for explode), w = selected flag
+ *
+ * Each system gets a tissue "MAT" so the look follows anatomy illustration conventions:
+ * striated red muscle with pale glossy tendons, ivory bone, glossy vessels and organs,
+ * textured skin with soft subsurface light, fur for animals.
  */
 export interface SharedUniforms {
   uState: { value: THREE.DataTexture };
@@ -23,6 +27,49 @@ export interface SharedUniforms {
   uSelColor: { value: THREE.Color };
   uTime: { value: number };
   uLightDir: { value: THREE.Vector3 };
+  uFillDir: { value: THREE.Vector3 };
+}
+
+export const MAT = {
+  generic: 0,
+  muscle: 1,
+  bone: 2,
+  skin: 3,
+  vessel: 4,
+  nerve: 5,
+  organ: 6,
+  connective: 7,
+  fur: 8,
+} as const;
+
+export function matForSystem(id: string, animal: boolean): number {
+  switch (id) {
+    case 'muscular':
+      return MAT.muscle;
+    case 'skeletal':
+      return MAT.bone;
+    case 'integumentary':
+      return animal ? MAT.fur : MAT.skin;
+    case 'arterial':
+    case 'venous':
+    case 'lymphatic':
+      return MAT.vessel;
+    case 'nervous':
+      return MAT.nerve;
+    case 'connective':
+      return MAT.connective;
+    case 'cardiac':
+    case 'digestive':
+    case 'respiratory':
+    case 'urinary':
+    case 'reproductive':
+    case 'endocrine':
+    case 'sensory':
+    case 'pregnancy':
+      return MAT.organ;
+    default:
+      return MAT.generic;
+  }
 }
 
 const VERT = /* glsl */ `
@@ -39,16 +86,30 @@ uniform vec3 uLo;
 uniform float uScale;
 uniform float uMuscle;
 uniform float uDeltaScale;
+uniform float uDeltaScaleNeg;
 uniform float uExplode;
 uniform vec3 uCenter;
 uniform float uHover;
+uniform float uShell;
 in vec4 position;
 in vec4 normal;
 #ifdef HAS_DELTA
 in vec4 delta;
 in vec4 dnormal;
 #endif
+#ifdef HAS_DNEG
+in vec4 dneg;
+#endif
+#ifdef HAS_UV
+in vec2 uv;
+out vec2 vUv;
+#endif
+#ifdef HAS_FIBER
+in vec4 fiber;
+out vec4 vFiber;
+#endif
 out vec3 vWorld;
+out vec3 vObj;
 out vec3 vNormal;
 flat out vec4 vState;
 flat out float vSel;
@@ -68,41 +129,105 @@ void main() {
   vec4 ce = texelFetch(uCenters, tc, 0);
   vec3 p = uLo + position.xyz * uScale;
   vec3 n = normal.xyz;
+  vObj = p;
 #ifdef HAS_DELTA
-  p += delta.xyz * (uDeltaScale * uMuscle);
-  n = normalize(mix(n, dnormal.xyz, clamp(uMuscle, 0.0, 1.0)));
+  float m = uMuscle;
+#ifdef HAS_DNEG
+  if (m < 0.0) p += dneg.xyz * (uDeltaScaleNeg * -m);
+  else p += delta.xyz * (uDeltaScale * m);
+#else
+  p += delta.xyz * (uDeltaScale * m);
+#endif
+  n = normalize(mix(n, dnormal.xyz, clamp(m, 0.0, 1.0)));
+#endif
+#if MAT == 8
+  p += normalize(n) * uShell;          // fur shells
 #endif
   p += (ce.xyz - uCenter) * uExplode;
   vec4 w = modelMatrix * vec4(p, 1.0);
   vWorld = w.xyz;
   vNormal = normalize(mat3(modelMatrix) * n);
+#ifdef HAS_UV
+  vUv = uv;
+#endif
+#ifdef HAS_FIBER
+  vFiber = fiber;
+#endif
   vState = st;
   vSel = ce.w;
   vHover = abs(float(id) - uHover) < 0.5 ? 1.0 : 0.0;
   vId = float(id);
   gl_Position = projectionMatrix * viewMatrix * w;
+#if MAT == 3
+  // the skin is an outer layer fitted around the anatomy: win the depth test against anything
+  // within a couple of centimetres under (or poking through) it, without moving it on screen
+  {
+    vec4 vp = viewMatrix * w;
+    // (constant, so the post-process ambient occlusion sees a consistent surface)
+    float bias = 0.025;
+    vec4 cp = projectionMatrix * vec4(vp.xyz * (1.0 - bias / max(length(vp.xyz), 0.05)), 1.0);
+    gl_Position.z = cp.z / cp.w * gl_Position.w;
+  }
+#endif
 }
 `;
 
 const FRAG = /* glsl */ `
 precision highp float;
 precision highp int;
+precision highp sampler2D;
 uniform vec3 cameraPosition;
 uniform vec4 uClip;
 uniform float uClipOn;
 uniform vec3 uSelColor;
 uniform float uTime;
 uniform vec3 uLightDir;
+uniform vec3 uFillDir;
+uniform float uShellK;
+#ifdef HAS_UV
+uniform sampler2D uTex;
+in vec2 vUv;
+#endif
+#ifdef HAS_FIBER
+in vec4 vFiber;
+#endif
 in vec3 vWorld;
+in vec3 vObj;
 in vec3 vNormal;
 flat in vec4 vState;
 flat in float vSel;
 flat in float vHover;
 flat in float vId;
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
+#if PASS != 2
+// second render target (only bound by the post pass): part id for atlas-style outlines between
+// structures. Ignored when drawing straight to the canvas.
+layout(location = 1) out vec4 fragId;
+#endif
 
-vec3 toSRGB(vec3 c) { return pow(c, vec3(1.0 / 2.2)); }
 vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
+// ACES-like filmic curve (Narkowicz), then sRGB
+vec3 tonemap(vec3 x) {
+  x *= 1.0;
+  x = clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+  return pow(x, vec3(1.0 / 2.2));
+}
+
+float hash(vec3 p) {
+  p = fract(p * 0.3183099 + 0.1);
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float vnoise(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+float fbm(vec3 x) {
+  return 0.55 * vnoise(x) + 0.30 * vnoise(x * 2.03 + 7.1) + 0.15 * vnoise(x * 4.1 + 3.3);
+}
 
 void main() {
   if (uClipOn > 0.5 && dot(vWorld, uClip.xyz) > uClip.w) discard;
@@ -113,46 +238,222 @@ void main() {
   return;
 #else
   vec3 V = normalize(cameraPosition - vWorld);
-  vec3 N = normalize(vNormal);
+  vec3 Ng = normalize(vNormal);
   bool back = !gl_FrontFacing;
-  if (back) N = -N;
-  vec3 base = toLinear(vState.rgb);
-  // key light follows the camera a bit (headlight + offset), plus sky/ground fill
+  if (back) Ng = -Ng;
+  vec3 N = Ng;
+  // NB: the state texture is filled through THREE.Color, which already converts the manifest's
+  // sRGB hex to linear, so vState.rgb is linear: do not linearise again (that was the source of
+  // the over-saturated "dark crimson" look).
+  vec3 part = vState.rgb;
+  vec3 base = part;
+  float specK = 0.04, shin = 12.0, wrap = 0.5, sheen = 0.0, rimK = 0.10;
+  vec3 scatter = vec3(0.0);
+  vec3 shadowTint = vec3(1.0);   // colour of the lit->shadow transition (illustration "warm shadows")
+  float alphaFur = 1.0;
+
+  // ---- surface curvature from screen-space derivatives (cheap cavity / convexity cue) ----
+  vec3 dPx = dFdx(vWorld), dPy = dFdy(vWorld);
+  vec3 dNx = dFdx(Ng), dNy = dFdy(Ng);
+  float curv = (dot(dNx, dPx) / max(dot(dPx, dPx), 1e-12) + dot(dNy, dPy) / max(dot(dPy, dPy), 1e-12)) * 0.5;
+  // curv > 0 convex, < 0 concave (1/m). Normalise by a typical muscle radius (~3 cm).
+  float convex = clamp(curv * 0.03, -1.0, 1.0);
+
+#if MAT == 1
+  // ---- muscle: Netter brick/salmon red, matte, subtle fibre striation along the long axis ----
+  vec3 pal = toLinear(vec3(0.710, 0.322, 0.247));          // #b5523f
+  float d = distance(sqrt(part), sqrt(pal));
+  float keep = mix(0.35, 0.9, smoothstep(0.22, 0.5, d)); // user recolours / pale parts read through
+  base = mix(pal, part, keep);
+  // pale, unsaturated parts of the muscular system are tendons / aponeuroses
+  float mx = max(part.r, max(part.g, part.b)), mn = min(part.r, min(part.g, part.b));
+  float tendon = smoothstep(0.35, 0.6, mn / max(mx, 1e-4)) * smoothstep(0.15, 0.35, mx);
+  vec3 fd = vec3(0.0, 1.0, 0.0);
+#ifdef HAS_FIBER
+  fd = vFiber.xyz;
+  tendon = max(tendon, clamp(vFiber.w, 0.0, 1.0));
+#else
+  // long axis ~ direction of least curvature: the normal turns around the long axis, so the
+  // dominant normal derivative points across the fibres. Falls back to world-up on flat areas.
+  vec3 dn = dNx + sign(dot(dNx, dNy) + 1e-9) * dNy;
+  float dl = length(dn) / max(length(dPx) + length(dPy), 1e-9);
+  vec3 across = dn - Ng * dot(dn, Ng);
+  vec3 axis = cross(Ng, normalize(across + 1e-9));
+  fd = normalize(mix(fd, axis * sign(dot(axis, fd) + 1e-6), smoothstep(8.0, 30.0, dl)));
+#endif
+  vec3 T = fd - N * dot(fd, N);
+  T = dot(T, T) > 1e-6 ? normalize(T) : normalize(cross(N, vec3(0.3, 0.9, 0.1)));
+  vec3 B = cross(N, T);
+  float sB = dot(vObj, B), sT = dot(vObj, T), sN = dot(vObj, N);
+  float s0 = fbm(vec3(sB * 520.0, sT * 18.0, sN * 520.0));
+  float bundles = vnoise(vec3(sB * 110.0, sT * 5.0, sN * 110.0));
+  N = normalize(N + B * (s0 - 0.5) * 0.25 + B * (bundles - 0.5) * 0.12);
+  float str = 0.84 + 0.26 * s0 + 0.10 * (bundles - 0.5);
+  vec3 tcol = toLinear(vec3(0.902, 0.886, 0.847));         // #e6e2d8
+  base = mix(base * str, mix(tcol, part, 0.25) * (0.96 + 0.06 * s0), tendon);
+  specK = mix(0.035, 0.22, tendon);
+  shin = mix(10.0, 40.0, tendon);
+  wrap = 0.3;
+  sheen = mix(0.05, 0.10, tendon);
+  scatter = vec3(0.30, 0.07, 0.04) * (1.0 - tendon);
+  shadowTint = mix(vec3(1.0, 1.12, 1.15), vec3(1.0), tendon); // grooves go deep brick (#7a2a22)
+#elif MAT == 2
+  // ---- bone: warm ivory with soft mottling ----
+  vec3 pal = toLinear(vec3(0.910, 0.863, 0.753));          // #e8dcc0
+  float d = distance(sqrt(part), sqrt(pal));
+  base = mix(pal, part, mix(0.3, 0.9, smoothstep(0.15, 0.4, d)));
+  float m1 = fbm(vObj * 140.0);
+  float m2 = vnoise(vObj * 900.0);
+  base *= (0.90 + 0.14 * m1 - 0.04 * m2) * 0.78;   // keep ivory below white so shading reads
+  N = normalize(N + (vec3(vnoise(vObj * 700.0), vnoise(vObj * 700.0 + 3.1), vnoise(vObj * 700.0 + 7.7)) - 0.5) * 0.06);
+  base = pow(base, vec3(0.97, 1.0, 1.1));   // warm ivory, not grey-white
+  specK = 0.05; shin = 14.0; wrap = 0.3;
+  shadowTint = vec3(1.0, 1.05, 1.15);
+#elif MAT == 3
+  // ---- skin: texture + soft subsurface light ----
+#ifdef HAS_UV
+  bool textured = !(vUv.x > 0.99999 && vUv.y > 0.99999);
+  if (textured) base = toLinear(texture(uTex, vUv).rgb) * part;
+#endif
+  float pores = vnoise(vObj * 2500.0);
+  N = normalize(N + (vec3(pores, vnoise(vObj * 2500.0 + 5.0), vnoise(vObj * 2500.0 + 9.0)) - 0.5) * 0.04);
+  specK = 0.05; shin = 18.0; wrap = 0.5; sheen = 0.08;
+  scatter = vec3(0.50, 0.16, 0.09);
+  shadowTint = vec3(1.0, 1.08, 1.12);
+#elif MAT == 4
+  // ---- vessels: Netter red arteries / blue veins (by hue of the part colour); others keep theirs ----
+  vec3 art = toLinear(vec3(0.753, 0.224, 0.169));          // #c0392b
+  vec3 ven = toLinear(vec3(0.180, 0.373, 0.659));          // #2e5fa8
+  vec3 sp = sqrt(part);
+  float isArt = step(sp.g, sp.r * 0.6) * step(sp.b, sp.r * 0.6);
+  float isVen = step(sp.r, sp.b * 0.6);
+  vec3 pal = isArt > 0.5 ? art : (isVen > 0.5 ? ven : part);
+  base = mix(pal, part, 0.25);
+  base *= 0.95 + 0.06 * vnoise(vObj * 400.0);
+  specK = 0.16; shin = 36.0; wrap = 0.4;
+#elif MAT == 5
+  // ---- nerves: yellow with fascicles along the length ----
+  vec3 pal = toLinear(vec3(0.910, 0.773, 0.278));          // #e8c547
+  float d = distance(sqrt(part), sqrt(pal));
+  base = mix(pal, part, mix(0.25, 0.9, smoothstep(0.2, 0.45, d)));
+  float fs = vnoise(vObj * 900.0);
+  base *= 0.88 + 0.18 * fs;
+  specK = 0.10; shin = 30.0; wrap = 0.45;
+  shadowTint = vec3(1.0, 1.05, 1.2);
+#elif MAT == 6
+  // ---- organs: own colours, slightly desaturated, soft wet sheen ----
+  float l = dot(part, vec3(0.2126, 0.7152, 0.0722));
+  base = mix(vec3(l), part, 0.82);
+  base *= 0.93 + 0.10 * fbm(vObj * 180.0);
+  specK = 0.12; shin = 30.0; wrap = 0.45;
+  scatter = vec3(0.22, 0.06, 0.05);
+  shadowTint = vec3(1.0, 1.06, 1.08);
+#elif MAT == 7
+  // ---- tendons / fascia / ligaments: pearly white-silver with a faint sheen ----
+  vec3 pal = toLinear(vec3(0.902, 0.886, 0.847));          // #e6e2d8
+  float d = distance(sqrt(part), sqrt(pal));
+  base = mix(pal, part, mix(0.2, 0.9, smoothstep(0.2, 0.45, d)));
+  float st = vnoise(vec3(vObj.x * 600.0, vObj.y * 60.0, vObj.z * 600.0));
+  base *= (0.95 + 0.07 * st) * 0.8;
+  specK = 0.20; shin = 40.0; wrap = 0.45; sheen = 0.12;
+  shadowTint = vec3(1.05, 1.02, 1.0);
+#elif MAT == 8
+  // ---- fur: shells with strands; tabby-ish banding from low frequency noise ----
+  float k = uShellK;                     // 0 = skin layer .. 1 = tips
+  float strand = hash(floor(vObj * 1600.0));
+  if (k > 0.0) {
+    if (strand < k * 0.9 + 0.08) discard;
+    alphaFur = 1.0;
+  }
+  float band = fbm(vObj * vec3(9.0, 14.0, 9.0));
+  float stripes = smoothstep(0.35, 0.65, sin(dot(vObj, vec3(0.0, 1.0, 0.25)) * 90.0 + band * 6.0) * 0.5 + 0.5);
+  vec3 c1 = base;
+  vec3 c2 = base * vec3(0.45, 0.40, 0.36);
+  base = mix(c1, c2, stripes * 0.55) * (0.75 + 0.5 * strand) * (0.55 + 0.45 * k);
+  specK = 0.05; shin = 10.0; wrap = 0.5; rimK = 0.06;
+#endif
+
+  // ---- illustration lighting: soft wrapped key, cool fill, warm-tinted shadows ----
   vec3 L = normalize(uLightDir);
-  float ndl = max(dot(N, L), 0.0);
+  vec3 F = normalize(uFillDir);
+  float ndlRaw = dot(N, L);
+  float ndl = clamp((ndlRaw + wrap) / (1.0 + wrap), 0.0, 1.0);
+  ndl = ndl * ndl * (3.0 - 2.0 * ndl) * 0.6 + ndl * 0.4;    // soft, slightly painterly falloff
+  float ndf = clamp((dot(N, F) + 0.5) / 1.5, 0.0, 1.0);
   float ndv = max(dot(N, V), 0.0);
   float hemi = 0.5 + 0.5 * N.y;
-  vec3 ambient = mix(vec3(0.20, 0.18, 0.17), vec3(0.42, 0.44, 0.48), hemi);
+  // cavity: concave regions darker, convex crests slightly lifted
+  float cavity = clamp(1.0 + 0.35 * min(convex, 0.0) + 0.06 * max(convex, 0.0), 0.6, 1.08);
+  vec3 ambient = mix(vec3(0.14, 0.12, 0.12), vec3(0.27, 0.28, 0.30), hemi);
+  // shadow tint: saturate/deepen colour where the key light falls off (Netter shadows are
+  // a darker, richer version of the local colour, not grey)
+  vec3 shade = mix(pow(base, shadowTint), base, ndl);
   vec3 H = normalize(L + V);
-  float spec = pow(max(dot(N, H), 0.0), 40.0) * 0.18;
-  float fill = max(dot(N, V), 0.0) * 0.35;
-  vec3 col = base * (ambient + ndl * 0.85 + fill) + spec;
-  // soft rim to separate overlapping structures
-  col += base * pow(1.0 - ndv, 3.0) * 0.25;
-  if (back) col = base * 0.35;               // cut surface when clipping
+  float fres = 0.04 + 0.96 * pow(1.0 - ndv, 5.0);
+  float spec = pow(max(dot(N, H), 0.0), shin) * specK * (shin + 8.0) / 32.0 * (0.7 + 1.2 * fres);
+  vec3 col = shade * (ambient + ndl * vec3(1.0, 0.97, 0.93) * 1.0 + ndf * vec3(0.60, 0.65, 0.75) * 0.24) * cavity;
+  // light bleeding through thin, soft tissue near the terminator
+  col += base * scatter * clamp(1.0 - abs(ndlRaw) * 1.6, 0.0, 1.0) * 0.30;
+  col += spec * vec3(1.0, 0.98, 0.95) * (ndlRaw > -0.1 ? 1.0 : 0.0);
+  // broad soft highlight (desaturating toward a lighter tint, like a watercolour highlight)
+  col += (vec3(dot(base, vec3(0.33))) * 0.6 + base * 0.4) * pow(max(dot(N, H), 0.0), 4.0) * sheen * 2.0;
+  col += base * pow(1.0 - ndv, 3.0) * rimK;
+  if (back) col = base * vec3(0.55, 0.45, 0.42) * 0.6;   // cut surface when clipping
   if (vSel > 0.5) {
     float pulse = 0.55 + 0.15 * sin(uTime * 4.0);
     col = mix(col, uSelColor * (0.6 + 0.6 * ndl), pulse);
   }
   if (vHover > 0.5) col = col * 1.25 + vec3(0.03);
-  float a = 1.0;
+  float a = alphaFur;
 #if PASS == 1
   // x-ray ghost: more opaque at grazing angles
   a = vState.a * (0.25 + 0.75 * pow(1.0 - ndv, 2.0));
   if (vSel > 0.5) a = max(a, 0.6);
 #endif
-  fragColor = vec4(toSRGB(col), a);
+  fragColor = vec4(tonemap(col * 1.05), a);
+  float idv = vId + 1.0;
+  vec4 idc = vec4(mod(idv, 256.0), mod(floor(idv / 256.0), 256.0), floor(idv / 65536.0), 255.0) / 255.0;
+#if PASS == 1
+  fragId = vec4(0.0);   // alpha 0: blending leaves the opaque id underneath untouched
+#else
+  fragId = idc;
+#endif
 #endif
 }
 `;
 
-export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, hasDelta: boolean, deltaScale: number) {
+export interface MaterialOptions {
+  mat: number;
+  hasDelta: boolean;
+  deltaScale: number;
+  hasNeg?: boolean;
+  deltaScaleNeg?: number;
+  texture?: THREE.Texture | null;
+  hasUv?: boolean;
+  hasFiber?: boolean;
+  shell?: number;      // fur shell offset (m)
+  shellK?: number;     // fur shell index 0..1
+}
+
+export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, o: MaterialOptions) {
+  const defines: Record<string, number> = { PASS: pass, MAT: o.mat };
+  if (o.hasDelta) defines.HAS_DELTA = 1;
+  if (o.hasDelta && o.hasNeg) defines.HAS_DNEG = 1;
+  if (o.hasUv) defines.HAS_UV = 1;
+  if (o.hasFiber) defines.HAS_FIBER = 1;
   const m = new THREE.RawShaderMaterial({
     glslVersion: THREE.GLSL3,
     vertexShader: VERT,
     fragmentShader: FRAG,
-    defines: { PASS: pass, ...(hasDelta ? { HAS_DELTA: 1 } : {}) },
-    uniforms: { ...shared, uDeltaScale: { value: deltaScale } },
+    defines,
+    uniforms: {
+      ...shared,
+      uDeltaScale: { value: o.deltaScale },
+      uDeltaScaleNeg: { value: o.deltaScaleNeg ?? o.deltaScale },
+      uTex: { value: o.texture ?? null },
+      uShell: { value: o.shell ?? 0 },
+      uShellK: { value: o.shellK ?? 0 },
+    },
     side: THREE.DoubleSide,
     transparent: pass === 1,
     depthWrite: pass !== 1,

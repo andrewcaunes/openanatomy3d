@@ -141,6 +141,27 @@ def principal_profile(pos: np.ndarray) -> np.ndarray:
     return (np.clip(np.sin(np.pi * t), 0, 1) ** 0.55).astype(np.float32)
 
 
+# body regions shared by bones (by name) and the MakeHuman skin (by skinning weights)
+CATS = ("torso", "head", "arm.L", "arm.R", "leg.L", "leg.R")
+_ARM = re.compile(r"humerus|radius|ulna|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|"
+                  r"metacarpal|finger|thumb|sesamoid of (left|right) hand", re.I)
+_LEG = re.compile(r"femur|patella|tibia|fibula|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal|toe", re.I)
+_HEAD = re.compile(r"frontal bone|parietal|occipital|temporal bone|sphenoid|ethmoid|maxilla|mandible|zygomatic|"
+                   r"nasal bone|lacrimal|palatine|vomer|concha|tooth|teeth|incisor|canine|molar|malleus|incus|"
+                   r"stapes|alar cartilage|skull|gingiva|hyoid", re.I)
+
+
+def bone_category(name: str) -> int:
+    side = "L" if re.search(r"\bleft\b", name, re.I) else "R"
+    if _ARM.search(name):
+        return CATS.index(f"arm.{side}")
+    if _LEG.search(name):
+        return CATS.index(f"leg.{side}")
+    if _HEAD.search(name):
+        return 1
+    return 0
+
+
 class Segments:
     """Body segments = bones. Two points may interact (carry, collision) only if their nearest
     bones are the same or touch: stops a hanging forearm from pushing the thigh skin, etc."""
@@ -155,6 +176,7 @@ class Segments:
         self.lab = np.concatenate(lab)
         self.tree = cKDTree(self.pts)
         n = len(bones)
+        self.cat = np.array([bone_category(b.name) for b in bones], np.int32)
         sub = self.pts[::4]
         sl = self.lab[::4]
         d, i = cKDTree(sub).query(sub, k=24, distance_upper_bound=0.012 * H, workers=-1)
@@ -296,6 +318,134 @@ def untangle(pos: np.ndarray, idx: np.ndarray, d: np.ndarray, scales=(0.5, 1.0, 
     return d
 
 
+def _welded_smooth_max(req: np.ndarray, weld: np.ndarray, idx: np.ndarray, iters: int) -> np.ndarray:
+    """Obstacle smoothing on the welded mesh: smooth h, keep h >= req (so no folds, no pokes)."""
+    nw = int(weld.max()) + 1
+    r = np.zeros(nw)
+    np.maximum.at(r, weld, req)
+    tw = weld[idx.reshape(-1, 3)]
+    A, deg = adjacency(nw, tw.ravel())
+    h = r.copy()
+    for _ in range(iters):
+        h = 0.5 * h + 0.5 * (A @ h) / deg
+        h = np.maximum(h, r)
+    return h[weld]
+
+
+def collide_surface(x, nrm, weld, idx, q_pts, q_lab, x_lab, adj, gap, max_push, iters=40, interior=None, nocollide=None,
+                    catw=None, q_cat=None):
+    """Outward push of a skin surface x so that the internal points q stay >= gap inside it."""
+    ext = np.nonzero(~interior)[0] if interior is not None else np.arange(len(x))
+    tree = cKDTree(x[ext])
+    d, s = tree.query(q_pts, k=1, distance_upper_bound=0.06, workers=-1)
+    ok = np.isfinite(d)
+    s = ext[np.where(ok, s, 0)]
+    sd = np.einsum("ij,ij->i", q_pts - x[s], nrm[s])
+    ok &= sd > -gap
+    # genuine pokes sit along the skin normal; points beside a hole's rim (eye, mouth) do not
+    dd = np.where(np.isfinite(d), d, 1.0)
+    lat = np.sqrt(np.maximum(dd ** 2 - sd ** 2, 0))
+    ok &= (sd >= 0.7 * dd) | (lat < 0.012) | (d < 2 * gap)
+    if catw is not None:
+        ok &= catw[s, q_cat] > 0.15
+    elif adj is not None:
+        ok &= adj[x_lab[s], q_lab]
+    mp = max_push if np.isscalar(max_push) else max_push[s]
+    ok &= sd < mp                  # deeper "pokes" are neighbouring body parts, not penetrations
+    if nocollide is not None:
+        ok &= ~nocollide[s]
+    req = np.zeros(len(x))
+    np.maximum.at(req, s[ok], sd[ok] + gap)
+    return _welded_smooth_max(req, weld, idx, iters)
+
+
+FACIAL = re.compile(r"orbicularis|frontalis|occipitalis|procerus|corrugator|nasalis|depressor|levator labii|"
+                    r"levator anguli|levator nasolabialis|zygomaticus|risorius|mentalis|buccinator|temporoparietalis|"
+                    r"auricular|epicranial", re.I)
+
+
+def tuck(skin: Part, inner: list[Part], interior, region, gap: float, max_tuck: float = 0.02, catw=None, seg=None) -> None:
+    """Where the skin is not pushed out (head, neck), pull superficial structures that poke through
+    it back under the surface instead (ear and nose cartilage, facial muscles...)."""
+    ext = np.nonzero(~interior)[0] if interior is not None else np.arange(len(skin.positions))
+    x = skin.positions.astype(np.float64)
+    n = skin.normals.astype(np.float64)
+    tree = cKDTree(x[ext])
+    moved = 0
+    for q in inner:
+        pts = q.positions.astype(np.float64)
+        d, s = tree.query(pts, distance_upper_bound=0.03, workers=-1)
+        ok = np.isfinite(d)
+        if not ok.any():
+            continue
+        s = ext[np.where(ok, s, 0)]
+        sd = np.einsum("ij,ij->i", pts - x[s], n[s])
+        ok &= region[s] & (sd > -gap) & (sd < max_tuck) & ((sd >= 0.7 * np.where(ok, d, 1)) | (d < 2 * gap))
+        if catw is not None and seg is not None:
+            ok &= catw[s, seg.cat[seg.label(pts)]] > 0.1
+        if not ok.any():
+            continue
+        disp = np.zeros_like(pts)
+        disp[ok] = -n[s[ok]] * (sd[ok] + gap)[:, None]
+        need = disp.copy()
+        disp = smooth_field(disp.astype(np.float32), q.indices, 8)
+        # keep the full correction where it was needed, then blend it in smoothly
+        disp[ok] = need[ok]
+        disp = smooth_field(disp.astype(np.float32), q.indices, 3)
+        disp[ok] = np.where((np.einsum("ij,ij->i", disp[ok], need[ok]) < np.einsum("ij,ij->i", need[ok], need[ok]))[:, None], need[ok], disp[ok])
+        q.positions = (q.positions + disp).astype(np.float32)
+        q.normals = vertex_normals(q.positions, q.indices)
+        moved += 1
+    DEBUG["tucked"] = moved
+
+
+def fixed_skin(p: Part, parts: list[Part], info, m_val, seg, H: float) -> None:
+    """A skin with its own artist-made morphs (MakeHuman): only resolve collisions with the
+    anatomy at rest, at muscularity +1 (grown muscles) and at -1 (shrunk muscles)."""
+    weld = p.info.pop("_weld", np.arange(len(p.positions)))
+    interior = p.info.pop("_interior", None)
+    nocollide = p.info.pop("_nocollide", None)
+    catw = p.info.pop("_catw", None)
+    neckw = p.info.pop("_pushmax", np.zeros(len(p.positions)))
+    gen = re.compile(r"penis|testis|scrot|clitoris|labium|eyeball|lens|cornea|sclera|iris|choroid|retina|"
+                     r"tongue|tooth|teeth|gingiva|spermatic|pampiniform|vagin|vulva", re.I)
+    inner_sys = {"skeletal", "arterial", "venous", "nervous", "lymphatic", "connective", "sensory", "respiratory"}
+    inner = [q for _, q in info] + [q for q in parts if q.system in inner_sys and not gen.search(q.name)]
+    teeth = [q for q in parts if re.search(r"tooth|teeth|incisor|canine|molar|gingiva", q.name, re.I)]
+    inner += [q for q in parts if re.search(r"mammary|areola|nipple", q.name, re.I)]
+    seen, inner_u = set(), []
+    for q in inner:
+        if id(q) not in seen:
+            seen.add(id(q)), inner_u.append(q)
+    q_rest = np.concatenate([q.positions for q in inner_u]).astype(np.float64)
+    q_d = np.concatenate([q.delta if q.delta is not None else np.zeros_like(q.positions) for q in inner_u])
+    q_lab = seg.label(q_rest)
+    q_cat = seg.cat[q_lab]
+    gap = 0.0015 * H
+    idx = p.indices
+    for state in (0, 1, -1):
+        if state == 0:
+            x = p.positions.astype(np.float64)
+        else:
+            x = p.positions + (p.delta if state > 0 else p.delta_neg)
+        nrm = vertex_normals(x.astype(np.float32), idx).astype(np.float64)
+        mp = (0.012 if state == 0 else 0.022) * H
+        if nocollide is not None:
+            # the face keeps its sculpted shape: only thin layers (facial muscles) may lift it a little
+            mp = np.where(nocollide, 0.025 * neckw, mp)
+        h = collide_surface(x, nrm, weld, idx, q_rest + state * q_d, q_lab, seg.label(x), seg.adj, gap, mp, interior=interior, nocollide=None, catw=catw, q_cat=q_cat)
+        push = (nrm * h[:, None]).astype(np.float32)
+        if state == 0:
+            p.positions = (p.positions + push).astype(np.float32)
+            p.normals = vertex_normals(p.positions, idx)
+
+        elif state > 0:
+            p.delta = p.delta + push
+        else:
+            p.delta_neg = p.delta_neg + push
+        DEBUG[f"push{state}"] = h
+
+
 def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = True) -> None:
     t0 = time.time()
     allpos = np.concatenate([p.positions for p in parts])
@@ -375,6 +525,9 @@ def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = 
     disp_tree = None
     for p in parts:
         if p.system not in FOLLOW_SYSTEMS or p in riders:
+            continue
+        if p.info.get("fixed_morph"):
+            fixed_skin(p, parts, info, m_val, seg, H)
             continue
         skin = p is main_skin
         radius = (0.03 if skin else 0.012) * H

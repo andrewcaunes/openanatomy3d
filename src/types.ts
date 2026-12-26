@@ -20,10 +20,12 @@ export interface SystemEntry {
   visible: boolean;
   vertexCount: number;
   indexCount: number;
-  streams: Record<'pos' | 'nrm' | 'idx', [number, number]> & Partial<Record<'dlt' | 'dnm', [number, number]>>;
+  streams: Record<'pos' | 'nrm' | 'idx', [number, number]> & Partial<Record<'dlt' | 'dnm' | 'dln' | 'uv' | 'fib', [number, number]>>;
   bytes: number;
   gzipBytes: number;
   deltaScale: number;
+  deltaScaleNeg?: number;
+  texture?: string;
 }
 
 export interface PartEntry {
@@ -38,6 +40,8 @@ export interface PartEntry {
   region?: string;
   fma?: string;
   src?: number;
+  /** default opacity when shown (see-through structures such as the cornea) */
+  a?: number;
 }
 
 export interface Manifest {
@@ -68,4 +72,7 @@ export interface DecodedSystem {
   idx: Uint32Array;
   dlt?: Int8Array;
   dnm?: Int8Array;
+  dln?: Int8Array;
+  uv?: Uint16Array;
+  fib?: Int8Array;
 }

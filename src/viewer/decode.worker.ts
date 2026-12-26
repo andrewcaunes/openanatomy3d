@@ -44,6 +44,19 @@ self.onmessage = async (ev: MessageEvent<Job>) => {
       out.dnm = dnm;
       transfer.push(dlt.buffer, dnm.buffer);
     }
+    for (const k of ['dln', 'fib'] as const) {
+      if (!system.streams[k]) continue;
+      const a = new Int8Array(n * 4);
+      MeshoptDecoder.decodeVertexBuffer(new Uint8Array(a.buffer), n, 4, seg(k));
+      out[k] = a;
+      transfer.push(a.buffer);
+    }
+    if (system.streams.uv) {
+      const a = new Uint16Array(n * 2);
+      MeshoptDecoder.decodeVertexBuffer(new Uint8Array(a.buffer), n, 4, seg('uv'));
+      out.uv = a;
+      transfer.push(a.buffer);
+    }
     (self as unknown as Worker).postMessage({ jobId, ok: true, data: out }, transfer);
   } catch (e) {
     (self as unknown as Worker).postMessage({ jobId, ok: false, error: String(e) });

@@ -21,7 +21,7 @@ publishes it. To turn it on, once:
 1. Push the repo to GitHub.
 2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Push again (or re-run the workflow). The site appears at
-   `https://<user>.github.io/<repo>/`.
+   `https://<user>.github.io/<repo>/`, here `https://andrewcaunes.github.io/open-anatomy-3d/`.
 
 Because the site lives under `/<repo>/`, the workflow sets `BASE_PATH=/<repo>/` so Vite prefixes
 all URLs correctly.

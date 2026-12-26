@@ -8,6 +8,7 @@ public/models/
   <model>/manifest.json      everything except geometry (below)
   <model>/info.json          per-structure texts (Latin name, summary, key points, "part of"), lazy-loaded
   <model>/<system>.bin.gz    geometry of one system
+  <model>/<system>.jpg       optional texture of one system (currently the human skin)
 ```
 
 ## manifest.json
@@ -15,6 +16,7 @@ public/models/
 ```jsonc
 {
   "id": "male", "title": "Human male", "kind": "human",
+  "units": "m", "up": [0, 1, 0],
   "front": [0, 0, 1],                    // facing direction (+Y is always up, units are metres)
   "quant": { "lo": [x, y, z], "extent": 2.04 },   // position = lo + q * extent / 65535
   "bounds": [[...], [...]],
@@ -24,12 +26,16 @@ public/models/
     "parts": [first, end],               // global structure indices in this file
     "visible": true,                     // visible when the model opens
     "vertexCount": 677942, "indexCount": 2712345,
-    "streams": { "pos": [offset, bytes], "nrm": [...], "dlt": [...], "dnm": [...], "idx": [...] },
-    "deltaScale": 0.031                  // metres represented by int8 127 in "dlt"
+    "streams": { "pos": [offset, bytes], "nrm": [...], "dlt": [...], "dnm": [...],
+                 "dln": [...], "uv": [...], "idx": [...] },   // dlt/dnm/dln/uv/fib optional
+    "deltaScale": 0.031,                 // metres represented by int8 127 in "dlt"
+    "deltaScaleNeg": 0.012,              // optional: same for "dln"
+    "texture": "integumentary.jpg"       // optional: JPEG next to the manifest, sampled with "uv"
   }],
   "parts": [{ "id": "FJ1512", "name": "Short head of right biceps brachii", "sys": "muscular",
               "group": "Short head of biceps brachii", "side": "right", "region": "upper-limb",
-              "c": [x, y, z], "r": 0.12, "color": "#b04a3f", "fma": "FMA37684", "src": 0 }],
+              "c": [x, y, z], "r": 0.12, "color": "#b04a3f", "fma": "FMA37684", "src": 0,
+              "a": 30 }],                // optional default opacity 0..255 (e.g. cornea)
   "sources": [{ "name": "...", "url": "...", "license": "CC BY 4.0" }]
 }
 ```
@@ -45,7 +51,13 @@ A gzip file. Once decompressed it holds meshoptimizer-encoded streams at the off
 | `nrm` | int8 × 4 | normal (normalised), w unused |
 | `dlt` | int8 × 4 | optional: bodybuilder displacement at muscularity 1, × `deltaScale` |
 | `dnm` | int8 × 4 | optional: normal of the displaced surface |
+| `dln` | int8 × 4 | optional: displacement at muscularity −1, × `deltaScaleNeg` (without it, negative values use `−dlt`) |
+| `uv` | uint16 × 2 | optional: texture coordinates normalised to 0..65534; (65535, 65535) = untextured vertex |
+| `fib` | int8 × 4 | planned (decoded if present, not written yet): fibre direction xyz + tendon weight w |
 | `idx` | uint32 | triangle list (meshopt index codec), indices local to this file |
 
 Decode with `MeshoptDecoder.decodeVertexBuffer(target, vertexCount, stride, bytes)` (stride 8 for
-`pos`, 4 for the others) and `decodeIndexBuffer(target, indexCount, 4, bytes)`.
+`pos`, 4 for the others, including `uv`) and `decodeIndexBuffer(target, indexCount, 4, bytes)`.
+
+The morph is linear on each side of 0: `position += dlt·deltaScale·m` for m ≥ 0 and
+`position += dln·deltaScaleNeg·(−m)` for m < 0. Int8 streams are read as normalised (÷127).
