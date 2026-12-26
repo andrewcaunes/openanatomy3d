@@ -422,7 +422,12 @@ void main() {
 #endif
   fragColor = vec4(tonemap(col * 1.05), a);
   float idv = vId + 1.0;
+  // id alpha tags the surface for the post pass: 255 = anatomy, 128 = skin / fur (light AO, no ink)
+#if MAT == 3 || MAT == 8
+  vec4 idc = vec4(mod(idv, 256.0), mod(floor(idv / 256.0), 256.0), floor(idv / 65536.0), 128.0) / 255.0;
+#else
   vec4 idc = vec4(mod(idv, 256.0), mod(floor(idv / 256.0), 256.0), floor(idv / 65536.0), 255.0) / 255.0;
+#endif
 #if PASS == 1
   fragId = vec4(0.0);   // alpha 0: blending leaves the opaque id underneath untouched
 #else

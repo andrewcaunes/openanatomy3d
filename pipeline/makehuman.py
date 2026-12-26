@@ -274,6 +274,13 @@ def landmarks(parts: list[Part]) -> dict[str, np.ndarray]:
 # ------------------------------------------------------------------------------------------
 # posing
 # ------------------------------------------------------------------------------------------
+def _stretch(d: np.ndarray, k: float) -> np.ndarray:
+    """Linear map scaling by k along direction d only."""
+    u = d / np.linalg.norm(d)
+    k = float(np.clip(k, 0.8, 1.4))
+    return np.eye(3) + (k - 1.0) * np.outer(u, u)
+
+
 def pose(v: np.ndarray, L: dict[str, np.ndarray]):
     """Returns (bone matrices, posed vertices, J) aligning the MakeHuman skeleton to landmarks."""
     J = joint_positions(v)
@@ -301,7 +308,8 @@ def pose(v: np.ndarray, L: dict[str, np.ndarray]):
         targets[f"lowerarm02.{s}"] = Rf
         if f"mcp3.{s}" in L:
             hd0 = J[bones[f"finger3-1.{s}"]["head"]] - H(f"wrist.{s}")
-            targets[f"wrist.{s}"] = align_frame(hd0, side0, L[f"mcp3.{s}"] - wr, side1)
+            targets[f"wrist.{s}"] = align_frame(hd0, side0, L[f"mcp3.{s}"] - wr, side1) @ \
+                _stretch(hd0, np.linalg.norm(L[f"mcp3.{s}"] - wr) / np.linalg.norm(hd0))
             # fingers: each finger straight from its knuckle toward its tip
             for i in range(1, 6):
                 tip = L.get(f"tip{i}.{s}")
@@ -313,6 +321,9 @@ def pose(v: np.ndarray, L: dict[str, np.ndarray]):
                     continue
                 d_rest = T(f"finger{i}-3.{s}") - H(f1)
                 Rg = align_frame(d_rest, side0, tip - base, side1)
+                # stretch the finger along its axis to the bones' length (+ the pad beyond the
+                # distal phalanx), measured from the knuckle the palm stretch brings it to
+                Rg = Rg @ _stretch(d_rest, (np.linalg.norm(tip - base) + 0.005) / np.linalg.norm(d_rest))
                 for k in (1, 2, 3):
                     targets[f"finger{i}-{k}.{s}"] = Rg
             if f"mc1head.{s}" in L:
@@ -654,6 +665,7 @@ def build_body(sex: str, anatomy: list[Part], skin_part: Part) -> Part:
     remap[used] = np.arange(len(used))
     faces = [[int(remap[a]) for a in obj.faces[i]] for i in body_faces]
     faces_uv = [obj.faces_uv[i] for i in body_faces]
+    vp_all = vp
     vp, dp, dn = vp[used], dp[used], dn[used]
     tris = tri_faces(faces)
 
@@ -680,13 +692,26 @@ def build_body(sex: str, anatomy: list[Part], skin_part: Part) -> Part:
     face = hw > 0.5
     # the head keeps MakeHuman's sculpted shape (posed onto the skull landmarks); the rest of the
     # body is fitted onto the anatomy's skin surface
-    hn = np.clip(hw + 0.3 * nw, 0, 1)
+    # hands too: fingers fitted point-to-point onto the scan's hand get tangled; the posed
+    # MakeHuman hand (aligned on the finger landmarks) is kept instead
+    hand_bones = {b for b in names if _descends(b, "wrist.L", skel["bones"]) or _descends(b, "wrist.R", skel["bones"])}
+    handw = np.asarray(sum(Wd.getcol(names.index(b)).toarray() for b in hand_bones)).ravel()
+    hn = np.clip(hw + 0.3 * nw + handw, 0, 1)
     prior = np.where(hn > 0.12, 4.0 * hn, np.where(nodata, 0.05, 0.0)) + 1e-4
     wscale = np.clip(1.0 - hn * 1.6, 0.0, 1.0)
     anchors = None
     fit = nonrigid_fit(vp, tris, sk, tn, nodata=nodata, prior=prior, anchors=anchors, wscale=wscale)
+    fit = match_face(fit, np.clip(hw + 0.3 * nw, 0, 1), sk, L)
+    # every base-mesh vertex (helpers, eye sockets...) follows its nearest fitted body vertex:
+    # proxies such as the eyes are attached to them
+    full = vp_all.copy()
+    full[used] = fit
+    rest = np.setdiff1d(np.arange(len(full)), used)
+    if len(rest):
+        _, j = cKDTree(vp).query(vp_all[rest], workers=-1)
+        full[rest] = vp_all[rest] + (fit[j] - vp[j])
     interior_uv = np.unique(np.concatenate([obj.faces_uv[i] for i in interior_faces])) if interior_faces else np.zeros(0, int)
-    return Body(fit, faces, faces_uv, obj.vt, dp, dn, extra=dict(posed=vp, landmarks=L, interior_uv=interior_uv, head=hw, neck=nw, catw=_category_weights(W[used], names)))
+    return Body(fit, faces, faces_uv, obj.vt, dp, dn, extra=dict(posed=vp, full=full, landmarks=L, interior_uv=interior_uv, head=hw, neck=nw, catw=_category_weights(W[used], names)))
 
 
 def _category_weights(W: sp.csr_matrix, names: list[str]) -> np.ndarray:
@@ -743,7 +768,112 @@ TEXTURE = {
 }
 
 
-def make_skin_part(sex: str, anatomy: list[Part], skin_part: Part, levels: int = 1) -> Part:
+EYES = ASSETS / "eyes" / "high-poly"
+EYE_TEXTURE = ASSETS / "eyes" / "materials" / "brown_eye.png"
+EYE_TILE = 512   # eye texture size inside the skin atlas (below the 2048² skin texture)
+
+
+def _atlas(sex: str) -> tuple[Path, float]:
+    """Skin texture with the eye texture appended underneath; returns (path, skin height fraction)."""
+    from PIL import Image
+    from common import ROOT as _R
+    out = _R / ".cache" / "build" / f"skin_atlas_{sex}.png"
+    skin = Image.open(TEXTURE[sex]).convert("RGB")
+    W, H = skin.size
+    if not out.exists() or out.stat().st_mtime < max(TEXTURE[sex].stat().st_mtime, EYE_TEXTURE.stat().st_mtime):
+        skin = _even_redness(skin)
+        eye = Image.open(EYE_TEXTURE).convert("RGB").resize((EYE_TILE, EYE_TILE), Image.LANCZOS)
+        atlas = Image.new("RGB", (W, H + EYE_TILE), (0, 0, 0))
+        atlas.paste(skin, (0, 0))
+        atlas.paste(eye, (0, H))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        atlas.save(out)
+    return out, H / (H + EYE_TILE)
+
+
+def _even_redness(img):
+    """Even out the knee blotches baked into MakeHuman's texture (they read as rashes once
+    lit): on the legs' UV area, mid-scale colour deviations from the surrounding skin that are
+    darker/redder than it are removed; fine detail (pores, hair) is kept."""
+    from PIL import Image
+    from scipy.ndimage import gaussian_filter
+    a = np.asarray(img).astype(np.float32) / 255.0
+    H, W = a.shape[:2]
+    lum = a.mean(2)
+    skin = ((lum > 0.35) & (lum < 0.97)).astype(np.float32)
+    s = H / 2048.0
+
+    def blur(x, sg):
+        return gaussian_filter(x * skin, sg * s) / (gaussian_filter(skin, sg * s) + 1e-4)
+
+    mid = np.stack([blur(a[..., c], 10) for c in range(3)], -1)
+    ref = np.stack([blur(a[..., c], 90) for c in range(3)], -1)
+    dev = mid - ref
+    # blotch = darker than the surroundings and with red dominating that darkening
+    blot = np.clip(-(dev.mean(2)) + 0.6 * (dev[..., 0] - 0.5 * (dev[..., 1] + dev[..., 2])), 0, None)
+    m = np.clip(blot / 0.03, 0, 1)
+    # the legs' area of the UV layout (MakeHuman hm08), genitals excluded
+    yy, xx = np.mgrid[0:H, 0:W] / np.array([H, W], np.float32)[:, None, None]
+    legs = (yy > 0.5) & (yy < 0.87) & (xx < 0.64) & ~((xx > 0.26) & (xx < 0.44) & (yy > 0.62) & (yy < 0.82))
+    m = gaussian_filter(m * legs * skin, 4 * s)[..., None]
+    a = a - dev * m
+    return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+
+def make_eyes(full: np.ndarray, atlas: Path, fh: float) -> Part:
+    """MakeHuman's eyeballs (a proxy fitted to the base mesh through its .mhclo reference
+    vertices), so the eyes sit exactly inside MakeHuman's eyelids."""
+    obj = load_obj(EYES / "high-poly.obj")
+    scale, refs = {}, []
+    in_verts = False
+    for line in (EYES / "high-poly.mhclo").read_text().splitlines():
+        t = line.split()
+        if not t or t[0].startswith("#"):
+            continue
+        if t[0] in ("x_scale", "y_scale", "z_scale"):
+            a, b_, den = int(t[1]), int(t[2]), float(t[3])
+            ax = "xyz".index(t[0][0])
+            scale[ax] = abs(full[a, ax] - full[b_, ax]) / den
+        elif t[0] == "verts":
+            in_verts = True
+        elif in_verts and len(t) == 9:
+            refs.append([float(x) for x in t])
+    R = np.array(refs)
+    idx = R[:, :3].astype(int)
+    v = (full[idx] * R[:, 3:6, None]).sum(1) + R[:, 6:9] * np.array([scale[0], scale[1], scale[2]])
+    # each eye has two shells: the eyeball (iris, sclera) and a slightly larger transparent
+    # cornea; keep the eyeballs only (the viewer has no transparent skin layer)
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    ov = np.asarray(obj.v)
+    t0 = tri_faces(obj.faces)
+    nv = len(ov)
+    A = coo_matrix((np.ones(t0.size), (t0.ravel(), np.roll(t0, 1, 1).ravel())), shape=(nv, nv))
+    _, lab = connected_components(A, directed=False)
+    ext = np.array([np.ptp(ov[lab == c, 0]) for c in range(lab.max() + 1)])
+    inner = ext < ext.max() - 1e-4
+    keep_f = [i for i, f in enumerate(obj.faces) if inner[lab[f[0]]]]
+    faces = [obj.faces[i] for i in keep_f]
+    fuv = [obj.faces_uv[i] for i in keep_f]
+    tris = tri_faces(faces)
+    tuv = tri_faces(fuv)
+    pairs = np.stack([tris.ravel(), tuv.ravel()], 1)
+    uniq, inv = np.unique(pairs, axis=0, return_inverse=True)
+    pi, ui = uniq[:, 0], uniq[:, 1]
+    pos = v[pi].astype(np.float32)
+    idx3 = inv.ravel().astype(np.uint32)
+    vt = np.asarray(obj.vt)[ui]
+    tile = 1.0 - fh                                      # height fraction of the eye tile
+    uvs = np.c_[vt[:, 0] * EYE_TILE / 2048.0, fh + (1.0 - vt[:, 1]) * tile]
+    e = Part(id="MH_eyes", name="Eyes", system="integumentary", positions=pos,
+             normals=vertex_normals(pos, idx3), indices=idx3, color="#ffffff",
+             info={"concepts": ["integument", "eye"]})
+    e.uv = uvs.astype(np.float32)
+    e.texture = atlas
+    return e
+
+
+def make_skin_part(sex: str, anatomy: list[Part], skin_part: Part, levels: int = 1) -> tuple[Part, Part]:
     body = build_body(sex, anatomy, skin_part)
     faces, faces_uv = body.faces, body.faces_uv
     pos, dp, dn, uv = body.pos, body.morph, body.morph_neg, body.uv
@@ -762,6 +892,15 @@ def make_skin_part(sex: str, anatomy: list[Part], skin_part: Part, levels: int =
     tris_int = np.repeat(face_int, [len(f) - 2 for f in faces])
     L = body.extra["landmarks"]
     eye_y = 0.5 * (L["eye.L"][1] + L["eye.R"][1]) if "eye.L" in L else np.inf
+    # collision pushes allowed on the head except the face (pushing it distorts the features):
+    # the cranium (above the brows, behind the ears) and the throat under the jaw
+    eye_z = 0.5 * (L["eye.L"][2] + L["eye.R"][2]) if "eye.L" in L else np.inf
+    mand = [q for q in anatomy if q.name.lower() == "mandible"]
+    jaw_y = float(mand[0].positions[:, 1].min()) if mand else -np.inf
+    fy = np.clip((eye_y + 0.035 - pos[:, 1]) / 0.02, 0, 1) * np.clip((pos[:, 1] - jaw_y) / 0.015, 0, 1)
+    fz = np.clip((pos[:, 2] - (eye_z - 0.075)) / 0.02, 0, 1)
+    cranium = head * (1.0 - fy * fz)
+    pushmax = np.clip(np.clip(neck - head, 0, 1) + 0.6 * cranium, 0, 1)
     tris = tri_faces(faces)
     tris_uv = tri_faces(faces_uv)
     nrm_w = vertex_normals(pos.astype(np.float32), tris.astype(np.uint32))
@@ -779,13 +918,15 @@ def make_skin_part(sex: str, anatomy: list[Part], skin_part: Part, levels: int =
         normals=nrm_w[pi],
         indices=inv.ravel().astype(np.uint32),
         color="#ffffff",
-        info={"fixed_morph": True, "_weld": pi, "_interior": interior, "_nocollide": (head[pi] + neck[pi]) > 0.25, "_catw": catw[pi], "_pushmax": np.clip(neck[pi] - head[pi], 0, 1), "concepts": ["integument", "body surface"]},
+        info={"fixed_morph": True, "_weld": pi, "_interior": interior, "_nocollide": (head[pi] + neck[pi]) > 0.25, "_catw": catw[pi], "_pushmax": pushmax[pi], "concepts": ["integument", "body surface"]},
     )
     p.delta = dp[pi].astype(np.float32)
     p.delta_neg = dn[pi].astype(np.float32)
-    p.uv = np.c_[uv[ui, 0], 1.0 - uv[ui, 1]].astype(np.float32)   # OBJ v is bottom-up; images top-down
-    p.texture = TEXTURE[sex]
-    return p
+    atlas, fh = _atlas(sex)
+    # OBJ v is bottom-up; images top-down; the skin occupies the top fh of the atlas
+    p.uv = np.c_[uv[ui, 0], (1.0 - uv[ui, 1]) * fh].astype(np.float32)
+    p.texture = atlas
+    return p, make_eyes(body.extra["full"], atlas, fh)
 
 
 def genital_skin(anatomy: list[Part], skin_part: Part, body: Part | None = None) -> Part | None:
@@ -845,6 +986,34 @@ def head_landmarks(pts: np.ndarray, L: dict) -> dict[str, np.ndarray]:
     pick("neck.L", nb & (rel[:, 0] > 0) & (rel[:, 0] < 0.09), rel[:, 0])
     pick("neck.R", nb & (rel[:, 0] < 0) & (rel[:, 0] > -0.09), -rel[:, 0])
     out["eye.L"], out["eye.R"] = L["eye.L"], L["eye.R"]
+    return out
+
+
+def match_face(fit: np.ndarray, w: np.ndarray, sk: np.ndarray, L: dict) -> np.ndarray:
+    """Move the MakeHuman face features (nose, lips, chin, ears...) onto the anatomy's own face
+    with a thin-plate spline through matching landmarks. Only the skin moves (weighted by the head
+    skinning weight w); the anatomy is never deformed."""
+    from scipy.interpolate import RBFInterpolator
+    if "eye.L" not in L:
+        return fit
+    src = head_landmarks(fit, L)
+    dst = head_landmarks(sk, L)
+    # face features only (the cranium keeps its shape); eyes pinned
+    keys = [k for k in src if k in dst and k in ("nose", "upper_lip", "lower_lip", "chin", "menton", "forehead",
+                                                 "eye.L", "eye.R", "top", "back", "side.L", "side.R")]
+    if len(keys) < 6:
+        return fit
+    S = np.array([src[k] for k in keys])
+    D = np.array([dst[k] for k in keys]) - S
+    # cranium points are pinned (zero), features move 60% of the way: a gentle, natural change;
+    # the skin's depth bias in the viewer hides the remaining centimetre
+    pin = np.array([k in ("eye.L", "eye.R", "top", "back", "side.L", "side.R", "forehead") for k in keys])
+    D = np.where(pin[:, None], 0.0, np.clip(D, -0.04, 0.04) * 0.6)
+    f = RBFInterpolator(S, D, kernel="thin_plate_spline", smoothing=2e-4)
+    sel = w > 0.01
+    out = fit.copy()
+    out[sel] += f(fit[sel]) * np.clip(w[sel], 0, 1)[:, None]
+    print("  face landmarks matched: " + ", ".join(f"{k} {np.linalg.norm(d)*100:.1f}" for k, d in zip(keys, D)) + " cm")
     return out
 
 

@@ -109,8 +109,8 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
     parts += za_parts
     old_skin = next(p for p in parts if p.system == "integumentary" and p.name == "Skin")
     # the anatomy is never deformed to fit the skin: the skin (MakeHuman) is fitted around it
-    body = cached(f"mhskin-{sex}", [here / "makehuman.py", atlas_file],
-                  lambda: makehuman.make_skin_part(sex, parts, old_skin))
+    body, eyes = cached(f"mhskin-{sex}", [here / "makehuman.py", atlas_file],
+                        lambda: makehuman.make_skin_part(sex, parts, old_skin))
     gen = makehuman.genital_skin(parts, old_skin, body)
     eye_colors = {r"sclera": "#efebe6", r"iris": "#5b3a22", r"\blens\b": "#1a1414", r"cornea": "#ffffff",
                   r"anterior chamber": "#ffffff", r"choroid": "#3a2020", r"retina": "#c96b5a"}
@@ -125,7 +125,7 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
         if p.system == "integumentary" and keep_integ.search(p.name):
             p.color = "#d9a38c"
     parts = [p for p in parts if p.system != "integumentary" or keep_integ.search(p.name)]
-    parts += [body] + ([gen] if gen else [])
+    parts += [body, eyes] + ([gen] if gen else [])
     for p in parts:
         # mammary gland internals are glandular tissue, not skin: keep the Skin layer clean
         if p.system == "integumentary" and re.search(r"mammary|lactiferous|suspensory ligament", p.name, re.I):

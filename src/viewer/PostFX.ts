@@ -184,12 +184,14 @@ void main() {
     occ += clamp(dz / uRadius, 0.0, 1.0) * rng;
   }
   occ /= float(NS);
-  float ao = 1.0 - uAo * smoothstep(0.0, 0.6, occ);
+  // skin: only a whisper of AO (faces would turn grey around the nose and eyes)
+  float skin = 1.0 - smoothstep(0.6, 0.9, texture(tId, vUv).a);
+  float ao = 1.0 - uAo * mix(1.0, 0.2, skin) * smoothstep(0.0, 0.6, occ);
 
   // ink: darken toward a deep warm brown rather than black
   vec3 ink = c.rgb * vec3(0.30, 0.22, 0.20);
   vec3 rgb = c.rgb * ao;
-  rgb = mix(rgb, ink, line * uLine);
+  rgb = mix(rgb, ink, line * uLine * mix(1.0, 0.5, skin));
   fragColor = vec4(rgb, c.a);
 }
 `;
