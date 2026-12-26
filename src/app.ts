@@ -1,0 +1,699 @@
+import type { ModelIndexEntry, PartEntry } from './types';
+import { AnatomyModel } from './viewer/AnatomyModel';
+import { Viewer, type ViewName } from './viewer/Viewer';
+import { h } from './ui/dom';
+import { wikiSummary } from './ui/wiki';
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const MUSCLE_PRESETS: [string, number][] = [
+  ['Skinny', -0.4],
+  ['Average', 0],
+  ['Athletic', 0.4],
+  ['Bodybuilder', 0.85],
+  ['Mr. Olympia', 1.3],
+];
+const OPAQUE = 255;
+
+function muscleLabel(v: number) {
+  let best = MUSCLE_PRESETS[0];
+  for (const p of MUSCLE_PRESETS) if (Math.abs(p[1] - v) < Math.abs(best[1] - v)) best = p;
+  return best[0];
+}
+
+interface HashState {
+  model?: string;
+  m?: number;
+  sel?: string;
+}
+function readHash(): HashState {
+  const p = new URLSearchParams(location.hash.slice(1));
+  return { model: p.get('model') ?? undefined, m: p.has('m') ? Number(p.get('m')) : undefined, sel: p.get('sel') ?? undefined };
+}
+
+export class App {
+  private viewer: Viewer;
+  private model: AnatomyModel | null = null;
+  private models: ModelIndexEntry[] = [];
+  private undoStack: Uint8Array[] = [];
+  private openSystems = new Set<string>(['muscular']);
+  private peel = false;
+  private muscularity = 0;
+  private loadToken = 0;
+  private hover = -1;
+  private hoverPending = false;
+  private lastPointer = { x: 0, y: 0 };
+
+  // dom
+  private el = {
+    models: h('div.models'),
+    layers: h('div.layers'),
+    search: h('input', { type: 'search', placeholder: 'Search structures…  ( / )', spellcheck: false }) as HTMLInputElement,
+    results: h('div.results', { style: { display: 'none' } }),
+    stage: h('main.stage'),
+    info: h('div.overlay.info', { style: { display: 'none' } }),
+    tooltip: h('div.tooltip'),
+    loading: h('div.overlay.loading', {}, h('div', {}, 'Loading…'), h('div.bar', {}, h('div'))),
+    stats: h('div.overlay.stats'),
+    musclePanel: h('div.overlay.muscle-panel', { style: { display: 'none' } }),
+    muscleSlider: h('input', { type: 'range', min: -0.5, max: 1.5, step: 0.01, value: 0 }) as HTMLInputElement,
+    muscleVal: h('span.val'),
+    presets: h('div.presets'),
+    explode: h('input', { type: 'range', min: 0, max: 1.2, step: 0.01, value: 0, title: 'Explode' }) as HTMLInputElement,
+    clipAxis: h('select', { title: 'Cross-section' }, h('option', { value: '' }, 'No section'), h('option', { value: 'x' }, 'Sagittal'), h('option', { value: 'z' }, 'Coronal'), h('option', { value: 'y' }, 'Transverse')) as HTMLSelectElement,
+    clipPos: h('input', { type: 'range', min: 0, max: 1, step: 0.002, value: 0.5, title: 'Section position', disabled: true }) as HTMLInputElement,
+    clipFlip: h('button.icon-btn', { title: 'Flip section side' }, '⇄'),
+    peelBtn: h('button.icon-btn', { title: 'Peel mode: click hides structures (or Alt+click)' }, '✂ Peel'),
+    help: h('div.modal'),
+  };
+
+  constructor(root: HTMLElement) {
+    const { el } = this;
+    const header = h(
+      'header',
+      {},
+      h('button.icon-btn.only-mobile', { onclick: () => document.body.classList.toggle('side-open'), title: 'Layers' }, '☰'),
+      h('div.brand', {}, 'Anatomy', h('span', {}, '3D')),
+      el.models,
+      h('div.spacer'),
+      h('button.icon-btn', { onclick: () => this.showHelp(), title: 'Help & credits' }, '?'),
+    );
+    const side = h('aside.side', {}, h('div.search', {}, el.search, el.results), el.layers);
+    // muscularity panel
+    el.musclePanel.append(
+      h('div.row', {}, h('label', {}, '💪 Muscularity'), el.muscleSlider, el.muscleVal),
+      el.presets,
+    );
+    for (const [name, v] of MUSCLE_PRESETS)
+      el.presets.append(h('button', { onclick: () => this.setMuscularity(v, true), 'data-v': v }, name));
+    el.muscleSlider.addEventListener('input', () => this.setMuscularity(Number(el.muscleSlider.value)));
+    // toolbar
+    const viewBtn = (label: string, v: ViewName, key: string) => h('button.icon-btn', { onclick: () => this.viewer.setView(v), title: `${label} view (${key})` }, label);
+    const toolbar = h(
+      'div.overlay.toolbar',
+      {},
+      viewBtn('Front', 'front', '1'),
+      viewBtn('Back', 'back', '2'),
+      viewBtn('Left', 'left', '3'),
+      viewBtn('Right', 'right', '4'),
+      viewBtn('Top', 'top', '5'),
+      h('div.sep'),
+      h('span.tl', { title: 'Explode' }, '✣', el.explode),
+      h('div.sep'),
+      h('span.tl', {}, el.clipAxis, el.clipPos, el.clipFlip),
+      h('div.sep'),
+      el.peelBtn,
+      h('button.icon-btn', { onclick: () => this.xray(), title: 'X-ray: ghost all visible structures (X)' }, '◌ X-ray'),
+      h('button.icon-btn', { onclick: () => this.undo(), title: 'Undo (Ctrl+Z)' }, '↶'),
+      h('button.icon-btn', { onclick: () => this.reset(), title: 'Show everything & reset (Shift+H)' }, '⟲'),
+      h('button.icon-btn', { onclick: () => this.screenshot(), title: 'Save a screenshot' }, '📷'),
+    );
+    el.stage.append(el.musclePanel, toolbar, el.info, el.tooltip, el.loading, el.stats);
+    root.append(header, side, el.stage, el.help);
+    this.viewer = new Viewer(el.stage);
+    this.viewer.onFrame = () => this.updateStats();
+    el.stage.prepend(this.viewer.renderer.domElement);
+    this.bindEvents();
+    this.init();
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  private async init() {
+    try {
+      const r = await fetch(`${BASE}/models/index.json`);
+      this.models = (await r.json()).models;
+    } catch {
+      this.el.loading.firstChild!.textContent = 'No models found. Run `npm run models` (see README).';
+      return;
+    }
+    for (const m of this.models)
+      this.el.models.append(
+        h('button', { 'data-id': m.id, onclick: () => this.loadModel(m.id), title: `${m.title} · ${(m.triangles / 1e6).toFixed(1)}M triangles · ${(m.bytes / 1e6).toFixed(0)} MB` }, h('span.ico', {}, m.icon), m.title),
+      );
+    const st = readHash();
+    await this.loadModel(st.model && this.models.some((m) => m.id === st.model) ? st.model : this.models[0].id, st);
+  }
+
+  private async loadModel(id: string, st: HashState = {}) {
+    const token = ++this.loadToken;
+    for (const b of this.el.models.querySelectorAll('button')) b.classList.toggle('active', (b as HTMLElement).dataset.id === id);
+    this.el.loading.style.display = '';
+    this.el.loading.firstChild!.textContent = 'Loading…';
+    this.setProgress(0);
+    this.el.info.style.display = 'none';
+    const model = await AnatomyModel.load(`${BASE}/models/${id}`);
+    if (token !== this.loadToken) return model.dispose();
+    this.model = model;
+    this.undoStack = [];
+    this.viewer.setModel(model);
+    this.el.explode.value = '0';
+    this.el.clipAxis.value = '';
+    this.el.clipPos.disabled = true;
+    const hasM = model.manifest.muscularity;
+    this.el.musclePanel.style.display = hasM ? '' : 'none';
+    this.setMuscularity(hasM ? (st.m ?? this.muscularity) : 0);
+    const total = model.manifest.systems.filter((s) => s.visible).reduce((a, s) => a + s.gzipBytes, 0);
+    let done = 0;
+    model.onSystemLoaded = (s) => {
+      if (token !== this.loadToken) return;
+      if (s.entry.visible) done += s.entry.gzipBytes;
+      this.setProgress(done / total);
+      if (done >= total * 0.5) this.el.loading.style.display = 'none';
+      this.renderLayers();
+    };
+    this.renderLayers();
+    if (st.sel && model.partIndex.has(st.sel)) this.select([model.partIndex.get(st.sel)!], true);
+    await model.loadVisible();
+    if (token !== this.loadToken) return;
+    this.el.loading.style.display = 'none';
+    this.writeHash();
+  }
+
+  private setProgress(f: number) {
+    (this.el.loading.querySelector('.bar > div') as HTMLElement).style.width = `${Math.round(f * 100)}%`;
+  }
+
+  private updateStats() {
+    if (!this.model) return;
+    const tri = this.model.loadedTriangles();
+    this.el.stats.textContent = `${(tri / 1e6).toFixed(2)}M triangles · ${this.viewer.stats.lastFrameMs.toFixed(1)} ms CPU/frame · renders only on change`;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  private setMuscularity(v: number, animate = false) {
+    if (!this.model) return;
+    const u = this.model.shared.uMuscle;
+    const apply = (x: number) => {
+      u.value = x;
+      this.muscularity = x;
+      this.el.muscleSlider.value = String(x);
+      this.el.muscleVal.textContent = `${muscleLabel(x)} ${x >= 0 ? '+' : ''}${Math.round(x * 100)}%`;
+      for (const b of this.el.presets.querySelectorAll('button')) b.classList.toggle('active', Math.abs(Number((b as HTMLElement).dataset.v) - x) < 0.02);
+      this.viewer.requestRender();
+    };
+    if (!animate) {
+      apply(v);
+      this.writeHash();
+      return;
+    }
+    const from = u.value,
+      t0 = performance.now(),
+      dur = 600;
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / dur);
+      apply(from + (v - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+      else this.writeHash();
+    };
+    step();
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Layers panel
+
+  private groupsOf(sys: string) {
+    const m = this.model!;
+    const [a, b] = m.systems.get(sys)!.entry.parts;
+    const groups = new Map<string, number[]>();
+    for (let i = a; i < b; i++) {
+      const g = m.parts[i].group;
+      let arr = groups.get(g);
+      if (!arr) groups.set(g, (arr = []));
+      arr.push(i);
+    }
+    return [...groups.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+  }
+
+  private renderLayers() {
+    const m = this.model;
+    if (!m) return;
+    const L = this.el.layers;
+    const scroll = L.scrollTop;
+    L.replaceChildren(
+      h('h4', {}, 'Layers', h('button', { onclick: () => this.reset() }, 'Show all')),
+    );
+    for (const s of m.manifest.systems) {
+      const rt = m.systems.get(s.id)!;
+      const mode = m.systemMode(s.id);
+      const open = this.openSystems.has(s.id);
+      const n = s.parts[1] - s.parts[0];
+      const status = rt.state === 'loading' ? ' ⏳' : rt.state === 'error' ? ' ⚠' : '';
+      const row = h(
+        'div.sys',
+        { class: open ? 'open' : '', onclick: () => this.toggleOpen(s.id) },
+        h('span.caret', {}, '▶'),
+        h('span.sw', { style: { background: s.color } }),
+        h('span.lbl', {}, s.label, h('span.st', {}, status)),
+        h('span.cnt', {}, n),
+        h('button.tog.ghost', { class: mode === 'ghost' ? 'on' : '', title: 'Ghost (x-ray) this layer', onclick: (e: Event) => (e.stopPropagation(), this.toggleSystem(s.id, 'ghost')) }, '◌'),
+        h('button.tog', { class: mode === 'hidden' ? '' : 'on', title: 'Show / hide layer', onclick: (e: Event) => (e.stopPropagation(), this.toggleSystem(s.id, 'eye')) }, mode === 'hidden' ? '○' : mode === 'mixed' ? '◐' : '●'),
+      );
+      L.append(row);
+      if (open) L.append(this.renderGroups(s.id));
+    }
+    L.scrollTop = scroll;
+  }
+
+  private renderGroups(sys: string) {
+    const m = this.model!;
+    const wrap = h('div.groups');
+    const groups = this.groupsOf(sys);
+    const list = h('div');
+    const filter = h('input', { type: 'search', placeholder: `Filter ${groups.length} structures…` }) as HTMLInputElement;
+    const draw = () => {
+      const q = filter.value.trim().toLowerCase();
+      const frag = document.createDocumentFragment();
+      for (const [name, ids] of groups) {
+        if (q && !name.toLowerCase().includes(q)) continue;
+        const visible = ids.some((i) => m.alpha[i] > 0);
+        const sel = ids.some((i) => m.selected.has(i));
+        frag.append(
+          h(
+            'div.grp',
+            {
+              class: `${visible ? '' : 'off'} ${sel ? 'sel' : ''}`,
+              title: ids.length > 1 ? `${name} (${ids.length} parts)` : m.parts[ids[0]].name,
+              onclick: (e: MouseEvent) => this.select(ids, false, e.ctrlKey || e.metaKey || e.shiftKey),
+              ondblclick: () => this.viewer.focus(ids),
+            },
+            h('span.sw', { style: { background: m.parts[ids[0]].color } }),
+            h('span.lbl', {}, name, ids.length > 1 ? h('span.cnt', {}, ` ×${ids.length}`) : null),
+            h('button.tog', { class: visible ? 'on' : '', onclick: (e: Event) => (e.stopPropagation(), this.pushUndo(), m.setAlpha(ids, visible ? 0 : OPAQUE), this.renderLayers()) }, visible ? '●' : '○'),
+          ),
+        );
+      }
+      list.replaceChildren(frag);
+    };
+    filter.addEventListener('input', draw);
+    if (groups.length > 12) wrap.append(h('div.filter', {}, filter));
+    wrap.append(list);
+    draw();
+    return wrap;
+  }
+
+  private toggleOpen(id: string) {
+    if (this.openSystems.has(id)) this.openSystems.delete(id);
+    else this.openSystems.add(id);
+    this.renderLayers();
+  }
+
+  private toggleSystem(id: string, what: 'eye' | 'ghost') {
+    const m = this.model!;
+    this.pushUndo();
+    const mode = m.systemMode(id);
+    if (what === 'eye') m.setSystemAlpha(id, mode === 'hidden' ? OPAQUE : 0);
+    else m.setSystemAlpha(id, mode === 'ghost' ? OPAQUE : m.ghostAlpha);
+    this.renderLayers();
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Selection & info
+
+  private select(ids: number[], focus = false, additive = false) {
+    const m = this.model!;
+    let next: Set<number>;
+    if (additive) {
+      next = new Set(m.selected);
+      const allIn = ids.every((i) => next.has(i));
+      for (const i of ids) allIn ? next.delete(i) : next.add(i);
+    } else next = new Set(ids);
+    m.setSelection(next);
+    this.viewer.animateFor(1500);
+    if (focus && next.size) this.viewer.focus(next);
+    this.renderInfo();
+    this.renderLayers();
+    this.writeHash();
+  }
+
+  private renderInfo() {
+    const m = this.model!;
+    const box = this.el.info;
+    const ids = [...m.selected];
+    if (!ids.length) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = '';
+    const p = m.parts[ids[0]];
+    const sys = m.manifest.systems.find((s) => s.id === p.sys)!;
+    const actions = h(
+      'div.actions',
+      {},
+      h('button', { onclick: () => this.hideSelected() }, 'Hide', h('kbd', {}, 'H')),
+      h('button', { onclick: () => this.isolateSelected() }, 'Isolate', h('kbd', {}, 'I')),
+      h('button', { onclick: () => this.ghostOthers() }, 'X-ray others', h('kbd', {}, 'G')),
+      h('button', { onclick: () => this.viewer.focus(m.selected) }, 'Focus', h('kbd', {}, 'F')),
+    );
+    const close = h('button.tog.close', { onclick: () => this.select([]), title: 'Close (Esc)' }, '✕');
+    if (ids.length > 1) {
+      const same = ids.every((i) => m.parts[i].group === p.group);
+      box.replaceChildren(
+        close,
+        h('h3', {}, same ? p.group : `${ids.length} structures`),
+        h('div.multi', {}, same ? `${ids.length} parts` : ids.slice(0, 8).map((i) => m.parts[i].name).join(', ') + (ids.length > 8 ? '…' : '')),
+        actions,
+      );
+      if (!same) return;
+    } else {
+      const pair = this.groupsOf(p.sys).find(([g]) => g === p.group)?.[1] ?? [];
+      if (pair.length > 1) actions.append(h('button', { onclick: () => this.select(pair) }, `Select all ${pair.length}`));
+      const chips = h(
+        'div.meta',
+        {},
+        h('span.chip', {}, h('i', { style: { background: sys.color } }), sys.label),
+        p.region ? h('span.chip', {}, p.region.replace(/-/g, ' ')) : null,
+        p.side ? h('span.chip', {}, p.side) : null,
+        p.fma ? h('span.chip', { title: 'Foundational Model of Anatomy ID' }, p.fma) : null,
+      );
+      box.replaceChildren(close, h('h3', {}, p.name), h('div.latin'), chips, actions);
+    }
+    const desc = h('div', {}, h('p', { style: { color: 'var(--muted)' } }, '…'));
+    box.append(desc);
+    const src = p.src !== undefined ? m.manifest.sources[p.src] : m.manifest.kind === 'human' ? m.manifest.sources[0] : null;
+    if (src) box.append(h('div.src', {}, 'Model: ', src.url ? h('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.name) : src.name, src.license ? ` · ${src.license}` : ''));
+    const token = ids.join(',');
+    m.getInfo().then(async (info) => {
+      if ([...m.selected].join(',') !== token) return;
+      const inf = info[p.id] ?? {};
+      const latin = box.querySelector('.latin');
+      if (latin) latin.textContent = inf.latin ?? '';
+      if (inf.summary) {
+        desc.replaceChildren(h('p', {}, inf.summary), inf.keyPoints?.length ? h('ul', {}, inf.keyPoints.map((k) => h('li', { innerHTML: mdInline(k) }))) : '');
+        return;
+      }
+      const w = await wikiSummary(ids.length > 1 ? p.group : p.name);
+      if ([...m.selected].join(',') !== token) return;
+      if (!w) {
+        desc.replaceChildren(inf.concepts?.length ? h('p.src', {}, 'Part of: ' + inf.concepts.join(', ')) : '');
+        return;
+      }
+      desc.replaceChildren(
+        h('p', {}, w.extract),
+        h('div.src', {}, 'From ', h('a', { href: w.url, target: '_blank', rel: 'noopener' }, `Wikipedia: ${w.title}`), ' · CC BY-SA 4.0'),
+        inf.concepts?.length ? h('p.src', { style: { marginTop: '6px' } }, 'Part of: ' + inf.concepts.join(', ')) : '',
+      );
+    });
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Actions
+
+  private pushUndo() {
+    if (!this.model) return;
+    this.undoStack.push(this.model.snapshot());
+    if (this.undoStack.length > 100) this.undoStack.shift();
+  }
+  private undo() {
+    const s = this.undoStack.pop();
+    if (s && this.model) {
+      this.model.restore(s);
+      this.renderLayers();
+    }
+  }
+  private hideSelected() {
+    const m = this.model!;
+    if (!m.selected.size) return;
+    this.pushUndo();
+    m.setAlpha(m.selected, 0);
+    m.setSelection([]);
+    this.renderInfo();
+    this.renderLayers();
+  }
+  private isolateSelected() {
+    const m = this.model!;
+    if (!m.selected.size) return;
+    this.pushUndo();
+    m.isolate(m.selected);
+    this.viewer.focus(m.selected);
+    this.renderLayers();
+  }
+  private ghostOthers() {
+    const m = this.model!;
+    if (!m.selected.size) return;
+    this.pushUndo();
+    m.ghostOthers(m.selected);
+    this.renderLayers();
+  }
+  private xray() {
+    const m = this.model!;
+    this.pushUndo();
+    const anyOpaque = m.alpha.some((a) => a === OPAQUE);
+    for (let i = 0; i < m.alpha.length; i++) {
+      if (anyOpaque && m.alpha[i] === OPAQUE && !m.selected.has(i)) m.alpha[i] = m.ghostAlpha;
+      else if (!anyOpaque && m.alpha[i] > 0) m.alpha[i] = OPAQUE;
+    }
+    m.flush();
+    this.renderLayers();
+  }
+  private reset() {
+    const m = this.model!;
+    this.pushUndo();
+    const defaults = new Map(m.manifest.systems.map((s) => [s.id, s.visible]));
+    m.parts.forEach((p, i) => (m.alpha[i] = defaults.get(p.sys) ? OPAQUE : 0));
+    m.flush();
+    this.el.explode.value = '0';
+    m.shared.uExplode.value = 0;
+    this.el.clipAxis.value = '';
+    this.el.clipPos.disabled = true;
+    this.viewer.setClip(null, 0, false);
+    this.renderLayers();
+  }
+  private screenshot() {
+    const url = this.viewer.screenshot();
+    const a = h('a', { href: url, download: `anatomy-${this.model?.manifest.id ?? 'view'}.png` });
+    a.click();
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Search
+
+  private runSearch(q: string) {
+    const m = this.model;
+    const box = this.el.results;
+    q = q.trim().toLowerCase();
+    if (!m || q.length < 2) {
+      box.style.display = 'none';
+      return;
+    }
+    const words = q.split(/\s+/);
+    const hits: { p: PartEntry; i: number; score: number }[] = [];
+    m.parts.forEach((p, i) => {
+      const n = p.name.toLowerCase();
+      if (!words.every((w) => n.includes(w) || p.id.toLowerCase() === w || p.fma?.toLowerCase() === w)) return;
+      hits.push({ p, i, score: (n.startsWith(q) ? 0 : 10) + n.length / 100 });
+    });
+    // collapse left/right into groups
+    const groups = new Map<string, { ids: number[]; score: number; p: PartEntry }>();
+    for (const x of hits.sort((a, b) => a.score - b.score)) {
+      const key = x.p.sys + '|' + x.p.group;
+      const g = groups.get(key);
+      if (g) g.ids.push(x.i);
+      else groups.set(key, { ids: [x.i], score: x.score, p: x.p });
+    }
+    const list = [...groups.values()].slice(0, 60);
+    const sysLabel = new Map(m.manifest.systems.map((s) => [s.id, s.label]));
+    box.replaceChildren(
+      ...(list.length
+        ? list.map((g) =>
+            h(
+              'div',
+              { onclick: () => this.pickResult(g.ids) },
+              h('span.sw', { style: { background: g.p.color, width: '9px', height: '9px', borderRadius: '2px', flex: 'none', display: 'inline-block' } }),
+              g.ids.length > 1 ? `${g.p.group} (×${g.ids.length})` : g.p.name,
+              h('small', {}, sysLabel.get(g.p.sys) ?? ''),
+            ),
+          )
+        : [h('div', { style: { color: 'var(--muted)', cursor: 'default' } }, 'No match')]),
+    );
+    box.style.display = '';
+  }
+
+  private pickResult(ids: number[]) {
+    const m = this.model!;
+    // make sure the structures are visible
+    if (ids.some((i) => m.alpha[i] === 0)) {
+      this.pushUndo();
+      m.setAlpha(ids, OPAQUE);
+    }
+    this.el.results.style.display = 'none';
+    this.el.search.blur();
+    this.select(ids, true);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Events
+
+  private bindEvents() {
+    const canvas = this.viewer.renderer.domElement;
+    let down: { x: number; y: number; t: number } | null = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      down = { x: e.clientX, y: e.clientY, t: performance.now() };
+      this.el.results.style.display = 'none';
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!down || !this.model) return;
+      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+      const quick = performance.now() - down.t < 500;
+      down = null;
+      if (moved > 5 || !quick || e.button !== 0) return;
+      const id = this.viewer.pick(e.clientX, e.clientY);
+      if ((this.peel || e.altKey) && id >= 0) {
+        this.pushUndo();
+        this.model.setAlpha([id], 0);
+        this.model.selected.delete(id);
+        this.renderLayers();
+        this.setHover(-1);
+        return;
+      }
+      if (id < 0) {
+        if (!(e.ctrlKey || e.metaKey || e.shiftKey)) this.select([]);
+        return;
+      }
+      this.select([id], false, e.ctrlKey || e.metaKey || e.shiftKey);
+    });
+    canvas.addEventListener('dblclick', (e) => {
+      const id = this.viewer.pick(e.clientX, e.clientY);
+      if (id >= 0) this.viewer.focus([id]);
+      else if (this.model) this.viewer.setView('front');
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      this.lastPointer = { x: e.clientX, y: e.clientY };
+      if (e.buttons || e.pointerType === 'touch') {
+        if (this.hover >= 0) this.setHover(-1);
+        return;
+      }
+      if (!this.hoverPending) {
+        this.hoverPending = true;
+        setTimeout(() => {
+          this.hoverPending = false;
+          this.setHover(this.viewer.pick(this.lastPointer.x, this.lastPointer.y));
+        }, 60);
+      }
+    });
+    canvas.addEventListener('pointerleave', () => this.setHover(-1));
+
+    this.el.search.addEventListener('input', () => this.runSearch(this.el.search.value));
+    this.el.search.addEventListener('focus', () => this.runSearch(this.el.search.value));
+    this.el.search.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') (this.el.results.querySelector('div') as HTMLElement | null)?.click();
+      if (e.key === 'Escape') {
+        this.el.search.value = '';
+        this.runSearch('');
+        this.el.search.blur();
+      }
+    });
+    this.el.explode.addEventListener('input', () => {
+      if (!this.model) return;
+      this.model.shared.uExplode.value = Number(this.el.explode.value);
+      this.viewer.requestRender();
+    });
+    let flip = false;
+    const clip = () => {
+      const ax = (this.el.clipAxis.value || null) as 'x' | 'y' | 'z' | null;
+      this.el.clipPos.disabled = !ax;
+      this.viewer.setClip(ax, Number(this.el.clipPos.value), flip);
+    };
+    this.el.clipAxis.addEventListener('change', clip);
+    this.el.clipPos.addEventListener('input', clip);
+    this.el.clipFlip.addEventListener('click', () => ((flip = !flip), clip()));
+    this.el.peelBtn.addEventListener('click', () => {
+      this.peel = !this.peel;
+      this.el.peelBtn.classList.toggle('on', this.peel);
+    });
+    window.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.tagName === 'INPUT' && (t as HTMLInputElement).type !== 'range') return;
+      if (t.tagName === 'SELECT') return;
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === 'z') return e.preventDefault(), this.undo();
+      if (e.ctrlKey || e.metaKey) return;
+      if (k === '/') return e.preventDefault(), this.el.search.focus();
+      if (!this.model) return;
+      if (k === 'h' && e.shiftKey) return this.reset();
+      if (k === 'h' || k === 'delete' || k === 'backspace') return this.hideSelected();
+      if (k === 'i') return this.isolateSelected();
+      if (k === 'g') return this.ghostOthers();
+      if (k === 'x') return this.xray();
+      if (k === 'f') return this.model.selected.size ? this.viewer.focus(this.model.selected) : this.viewer.setView('front');
+      if (k === 'p') return this.el.peelBtn.click();
+      if (k === 'escape') return this.select([]);
+      const views: Record<string, ViewName> = { '1': 'front', '2': 'back', '3': 'left', '4': 'right', '5': 'top', '6': 'bottom' };
+      if (views[k]) return this.viewer.setView(views[k]);
+      if (k === '?') return this.showHelp();
+    });
+    window.addEventListener('hashchange', () => {
+      const st = readHash();
+      if (st.model && st.model !== this.model?.manifest.id) this.loadModel(st.model, st);
+    });
+  }
+
+  private setHover(id: number) {
+    if (!this.model || id === this.hover) return;
+    this.hover = id;
+    this.model.shared.uHover.value = id;
+    this.viewer.requestRender();
+    const tt = this.el.tooltip;
+    if (id < 0) {
+      tt.style.display = 'none';
+      return;
+    }
+    const rect = this.el.stage.getBoundingClientRect();
+    tt.textContent = this.model.parts[id].name;
+    tt.style.left = `${this.lastPointer.x - rect.left}px`;
+    tt.style.top = `${this.lastPointer.y - rect.top}px`;
+    tt.style.display = 'block';
+  }
+
+  private writeHash() {
+    const m = this.model;
+    if (!m) return;
+    const p = new URLSearchParams();
+    p.set('model', m.manifest.id);
+    if (m.manifest.muscularity && Math.abs(this.muscularity) > 0.005) p.set('m', this.muscularity.toFixed(2));
+    if (m.selected.size === 1) p.set('sel', m.parts[[...m.selected][0]].id);
+    history.replaceState(null, '', '#' + p.toString());
+  }
+
+  private showHelp() {
+    const m = this.model;
+    const keys: [string, string][] = [
+      ['Click', 'Select a structure (Ctrl/Shift+click: add to selection)'],
+      ['Double-click', 'Focus on a structure'],
+      ['Alt+click / Peel', 'Hide the structure under the cursor (peel layers away)'],
+      ['Drag · Right-drag · Wheel', 'Rotate · Pan · Zoom (to cursor)'],
+      ['H / Delete', 'Hide selection'],
+      ['Shift+H', 'Show everything (reset layers)'],
+      ['I', 'Isolate selection'],
+      ['G', 'X-ray everything except the selection'],
+      ['X', 'X-ray toggle for all visible structures'],
+      ['F', 'Focus selection'],
+      ['Ctrl+Z', 'Undo visibility change'],
+      ['1–6', 'Front, back, left, right, top, bottom views'],
+      ['/', 'Search'],
+      ['Esc', 'Clear selection'],
+    ];
+    this.el.help.replaceChildren(
+      h(
+        'div.card',
+        {},
+        h('h2', {}, 'Anatomy 3D'),
+        h('p', {}, 'A fast anatomy explorer. Toggle layers on the left, click structures to read about them, peel them away to look underneath. On human models, the muscularity slider morphs the body from skinny to Mr. Olympia.'),
+        h('table', {}, keys.map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v)))),
+        h('h2', {}, 'Credits & licences'),
+        m ? h('ul', {}, m.manifest.sources.map((s) => h('li', {}, s.url ? h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.name) : s.name, s.license ? ` · ${s.license}` : ''))) : null,
+        h('p', { style: { color: 'var(--muted)' } }, 'The bodybuilder morph is procedural (an artistic approximation, not scanned anatomy). Descriptions of human structures come from Wikipedia (CC BY-SA). Educational use only, not for diagnosis.'),
+        h('button.icon-btn', { onclick: () => this.el.help.classList.remove('show') }, 'Close'),
+      ),
+    );
+    this.el.help.classList.add('show');
+    this.el.help.onclick = (e) => {
+      if (e.target === this.el.help) this.el.help.classList.remove('show');
+    };
+  }
+}
+
+/** **bold** and *italic* only (texts come from our own build) */
+function mdInline(s: string) {
+  const esc = s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+  return esc.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+}
+

@@ -1,0 +1,69 @@
+"""Shared types for the asset pipeline."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = ROOT / ".cache" / "sources"
+OUT = ROOT / "public" / "models"
+
+
+@dataclass
+class Part:
+    """One selectable anatomical structure (one mesh)."""
+
+    id: str
+    name: str
+    system: str
+    positions: np.ndarray  # (n, 3) float32, metres, +Y up
+    normals: np.ndarray  # (n, 3) float32 unit
+    indices: np.ndarray  # (m,) uint32
+    color: tuple[float, float, float] | None = None
+    info: dict = field(default_factory=dict)  # free metadata (concept id, summary, source...)
+    # Filled by the hypertrophy step (bodybuilder morph). Zero / None for unaffected parts.
+    delta: np.ndarray | None = None  # (n, 3) float32 displacement at muscularity 1
+    delta_normals: np.ndarray | None = None  # (n, 3) normals of the displaced surface
+
+
+SIDE_RE = [
+    (re.compile(r"^(left|right) ", re.I), lambda m: m.group(1).lower()),
+    (re.compile(r" of (left|right) ", re.I), lambda m: m.group(1).lower()),
+    (re.compile(r" (left|right) ", re.I), lambda m: m.group(1).lower()),
+    (re.compile(r"[_ .](L|R)$"), lambda m: {"L": "left", "R": "right"}[m.group(1)]),
+]
+
+
+def side_of(name: str) -> str | None:
+    for rx, f in SIDE_RE:
+        m = rx.search(name)
+        if m:
+            return f(m)
+    return None
+
+
+def base_name(name: str) -> str:
+    """Name with laterality removed: used to group left/right pairs in the UI."""
+    n = re.sub(r"^(left|right) ", "", name, flags=re.I)
+    n = re.sub(r" of (left|right) ", " of ", n, flags=re.I)
+    n = re.sub(r" (left|right) ", " ", n, flags=re.I)
+    n = re.sub(r" (left|right)$", "", n, flags=re.I)
+    n = re.sub(r" \((left|right)\)$", "", n, flags=re.I)
+    n = n.strip()
+    return n[:1].upper() + n[1:]
+
+
+def vertex_normals(pos: np.ndarray, idx: np.ndarray) -> np.ndarray:
+    """Area-weighted vertex normals."""
+    tri = idx.reshape(-1, 3)
+    a, b, c = pos[tri[:, 0]], pos[tri[:, 1]], pos[tri[:, 2]]
+    fn = np.cross(b - a, c - a)
+    n = np.zeros_like(pos, dtype=np.float64)
+    for k in range(3):
+        np.add.at(n, tri[:, k], fn)
+    ln = np.linalg.norm(n, axis=1, keepdims=True)
+    n = np.where(ln > 1e-20, n / np.maximum(ln, 1e-20), np.array([0.0, 1.0, 0.0]))
+    return n.astype(np.float32)

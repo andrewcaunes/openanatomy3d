@@ -1,0 +1,363 @@
+import * as THREE from 'three';
+import type { DecodedSystem, Manifest, PartEntry, PartInfo, SystemEntry } from '../types';
+import { makeMaterial, type SharedUniforms } from './materials';
+import DecodeWorker from './decode.worker?worker';
+
+// ---------------------------------------------------------------------------------------------
+// Worker pool shared by all models.
+class DecodePool {
+  private workers: Worker[] = [];
+  private idle: Worker[] = [];
+  private queue: { url: string; system: SystemEntry; resolve: (d: DecodedSystem) => void; reject: (e: Error) => void }[] = [];
+  private pending = new Map<number, { resolve: (d: DecodedSystem) => void; reject: (e: Error) => void; worker: Worker }>();
+  private nextId = 1;
+
+  constructor(size = Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1))) {
+    for (let i = 0; i < size; i++) {
+      const w = new DecodeWorker();
+      w.onmessage = (ev) => {
+        const { jobId, ok, data, error } = ev.data;
+        const job = this.pending.get(jobId);
+        if (!job) return;
+        this.pending.delete(jobId);
+        this.idle.push(job.worker);
+        if (ok) job.resolve(data);
+        else job.reject(new Error(error));
+        this.pump();
+      };
+      this.workers.push(w);
+      this.idle.push(w);
+    }
+  }
+
+  decode(url: string, system: SystemEntry, priority = false): Promise<DecodedSystem> {
+    return new Promise((resolve, reject) => {
+      const job = { url, system, resolve, reject };
+      if (priority) this.queue.unshift(job);
+      else this.queue.push(job);
+      this.pump();
+    });
+  }
+
+  private pump() {
+    while (this.idle.length && this.queue.length) {
+      const w = this.idle.pop()!;
+      const job = this.queue.shift()!;
+      const jobId = this.nextId++;
+      this.pending.set(jobId, { resolve: job.resolve, reject: job.reject, worker: w });
+      w.postMessage({ jobId, url: job.url, system: job.system });
+    }
+  }
+}
+let pool: DecodePool | null = null;
+
+// ---------------------------------------------------------------------------------------------
+
+export interface SystemRuntime {
+  entry: SystemEntry;
+  state: 'idle' | 'loading' | 'ready' | 'error';
+  opaque?: THREE.Mesh;
+  ghost?: THREE.Mesh;
+  pick?: THREE.Mesh;
+  ghostCount: number;
+  load?: Promise<void>;
+}
+
+const OPAQUE = 255;
+
+export class AnatomyModel {
+  readonly group = new THREE.Group();
+  readonly pickGroup = new THREE.Group();
+  readonly systems = new Map<string, SystemRuntime>();
+  readonly parts: PartEntry[];
+  readonly partIndex = new Map<string, number>();
+  /** current opacity per part, 0..255 */
+  readonly alpha: Uint8Array;
+  /** user-chosen ghost opacity used by 'ghost' actions */
+  ghostAlpha = 40;
+  readonly selected = new Set<number>();
+  readonly shared: SharedUniforms;
+  readonly center = new THREE.Vector3();
+  readonly size: number;
+  onChange: () => void = () => {};
+  onSystemLoaded: (s: SystemRuntime) => void = () => {};
+  private info: Promise<Record<string, PartInfo>> | null = null;
+  private stateTex: THREE.DataTexture;
+  private centerTex: THREE.DataTexture;
+  private stateData: Uint8Array;
+  private centerData: Float32Array;
+  private width: number;
+  private disposed = false;
+
+  constructor(
+    readonly manifest: Manifest,
+    readonly baseUrl: string,
+  ) {
+    pool ??= new DecodePool();
+    this.parts = manifest.parts;
+    this.parts.forEach((p, i) => this.partIndex.set(p.id, i));
+    const n = this.parts.length;
+    this.width = Math.min(1024, n);
+    const h = Math.ceil(n / this.width);
+    this.stateData = new Uint8Array(this.width * h * 4);
+    this.centerData = new Float32Array(this.width * h * 4);
+    this.alpha = new Uint8Array(n);
+    const [lo, hi] = manifest.bounds;
+    this.center.set((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
+    this.size = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+    const sysVisible = new Map(manifest.systems.map((s) => [s.id, s.visible]));
+    const tmp = new THREE.Color();
+    this.parts.forEach((p, i) => {
+      tmp.set(p.color);
+      this.stateData.set([tmp.r * 255, tmp.g * 255, tmp.b * 255], i * 4);
+      this.alpha[i] = sysVisible.get(p.sys) ? OPAQUE : 0;
+      this.centerData.set([p.c[0], p.c[1], p.c[2], 0], i * 4);
+    });
+    this.stateTex = new THREE.DataTexture(this.stateData, this.width, h, THREE.RGBAFormat, THREE.UnsignedByteType);
+    this.centerTex = new THREE.DataTexture(this.centerData, this.width, h, THREE.RGBAFormat, THREE.FloatType);
+    for (const t of [this.stateTex, this.centerTex]) {
+      t.magFilter = t.minFilter = THREE.NearestFilter;
+      t.generateMipmaps = false;
+      t.colorSpace = THREE.NoColorSpace;
+    }
+    this.shared = {
+      uState: { value: this.stateTex },
+      uCenters: { value: this.centerTex },
+      uStateWidth: { value: this.width },
+      uLo: { value: new THREE.Vector3(...manifest.quant.lo) },
+      uScale: { value: manifest.quant.extent / 65535 },
+      uMuscle: { value: 0 },
+      uExplode: { value: 0 },
+      uCenter: { value: this.center.clone() },
+      uClip: { value: new THREE.Vector4(1, 0, 0, 1e9) },
+      uClipOn: { value: 0 },
+      uHover: { value: -1 },
+      uSelColor: { value: new THREE.Color('#41d1ff').convertSRGBToLinear() },
+      uTime: { value: 0 },
+      uLightDir: { value: new THREE.Vector3(0.3, 0.8, 0.6) },
+    };
+    for (const s of manifest.systems) this.systems.set(s.id, { entry: s, state: 'idle', ghostCount: 0 });
+    this.flush();
+  }
+
+  static async load(baseUrl: string): Promise<AnatomyModel> {
+    const res = await fetch(`${baseUrl}/manifest.json`);
+    if (!res.ok) throw new Error(`Cannot load ${baseUrl}/manifest.json (${res.status})`);
+    return new AnatomyModel(await res.json(), baseUrl);
+  }
+
+  /** Load every system that is currently visible (others load lazily when shown). */
+  loadVisible(): Promise<void> {
+    const order = [...this.systems.values()].sort((a, b) => prio(a.entry.id) - prio(b.entry.id));
+    return Promise.all(order.filter((s) => this.systemAlphaMax(s.entry.id) > 0).map((s) => this.ensureSystem(s.entry.id))).then(() => {});
+  }
+
+  ensureSystem(id: string, priority = false): Promise<void> {
+    const s = this.systems.get(id)!;
+    if (s.load) return s.load;
+    s.state = 'loading';
+    s.load = pool!
+      .decode(new URL(`${this.baseUrl}/${s.entry.file}`, location.href).href, s.entry, priority)
+      .then((data) => {
+        if (this.disposed) return;
+        this.buildSystem(s, data);
+        s.state = 'ready';
+        this.onSystemLoaded(s);
+        this.onChange();
+      })
+      .catch((e) => {
+        s.state = 'error';
+        console.error(e);
+        this.onSystemLoaded(s);
+      });
+    return s.load;
+  }
+
+  private buildSystem(s: SystemRuntime, d: DecodedSystem) {
+    const g = new THREE.BufferGeometry();
+    const free = function (this: THREE.BufferAttribute) {
+      // geometry lives on the GPU only: drop the CPU copy after upload
+      (this as unknown as { array: unknown }).array = null;
+    };
+    const attr = (name: string, a: THREE.BufferAttribute) => {
+      a.onUpload(free);
+      g.setAttribute(name, a);
+    };
+    attr('position', new THREE.BufferAttribute(d.pos, 4, false));
+    attr('normal', new THREE.BufferAttribute(d.nrm, 4, true));
+    const hasDelta = !!(d.dlt && d.dnm);
+    if (hasDelta) {
+      attr('delta', new THREE.BufferAttribute(d.dlt!, 4, true));
+      attr('dnormal', new THREE.BufferAttribute(d.dnm!, 4, true));
+    }
+    const index = new THREE.BufferAttribute(d.idx, 1);
+    index.onUpload(free);
+    g.setIndex(index);
+    g.boundingSphere = new THREE.Sphere(this.center.clone(), this.size);
+    const ds = s.entry.deltaScale;
+    s.opaque = new THREE.Mesh(g, makeMaterial(this.shared, 0, hasDelta, ds));
+    s.ghost = new THREE.Mesh(g, makeMaterial(this.shared, 1, hasDelta, ds));
+    s.pick = new THREE.Mesh(g, makeMaterial(this.shared, 2, hasDelta, ds));
+    for (const m of [s.opaque, s.ghost, s.pick]) {
+      m.frustumCulled = false;
+      m.matrixAutoUpdate = false;
+    }
+    s.ghost.renderOrder = 10;
+    this.group.add(s.opaque, s.ghost);
+    this.pickGroup.add(s.pick);
+    this.updateGhostVisibility();
+  }
+
+  // ---- state ---------------------------------------------------------------------------------
+
+  /** Push the CPU state into the GPU textures (call after any batch of changes). */
+  flush() {
+    for (let i = 0; i < this.parts.length; i++) {
+      this.stateData[i * 4 + 3] = this.alpha[i];
+      this.centerData[i * 4 + 3] = this.selected.has(i) ? 1 : 0;
+    }
+    this.stateTex.needsUpdate = true;
+    this.centerTex.needsUpdate = true;
+    this.updateGhostVisibility();
+    // lazily load systems that just became visible
+    for (const s of this.systems.values()) if (s.state === 'idle' && this.systemAlphaMax(s.entry.id) > 0) this.ensureSystem(s.entry.id, true);
+    this.onChange();
+  }
+
+  private updateGhostVisibility() {
+    for (const s of this.systems.values()) {
+      const [a, b] = s.entry.parts;
+      let ghosts = 0,
+        opaque = 0;
+      for (let i = a; i < b; i++) {
+        const v = this.alpha[i];
+        if (v === OPAQUE) opaque++;
+        else if (v > 0) ghosts++;
+      }
+      s.ghostCount = ghosts;
+      if (s.ghost) s.ghost.visible = ghosts > 0;
+      if (s.opaque) s.opaque.visible = opaque > 0;
+      if (s.pick) s.pick.visible = opaque > 0;
+    }
+  }
+
+  systemAlphaMax(id: string): number {
+    const [a, b] = this.systems.get(id)!.entry.parts;
+    let m = 0;
+    for (let i = a; i < b; i++) if (this.alpha[i] > m) m = this.alpha[i];
+    return m;
+  }
+
+  /** 'shown' | 'hidden' | 'ghost' | 'mixed' */
+  systemMode(id: string): 'shown' | 'hidden' | 'ghost' | 'mixed' {
+    const [a, b] = this.systems.get(id)!.entry.parts;
+    let shown = 0,
+      hidden = 0,
+      ghost = 0;
+    for (let i = a; i < b; i++) {
+      const v = this.alpha[i];
+      if (v === OPAQUE) shown++;
+      else if (v === 0) hidden++;
+      else ghost++;
+    }
+    const n = b - a;
+    if (shown === n) return 'shown';
+    if (hidden === n) return 'hidden';
+    if (ghost === n) return 'ghost';
+    return 'mixed';
+  }
+
+  setAlpha(ids: Iterable<number>, a: number) {
+    for (const i of ids) this.alpha[i] = a;
+    this.flush();
+  }
+
+  setSystemAlpha(id: string, a: number) {
+    const [s, e] = this.systems.get(id)!.entry.parts;
+    this.alpha.fill(a, s, e);
+    this.flush();
+  }
+
+  showAll() {
+    this.alpha.fill(OPAQUE);
+    const skin = this.systems.get('integumentary');
+    if (skin) this.alpha.fill(0, ...skin.entry.parts);
+    this.flush();
+  }
+
+  isolate(ids: Set<number>) {
+    for (let i = 0; i < this.alpha.length; i++) if (!ids.has(i)) this.alpha[i] = 0;
+    for (const i of ids) this.alpha[i] = OPAQUE;
+    this.flush();
+  }
+
+  /** Ghost everything except ids (x-ray around the selection). */
+  ghostOthers(ids: Set<number>) {
+    for (let i = 0; i < this.alpha.length; i++) if (!ids.has(i) && this.alpha[i] > 0) this.alpha[i] = this.ghostAlpha;
+    for (const i of ids) this.alpha[i] = OPAQUE;
+    this.flush();
+  }
+
+  setSelection(ids: Iterable<number>) {
+    this.selected.clear();
+    for (const i of ids) this.selected.add(i);
+    this.flush();
+  }
+
+  snapshot(): Uint8Array {
+    return this.alpha.slice();
+  }
+
+  restore(s: Uint8Array) {
+    this.alpha.set(s);
+    this.flush();
+  }
+
+  /** Bounding sphere of parts (in rest pose, ignoring explode). */
+  sphereOf(ids: Iterable<number>): THREE.Sphere {
+    const box = new THREE.Box3();
+    const v = new THREE.Vector3();
+    for (const i of ids) {
+      const p = this.parts[i];
+      v.set(...p.c);
+      box.expandByPoint(v.clone().addScalar(-p.r * 0.7));
+      box.expandByPoint(v.addScalar(p.r * 0.7));
+    }
+    const s = new THREE.Sphere();
+    box.getBoundingSphere(s);
+    // account for the current explode offset
+    const ex = this.shared.uExplode.value;
+    if (ex) s.center.add(s.center.clone().sub(this.center).multiplyScalar(ex));
+    return s;
+  }
+
+  getInfo(): Promise<Record<string, PartInfo>> {
+    this.info ??= fetch(`${this.baseUrl}/info.json`).then((r) => (r.ok ? r.json() : {}));
+    return this.info;
+  }
+
+  loadedTriangles(): number {
+    let t = 0;
+    for (const s of this.systems.values()) if (s.state === 'ready') t += s.entry.indexCount / 3;
+    return t;
+  }
+
+  dispose() {
+    this.disposed = true;
+    for (const s of this.systems.values()) {
+      if (!s.opaque) continue;
+      s.opaque.geometry.dispose();
+      for (const m of [s.opaque, s.ghost!, s.pick!]) (m.material as THREE.Material).dispose();
+    }
+    this.stateTex.dispose();
+    this.centerTex.dispose();
+    this.group.removeFromParent();
+    this.pickGroup.removeFromParent();
+  }
+}
+
+const PRIORITY = ['muscular', 'skeletal', 'integumentary', 'cardiac', 'digestive', 'respiratory', 'nervous', 'urinary', 'reproductive', 'endocrine', 'sensory', 'connective', 'arterial', 'venous', 'lymphatic'];
+function prio(id: string) {
+  const i = PRIORITY.indexOf(id);
+  return i < 0 ? 99 : i;
+}
