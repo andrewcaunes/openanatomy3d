@@ -92,3 +92,26 @@ def cached(name: str, deps: list[Path], fn):
     with open(f, "wb") as fh:
         pickle.dump(out, fh, protocol=pickle.HIGHEST_PROTOCOL)
     return out
+
+
+def code_hash(*files) -> str:
+    """Content hash of source files (a stage's code)."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in files:
+        h.update(Path(f).read_bytes())
+    return h.hexdigest()[:16]
+
+
+def parts_hash(parts, *info_keys) -> str:
+    """Content hash of the geometry (and optionally some per-part info arrays) of a part list."""
+    import hashlib
+    h = hashlib.sha1()
+    for q in parts:
+        h.update(f"{q.id}|{q.name}|{q.system}|".encode())
+        h.update(np.ascontiguousarray(q.positions).tobytes())
+        h.update(np.ascontiguousarray(q.indices).tobytes())
+        for k in info_keys:
+            if k in q.info:
+                h.update(np.ascontiguousarray(q.info[k]).tobytes())
+    return h.hexdigest()[:16]

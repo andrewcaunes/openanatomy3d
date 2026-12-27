@@ -20,9 +20,11 @@ import numpy as np
 import hypertrophy
 import makehuman
 import zanatomy
+import collide
+import skinweights
 import rig
 import posebake
-from common import cached, OUT, SOURCES, Part, base_name, side_of, vertex_normals
+from common import cached, code_hash, parts_hash, OUT, SOURCES, Part, base_name, side_of, vertex_normals
 from encode import encode_system, optimise_part, write_json
 from read_glb import GLB
 from read_human_atlas import read_atlas
@@ -102,6 +104,7 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
     def _za():
         za_parts, za_src = zanatomy.add_head_muscles(parts)
         zanatomy.lift_off_bone(parts, za_parts)
+        za_parts += zanatomy.add_body_muscles(parts + za_parts)
         return za_parts, za_src
 
     za_parts, za_src = cached(f"zanatomy-{sex}", [here / "zanatomy.py", zanatomy.NPZ, atlas_file], _za)
@@ -160,6 +163,13 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
         meta["sources"].append(za_src)
         for p in za_parts:
             p.info["src"] = len(meta["sources"]) - 1
+    nerves = cached(f"zanerves-{sex}", [here / "zanatomy.py", zanatomy.NPZ, zanatomy.NERVES, atlas_file],
+                    lambda: zanatomy.add_nerves(parts))
+    if nerves:
+        meta["sources"].append(zanatomy.NERVE_SOURCE)
+        for p in nerves:
+            p.info["src"] = len(meta["sources"]) - 1
+        parts += nerves
     if "female" in atlas:
         meta["sources"].append(
             {
@@ -279,9 +289,14 @@ MODELS = {
 COATS = {"cat": ("tabby", "#8c7760"), "dog": ("plain", "#6f5843"), "horse": ("plain", "#5a3a26"),
          "cow": ("patches", "#efe9df")}
 
+# dense connective tissue the sources file as muscle or sense organ: white, and follows the
+# muscles' growth as a sheet (hypertrophy.stay_outside) instead of growing itself
+CONNECTIVE = re.compile(r"\b(calcaneal tendon|intermediate tendon|iliotibial tract|retinaculum|"
+                        r"common tendinous ring|aponeurosis)\b|^tendon of ", re.I)
 MISFILED_MUSCLE = re.compile(
-    r"\b(tibialis|fibularis|peroneus|tensor fasciae latae|calcaneal tendon|iliotibial tract|intermediate tendon)\b|"
-    r"^tendon of |\bmuscle\b(?!.*ligament)", re.I)
+    r"\b(tibialis|fibularis|peroneus|tensor fasciae latae)\b|"
+    r"\bmuscle\b(?!.*ligament)|\bsubscapularis\b|\blevator scapulae\b|pharyngeal constrictor|"
+    r"\b(palato|salpingo|stylo)pharyngeus\b", re.I)
 
 
 def part_depths(parts: list[Part]) -> np.ndarray:
@@ -306,6 +321,27 @@ def part_depths(parts: list[Part]) -> np.ndarray:
     return out
 
 
+def rigged(parts: list[Part]) -> dict:
+    """Rig + skinning weights (rig.py, then the volumetric weights of skinweights.py), cached on
+    the geometry and the code."""
+    here = Path(__file__).resolve().parent
+    key = parts_hash(parts) + code_hash(here / "rig.py", here / "skinning.py", here / "skinweights.py")
+
+    def compute():
+        t = time.time()
+        desc = rig.compute(parts)
+        skinweights.lattice_weights(parts, desc)
+        print(f"  rig + skinning weights ({time.time()-t:.1f}s)")
+        return desc, [(q.info.get("_skin"), q.info.get("_segallow")) for q in parts]
+    desc, per = cached(f"rig-{key}", [], compute)
+    for q, (sk, al) in zip(parts, per):
+        if sk is not None:
+            q.info["_skin"] = sk
+        if al is not None:
+            q.info["_segallow"] = al
+    return desc
+
+
 def build_model(model_id: str) -> dict:
     spec = MODELS[model_id]
     t0 = time.time()
@@ -318,15 +354,16 @@ def build_model(model_id: str) -> dict:
                 p.color = COATS[model_id][1]
     for p in parts:
         # the sources file some muscles and their tendons under connective tissue or bone
-        if p.system in ("connective", "skeletal") and MISFILED_MUSCLE.search(p.name):
+        if p.system in ("connective", "skeletal", "respiratory") and MISFILED_MUSCLE.search(p.name):
             p.system = "muscular"
+        if CONNECTIVE.search(p.name) and p.system in ("muscular", "sensory", "skeletal"):
+            p.system = "connective"
     hypertrophy.compute(parts)
-    rig_desc = rig.compute(parts) if meta["kind"] == "human" else None
+    rig_desc = rigged(parts) if meta["kind"] == "human" else None
     corr = None
     if rig_desc:
         t1 = time.time()
-        lats = posebake.lattice_weights(parts, rig_desc)
-        table = posebake.bake(parts, rig_desc, lats=lats)
+        table = posebake.bake(parts, rig_desc)
         corr = posebake.CorrTexture()
         print(f"  pose correctives: {len(table)} dofs baked ({time.time()-t1:.1f}s)")
 
@@ -405,6 +442,13 @@ def build_model(model_id: str) -> dict:
             }
         )
 
+    if rig_desc:
+        import gzip
+        cdata, cdesc = collide.build(parts, rig_desc)
+        (out / "collide.bin.gz").write_bytes(gzip.compress(cdata, compresslevel=9, mtime=0))
+        rig_desc["collide"] = {"file": "collide.bin.gz", **cdesc}
+        total_gz += (out / "collide.bin.gz").stat().st_size
+        print(f"  bone collision data: {cdesc['samples']} samples ({(out / 'collide.bin.gz').stat().st_size/1e6:.2f} MB gz)")
     if corr is not None and corr.size > 1:
         import gzip
         data, cw, ch = corr.finish()
@@ -465,4 +509,6 @@ def main(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
+    import os
+    os.nice(10)   # low priority: the machine stays responsive during long builds
     main(sys.argv[1:])

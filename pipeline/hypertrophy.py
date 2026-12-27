@@ -225,6 +225,34 @@ def knn_carry(tree: cKDTree, values: np.ndarray, query: np.ndarray, radius: floa
     return mean.astype(np.float32), ws.astype(np.float32)
 
 
+SHEET_SYSTEMS = {"connective", "fascia"}
+
+
+def stay_outside(p, d, m_tree, m_pts, rest_nrm, disp_tree, disp_pts, disp_nrm, m_grow, seg, m_lab, H, iters=4):
+    """Connective tissue lying on a muscle (iliotibial tract, fasciae, aponeuroses, retinacula)
+    stays on its surface as the muscle grows: the carried displacement is raised, along the
+    grown muscle's normal, wherever the sheet would sink below the rest gap (a little less, as
+    the sheet tightens), then smoothed over the sheet so it moves as one."""
+    lab = seg.label(p.positions)
+    dist0, j0 = nearest_compatible(m_tree, p.positions, lab, m_lab, seg.adj)
+    depth0 = np.einsum("ij,ij->i", p.positions - m_pts[j0], rest_nrm[j0])
+    on = (dist0 < 0.015 * H) & (depth0 > -0.001 * H)       # on (not inside) a muscle at rest
+    if not on.any():
+        return d
+    target = np.clip(depth0, 0.0004 * H, 0.004 * H)
+    d = d.astype(np.float64)
+    for _ in range(iters):
+        x1 = p.positions + d
+        dist, j = nearest_compatible(disp_tree, x1, lab, m_lab, seg.adj)
+        depth = np.einsum("ij,ij->i", x1 - disp_pts[j], disp_nrm[j])
+        need = np.where(on & (dist < 0.02 * H), np.clip(target - depth, 0, 0.02 * H), 0.0) * m_grow[j]
+        if not (need > 1e-6).any():
+            break
+        d = d + disp_nrm[j] * need[:, None]
+        d = smooth_field(d, p.indices, 4).astype(np.float64)
+    return d.astype(np.float32)
+
+
 def skin_follow(p, carry, m_tree, m_pts, m_val, rest_nrm, disp_tree, disp_pts, disp_nrm, m_grow, H, bone_tree, bone_pts, seg, m_lab):
     """Skin displacement as a smoothed scalar height along the skin normal.
 
@@ -522,7 +550,12 @@ def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = 
     named = [q for q in integ if re.search(r"(^|[^a-z])skin([^a-z]|$)", f"{q.name} {q.id}".lower())]
     main_skin = max(named or integ, key=lambda q: len(q.positions)) if integ else None
     riders = [p for p in integ if p is not main_skin]
-    disp_tree = None
+    disp_pts = m_pts + m_val
+    disp_nrm = np.concatenate([vertex_normals(q.positions + q.delta, q.indices) for _, q in info])
+    rest_nrm = np.concatenate([q.normals for _, q in info])
+    # skin collides with every muscle except facial / tiny ones (factor <= 0.1)
+    m_grow = np.concatenate([np.full(len(q.positions), float(muscle_factor(q.name) > 0.1)) for _, q in info])
+    disp_tree = cKDTree(disp_pts)
     for p in parts:
         if p.system not in FOLLOW_SYSTEMS or p in riders:
             continue
@@ -534,14 +567,9 @@ def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = 
         carry, w = knn_carry(m_tree, m_val, p.positions, radius, k=12 if skin else 8, compat=(seg.label(p.positions), m_lab, seg.adj))
         conf = np.clip(w / 0.5, 0, 1)[:, None]
         d = carry * conf
+        if p.system in SHEET_SYSTEMS:
+            d = stay_outside(p, d, m_tree, m_pts, rest_nrm, disp_tree, disp_pts, disp_nrm, m_grow, seg, m_lab, H)
         if skin:
-            if disp_tree is None:
-                disp_pts = m_pts + m_val
-                disp_nrm = np.concatenate([vertex_normals(q.positions + q.delta, q.indices) for _, q in info])
-                rest_nrm = np.concatenate([q.normals for _, q in info])
-                # skin collides with every muscle except facial / tiny ones (factor <= 0.1)
-                m_grow = np.concatenate([np.full(len(q.positions), float(muscle_factor(q.name) > 0.1)) for _, q in info])
-                disp_tree = cKDTree(disp_pts)
             d = skin_follow(p, d, m_tree, m_pts, m_val, rest_nrm, disp_tree, disp_pts, disp_nrm, m_grow, H, bone_tree, bone_pts, seg, m_lab)
         elif not np.any(np.abs(d) > 1e-7):
             continue

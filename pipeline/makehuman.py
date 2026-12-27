@@ -714,11 +714,38 @@ def build_body(sex: str, anatomy: list[Part], skin_part: Part) -> Part:
     return Body(fit, faces, faces_uv, obj.vt, dp, dn, extra=dict(posed=vp, full=full, landmarks=L, segw=_segment_weights(W[used], names), interior_uv=interior_uv, head=hw, neck=nw, catw=_category_weights(W[used], names)))
 
 
+# MakeHuman bones the articulation rig may map to its own segments; each skinning bone is
+# lumped into its nearest listed ancestor (rig.mh_group_matrix maps the groups to segments, so
+# rig changes never need the cached skin fit redone)
+MH_GROUP_ROOTS = ("clavicle", "shoulder01", "upperarm01", "upperarm02", "lowerarm01", "lowerarm02", "wrist",
+                  "upperleg01", "upperleg02", "lowerleg01", "lowerleg02", "foot", "toe1-1", "pelvis",
+                  "spine01", "spine02", "spine03", "spine04", "spine05", "neck01", "head", "breast")
+
+
+def mh_groups() -> list[str]:
+    out = ["root"]
+    for r in MH_GROUP_ROOTS:
+        out += [f"{r}.L", f"{r}.R"] if r not in ("pelvis", "spine01", "spine02", "spine03", "spine04", "spine05",
+                                                 "neck01", "head") else [r]
+    return out
+
+
 def _segment_weights(W: sp.csr_matrix, names: list[str]) -> np.ndarray:
-    """Per-vertex weight of each articulation segment (see rig.SEGMENTS)."""
-    import rig
+    """Per-vertex weight of each MakeHuman bone group (see mh_groups)."""
     skel, _ = _skeleton()
-    return np.asarray((W @ rig.mh_segment_matrix(names, skel["bones"])), np.float32)
+    bones = skel["bones"]
+    groups = mh_groups()
+    gi = {g: i for i, g in enumerate(groups)}
+    M = np.zeros((len(names), len(groups)), np.float32)
+    for i, b in enumerate(names):
+        x, g = b, "root"
+        while x:
+            if x in gi:
+                g = x
+                break
+            x = bones[x]["parent"]
+        M[i, gi[g]] = 1
+    return np.asarray(W @ M, np.float32)
 
 
 def _category_weights(W: sp.csr_matrix, names: list[str]) -> np.ndarray:

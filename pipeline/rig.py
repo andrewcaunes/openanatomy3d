@@ -9,8 +9,9 @@ skinning weights, mapped onto the same segments.
 Joint centres and axes are measured on the anatomy itself: sphere fits of the humeral and
 femoral heads, the elbow and knee flexion axes from the distal humeral / femoral condyles, the
 ankle axis through the malleoli tips, the wrist from the carpus. Ranges of motion are the usual
-clinical (AAOS) values. The shoulder follows a scapulohumeral rhythm: part of the arm's
-elevation is taken by the shoulder girdle (clavicle + scapula) about the sternoclavicular joint.
+clinical (AAOS) values. The shoulder girdle follows the arm (scapulohumeral rhythm): the clavicle
+turns about the sternoclavicular joint, and the scapula, hanging from it at the acromioclavicular
+joint, glides on the thorax (see shoulder.py).
 """
 from __future__ import annotations
 
@@ -20,20 +21,23 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 from common import Part
+import shoulder
 
+# "girdle" is the scapula; the clavicle is its own segment (they move relative to each other)
 SEGMENTS = ["trunk",
-            "girdle.L", "humerus.L", "forearm.L", "hand.L", "femur.L", "leg.L", "foot.L",
-            "girdle.R", "humerus.R", "forearm.R", "hand.R", "femur.R", "leg.R", "foot.R"]
+            "clavicle.L", "girdle.L", "humerus.L", "forearm.L", "hand.L", "femur.L", "leg.L", "foot.L",
+            "clavicle.R", "girdle.R", "humerus.R", "forearm.R", "hand.R", "femur.R", "leg.R", "foot.R"]
 SEG = {s: i for i, s in enumerate(SEGMENTS)}
 PARENT = {"trunk": None}
 for _s in "LR":
-    PARENT.update({f"girdle.{_s}": "trunk", f"humerus.{_s}": f"girdle.{_s}", f"forearm.{_s}": f"humerus.{_s}",
+    PARENT.update({f"clavicle.{_s}": "trunk", f"girdle.{_s}": f"clavicle.{_s}", f"humerus.{_s}": f"girdle.{_s}", f"forearm.{_s}": f"humerus.{_s}",
                    f"hand.{_s}": f"forearm.{_s}", f"femur.{_s}": "trunk", f"leg.{_s}": f"femur.{_s}",
                    f"foot.{_s}": f"leg.{_s}"})
 
 FINGER = r"(thumb|index finger|middle finger|ring finger|little finger)"
 BONE_RE = {
-    "girdle": r"\b(clavicle|scapula)$",
+    "clavicle": r"\bclavicle$",
+    "girdle": r"\bscapula$",
     "humerus": r"\bhumerus$",
     "forearm": r"\b(radius|ulna)$",
     "hand": rf"\b(scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate)$|metacarpal bone|phalanx of (left|right) {FINGER}",
@@ -44,8 +48,11 @@ BONE_RE = {
 NOT_BONE = re.compile(r"cartilage|levator|subscapularis|muscle|ligament", re.I)
 
 # MakeHuman default rig bone -> segment (bones not listed, and their descendants, are trunk)
-MH_ROOTS = {"clavicle": "girdle", "upperarm01": "humerus", "lowerarm01": "forearm", "wrist": "hand",
+MH_ROOTS = {"clavicle": "clavicle", "shoulder01": "girdle", "upperarm01": "humerus", "lowerarm01": "forearm", "wrist": "hand",
             "upperleg01": "femur", "lowerleg01": "leg", "foot": "foot"}
+
+CAGE_RE = re.compile(r"\brib\b|sternum|manubrium|xiphoid|thoracic vertebra|costal cartilage", re.I)
+TRUNK_ONLY = {"respiratory", "cardiac", "digestive", "urinary", "endocrine"}
 
 SIGMA = 0.012   # m: width of the soft-tissue blend between segments
 
@@ -64,6 +71,26 @@ def bone_segment(p: Part) -> int | None:
         if s and re.search(rx, p.name, re.I):
             return SEG[f"{seg}.{s}"]
     return SEG["trunk"]
+
+
+def mh_group_matrix(groups: list[str]) -> np.ndarray:
+    """(n_groups, n_segments) 0/1 matrix mapping MakeHuman bone groups (makehuman.mh_groups)
+    onto the segments; a group not named in MH_ROOTS belongs to the segment of its parent
+    group (upperarm02 -> humerus...)."""
+    import makehuman
+    skel, _ = makehuman._skeleton()
+    bones = skel["bones"]
+    M = np.zeros((len(groups), len(SEGMENTS)), np.float32)
+    for i, g in enumerate(groups):
+        seg, x = "trunk", (g if g in bones else None)
+        while x:
+            base, _, side = x.partition(".")
+            if base in MH_ROOTS and side in ("L", "R"):
+                seg = f"{MH_ROOTS[base]}.{side}"
+                break
+            x = bones[x]["parent"]
+        M[i, SEG[seg]] = 1.0
+    return M
 
 
 def mh_segment_matrix(bone_names: list[str], bones: dict) -> np.ndarray:
@@ -110,6 +137,77 @@ def _ml_axis(pts: np.ndarray) -> np.ndarray:
     return _unit(np.array([a[0], 0.0, a[1]]))
 
 
+# segments adjacent in the hierarchy (self, parent, children)
+ADJ = np.eye(len(SEGMENTS), dtype=bool)
+for _c, _p in PARENT.items():
+    if _p is not None:
+        ADJ[SEG[_c], SEG[_p]] = ADJ[SEG[_p], SEG[_c]] = True
+
+
+def region_mask(Wskin: np.ndarray, D: np.ndarray, near: float = 0.008) -> np.ndarray:
+    """Segments a tissue point may follow: those painted on its nearest skin (MakeHuman weights)
+    and their parent/children, plus the segments of bones within `near`. Keeps the arm's tissue
+    off the chest wall it hangs against (and thigh off thigh) while every attachment still
+    follows its own bone."""
+    return ((Wskin > 0.02) @ ADJ) | (D < near)
+
+
+def _path(a: int, b: int) -> set[int]:
+    def up(i):
+        out = [i]
+        while PARENT[SEGMENTS[out[-1]]] is not None:
+            out.append(SEG[PARENT[SEGMENTS[out[-1]]]])
+        return out
+    pa, pb = up(a), up(b)
+    common = next(i for i in pa if i in pb)
+    return set(pa[:pa.index(common) + 1]) | set(pb[:pb.index(common) + 1])
+
+
+# textbook attachments where bone proximity is ambiguous (muscles pressed between scapula and
+# ribs, intercostals under the clavicle)
+TEXTBOOK = [
+    (r"intercostal|subcostal|transversus thoracis|levatores costarum|iliocostalis|longissimus|spinalis|multifidus|rotator|semispinalis|serratus posterior|quadratus lumborum|oblique|rectus abdominis|transversus abdominis", ("trunk",)),
+    (r"deltoid", ("clavicle", "girdle", "humerus")),
+    (r"supraspinatus|infraspinatus|teres minor|subscapularis|teres major|coracobrachialis", ("girdle", "humerus")),
+    (r"trapezius", ("trunk", "clavicle", "girdle")),
+    (r"subclavius|sternocleidomastoid|sternohyoid", ("trunk", "clavicle")),
+    (r"pectoralis minor|serratus anterior|rhomboid|levator scapulae|omohyoid", ("trunk", "girdle")),
+    (r"pectoralis major", ("trunk", "clavicle", "humerus")),
+    (r"latissimus", ("trunk", "girdle", "humerus")),
+]
+
+
+def textbook_segments(name: str) -> np.ndarray | None:
+    side = _side(name)
+    for rx, segs in TEXTBOOK:
+        if re.search(rx, name, re.I):
+            m = np.zeros(len(SEGMENTS), bool)
+            for sg in segs:
+                if sg == "trunk":
+                    m[SEG["trunk"]] = True
+                elif side is not None:
+                    m[SEG[f"{sg}.{side}"]] = True
+            return m
+    return None
+
+
+def attached_segments(D: np.ndarray, touch: float = 0.005) -> np.ndarray | None:
+    """A muscle follows the segments whose bones it touches (its attachments) and those in
+    between in the hierarchy (the joints it crosses): the serratus anterior lies against the
+    arm's tissue but only ever moves with the ribs and scapula."""
+    cnt = (D < touch).sum(0)
+    att = np.nonzero(cnt >= 3)[0]
+    if len(att) == 0:
+        return None
+    allow = set()
+    for a in att:
+        for b in att:
+            allow |= _path(int(a), int(b))
+    m = np.zeros(len(SEGMENTS), bool)
+    m[list(allow)] = True
+    return m
+
+
 def compute(parts: list[Part]) -> dict | None:
     """Assigns p.info['_skin'] (n,4 uint8: seg0, seg1, w0*255, 0) to every part and returns the
     manifest's rig description, or None when the model has no limbs to articulate."""
@@ -119,12 +217,18 @@ def compute(parts: list[Part]) -> dict | None:
         return None
     pivots = {"trunk": np.zeros(3)}
     joints = []
+    ribp = [p for p in parts if p.system == "skeletal" and shoulder.RIB_RE.search(p.name) and not NOT_BONE.search(p.name)]
+    ribs = np.vstack([p.positions for p in ribp]).astype(np.float64)
+    ribn = np.vstack([p.normals for p in ribp]).astype(np.float64)
     for s, side, sx in (("L", "left", 1.0), ("R", "right", -1.0)):
         lat = np.array([sx, 0, 0])
         down, up, fwd = np.array([0, -1.0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
-        # ---- shoulder girdle: sternoclavicular joint = medial end of the clavicle
+        # ---- shoulder girdle: sternoclavicular joint = medial end of the clavicle,
+        # acromioclavicular joint = its lateral end; the scapulothoracic rhythm table
         cla = get(f"{side} clavicle")
-        pivots[f"girdle.{s}"] = cla[np.argmin(np.abs(cla[:, 0]))]
+        pivots[f"clavicle.{s}"] = cla[np.argmin(np.abs(cla[:, 0]))]
+        pivots[f"girdle.{s}"] = cla[np.argmax(np.abs(cla[:, 0]))]
+        tab = shoulder.table_for(get(f"{side} scapula"), cla, ribs, sx, rib_normals=ribn)
         # ---- glenohumeral: sphere fit of the humeral head (medial half of the top cap)
         hum = get(f"{side} humerus")
         top = hum[:, 1].max()
@@ -182,7 +286,10 @@ def compute(parts: list[Part]) -> dict | None:
         hip_ext = _signed(-fem_axis, fwd, lat)
         joints += [
             {"id": f"shoulder.{s}", "label": f"{side_label} shoulder", "seg": SEG[f"humerus.{s}"],
-             "rhythm": {"seg": SEG[f"girdle.{s}"], "k": 0.25},
+             "rhythm": {"clav": SEG[f"clavicle.{s}"], "scap": SEG[f"girdle.{s}"], "sx": sx,
+                        "theta": shoulder.THETA.tolist(), "phi": shoulder.PHI.tolist(),
+                        "qc": np.round(tab["qc"], 5).ravel().tolist(),
+                        "qs": np.round(tab["qs"], 5).ravel().tolist()},
              "dofs": [
                  {"id": "abd", "label": "Adduction / Abduction", "axis": _signed(fwd, down, lat), "min": -30, "max": 180},
                  {"id": "flex", "label": "Extension / Flexion", "axis": _signed(lat, down, fwd), "min": -60, "max": 180},
@@ -211,11 +318,21 @@ def compute(parts: list[Part]) -> dict | None:
             d["axis"] = [round(float(v), 5) for v in d["axis"]]
 
     # ---- per-vertex segment weights
+    skin = next((p for p in parts if p.id == "MH_skin" and "_segw" in p.info), None)
+    skin_tree = cKDTree(skin.positions.astype(np.float64)) if skin is not None else None
+    import makehuman
+    G = mh_group_matrix(makehuman.mh_groups())
+    skin_W = None if skin is None else np.asarray(skin.info["_segw"], np.float64) @ G
     bones = {i: [] for i in range(len(SEGMENTS))}
+    cage = []
     for p in parts:
         s = bone_segment(p)
         if s is not None:
             bones[s].append(p.positions)
+        if p.system == "skeletal" and CAGE_RE.search(p.name):
+            cage.append(p.positions[::4])
+    from scipy.spatial import Delaunay
+    cage_hull = Delaunay(np.vstack(cage).astype(np.float64)) if cage else None
     trees = {}
     for s, lst in bones.items():
         x = np.vstack(lst).astype(np.float64)
@@ -230,15 +347,36 @@ def compute(parts: list[Part]) -> dict | None:
             W = np.zeros((n, len(SEGMENTS)), np.float32)
             W[:, s] = 1
         elif "_segw" in p.info:
-            W = np.asarray(p.info.pop("_segw"), np.float32)
+            W = np.asarray(p.info.pop("_segw"), np.float32) @ G
             W = W / np.maximum(W.sum(1, keepdims=True), 1e-9)
         else:
             x = p.positions.astype(np.float64)
             D = np.stack([trees[k].query(x, workers=-1)[0] for k in range(len(SEGMENTS))], 1)
             dmin = D.min(1, keepdims=True)
             sig = np.clip(0.5 * dmin, 0.003, SIGMA)
-            W = np.exp(-(D - dmin) / sig).astype(np.float32)
-            W /= W.sum(1, keepdims=True)
+            W = np.exp(-(D - dmin) / sig)
+            if skin_tree is not None:
+                W *= region_mask(skin_W[skin_tree.query(x, workers=-1)[1]], D)
+            if p.system in TRUNK_ONLY:
+                W[:] = 0
+                W[:, SEG["trunk"]] = 1
+            elif p.system != "muscular" and cage_hull is not None:
+                inside = cage_hull.find_simplex(x) >= 0      # inside the ribcage: thoracic contents
+                W[inside] = 0
+                W[inside, SEG["trunk"]] = 1
+                if inside.any():
+                    p.info["_incage"] = inside
+            if p.system == "muscular":
+                allow = textbook_segments(p.name)
+                if allow is None:
+                    allow = attached_segments(D)
+                if allow is not None:
+                    p.info["_segallow"] = allow
+                    Wa = W * allow
+                    ok = Wa.sum(1) > 1e-30
+                    W[ok] = Wa[ok]
+            W = (W / np.maximum(W.sum(1, keepdims=True), 1e-30)).astype(np.float32)
+            p.info["_allow"] = W > 0
         raw.append(W)
         is_bone.append(s is not None)
         is_mh.append(p.system == "integumentary" and p.id == "MH_skin")
@@ -256,6 +394,20 @@ def compute(parts: list[Part]) -> dict | None:
             d, jj = tree.query(p.positions.astype(np.float64), k=24, workers=-1)
             g = np.exp(-(d / 0.004) ** 2)
             W = (allW[jj] * g[..., None]).sum(1) / g.sum(1, keepdims=True)
+            if p.system in TRUNK_ONLY:
+                W[:] = 0
+                W[:, SEG["trunk"]] = 1
+            incage = p.info.pop("_incage", None)
+            if incage is not None:
+                W[incage] = 0
+                W[incage, SEG["trunk"]] = 1
+            allow = p.info.pop("_allow", None)
+            if "_segallow" in p.info:
+                allow = p.info["_segallow"][None, :] if allow is None else allow & p.info["_segallow"][None, :]
+            if allow is not None:
+                Wm = W * allow
+                ok = Wm.sum(1) > 1e-6
+                W[ok] = Wm[ok] / Wm[ok].sum(1, keepdims=True)
         o = np.argsort(-W, 1)[:, :2]
         w = np.take_along_axis(W, o, 1)
         w0 = w[:, 0] / np.maximum(w.sum(1), 1e-9)

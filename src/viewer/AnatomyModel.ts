@@ -3,6 +3,7 @@ import type { DecodedSystem, Manifest, PartEntry, PartInfo, SystemEntry } from '
 import { COAT, makeMaterial, matForSystem, MAT, MAX_DOFS, type SharedUniforms } from './materials';
 import DecodeWorker from './decode.worker?worker';
 import { computeBones, computeDofs, identityBones, type Pose } from './pose';
+import { BoneCollider, type Conflict } from './collide';
 
 // ---------------------------------------------------------------------------------------------
 // Worker pool shared by all models.
@@ -152,8 +153,37 @@ export class AnatomyModel {
     const res = await fetch(`${baseUrl}/manifest.json`);
     if (!res.ok) throw new Error(`Cannot load ${baseUrl}/manifest.json (${res.status})`);
     const model = new AnatomyModel(await res.json(), baseUrl);
-    await model.loadCorrectives();
+    await Promise.all([model.loadCorrectives(), model.loadCollider()]);
     return model;
+  }
+
+  private async fetchGz(file: string): Promise<Uint8Array | null> {
+    const r = await fetch(`${this.baseUrl}/${file}`);
+    if (!r.ok) return null;
+    const raw = new Uint8Array(await r.arrayBuffer());
+    return raw[0] === 0x1f && raw[1] === 0x8b
+      ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+      : raw;
+  }
+
+  /** Bone-collision checker (null for models without a rig). */
+  collider: BoneCollider | null = null;
+  /** Bone conflicts of the current pose, deepest first. */
+  conflicts: Conflict[] = [];
+
+  private async loadCollider() {
+    const c = this.manifest.rig?.collide;
+    if (!c) return;
+    const bytes = await this.fetchGz(c.file);
+    if (bytes) this.collider = new BoneCollider(c, bytes, this.manifest.rig!.segments.length);
+  }
+
+  /** Bone conflicts a pose would have (without applying it). */
+  conflictsOf(pose: Pose): Conflict[] {
+    if (!this.collider || !this.manifest.rig) return [];
+    const bones = identityBones();
+    computeBones(this.manifest.rig, pose, bones);
+    return this.collider.check(bones);
   }
 
   private async loadCorrectives() {
@@ -297,6 +327,7 @@ export class AnatomyModel {
     if (this.manifest.rig) {
       computeBones(this.manifest.rig, this.pose, this.shared.uBones.value);
       computeDofs(this.manifest.rig, this.pose, this.shared.uDofs.value);
+      this.conflicts = this.collider ? this.collider.check(this.shared.uBones.value) : [];
     }
     this.onChange();
   }

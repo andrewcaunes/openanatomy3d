@@ -218,6 +218,70 @@ export class App {
   // Pose panel: joint picker, one slider per degree of freedom, mirror, whole-body presets
   private poseJoint = 'shoulder';
   private poseMirror = true;
+  private poseStop = true;
+  private conflictEl = h('div.conflict');
+
+  /** Bone names for the conflict warning. */
+  private segLabel(name: string) {
+    const [kind, side] = name.split('.');
+    const s = side === 'L' ? 'left ' : side === 'R' ? 'right ' : '';
+    const n: Record<string, string> = {
+      trunk: 'spine, ribs or pelvis',
+      clavicle: 'clavicle',
+      girdle: 'scapula',
+      humerus: 'humerus',
+      forearm: 'radius / ulna',
+      hand: 'hand bones',
+      femur: 'femur',
+      leg: 'tibia / fibula',
+      foot: 'foot bones',
+    };
+    return kind === 'trunk' ? n.trunk : s + (n[kind] ?? kind);
+  }
+
+  private showConflicts() {
+    const m = this.model!;
+    const segs = m.manifest.rig?.segments ?? [];
+    const seen = new Set<string>();
+    const items: string[] = [];
+    for (const c of m.conflicts) {
+      const k = [c.a, c.b].sort().join(',');
+      if (seen.has(k)) continue;
+      seen.add(k);
+      items.push(`${this.segLabel(segs[c.a].name)} ↔ ${this.segLabel(segs[c.b].name)} (${Math.round(c.depth * 1000)} mm)`);
+    }
+    this.conflictEl.textContent = items.length ? `⚠ Bones collide: ${items.slice(0, 3).join(', ')}` : '';
+    this.conflictEl.style.display = items.length ? '' : 'none';
+  }
+
+  /**
+   * With "Stop at bone contact": the furthest point on the way from `from` to `to` that does not
+   * push any pair of bones deeper into each other than they already are (bisection).
+   */
+  private limitPose(from: Pose, to: Pose): Pose {
+    const m = this.model!;
+    if (!this.poseStop || !m.collider) return to;
+    const base = new Map<string, number>();
+    for (const c of m.conflictsOf(from)) base.set(`${c.a},${c.b}`, c.depth);
+    const keys = new Set([...Object.keys(from), ...Object.keys(to)]);
+    const at = (t: number) => {
+      const p: Pose = {};
+      for (const k of keys) p[k] = (from[k] ?? 0) + ((to[k] ?? 0) - (from[k] ?? 0)) * t;
+      return p;
+    };
+    const bad = (p: Pose) => m.conflictsOf(p).some((c) => c.depth > (base.get(`${c.a},${c.b}`) ?? 0) + 0.0005);
+    if (!bad(to)) return to;
+    let lo = 0,
+      hi = 1;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      if (bad(at(mid))) hi = mid;
+      else lo = mid;
+    }
+    const p = at(lo);
+    for (const k of keys) p[k] = Math.round(p[k] * 10) / 10;
+    return p;
+  }
 
   private buildPosePanel(initial: Pose) {
     const m = this.model!;
@@ -230,11 +294,19 @@ export class App {
     }
     box.style.display = '';
     m.setPose(initial);
+    this.showConflicts();
     const kinds = [...new Set(rig.joints.map((j) => j.id.split('.')[0]))];
     const label = (k: string) => k[0].toUpperCase() + k.slice(1);
     const sel = h('select', { title: 'Joint' }, ...kinds.map((k) => h('option', { value: k }, label(k)))) as HTMLSelectElement;
     sel.value = kinds.includes(this.poseJoint) ? this.poseJoint : kinds[0];
     const mirror = h('label.chk', { title: 'Move left and right together' }, h('input', { type: 'checkbox', checked: this.poseMirror }), 'Mirror') as HTMLElement;
+    const stop = h(
+      'label.chk',
+      { title: 'Stop a movement where bones would run into each other (a warning is shown either way)' },
+      h('input', { type: 'checkbox', checked: this.poseStop, onchange: (e: Event) => (this.poseStop = (e.target as HTMLInputElement).checked) }),
+      'Stop at bone contact',
+    ) as HTMLElement;
+    if (!m.collider) stop.style.display = 'none';
     const sliders = h('div.dofs');
     const presets = h('div.presets');
     for (const [name, p] of POSE_PRESETS) presets.append(h('button', { onclick: () => this.animatePose(expandPose(p)) }, name));
@@ -254,9 +326,12 @@ export class App {
           show();
           inp.addEventListener('input', () => {
             const v = Number(inp.value);
-            const next = { ...m.pose, [key]: v };
+            let next = { ...m.pose, [key]: v };
             if (this.poseMirror) next[key.replace('.L/', '.R/')] = v;
+            next = this.limitPose(m.pose, next);
+            if (next[key] !== v) inp.value = String(next[key]);
             m.setPose(next);
+            this.showConflicts();
             show();
             this.viewer.requestRender();
           });
@@ -276,7 +351,7 @@ export class App {
       render();
     });
     this.renderPoseSliders = render;
-    box.append(h('div.row', {}, h('label', {}, '🦴 Pose'), sel, mirror), sliders, presets);
+    box.append(h('div.row', {}, h('label', {}, '🦴 Pose'), sel, mirror), sliders, h('div.row.opts', {}, stop), this.conflictEl, presets);
     render();
   }
 
@@ -285,6 +360,7 @@ export class App {
   private animatePose(target: Pose) {
     const m = this.model!;
     const from = { ...m.pose };
+    target = this.limitPose(from, target);
     const keys = new Set([...Object.keys(from), ...Object.keys(target)]);
     const t0 = performance.now(),
       dur = 700;
@@ -294,6 +370,7 @@ export class App {
       const p: Pose = {};
       for (const key of keys) p[key] = (from[key] ?? 0) + ((target[key] ?? 0) - (from[key] ?? 0)) * e;
       m.setPose(p);
+      this.showConflicts();
       this.viewer.requestRender();
       if (k < 1) requestAnimationFrame(step);
       else {

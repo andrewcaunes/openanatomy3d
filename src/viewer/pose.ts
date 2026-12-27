@@ -16,10 +16,51 @@ const _a = new THREE.Vector3();
 const DOWN = new THREE.Vector3(0, -1, 0);
 
 /**
+ * Shoulder girdle for an arm pointing along `v` (trunk frame): the clavicle's rotation about the
+ * sternoclavicular joint and the scapula's relative to it about the acromioclavicular joint,
+ * bilinearly interpolated in (elevation, plane of elevation) from the table baked by
+ * pipeline/shoulder.py (scapula gliding on the thorax, published scapulohumeral rhythm).
+ */
+export function rhythmLookup(rh: NonNullable<Rig['joints'][number]['rhythm']>, v: THREE.Vector3): [THREE.Quaternion, THREE.Quaternion] {
+  const th = THREE.MathUtils.radToDeg(Math.acos(Math.min(1, Math.max(-1, -v.y))));
+  const ph = THREE.MathUtils.radToDeg(Math.atan2(v.z, v.x * rh.sx));
+  const T = rh.theta,
+    P = rh.phi;
+  const nt = T.length,
+    np = P.length;
+  const ft = Math.min(Math.max((th - T[0]) / (T[1] - T[0]), 0), nt - 1 - 1e-9);
+  const fp = Math.min(Math.max((ph - P[0]) / (P[1] - P[0]), 0), np - 1 - 1e-9);
+  const i = Math.floor(ft),
+    k = Math.floor(fp);
+  const a = ft - i,
+    b = fp - k;
+  const w = [(1 - a) * (1 - b), a * (1 - b), (1 - a) * b, a * b];
+  const cells = [
+    [i, k],
+    [i + 1, k],
+    [i, k + 1],
+    [i + 1, k + 1],
+  ];
+  const out: THREE.Quaternion[] = [];
+  for (const tab of [rh.qc, rh.qs]) {
+    const q = new THREE.Quaternion(0, 0, 0, 0);
+    cells.forEach(([ti, pi], c) => {
+      const o = (ti * np + pi) * 4;
+      q.x += w[c] * tab[o];
+      q.y += w[c] * tab[o + 1];
+      q.z += w[c] * tab[o + 2];
+      q.w += w[c] * tab[o + 3];
+    });
+    out.push(q.normalize());
+  }
+  return [out[0], out[1]];
+}
+
+/**
  * Per-segment rigid transforms from joint angles, written as dual quaternions into `bones`
  * (real part, dual part per segment). Each segment rotates about its rest pivot, composed down
- * the hierarchy; the shoulder hands a fraction of the arm's elevation to the girdle
- * (scapulohumeral rhythm) so the arm's final orientation is the one the angles ask for.
+ * the hierarchy; the shoulder girdle follows the arm (rhythmLookup) and the humerus takes the
+ * rest, so the arm's final orientation is the one the angles ask for.
  */
 export function computeBones(rig: Rig, pose: Pose, bones: THREE.Vector4[]) {
   const n = rig.segments.length;
@@ -33,14 +74,10 @@ export function computeBones(rig: Rig, pose: Pose, bones: THREE.Vector4[]) {
       q.multiply(_q); // first dof applied last (outermost), later dofs act in the bone's rest frame
     }
     if (j.rhythm) {
-      const dir = DOWN.clone().applyQuaternion(q);
-      const elev = DOWN.angleTo(dir);
-      if (elev > 1e-4) {
-        const axis = new THREE.Vector3().crossVectors(DOWN, dir).normalize();
-        const g = new THREE.Quaternion().setFromAxisAngle(axis, elev * j.rhythm.k);
-        local[j.rhythm.seg].copy(g);
-        q.premultiply(g.clone().invert());
-      }
+      const [qc, qs] = rhythmLookup(j.rhythm, DOWN.clone().applyQuaternion(q));
+      local[j.rhythm.clav].copy(qc);
+      local[j.rhythm.scap].copy(qs);
+      q.premultiply(qc.clone().multiply(qs).invert()); // the arm keeps the orientation asked for
     }
     local[j.seg].copy(q);
   }

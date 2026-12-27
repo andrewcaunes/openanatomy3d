@@ -100,8 +100,8 @@ export interface RigJoint {
   /** segment rotated by this joint (about the segment's pivot) */
   seg: number;
   dofs: RigDof[];
-  /** scapulohumeral rhythm: segment taking a fraction k of the elevation */
-  rhythm?: { seg: number; k: number };
+  /** shoulder girdle following the arm: clavicle / scapula rotation tables over (elevation, plane), see pipeline/shoulder.py */
+  rhythm?: { clav: number; scap: number; sx: number; theta: number[]; phi: number[]; qc: number[]; qs: number[] };
 }
 
 export interface Rig {
@@ -109,4 +109,15 @@ export interface Rig {
   joints: RigJoint[];
   /** baked soft-tissue correctives (see pipeline/posebake.py) */
   corr?: { file: string; width: number; height: number; dofs: { g: number; joint: string; dof: string; angles: number[] }[] };
+  /** bone-collision grids and samples (see pipeline/collide.py) */
+  collide?: {
+    file: string;
+    step: number;
+    unit: number;
+    grids: { seg: number; origin: [number, number, number]; dims: [number, number, number]; offset: number }[];
+    gridBytes: number;
+    samples: number;
+    ignore?: [number, number][];
+    threshold?: number;
+  };
 }
