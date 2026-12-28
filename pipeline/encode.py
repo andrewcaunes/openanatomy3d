@@ -48,7 +48,7 @@ def optimise_part(p: Part) -> Part:
     p.positions, p.normals = pick(p.positions), pick(p.normals)
     p.delta, p.delta_normals = pick(p.delta), pick(p.delta_normals)
     p.delta_neg, p.uv = pick(p.delta_neg), pick(p.uv)
-    for k in ("_weld", "_interior", "_nocollide", "_catw", "_pushmax", "_segw", "_skin", "_cor"):
+    for k in ("_weld", "_interior", "_nocollide", "_catw", "_pushmax", "_segw", "_skin", "_cor", "_fib"):
         if k in p.info:
             p.info[k] = p.info[k][order]
     if "_corr" in p.info:
@@ -71,7 +71,8 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
     with_neg = with_delta and any(p.delta_neg is not None for _, p in parts)
     with_uv = any(p.uv is not None for _, p in parts)
     with_skin = any("_skin" in p.info for _, p in parts)
-    skn_l, cor_l = [], []
+    skn_l, cor_l, fib_l = [], [], []
+    with_fib = any("_fib" in p.info for _, p in parts)
     with_cor = with_skin and any("_cor" in p.info for _, p in parts)
     with_corr = corr is not None and any(p.info.get("_corr") for _, p in parts)
     cix_l = []
@@ -106,6 +107,15 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
         if with_cor:
             c = p.info.get("_cor")
             cor_l.append(np.zeros((n, 3), np.float32) if c is None else c)
+        if with_fib:
+            f = p.info.get("_fib")
+            fq = np.zeros((n, 4), np.int8)
+            if f is None:
+                fq[:, 1] = 127                         # no fibre data: world up, no tendon
+            else:
+                fq[:, :3] = _q_unit(f[:, :3], 127.0, np.int8)
+                fq[:, 3] = np.clip(np.round(f[:, 3] * 127), 0, 127)
+            fib_l.append(fq)
         if with_corr:
             cix_l.append(corr.add_part(p.info.get("_corr"), n))
         idx_l.append(p.indices.astype(np.uint32) + base)
@@ -137,6 +147,8 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
         streams["uv"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(uv_l)), nv, 4)
     if with_skin:
         streams["skn"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(skn_l)), nv, 8)
+    if with_fib:
+        streams["fib"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(fib_l)), nv, 4)
     cor_scale = 0.0
     if with_cor:
         c = np.concatenate(cor_l)

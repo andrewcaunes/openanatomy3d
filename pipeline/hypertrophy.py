@@ -474,6 +474,66 @@ def fixed_skin(p: Part, parts: list[Part], info, m_val, seg, H: float) -> None:
         DEBUG[f"push{state}"] = h
 
 
+def surface_depth(muscles: list[Part], parts: list[Part]) -> np.ndarray:
+    """Median distance of each muscle to the body surface (skin, else the convex hull)."""
+    from scipy.spatial import ConvexHull
+    skin = [p for p in parts if p.system == "integumentary"]
+    if skin:
+        t = cKDTree(np.vstack([p.positions for p in skin]))
+        dist = lambda x: t.query(x, workers=-1)[0]
+    else:
+        allp = np.vstack([p.positions for p in parts])
+        eq = ConvexHull(allp[:: max(1, len(allp) // 200000)]).equations
+        dist = lambda x: np.maximum(-(x @ eq[:, :3].T + eq[:, 3]).max(1), 0)
+    return np.array([float(np.median(dist(p.positions[:: max(1, len(p.positions) // 400)]))) for p in muscles])
+
+
+def keep_outside(muscles: list[Part], depth: np.ndarray, reach: float = 0.012, iters: int = 3,
+                 cap: float = 0.006) -> None:
+    """A muscle lying over another at rest stays over it after the growth: the layer order by
+    bone distance misses cases (the rectus abdominis lies far from bone, yet under the external
+    oblique's aponeurosis, and grew through it). Only the shallower muscle of a touching pair
+    (depth: median distance to the body surface) moves: its vertices outside the deeper one's
+    surface keep half their rest clearance (at most 3 mm) above the grown surface, pushed along
+    the deeper surface's normal (at most `cap` in all)."""
+    if not muscles:
+        return
+    P = np.concatenate([p.positions for p in muscles]).astype(np.float64)
+    N = np.concatenate([p.normals for p in muscles]).astype(np.float64)
+    lab = np.concatenate([np.full(len(p.positions), k) for k, p in enumerate(muscles)])
+    off = np.cumsum([0] + [len(p.positions) for p in muscles])
+    tree = cKDTree(P)
+    total = [np.zeros(len(p.positions)) for p in muscles]
+    for _ in range(iters):
+        D = np.concatenate([p.delta for p in muscles]).astype(np.float64)
+        moved = 0
+        for k, p in enumerate(muscles):
+            x = P[off[k]:off[k + 1]]
+            d, j = tree.query(x, k=8, distance_upper_bound=reach, workers=-1)
+            ok = np.isfinite(d)
+            jj = np.where(ok, j, 0)
+            ok &= (lab[jj] != k) & (depth[lab[jj]] > depth[k] + 0.001)     # under me
+            if not ok.any():
+                continue
+            rel0 = x[:, None, :] - P[jj]
+            s0 = (rel0 * N[jj]).sum(2)
+            s1 = ((rel0 + p.delta[:, None, :] - D[jj]) * N[jj]).sum(2)
+            need = np.where(ok & (s0 > 0), 0.5 * np.minimum(s0, 0.003) - s1, -1.0)
+            b = need.argmax(1)
+            nd = np.maximum(need[np.arange(len(x)), b], 0)
+            nd = np.minimum(nd, cap - total[k])
+            if not (nd > 1e-4).any():
+                continue
+            push = N[jj[np.arange(len(x)), b]] * nd[:, None]
+            sm = smooth_field(push.astype(np.float32), p.indices, 4)
+            push = np.where((nd > 1e-4)[:, None], push, sm)                  # rims follow softly
+            total[k] += np.linalg.norm(push, axis=1)
+            p.delta = (p.delta + push).astype(np.float32)
+            moved += int((nd > 1e-4).sum())
+        if not moved:
+            break
+
+
 def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = True) -> None:
     t0 = time.time()
     allpos = np.concatenate([p.positions for p in parts])
@@ -538,6 +598,7 @@ def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = 
             done_val.append(p.delta)
             done_lab.append(p.info["_seg"])
 
+    keep_outside([p for _, p in info], surface_depth([p for _, p in info], parts))
     m_pts = np.concatenate([p.positions for _, p in info])
     m_val = np.concatenate([p.delta for _, p in info])
     m_lab = np.concatenate([p.info.pop("_seg") for _, p in info])

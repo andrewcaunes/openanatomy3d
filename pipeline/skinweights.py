@@ -335,18 +335,29 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
             first = np.unique(inv, return_index=True)[1]
             p.info["_skin"] = _topk(smooth_geodesic(x, tris, W[first], TUBE_SMOOTH)[inv])
     # Muscles that run through a cut contact (latissimus, teres major, serratus through the
-    # armpit) pick nodes from either side of it: weight steps that tear them in pose. Muscles
-    # are smoothed along their own (welded) surface, within the bones they attach to.
+    # armpit) pick nodes from either side of it: weight steps that tear them in pose. A muscle
+    # moves as a whole along its length: every cross-section takes the mean weights of its
+    # position between origin and insertion (the volume weights vary across it: the medial
+    # edge of the gracilis lies by the perineum and stayed with the pelvis in abduction). Then
+    # smoothed along its own (welded) surface, within the bones it attaches to.
+    seg_trees = _bone_trees(parts, nseg)
+    depth = _seg_depths(rig)
     for p in parts:
-        if p.system != "muscular":
-            continue
+        if p.system not in ("muscular", "connective") or "_skin" not in p.info:
+            continue                 # tendons, aponeuroses, ligaments move like muscles
         W = _weights_matrix(p.info["_skin"], nseg)
         if (W.max(1) > 0.999).all() and len(np.unique(W.argmax(1))) == 1:
             continue
         X, inv, tris = weld(p)
         first = np.zeros(len(X), int)
         first[inv] = np.arange(len(inv))
-        Ws = smooth_geodesic(X, tris, W[first], MUSCLE_SMOOTH)
+        if p.system == "connective":
+            Wa = along_muscle(X, tris, W[first], None, seg_trees, depth)
+            if Wa is not None:
+                p.info["_skin"] = _topk(smooth_geodesic(X, tris, Wa, MUSCLE_SMOOTH)[inv])
+            continue
+        Wa = along_muscle(X, tris, W[first], p.info.get("_segallow"), seg_trees, depth)
+        Ws = smooth_geodesic(X, tris, W[first] if Wa is None else Wa, MUSCLE_SMOOTH)
         al = p.info.get("_segallow")
         if al is not None:
             Ws = Ws * al[None, :]
@@ -369,6 +380,106 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
 
 
 MUSCLE_SMOOTH = 0.02   # m, along the surface
+ALONG_BINS = 40
+
+
+def _bone_trees(parts: list[Part], nseg: int) -> dict[int, cKDTree]:
+    pts: dict[int, list] = {}
+    for p in parts:
+        s = rigmod.bone_segment(p)
+        if s is not None:
+            pts.setdefault(s, []).append(p.positions.astype(np.float64))
+    return {s: cKDTree(np.vstack(v)) for s, v in pts.items()}
+
+
+def _seg_depths(rig: dict) -> np.ndarray:
+    segs = rig["segments"]
+    d = np.zeros(len(segs), int)
+    for i in range(len(segs)):
+        k, j = 0, i
+        while segs[j]["parent"] is not None:
+            j = segs[j]["parent"]
+            k += 1
+        d[i] = k
+    return d
+
+
+def along_muscle(X: np.ndarray, tris: np.ndarray, W: np.ndarray, allow: np.ndarray | None,
+                 seg_trees: dict, depth: np.ndarray, touch: float = 0.005) -> np.ndarray | None:
+    """Weights made constant across the muscle: s = harmonic coordinate on the muscle surface,
+    0 on the vertices touching the bones of its most proximal attachment, 1 on those of its most
+    distal one; the weights become the mean weights of the vertices at the same s (40 bins, linear
+    in between). None when the muscle does not attach to two levels of the hierarchy."""
+    n = len(X)
+    segs = [s for s in (np.nonzero(allow)[0] if allow is not None else np.nonzero(W.max(0) > 0.02)[0])
+            if s in seg_trees]
+    if len(segs) < 2 or n < 30:
+        return None
+    D = np.stack([seg_trees[s].query(X, workers=-1)[0] for s in segs], 1)
+    near = D.argmin(1)
+    tch = D.min(1) < touch
+    # the two ends along the long axis count as touching their nearest bone within 2.5 cm (a
+    # thin tendon, the sartorius on the tibia, can miss the touch test)
+    c = X - X.mean(0)
+    ax = np.linalg.svd(c[:: max(1, n // 4000)], full_matrices=False)[2][0]
+    t = c @ ax
+    for cap in (t <= np.quantile(t, 0.02), t >= np.quantile(t, 0.98)):
+        tch |= cap & (D.min(1) < 0.025)
+    touched = [i for i in range(len(segs)) if (tch & (near == i)).sum() >= 3]
+    if len(touched) < 2:
+        return None
+    dp = np.array([depth[segs[i]] for i in touched])
+    if dp.min() == dp.max():
+        return None
+    prox = tch & np.isin(near, [touched[i] for i in np.nonzero(dp == dp.min())[0]])
+    dist = tch & np.isin(near, [touched[i] for i in np.nonzero(dp == dp.max())[0]])
+    e = edges_of(tris)
+    l = np.maximum(np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1), 2e-4)
+    A = sp.csr_matrix((1 / l, (e[:, 0], e[:, 1])), shape=(n, n))
+    A = (A + A.T).tocsr()
+    L = (sp.diags(np.asarray(A.sum(1)).ravel()) - A).tocsr()
+    fixed = prox | dist
+    # pieces of the mesh with no attachment keep their weights
+    nc, lab = csgraph.connected_components(A, directed=False)
+    has0 = np.zeros(nc, bool); has0[lab[prox]] = True
+    has1 = np.zeros(nc, bool); has1[lab[dist]] = True
+    use = (has0 & has1)[lab]
+    if use.sum() < 0.5 * n:
+        return None
+    sval = np.zeros(n)
+    sval[dist] = 1.0
+    free = use & ~fixed
+    if free.any():
+        Lff = L[free][:, free].tocsc()
+        rhs = -L[free][:, fixed] @ sval[fixed]
+        sval[free] = spla.spsolve(Lff + sp.identity(int(free.sum())) * 1e-12, rhs)
+    sval = np.clip(sval, 0, 1)
+    # vertex areas: a dense tendon end must not outweigh the belly
+    a, b, c = X[tris[:, 0]], X[tris[:, 1]], X[tris[:, 2]]
+    ar = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 6
+    va = np.zeros(n)
+    for k in range(3):
+        np.add.at(va, tris[:, k], ar)
+    va = np.maximum(va, 1e-12) * use
+    nb = ALONG_BINS
+    pos = sval * (nb - 1)
+    i0 = np.clip(np.floor(pos).astype(int), 0, nb - 2)
+    f = pos - i0
+    Wb = np.zeros((nb, W.shape[1]))
+    wsum = np.zeros(nb)
+    for idx, wt in ((i0, (1 - f) * va), (i0 + 1, f * va)):
+        np.add.at(Wb, idx, W * wt[:, None])
+        np.add.at(wsum, idx, wt)
+    ok = wsum > 0
+    if ok.sum() < 2:
+        return None
+    # empty bins: nearest filled bin
+    kk = np.nonzero(ok)[0]
+    fill = kk[np.abs(np.arange(nb)[:, None] - kk[None]).argmin(1)]
+    Wb = Wb[fill] / wsum[fill][:, None]
+    out = W.copy()
+    out[use] = (1 - f[use, None]) * Wb[i0[use]] + f[use, None] * Wb[i0[use] + 1]
+    return out
 SKIN_SMOOTH = 0.02
 TUBE_SMOOTH = 0.03
 

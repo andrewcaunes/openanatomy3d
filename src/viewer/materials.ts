@@ -187,6 +187,9 @@ void main() {
     }
   }
 #endif
+#ifdef HAS_FIBER
+  vec3 fdir = fiber.xyz;
+#endif
 #ifdef HAS_SKIN
   {
     // up to 4 segments. Rotation: normalised blend of the sign-aligned quaternions. Position:
@@ -220,6 +223,9 @@ void main() {
     p = dqPoint(r, d, p);
 #endif
     n += 2.0 * cross(r.xyz, cross(r.xyz, n) + r.w * n);
+#ifdef HAS_FIBER
+    fdir += 2.0 * cross(r.xyz, cross(r.xyz, fdir) + r.w * fdir);
+#endif
   }
 #endif
 #if MAT == 8
@@ -233,7 +239,7 @@ void main() {
   vUv = uv;
 #endif
 #ifdef HAS_FIBER
-  vFiber = fiber;
+  vFiber = vec4(mat3(modelMatrix) * fdir, fiber.w);
 #endif
   vState = st;
   vSel = ce.w;

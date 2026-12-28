@@ -34,6 +34,57 @@ for _s in "LR":
                    f"hand.{_s}": f"forearm.{_s}", f"femur.{_s}": "trunk", f"leg.{_s}": f"femur.{_s}",
                    f"foot.{_s}": f"leg.{_s}"})
 
+PATELLA_RE = re.compile(r"\bpatella$", re.I)
+PATELLA_FOLLOW = 0.5       # share of the leg's rotation the patella takes
+
+
+def fixed_centres(parts, desc: dict) -> dict:
+    """Centres of rotation (offsets c - x) forced for some parts, {part index: (n,3)}: the patella
+    is weighted between femur and leg, and its centre is chosen so that it stays on the femoral
+    trochlea and condyles through knee flexion (searched in the sagittal plane around the knee
+    pivot; the gap is then 1-4 mm, the missing cartilage)."""
+    from collide import _signed_distance, STEP
+    from scipy.ndimage import map_coordinates
+    import skinning
+    from skinweights import _topk
+    out = {}
+    for k, p in enumerate(parts):
+        s = bone_segment(p)
+        if s is None or not PATELLA_RE.search(p.name):
+            continue
+        f = desc["segments"][s]["parent"]
+        fem = [q for q in parts if bone_segment(q) == f and re.search(r"\bfemur$", q.name, re.I)]
+        piv = np.asarray(desc["segments"][s]["pivot"], np.float64)
+        best_c = piv
+        if fem:
+            fx = fem[0].positions.astype(np.float64)
+            lo = np.round(fx.min(0) - 0.01, 5)
+            dims = np.ceil((fx.max(0) + 0.01 - lo) / STEP).astype(int) + 1
+            G = _signed_distance([(fx, fem[0].indices.reshape(-1, 3).astype(np.int64))], lo, dims)
+            x = p.positions.astype(np.float64)[::2]
+            W = np.zeros((len(x), len(desc["segments"])))
+            W[:, s], W[:, f] = PATELLA_FOLLOW, 1 - PATELLA_FOLLOW
+            sk = _topk(W)
+            j = next(jj for jj in desc["joints"] if jj["seg"] == s) if all("seg" in jj for jj in desc["joints"]) else None
+            jid = j["id"] if j else ("knee." + SEGMENTS[s].split(".")[1])
+            poses = [skinning.segment_transforms(desc, {f"{jid}/flex": float(a)}) for a in (20, 45, 70, 95, 120, 140)]
+            best = np.inf
+            for dy in np.arange(-0.03, 0.0401, 0.005):
+                for dz in np.arange(-0.02, 0.0601, 0.005):
+                    c = piv + np.array([0, dy, dz])
+                    gaps = []
+                    for Rm, T in poses:
+                        Rv, tv = skinning.vertex_transforms(sk, Rm, T, c[None] - x, x)
+                        loc = (skinning.apply(Rv, tv, x) - T[f]) @ Rm[f]
+                        gaps.append(map_coordinates(G, ((loc - lo) / STEP).T, order=1, mode="nearest").min())
+                    g = np.asarray(gaps)
+                    v = ((g - 0.001) ** 2).sum() + 10 * (np.minimum(g, 0) ** 2).sum()
+                    if v < best:
+                        best, best_c = v, c
+        out[k] = (best_c[None, :] - p.positions).astype(np.float32)
+    return out
+
+
 FINGER = r"(thumb|index finger|middle finger|ring finger|little finger)"
 BONE_RE = {
     "clavicle": r"\bclavicle$",
@@ -166,7 +217,7 @@ def _path(a: int, b: int) -> set[int]:
 # textbook attachments where bone proximity is ambiguous (muscles pressed between scapula and
 # ribs, intercostals under the clavicle)
 TEXTBOOK = [
-    (r"intercostal|subcostal|transversus thoracis|levatores costarum|iliocostalis|longissimus|spinalis|multifidus|rotator|semispinalis|serratus posterior|quadratus lumborum|oblique|rectus abdominis|transversus abdominis", ("trunk",)),
+    (r"intercostal|subcostal|transversus thoracis|levatores costarum|iliocostalis|longissimus|spinalis|multifidus|rotator|semispinalis|serratus posterior|quadratus lumborum|(external|internal) (abdominal )?oblique|obliquus capitis|rectus abdominis|transversus abdominis", ("trunk",)),
     (r"deltoid", ("clavicle", "girdle", "humerus")),
     (r"supraspinatus|infraspinatus|teres minor|subscapularis|teres major|coracobrachialis", ("girdle", "humerus")),
     (r"trapezius", ("trunk", "clavicle", "girdle")),
@@ -359,6 +410,11 @@ def compute(parts: list[Part]) -> dict | None:
         if s is not None:
             W = np.zeros((n, len(SEGMENTS)), np.float32)
             W[:, s] = 1
+            if PATELLA_RE.search(p.name):
+                # the patella rides on the femoral condyles: it turns about the knee by part of
+                # the knee angle (with its centre of rotation on the knee pivot, see fixed_centres)
+                W[:, s] = PATELLA_FOLLOW
+                W[:, SEG[PARENT[SEGMENTS[s]]]] = 1 - PATELLA_FOLLOW
         elif "_segw" in p.info:
             W = np.asarray(p.info.pop("_segw"), np.float32) @ G
             W = W / np.maximum(W.sum(1, keepdims=True), 1e-9)

@@ -19,14 +19,17 @@ from pathlib import Path
 import numpy as np
 
 import hypertrophy
+import layers
+import tendons
 import makehuman
 import zanatomy
+import zviscera
 import collide
 import skinning
 import skinweights
 import rig
 import posebake
-from common import cached, code_hash, parts_hash, OUT, SOURCES, Part, base_name, side_of, vertex_normals
+from common import fix_sides, orient_outward, cached, code_hash, parts_hash, OUT, SOURCES, Part, base_name, side_of, vertex_normals
 from encode import encode_system, optimise_part, write_json
 from read_glb import GLB
 from read_human_atlas import read_atlas
@@ -53,6 +56,7 @@ SYSTEMS: dict[str, tuple[str, str]] = {
     "other": ("Other", "#bbbbbb"),
 }
 # systems hidden when a model is first opened
+KEEP_SKIN = bool(os.environ.get("SKIN"))     # human skin layer shipped (off for now)
 HIDDEN_BY_DEFAULT = {"integumentary", "pregnancy"}
 ANIMAL_REGION_SYSTEM = {
     "digestive": "digestive",
@@ -95,6 +99,99 @@ def human_region(c: np.ndarray, H: float) -> str:
 # ---------------------------------------------------------------------------------------------
 # Loaders
 
+# the HRA pregnancy layer (term placenta, amnion, umbilical cord, no fetus) was modelled for a
+# pregnant body: it is 20 cm across and sits 15-20 cm in front of this non-pregnant abdomen, where
+# no placement makes sense, so it is left out
+DROP_SYSTEMS = {"pregnancy"}
+# duplicates in the source: FJ1465 / FJ1465M (a copy and its mirror) repeat the native
+# left / right tendinous arches of levator ani FJ2552 / FJ2553
+DROP_IDS = {"FJ1465", "FJ1465M"}
+# small structures the sources have on one side only: mirrored across the sagittal plane
+MIRROR = re.compile(
+    r"^(inferior oblique|superior oblique|vertical intermediate) part of left longus colli$|"
+    r"^right intermediate tendon$|^tendon of right levator palpebrae superioris$|^left cochlear nerve$|"
+    r"^right internal thoracic vein$|^medial proper palmar digital artery of right (middle|ring) finger$", re.I)
+
+
+def _swap_side(name: str) -> str:
+    sw = {"left": "right", "right": "left", "Left": "Right", "Right": "Left"}
+    return re.sub(r"\b(left|right|Left|Right)\b", lambda m: sw[m.group(1)], name)
+
+
+def _with_side(name: str, side: str) -> str:
+    return f"{side.capitalize()} {name[:1].lower()}{name[1:]}"
+
+
+def fix_human_parts(parts: list[Part]) -> list[Part]:
+    """Source data fixes: drop the pregnancy layer and duplicates, name unsided copies of paired
+    structures by the side they lie on, mirror structures present on one side only, file the
+    liver segments as liver."""
+    parts = [p for p in parts if p.system not in DROP_SYSTEMS and p.id not in DROP_IDS]
+    for p in parts:
+        m = re.match(r"^hepatovenous segment (\w+)$", p.name, re.I)
+        if m:
+            p.name = f"Liver segment {m.group(1)} (hepatovenous)"
+    # sagittal plane: midpoint of native (not mirrored) left / right pairs, by height
+    by = {p.name.lower(): p for p in parts}
+    mids = []
+    for p in parts:
+        q = by.get("right " + p.name[5:].lower()) if p.name.lower().startswith("left ") else None
+        if q is not None and not p.id.endswith("M") and not q.id.endswith("M"):
+            mids.append((float(p.positions[:, 1].mean()), (float(p.positions[:, 0].mean()) + float(q.positions[:, 0].mean())) / 2))
+    mids = np.array(mids) if mids else np.zeros((1, 2))
+
+    def plane_x(y: float) -> float:
+        near = mids[np.abs(mids[:, 0] - y) < 0.1]
+        return float(np.median(near[:, 1])) if len(near) else 0.0
+
+    # unsided copy of a paired structure, named by the side it lies on: when its counterpart is
+    # sided ("Stria terminalis" beside "Left stria terminalis"), or when exactly two copies lie
+    # on opposite sides, off the midline (tendinous arches of levator ani, choroid plexuses; not
+    # the halves of the pons or medulla)
+    names = {p.name.lower() for p in parts}
+    groups: dict[str, list[Part]] = {}
+    for p in parts:
+        if not side_of(p.name):
+            groups.setdefault(p.name.lower(), []).append(p)
+
+    def lateral(p: Part) -> tuple[float, float]:
+        x = p.positions[:, 0] - plane_x(float(p.positions[:, 1].mean()))
+        return float(x.mean()), float((x > 0).mean())
+    sided: list[str] = []
+    for n, ps in groups.items():
+        lat = [lateral(p) for p in ps]
+        if f"left {n}" in names or f"right {n}" in names:
+            todo = [(p, "left" if f > 0.5 else "right") for p, (m, f) in zip(ps, lat) if abs(m) > 0.005 and (f > 0.9 or f < 0.1)]
+        elif len(ps) == 2 and all(abs(m) > 0.01 and (f > 0.8 or f < 0.2) for m, f in lat) and lat[0][0] * lat[1][0] < 0:
+            todo = [(p, "left" if m > 0 else "right") for p, (m, f) in zip(ps, lat)]     # +x is the body's left
+        else:
+            continue
+        for p, side in todo:
+            if f"{side} {n}" not in names:
+                p.name = _with_side(p.name, side)
+                names.add(p.name.lower())
+                sided.append(p.name)
+    mirrored = []
+    for p in parts:
+        if not MIRROR.search(p.name) or _swap_side(p.name).lower() in names:
+            continue
+        x0 = plane_x(float(p.positions[:, 1].mean()))
+        pos = p.positions.copy()
+        pos[:, 0] = 2 * x0 - pos[:, 0]
+        nrm = p.normals.copy()
+        nrm[:, 0] *= -1
+        m = re.search(r"_(l|r)$", p.id)
+        pid = p.id[:-1] + {"l": "r", "r": "l"}[m.group(1)] if m else p.id + "M"
+        info = {k: v for k, v in p.info.items() if k != "fma"}       # the FMA id is the other side's
+        mirrored.append(Part(id=pid, name=_swap_side(p.name), system=p.system, positions=pos, normals=nrm,
+                             indices=p.indices.reshape(-1, 3)[:, [0, 2, 1]].ravel().copy(), color=p.color, info=info))
+        names.add(_swap_side(p.name).lower())
+    parts += mirrored
+    if sided or mirrored:
+        print(f"  {len(sided)} unsided copies of paired structures named by side ({', '.join(sided[:3])}...); "
+              f"mirrored {len(mirrored)}: {', '.join(p.name for p in mirrored)}")
+    return parts
+
 
 def load_human(atlas: str) -> tuple[list[Part], dict]:
     manifest, parts = read_atlas(atlas)
@@ -120,7 +217,7 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
                         lambda: makehuman.make_skin_part(sex, parts, old_skin))
     gen = makehuman.genital_skin(parts, old_skin, body)
     eye_colors = {r"sclera": "#efebe6", r"iris": "#5b3a22", r"\blens\b": "#1a1414", r"cornea": "#ffffff",
-                  r"anterior chamber": "#ffffff", r"choroid": "#3a2020", r"retina": "#c96b5a"}
+                  r"anterior chamber": "#ffffff", r"choroid(?! plexus)": "#3a2020", r"retina": "#c96b5a"}
     for p in parts:
         for rx, col in eye_colors.items():
             if p.system == "sensory" and re.search(rx, p.name, re.I):
@@ -172,6 +269,15 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
         for p in nerves:
             p.info["src"] = len(meta["sources"]) - 1
         parts += nerves
+    visc = cached(f"zviscera-{sex}", [here / "zviscera.py", here / "zanatomy.py", atlas_file]
+                  + [f for f in (zviscera.NPZ, zanatomy.NPZ) if f.exists()],
+                  lambda: zviscera.add_viscera(parts))
+    if visc:
+        meta["sources"].append(zviscera.SOURCE)
+        for p in visc:
+            p.info["src"] = len(meta["sources"]) - 1
+        parts += visc
+    parts = fix_human_parts(parts)
     if "female" in atlas:
         meta["sources"].append(
             {
@@ -299,6 +405,21 @@ MISFILED_MUSCLE = re.compile(
     r"\b(tibialis|fibularis|peroneus|tensor fasciae latae)\b|"
     r"\bmuscle\b(?!.*ligament)|\bsubscapularis\b|\blevator scapulae\b|pharyngeal constrictor|"
     r"\b(palato|salpingo|stylo)pharyngeus\b", re.I)
+# structures the sources file under the wrong system, and organs whose system colour is not their
+# tissue colour: (name, system or None to keep, base colour or None; a colour the loader set wins)
+ANATOMY_FIXES = [(re.compile(rx, re.I), s, c) for rx, s, c in [
+    # brain ventricles (CSF cavities) and choroid plexus: nervous system, not heart / sense organs
+    (r"^(third|fourth) ventricle$|^(left |right )?lateral ventricle$|^interventricular foramen$", "nervous", "#8fb0d6"),
+    (r"\bchoroid plexus\b", "nervous", "#b0565e"),
+    (r"\blacrimal bone$", "skeletal", None),
+    # dark reddish purple; blue kept above 0.6 x red so the vessel shader (lymphatic) does not
+    # take it for an artery and paint it arterial red
+    (r"^spleen$", None, "#5c2a44"),
+    (r"\bkidney\b", None, "#93473a"),                    # reddish brown
+    (r"^liver\b|^liver segment|^caudate lobe of liver$", "digestive", "#7c3626"),
+    (r"\blobe of thymus$|^thymus$", None, "#d8b6a2"),
+    (r"^thyroid gland$", None, "#a6484b"),
+]]
 
 
 def part_depths(parts: list[Part]) -> np.ndarray:
@@ -335,7 +456,8 @@ def rigged(parts: list[Part]) -> dict:
         skinweights.lattice_weights(parts, desc)
         t1 = time.time()
         nseg = len(desc["segments"])
-        cors = [skinning.part_centres(q, nseg) for q in parts]
+        fixed = rig.fixed_centres(parts, desc)
+        cors = [fixed[i] if i in fixed else skinning.part_centres(q, nseg) for i, q in enumerate(parts)]
         print(f"  rig + skinning weights ({t1-t:.1f}s), centres of rotation ({time.time()-t1:.1f}s)")
         return desc, [(q.info.get("_skin"), q.info.get("_segallow"), c) for q, c in zip(parts, cors)]
     desc, per = cached(f"rig-{key}", [], compute)
@@ -349,12 +471,8 @@ def rigged(parts: list[Part]) -> dict:
     return desc
 
 
-def build_model(model_id: str) -> dict:
-    spec = MODELS[model_id]
-    t0 = time.time()
-    parts, meta = spec["loader"]()
-    parts = [p for p in parts if len(p.indices) >= 3 and len(p.positions) >= 3]
-    print(f"[{model_id}] {len(parts)} parts loaded ({time.time()-t0:.1f}s)")
+def classify_parts(model_id: str, parts: list[Part]) -> None:
+    """Final system and base colour of every part (coats, misfiled structures, organ colours)."""
     if model_id in COATS:
         for p in parts:
             if p.system == "integumentary":
@@ -365,7 +483,42 @@ def build_model(model_id: str) -> dict:
             p.system = "muscular"
         if CONNECTIVE.search(p.name) and p.system in ("muscular", "sensory", "skeletal"):
             p.system = "connective"
+        for rx, system, color in ANATOMY_FIXES:
+            if rx.search(p.name):
+                p.system = system or p.system
+                if color and p.color is None:
+                    p.color = color
+
+
+def build_model(model_id: str) -> dict:
+    spec = MODELS[model_id]
+    t0 = time.time()
+    parts, meta = spec["loader"]()
+    parts = [p for p in parts if len(p.indices) >= 3 and len(p.positions) >= 3]
+    print(f"[{model_id}] {len(parts)} parts loaded ({time.time()-t0:.1f}s)")
+    swapped = fix_sides(parts)
+    if swapped:
+        print(f"  side fixed in the name of {len(swapped)} parts: {', '.join(swapped[:6])}")
+    classify_parts(model_id, parts)
+    # source pieces wound inside-out shade inverted, shrink under the muscularity morph (slits)
+    # and fool every inside/outside test
+    nflip = sum(orient_outward(p) for p in parts if p.system not in ("integumentary", "skeletal"))
+    if nflip:
+        print(f"  {nflip} inside-out pieces turned outward")
+    if meta["kind"] == "human" and os.environ.get("LAYERS"):
+        # (off by default: the current push still drives some muscles into bone and creases thin
+        # ones; layers.robust_crossings reports crossings) -- muscles poking through each other in the sources (Z-Anatomy imports fitted onto the
+        # BodyParts3D body ignore its layers): the deeper one is pushed under (layers.py)
+        def _resolve():
+            layers.resolve_crossings(parts)
+            return {p.id: (p.positions, p.normals) for p in parts if p.system == "muscular"}
+        moved = cached(f"layers-{model_id}-{parts_hash(parts)}", [Path(__file__).resolve().parent / "layers.py"], _resolve)
+        for p in parts:
+            if p.id in moved and len(moved[p.id][0]) == len(p.positions):
+                p.positions, p.normals = moved[p.id]
+        print("  muscle layer crossings resolved")
     hypertrophy.compute(parts)
+    print(f"  fibre directions and tendons: {tendons.compute(parts)} muscles")
     rig_desc = rigged(parts) if meta["kind"] == "human" else None
     corr = None
     if rig_desc and not os.environ.get("NOBAKE"):     # NOBAKE=1: quick preview build without correctives
@@ -394,6 +547,12 @@ def build_model(model_id: str) -> dict:
             p.system = "other"
 
     depth = part_depths(parts)
+    if meta["kind"] == "human" and not KEEP_SKIN:
+        # the skin layer is left out of the human models for now (SKIN=1 builds it): it is still
+        # loaded and used above as the body surface (weights, layer depths)
+        keep = [i for i, p in enumerate(parts) if p.system != "integumentary"]
+        parts, depth = [parts[i] for i in keep], depth[keep]
+        systems_present = [s for s in systems_present if any(p.system == s for p in parts)]
     manifest_parts = []
     for gi, p in enumerate(parts):
         c = p.positions.mean(0)

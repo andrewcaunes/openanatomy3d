@@ -58,7 +58,7 @@ A gzip file. Once decompressed it holds meshoptimizer-encoded streams at the off
 | `skn` | uint8 × 8 | optional (rigged models): 4 segment indices, then their 4 weights (0–255, summing to 255) |
 | `cor` | int16 × 4 | optional: centre of rotation of the vertex minus its rest position, × `corScale` (normalised ÷32767); w unused |
 | `cix` | uint32 | optional: index of the vertex's pose-corrective record in `corr.bin.gz` (0 = none) |
-| `fib` | int8 × 4 | planned (decoded if present, not written yet): fibre direction xyz + tendon weight w |
+| `fib` | int8 × 4 | muscles (pipeline/tendons.py): rest-space fibre direction xyz (×127, rotated by the skinning in the shader) + tendon/aponeurosis weight w (0..127 → pale glossy tendon) |
 | `idx` | uint32 | triangle list (meshopt index codec), indices local to this file |
 
 Decode with `MeshoptDecoder.decodeVertexBuffer(target, vertexCount, stride, bytes)` (stride 8 for

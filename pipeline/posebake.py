@@ -10,6 +10,8 @@ Each sample is cached on disk (keyed by the inputs and the code), so only what c
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import scipy.sparse as sp
 from scipy.sparse import csgraph
@@ -22,7 +24,7 @@ from pathlib import Path
 from common import Part, vertex_normals
 import rig as rigmod
 from skinning import (segment_transforms, vertex_transforms, apply, laplacian, smooth,
-                      _distal_segments)
+                      _distal_segments, weld, edges_of)
 from skinweights import (Lattice, lattice_weights, _weights_matrix, _topk, CORNERS, RADIUS, CELL,
                          AXILLA, TUBES)
 
@@ -31,6 +33,10 @@ from posesamples import SAMPLES
 
 
 _JOB = {}
+
+
+def todo_any(jobs, cfile) -> bool:
+    return any(not cfile(jb).exists() for jb in jobs)
 
 
 def _solve_job(args):
@@ -54,7 +60,7 @@ def bake(parts: list[Part], rig: dict, samples: dict = SAMPLES, verbose: bool = 
     from common import code_hash, parts_hash
     here = Path(__file__).resolve().parent
     key0 = (parts_hash(parts, "_skin") + code_hash(here / "skinning.py", here / "skinweights.py", here / "posebake.py",
-                                                    here / "rig.py") + json.dumps(rig["segments"]) +
+                                                    here / "rig.py") + str(bool(os.environ.get("SKIN"))) + json.dumps(rig["segments"]) +
             json.dumps(rig["joints"]))
     import hashlib
     key0 = hashlib.sha1(key0.encode()).hexdigest()[:16]
@@ -71,7 +77,8 @@ def bake(parts: list[Part], rig: dict, samples: dict = SAMPLES, verbose: bool = 
                     jobs.append((j["id"], f"{j['id']}/{d['id']}", a))
             g += 1
     _JOB.update(parts=parts, rig=rig, lats=lats or {})
-    cfile = lambda jb: BAKE_CACHE / f"{key0}-{jb[1].replace('/', '_')}-{jb[2]}.npz"
+    if todo_any(jobs, cfile := (lambda jb: BAKE_CACHE / f"{key0}-{jb[1].replace('/', '_')}-{jb[2]}.npz")):
+        _JOB["sdf"] = BoneSDF(parts, rig)          # built once, shared by the forked workers
     out, todo = {}, []
     for jb in jobs:
         f = cfile(jb)
@@ -195,6 +202,128 @@ def _delta_mush(p: Part, x: np.ndarray, dv: np.ndarray, Rm, T, region: np.ndarra
     return dv + region[:, None] * (y2 - y)
 
 
+PUSH_CLEAR = 0.0015      # m: tissue that touched a bone at rest keeps up to this much clearance in pose
+
+
+CORR_SMOOTH = 0.02       # m, along each structure's surface
+
+
+def smooth_field(p: Part, f: np.ndarray, sigma: float) -> np.ndarray:
+    """Implicit diffusion (I + sigma^2/1.5 L) of a per-vertex field over the part's welded surface."""
+    X, inv, tris = weld(p)
+    n = len(X)
+    e = edges_of(tris)
+    if len(e) == 0:
+        return f
+    first = np.zeros(n, int)
+    first[inv] = np.arange(len(inv))
+    l = np.maximum(np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1), 2e-4)
+    A = sp.csr_matrix((1 / l ** 2, (e[:, 0], e[:, 1])), shape=(n, n))
+    A = A + A.T
+    L = sp.diags(np.asarray(A.sum(1)).ravel()) - A
+    out = spla.splu((sp.identity(n) + (sigma ** 2 / 1.5) * L).tocsc()).solve(np.ascontiguousarray(f[first], np.float64))
+    return out[inv]
+
+
+class BoneSDF:
+    """Signed distance to the bones of each rig segment (m, inside < 0) on rest-space grids,
+    from the same winding-number grids as the viewer's collision check (collide.py), kept in
+    float: trilinear value and gradient at any point of a segment's (rigid) rest frame."""
+
+    def __init__(self, parts: list[Part], rig: dict):
+        from collide import _signed_distance, STEP
+        self.h = STEP
+        self.g = {}
+        bf: dict[int, list] = {}
+        for p in parts:
+            sg = rigmod.bone_segment(p)
+            if sg is not None:
+                bf.setdefault(sg, []).append((p.positions.astype(np.float64),
+                                              np.asarray(p.indices, np.int64).reshape(-1, 3)))
+        for sg, meshes in bf.items():
+            x = np.vstack([m[0] for m in meshes])
+            lo = np.round(x.min(0) - 0.01, 5)
+            dims = np.ceil((x.max(0) + 0.01 - lo) / STEP).astype(int) + 1
+            self.g[sg] = (lo, dims, _signed_distance(meshes, lo, dims).astype(np.float32))
+
+    def query(self, sg: int, loc: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """(value (n,), gradient (n,3)) at rest-frame points; +1 m and zero gradient off the grid."""
+        lo, dims, G = self.g[sg]
+        u = (loc - lo) / self.h
+        i0 = np.floor(u).astype(int)
+        ok = ((i0 >= 0) & (i0 < dims - 1)).all(1)
+        val = np.full(len(loc), 1.0)
+        grad = np.zeros((len(loc), 3))
+        if not ok.any():
+            return val, grad
+        i, f = i0[ok], u[ok] - i0[ok]
+        c = np.empty((len(i), 2, 2, 2))
+        for a in (0, 1):
+            for b in (0, 1):
+                for d in (0, 1):
+                    c[:, a, b, d] = G[i[:, 0] + a, i[:, 1] + b, i[:, 2] + d]
+        fx, fy, fz = f[:, 0, None, None], f[:, 1, None], f[:, 2]
+        cx = c[:, 0] * (1 - fx) + c[:, 1] * fx                      # (n,2,2) over y,z
+        cxy = cx[:, 0] * (1 - fy) + cx[:, 1] * fy                   # (n,2) over z
+        val[ok] = cxy[:, 0] * (1 - fz) + cxy[:, 1] * fz
+        gz = cxy[:, 1] - cxy[:, 0]
+        gy_ = cx[:, 1] - cx[:, 0]
+        gy = gy_[:, 0] * (1 - fz) + gy_[:, 1] * fz
+        gx_ = c[:, 1] - c[:, 0]
+        gx_y = gx_[:, 0] * (1 - f[:, 1, None]) + gx_[:, 1] * f[:, 1, None]
+        gx = gx_y[:, 0] * (1 - fz) + gx_y[:, 1] * fz
+        grad[ok] = np.stack([gx, gy, gz], 1) / self.h
+        return val, grad
+
+    def depth(self, y: np.ndarray, Rm, T, segs) -> tuple[np.ndarray, np.ndarray]:
+        """Nearest bone over `segs` at posed points: (signed distance, outward unit normal, posed)."""
+        best = np.full(len(y), 1.0)
+        nrm = np.zeros_like(y)
+        for sg in segs:
+            if sg not in self.g:
+                continue
+            loc = (y - T[sg]) @ Rm[sg]                               # R^T (y - T)
+            v, g = self.query(sg, loc)
+            m = v < best
+            best[m] = v[m]
+            gp = g[m] @ Rm[sg].T
+            nrm[m] = gp / np.maximum(np.linalg.norm(gp, axis=1, keepdims=True), 1e-9)
+        return best, nrm
+
+
+def _bone_push(p: Part, x: np.ndarray, dv: np.ndarray, Rm, T, sdf: BoneSDF, segs, rounds: int = 5) -> np.ndarray:
+    """The structure's actual posed surface (its own skinning, centres of rotation included, plus the
+    lattice correction dv) can still cut into a bone: a muscle crossing a joint takes the chord
+    between its ends where it should wrap round the bone end (triceps over the back of the elbow).
+    Vertices that were outside the bones at rest and are inside them (or closer than their rest
+    clearance) in pose are pushed out along the bone's distance gradient; the push is spread over
+    the structure's surface so it stays smooth. Returns the extra posed-space displacement."""
+    I = np.broadcast_to(np.eye(3), (len(Rm), 3, 3))
+    r0, _ = sdf.depth(x, I, np.zeros((len(Rm), 3)), segs)
+    near = (r0 > -0.0005) & (r0 < 0.03)                 # outside the bone at rest, close to it
+    if not near.any():
+        return np.zeros_like(x)
+    Rv, tv = vertex_transforms(p.info["_skin"], Rm, T, p.info.get("_cor"), x)
+    y0 = apply(Rv, tv, x) + dv
+    clear = np.clip(r0, 0.0, PUSH_CLEAR)
+    X, inv, tris = weld(p)
+    first = np.zeros(len(X), int)
+    first[inv] = np.arange(len(inv))
+    e = edges_of(tris)
+    push = np.zeros((len(X), 3))
+    nearw, clw = near[first], clear[first]
+    for _ in range(rounds):
+        y = y0[first] + push
+        dep, nrm = sdf.depth(y, Rm, T, segs)
+        hit = nearw & (dep < clw - 0.0003)
+        if not hit.any():
+            break
+        add = np.zeros_like(push)
+        add[hit] = nrm[hit] * (clw[hit] - dep[hit])[:, None]
+        push += smooth(add, e, 12, fixed=hit)
+    return push[inv]
+
+
 def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str, float],
                        lat: Lattice | None = None, verbose: bool = False) -> dict[int, np.ndarray]:
     import trimesh
@@ -315,11 +444,15 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
                 print(f"    contact {it}: {int(hit.sum())} nodes, max pen {pen[hit].max()*1000:.0f} mm")
     Y, pin_w, pin_x = bone_collide(Y, pin_w, pin_x, "contact")
     # ---- carry every structure along
+    sdf = _JOB.get("sdf")
+    if sdf is None:
+        sdf = _JOB["sdf"] = BoneSDF(parts, rig)
+    push_segs = sorted({par, *distal.tolist()} if hasattr(distal, "tolist") else {par, *distal})
     D = Y - Xp                                     # lattice correction of the skinned lattice
     res = {}
     for k, x in lat.near.items():
-        if lat.kind[k] == "bone":
-            continue
+        if lat.kind[k] == "bone" or (lat.kind[k] == "skin" and not os.environ.get("SKIN")):
+            continue                 # the skin is not shipped for now (build.KEEP_SKIN)
         dv, ok = lat.interp(x, D, None if parts[k].system == "muscular" else lat.vertex_side(parts[k].info["_skin"]))
         sk = parts[k].info["_skin"]
         Rv, _ = vertex_transforms(sk, Rm, T)
@@ -328,6 +461,12 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
         dv = dv * fade[:, None]
         if lat.kind[k] == "skin":
             dv = _delta_mush(parts[k], x, dv, Rm, T, lat.rim_fade(x))
+        else:
+            # the lattice field, sampled per vertex (and per side of a cut), varies within a
+            # structure: alone it tore the vessels of the axilla apart. Smoothed along the
+            # structure's own surface it moves it as a whole.
+            dv = smooth_field(parts[k], dv, CORR_SMOOTH)
+            dv = dv + _bone_push(parts[k], x, dv, Rm, T, sdf, push_segs)
         dr_ = np.einsum("nji,nj->ni", Rv, dv).astype(np.float32)
         if np.abs(dr_).max() > 1e-4:
             res[k] = dr_
