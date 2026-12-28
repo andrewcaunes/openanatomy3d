@@ -27,9 +27,11 @@ public/models/
     "visible": true,                     // visible when the model opens
     "vertexCount": 677942, "indexCount": 2712345,
     "streams": { "pos": [offset, bytes], "nrm": [...], "dlt": [...], "dnm": [...],
-                 "dln": [...], "uv": [...], "idx": [...] },   // dlt/dnm/dln/uv/fib optional
+                 "dln": [...], "uv": [...], "skn": [...], "cor": [...], "cix": [...],
+                 "idx": [...] },   // all but pos/nrm/idx optional
     "deltaScale": 0.031,                 // metres represented by int8 127 in "dlt"
     "deltaScaleNeg": 0.012,              // optional: same for "dln"
+    "corScale": 0.21,                    // optional: metres represented by int16 32767 in "cor"
     "texture": "integumentary.jpg"       // optional: JPEG next to the manifest, sampled with "uv"
   }],
   "parts": [{ "id": "FJ1512", "name": "Short head of right biceps brachii", "sys": "muscular",
@@ -53,11 +55,20 @@ A gzip file. Once decompressed it holds meshoptimizer-encoded streams at the off
 | `dnm` | int8 × 4 | optional: normal of the displaced surface |
 | `dln` | int8 × 4 | optional: displacement at muscularity −1, × `deltaScaleNeg` (without it, negative values use `−dlt`) |
 | `uv` | uint16 × 2 | optional: texture coordinates normalised to 0..65534; (65535, 65535) = untextured vertex |
+| `skn` | uint8 × 8 | optional (rigged models): 4 segment indices, then their 4 weights (0–255, summing to 255) |
+| `cor` | int16 × 4 | optional: centre of rotation of the vertex minus its rest position, × `corScale` (normalised ÷32767); w unused |
+| `cix` | uint32 | optional: index of the vertex's pose-corrective record in `corr.bin.gz` (0 = none) |
 | `fib` | int8 × 4 | planned (decoded if present, not written yet): fibre direction xyz + tendon weight w |
 | `idx` | uint32 | triangle list (meshopt index codec), indices local to this file |
 
 Decode with `MeshoptDecoder.decodeVertexBuffer(target, vertexCount, stride, bytes)` (stride 8 for
-`pos`, 4 for the others, including `uv`) and `decodeIndexBuffer(target, indexCount, 4, bytes)`.
+`pos`, `skn` and `cor`, 4 for the others, including `uv`) and `decodeIndexBuffer(target, indexCount, 4, bytes)`.
 
 The morph is linear on each side of 0: `position += dlt·deltaScale·m` for m ≥ 0 and
 `position += dln·deltaScaleNeg·(−m)` for m < 0. Int8 streams are read as normalised (÷127).
+
+Posing (after the morph and the pose correctives) is centre-of-rotation skinning (Le & Hodgins
+2016): with the segments' rigid transforms Tᵢ (dual quaternions) and the vertex's centre
+c = rest position + cor·corScale, `position = R·(p − c) + Σ wᵢ·Tᵢ(c)`, where R is the normalised
+blend of the sign-aligned segment rotations. Without `cor` the viewer falls back to dual-quaternion
+skinning. `pipeline/skinning.py` is the Python twin.

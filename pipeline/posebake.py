@@ -23,7 +23,7 @@ from common import Part, vertex_normals
 import rig as rigmod
 from skinning import (segment_transforms, vertex_transforms, apply, laplacian, smooth,
                       _distal_segments)
-from skinweights import (Lattice, lattice_weights, _weights_matrix, _top2, CORNERS, RADIUS, CELL,
+from skinweights import (Lattice, lattice_weights, _weights_matrix, _topk, CORNERS, RADIUS, CELL,
                          AXILLA, TUBES)
 
 
@@ -182,7 +182,7 @@ def _delta_mush(p: Part, x: np.ndarray, dv: np.ndarray, Rm, T, region: np.ndarra
     (offset from the smoothed rest surface) rotated with its skinning. Removes the folds and
     crumples of blended skinning in the armpit / groin / elbow pit while keeping surface detail.
     Returns the new posed-space correction (on top of plain skinning)."""
-    Rv, tv = vertex_transforms(p.info["_skin"], Rm, T)
+    Rv, tv = vertex_transforms(p.info["_skin"], Rm, T, p.info.get("_cor"), x)
     xp = apply(Rv, tv, x)
     y = xp + dv
     f = p.indices.reshape(-1, 3)
@@ -204,7 +204,7 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
     X, e, n, h = lat.X, lat.e, lat.n, lat.h
     in_bone = lat.in_bone
     # ---- node pose by skinning with the harmonic weights (smooth: no tears)
-    sk_n = _top2(lat.W)
+    sk_n = _topk(lat.W)
     Rn, tn = vertex_transforms(sk_n, Rm, T)
     Xp = apply(Rn, tn, X)
     pin_w = np.full(n, 1e-3)
@@ -220,11 +220,10 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
         if p.system != "muscular" or lat.kind[k] == "bone":
             continue
         sk = p.info["_skin"]
-        w0 = sk[:, 2] / 255.0
-        f = np.isin(sk[:, 0], distal) * w0 + np.isin(sk[:, 1], distal) * (1 - w0)
+        f = _weights_matrix(sk, len(Rm))[:, distal].sum(1)
         if not (f.min() < 0.3 and f.max() > 0.7):
             continue
-        xp = apply(*vertex_transforms(sk, Rm, T), x)
+        xp = apply(*vertex_transforms(sk, Rm, T, p.info.get("_cor"), x), x)
         cen = x.mean(0)
         _, _, Vt = np.linalg.svd(x - cen, full_matrices=False)
         a = Vt[0]
@@ -324,8 +323,7 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
         dv, ok = lat.interp(x, D, None if parts[k].system == "muscular" else lat.vertex_side(parts[k].info["_skin"]))
         sk = parts[k].info["_skin"]
         Rv, _ = vertex_transforms(sk, Rm, T)
-        w0 = sk[:, 2] / 255.0
-        g = np.isin(sk[:, 0], np.r_[distal, [par]]) * w0 + np.isin(sk[:, 1], np.r_[distal, [par]]) * (1 - w0)
+        g = _weights_matrix(sk, len(Rm))[:, np.r_[distal, [par]]].sum(1)
         fade = lat.rim_fade(x) * ok * np.clip((g - 0.5) * 2, 0, 1)
         dv = dv * fade[:, None]
         if lat.kind[k] == "skin":

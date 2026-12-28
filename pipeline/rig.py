@@ -191,12 +191,25 @@ def textbook_segments(name: str) -> np.ndarray | None:
     return None
 
 
-def attached_segments(D: np.ndarray, touch: float = 0.005) -> np.ndarray | None:
+def attached_segments(D: np.ndarray, touch: float = 0.005, x: np.ndarray | None = None,
+                      end_reach: float = 0.025) -> np.ndarray | None:
     """A muscle follows the segments whose bones it touches (its attachments) and those in
     between in the hierarchy (the joints it crosses): the serratus anterior lies against the
-    arm's tissue but only ever moves with the ribs and scapula."""
+    arm's tissue but only ever moves with the ribs and scapula. The two ends of the muscle along
+    its long axis also count, nearest bone within `end_reach`: a thin tendon (sartorius,
+    gracilis on the tibia) can miss the touch test."""
     cnt = (D < touch).sum(0)
-    att = np.nonzero(cnt >= 3)[0]
+    att = set(np.nonzero(cnt >= 3)[0].tolist())
+    if x is not None and len(x) >= 20:
+        c = x - x.mean(0)
+        ax = np.linalg.svd(c, full_matrices=False)[2][0]
+        t = c @ ax
+        for cap in (t <= np.quantile(t, 0.02), t >= np.quantile(t, 0.98)):
+            dm = D[cap].min(0)
+            k = int(np.argmin(dm))
+            if dm[k] < end_reach:
+                att.add(k)
+    att = np.array(sorted(att), int)
     if len(att) == 0:
         return None
     allow = set()
@@ -369,7 +382,7 @@ def compute(parts: list[Part]) -> dict | None:
             if p.system == "muscular":
                 allow = textbook_segments(p.name)
                 if allow is None:
-                    allow = attached_segments(D)
+                    allow = attached_segments(D, x=x)
                 if allow is not None:
                     p.info["_segallow"] = allow
                     Wa = W * allow
@@ -408,12 +421,8 @@ def compute(parts: list[Part]) -> dict | None:
                 Wm = W * allow
                 ok = Wm.sum(1) > 1e-6
                 W[ok] = Wm[ok] / Wm[ok].sum(1, keepdims=True)
-        o = np.argsort(-W, 1)[:, :2]
-        w = np.take_along_axis(W, o, 1)
-        w0 = w[:, 0] / np.maximum(w.sum(1), 1e-9)
-        out[:, 0], out[:, 1] = o[:, 0], o[:, 1]
-        out[:, 2] = np.round(w0 * 255)
-        p.info["_skin"] = out
+        from skinweights import _topk
+        p.info["_skin"] = _topk(W)
         off += n
     return {
         "segments": [{"name": s, "parent": None if PARENT[s] is None else SEG[PARENT[s]],

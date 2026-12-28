@@ -12,7 +12,7 @@ from scipy.spatial.transform import Rotation
 
 from common import Part, vertex_normals
 import rig as rigmod
-from skinning import laplacian, smooth, _distal_segments, weld, edges_of
+from skinning import laplacian, smooth, smooth_geodesic, _distal_segments, weld, edges_of
 
 
 CORNERS = np.array([[a, b, c] for a in (0, 1) for b in (0, 1) for c in (0, 1)])
@@ -24,21 +24,31 @@ CELL = {"shoulder": 0.0075, "elbow": 0.005, "wrist": 0.004, "hip": 0.0075, "knee
 
 
 def _weights_matrix(sk: np.ndarray, nseg: int) -> np.ndarray:
+    """Dense (n, nseg) weights from the packed skin (n, 8): 4 segments, 4 weights (u8, sum 255)."""
     W = np.zeros((len(sk), nseg))
-    w0 = sk[:, 2] / 255.0
-    np.add.at(W, (np.arange(len(sk)), sk[:, 0]), w0)
-    np.add.at(W, (np.arange(len(sk)), sk[:, 1]), 1 - w0)
+    r = np.arange(len(sk))
+    for i in range(4):
+        np.add.at(W, (r, sk[:, i]), sk[:, 4 + i] / 255.0)
     return W
 
 
-def _top2(W: np.ndarray) -> np.ndarray:
-    o = np.argsort(-W, 1)[:, :2]
-    a = np.take_along_axis(W, o, 1)
-    s_ = a.sum(1)
-    w0 = np.where(s_ > 0, a[:, 0] / np.maximum(s_, 1e-12), 1.0)
-    sk = np.zeros((len(W), 4), np.uint8)
-    sk[:, 0], sk[:, 1] = o[:, 0], o[:, 1]
-    sk[:, 2] = np.round(w0 * 255)
+def _topk(W: np.ndarray, k: int = 4) -> np.ndarray:
+    """Pack the k largest weights per row (renormalised, u8 summing exactly to 255)."""
+    o = np.argsort(-W, 1)[:, :k]
+    a = np.clip(np.take_along_axis(W, o, 1), 0, None)
+    s_ = a.sum(1, keepdims=True)
+    a = np.where(s_ > 0, a / np.maximum(s_, 1e-12), np.eye(k)[0])
+    q = np.floor(a * 255).astype(np.int64)
+    rem = 255 - q.sum(1)                      # hand the rounding remainder to the largest weights
+    frac = a * 255 - q
+    order = np.argsort(-frac, 1)
+    for j in range(k):
+        give = rem > j
+        q[give, order[give, j]] += 1
+    sk = np.zeros((len(W), 8), np.uint8)
+    sk[:, :k] = o
+    sk[:, 4:4 + k] = q
+    sk[q[:, 0] == 255, 1:4] = sk[q[:, 0] == 255, 0:1]   # unused slots: same segment, weight 0
     return sk
 
 
@@ -279,7 +289,7 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
                 Wa = Wb * parts[k].info["_segallow"][None, :]
                 oka = Wa.sum(1) > 1e-9
                 Wb[oka] = Wa[oka]
-            sk[m] = _top2(Wb)
+            sk[m] = _topk(Wb)
             parts[k].info["_skin"] = sk
             changed += int(m.sum())
         if verbose:
@@ -296,9 +306,11 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
         X, inv, tris = weld(p)
         first = np.zeros(len(X), int)
         first[inv] = np.arange(len(inv))
-        p.info["_skin"] = _top2(smooth(W[first], edges_of(tris), 60)[inv])
+        p.info["_skin"] = _topk(smooth_geodesic(X, tris, W[first], TUBE_SMOOTH)[inv])
     # Vessels and nerves of a limb carry no body weight past the axilla / groin: lying against
     # the chest wall (thigh), they pick some up from it, and smoothing along them spreads it.
+    # The body weight fades out over 4 cm past the cut, then the tube is smoothed again along
+    # its length (a step would tear it).
     for lat in lats.values():
         if lat.tcut is None:
             continue
@@ -309,17 +321,19 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
             if p.system not in TUBES or "_skin" not in p.info:
                 continue
             tt = (p.positions - lat.piv) @ lat.cut_axis
-            past = tt > lat.tcut
-            if not past.any():
+            f = np.clip((tt - lat.tcut) / 0.04, 0, 1)
+            if not (f > 0).any():
                 continue
             W = _weights_matrix(p.info["_skin"], nseg)
-            if W[past][:, lat.distal].sum(1).mean() < 0.5:
+            if W[f > 0.5][:, lat.distal].sum(1).mean() < 0.5:
                 continue                     # a vessel / nerve of the body wall
-            Wl = W[past] * limb
-            ok = Wl.sum(1) > 1e-6
-            Wl[~ok, lat.distal[0]] = 1
-            W[past] = Wl / Wl.sum(1, keepdims=True)
-            p.info["_skin"] = _top2(W)
+            W[:, ~limb] *= (1 - f)[:, None]
+            dead = W.sum(1) < 1e-6
+            W[dead, lat.distal[0]] = 1
+            W /= W.sum(1, keepdims=True)
+            x, inv, tris = weld(p)
+            first = np.unique(inv, return_index=True)[1]
+            p.info["_skin"] = _topk(smooth_geodesic(x, tris, W[first], TUBE_SMOOTH)[inv])
     # Muscles that run through a cut contact (latissimus, teres major, serratus through the
     # armpit) pick nodes from either side of it: weight steps that tear them in pose. Muscles
     # are smoothed along their own (welded) surface, within the bones they attach to.
@@ -332,17 +346,31 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
         X, inv, tris = weld(p)
         first = np.zeros(len(X), int)
         first[inv] = np.arange(len(inv))
-        e = edges_of(tris)
-        Ws = smooth(W[first], e, MUSCLE_SMOOTH)
+        Ws = smooth_geodesic(X, tris, W[first], MUSCLE_SMOOTH)
         al = p.info.get("_segallow")
         if al is not None:
             Ws = Ws * al[None, :]
         Ws /= np.maximum(Ws.sum(1, keepdims=True), 1e-9)
-        p.info["_skin"] = _top2(Ws[inv])
+        p.info["_skin"] = _topk(Ws[inv])
+    # The skin: the armpit / groin / elbow-pit weights change within millimetres (the field is
+    # split between limb and body there), which concentrates all the stretch of a raised limb in a
+    # few slivers. Spread it over a few centimetres of surface.
+    for p in parts:
+        if p.system != "integumentary" or "_skin" not in p.info:
+            continue
+        W = _weights_matrix(p.info["_skin"], nseg)
+        if (W.max(1) > 0.999).all():
+            continue
+        X, inv, tris = weld(p)
+        first = np.zeros(len(X), int)
+        first[inv] = np.arange(len(inv))
+        p.info["_skin"] = _topk(smooth_geodesic(X, tris, W[first], SKIN_SMOOTH)[inv])
     return lats
 
 
-MUSCLE_SMOOTH = 25
+MUSCLE_SMOOTH = 0.02   # m, along the surface
+SKIN_SMOOTH = 0.02
+TUBE_SMOOTH = 0.03
 
 
 TUBES = {"arterial", "venous", "nervous", "lymphatic"}

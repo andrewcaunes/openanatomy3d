@@ -266,7 +266,14 @@ export class AnatomyModel {
     if (d.dln) attr('dneg', new THREE.BufferAttribute(d.dln, 4, true));
     if (d.uv) attr('uv', new THREE.BufferAttribute(d.uv, 2, true));
     if (d.fib) attr('fiber', new THREE.BufferAttribute(d.fib, 4, true));
-    if (d.skn) attr('skin', new THREE.BufferAttribute(d.skn, 4, false));
+    if (d.skn) {
+      // 4 segments + 4 weights per vertex, interleaved
+      const ib = new THREE.InterleavedBuffer(d.skn, 8);
+      ib.onUpload(free);
+      g.setAttribute('skin', new THREE.InterleavedBufferAttribute(ib, 4, 0, false));
+      g.setAttribute('skinw', new THREE.InterleavedBufferAttribute(ib, 4, 4, true));
+    }
+    if (d.skn && d.cor) attr('cor', new THREE.BufferAttribute(d.cor, 4, true));
     const hasCorr = this.hasCorr && !!d.cix;
     if (hasCorr) {
       const a = new THREE.BufferAttribute(d.cix!, 1, false);
@@ -287,6 +294,7 @@ export class AnatomyModel {
       hasUv: !!d.uv,
       hasFiber: !!d.fib,
       hasSkin: !!d.skn,
+      corScale: d.skn && d.cor ? s.entry.corScale ?? 0 : 0,
       hasCorr,
       coat: COAT[this.manifest.coat ?? 'plain'] ?? 0,
     };

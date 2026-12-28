@@ -12,6 +12,7 @@ import hashlib
 import json
 import re
 import sys
+import os
 import time
 from pathlib import Path
 
@@ -21,6 +22,7 @@ import hypertrophy
 import makehuman
 import zanatomy
 import collide
+import skinning
 import skinweights
 import rig
 import posebake
@@ -331,14 +333,19 @@ def rigged(parts: list[Part]) -> dict:
         t = time.time()
         desc = rig.compute(parts)
         skinweights.lattice_weights(parts, desc)
-        print(f"  rig + skinning weights ({time.time()-t:.1f}s)")
-        return desc, [(q.info.get("_skin"), q.info.get("_segallow")) for q in parts]
+        t1 = time.time()
+        nseg = len(desc["segments"])
+        cors = [skinning.part_centres(q, nseg) for q in parts]
+        print(f"  rig + skinning weights ({t1-t:.1f}s), centres of rotation ({time.time()-t1:.1f}s)")
+        return desc, [(q.info.get("_skin"), q.info.get("_segallow"), c) for q, c in zip(parts, cors)]
     desc, per = cached(f"rig-{key}", [], compute)
-    for q, (sk, al) in zip(parts, per):
+    for q, (sk, al, cor) in zip(parts, per):
         if sk is not None:
             q.info["_skin"] = sk
         if al is not None:
             q.info["_segallow"] = al
+        if cor is not None:
+            q.info["_cor"] = cor
     return desc
 
 
@@ -361,7 +368,7 @@ def build_model(model_id: str) -> dict:
     hypertrophy.compute(parts)
     rig_desc = rigged(parts) if meta["kind"] == "human" else None
     corr = None
-    if rig_desc:
+    if rig_desc and not os.environ.get("NOBAKE"):     # NOBAKE=1: quick preview build without correctives
         t1 = time.time()
         table = posebake.bake(parts, rig_desc)
         corr = posebake.CorrTexture()

@@ -7,7 +7,9 @@ One gzip file per (model, system). Inside, meshopt-encoded streams:
   dnm  int8   x4 : (optional) normal of the displaced surface
   dln  int8   x4 : (optional) displacement at muscularity -1, quantised to ±deltaScaleNeg
   uv   uint16 x2 : (optional) texture coordinates; (65535, 65535) = untextured vertex
-  skn  uint8  x4 : (optional) articulation: segment a, segment b, weight of a (0-255), unused
+  skn  uint8  x8 : (optional) articulation: 4 segments, then their 4 weights (0-255, sum 255)
+  cor  int16  x4 : (optional) centre of rotation of the vertex (rest space) minus its rest
+                   position, quantised to ±corScale; w unused
   cix  uint32    : (optional) index of the vertex's pose-corrective record in corr.bin.gz (0 = none)
   idx  uint32    : triangle list, indices relative to the system's vertex buffer
 """
@@ -46,7 +48,7 @@ def optimise_part(p: Part) -> Part:
     p.positions, p.normals = pick(p.positions), pick(p.normals)
     p.delta, p.delta_normals = pick(p.delta), pick(p.delta_normals)
     p.delta_neg, p.uv = pick(p.delta_neg), pick(p.uv)
-    for k in ("_weld", "_interior", "_nocollide", "_catw", "_pushmax", "_segw", "_skin"):
+    for k in ("_weld", "_interior", "_nocollide", "_catw", "_pushmax", "_segw", "_skin", "_cor"):
         if k in p.info:
             p.info[k] = p.info[k][order]
     if "_corr" in p.info:
@@ -69,7 +71,8 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
     with_neg = with_delta and any(p.delta_neg is not None for _, p in parts)
     with_uv = any(p.uv is not None for _, p in parts)
     with_skin = any("_skin" in p.info for _, p in parts)
-    skn_l = []
+    skn_l, cor_l = [], []
+    with_cor = with_skin and any("_cor" in p.info for _, p in parts)
     with_corr = corr is not None and any(p.info.get("_corr") for _, p in parts)
     cix_l = []
     base = 0
@@ -99,7 +102,10 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
             uv_l.append(uq)
         if with_skin:
             sk = p.info.get("_skin")
-            skn_l.append(np.tile(np.array([0, 0, 255, 0], np.uint8), (n, 1)) if sk is None else sk)
+            skn_l.append(np.tile(np.array([0, 0, 0, 0, 255, 0, 0, 0], np.uint8), (n, 1)) if sk is None else sk)
+        if with_cor:
+            c = p.info.get("_cor")
+            cor_l.append(np.zeros((n, 3), np.float32) if c is None else c)
         if with_corr:
             cix_l.append(corr.add_part(p.info.get("_corr"), n))
         idx_l.append(p.indices.astype(np.uint32) + base)
@@ -130,7 +136,14 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
     if with_uv:
         streams["uv"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(uv_l)), nv, 4)
     if with_skin:
-        streams["skn"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(skn_l)), nv, 4)
+        streams["skn"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(skn_l)), nv, 8)
+    cor_scale = 0.0
+    if with_cor:
+        c = np.concatenate(cor_l)
+        cor_scale = float(np.abs(c).max()) or 1e-6
+        cq = np.zeros((nv, 4), np.int16)
+        cq[:, :3] = np.round(c / cor_scale * 32767)
+        streams["cor"] = mo.encode_vertex_buffer(cq, nv, 8)
     if with_corr:
         streams["cix"] = mo.encode_vertex_buffer(np.ascontiguousarray(np.concatenate(cix_l)), nv, 4)
     streams["idx"] = mo.encode_index_buffer(idx, ni, nv)
@@ -151,6 +164,7 @@ def encode_system(parts: list[tuple[int, Part]], lo: np.ndarray, extent: float, 
         "gzipBytes": len(gz),
         "deltaScale": delta_scale,
         **({"deltaScaleNeg": delta_scale_neg} if with_neg else {}),
+        **({"corScale": cor_scale} if with_cor else {}),
     }
 
 

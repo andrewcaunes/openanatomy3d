@@ -112,7 +112,15 @@ vec4 corrAt(uint i) { return texelFetch(uCorr, ivec2(int(i % uint(uCorrW)), int(
 #endif
 #ifdef HAS_SKIN
 in vec4 skin;
+in vec4 skinw;
 uniform vec4 uBones[${MAX_SEGMENTS * 2}];
+vec3 dqPoint(vec4 r, vec4 d, vec3 p) {
+  return p + 2.0 * cross(r.xyz, cross(r.xyz, p) + r.w * p) + 2.0 * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz));
+}
+#endif
+#ifdef HAS_COR
+in vec4 cor;
+uniform float uCorScale;
 #endif
 #ifdef HAS_DELTA
 in vec4 delta;
@@ -149,6 +157,7 @@ void main() {
 #endif
   vec4 ce = texelFetch(uCenters, tc, 0);
   vec3 p = uLo + position.xyz * uScale;
+  vec3 p0 = p;
   vec3 n = normal.xyz;
   vObj = p;
 #ifdef HAS_DELTA
@@ -180,16 +189,36 @@ void main() {
 #endif
 #ifdef HAS_SKIN
   {
-    // dual-quaternion blend of the two segments (rigid bones, volume-preserving joints)
-    int b0 = int(skin.x + 0.5), b1 = int(skin.y + 0.5);
-    float wb = skin.z / 255.0;
-    vec4 r0 = uBones[2 * b0], d0 = uBones[2 * b0 + 1];
-    vec4 r1 = uBones[2 * b1], d1 = uBones[2 * b1 + 1];
-    if (dot(r0, r1) < 0.0) { r1 = -r1; d1 = -d1; }
-    vec4 r = wb * r0 + (1.0 - wb) * r1, d = wb * d0 + (1.0 - wb) * d1;
+    // up to 4 segments. Rotation: normalised blend of the sign-aligned quaternions. Position:
+    // centre-of-rotation skinning (Le & Hodgins 2016) -- the vertex turns about its centre c, and
+    // c follows the linear blend of the segment transforms (a muscle belly crossing a joint
+    // stretches between its ends instead of swinging round the joint); without centres,
+    // dual-quaternion skinning.
+    ivec4 b = ivec4(skin + 0.5);
+    vec4 r0 = uBones[2 * b.x];
+    vec4 r = vec4(0.0), d = vec4(0.0);
+#ifdef HAS_COR
+    vec3 c = p0 + cor.xyz * uCorScale;
+    vec3 lc = vec3(0.0);
+#endif
+    for (int i = 0; i < 4; i++) {
+      float wi = skinw[i];
+      if (wi <= 0.0) continue;
+      vec4 ri = uBones[2 * b[i]], di = uBones[2 * b[i] + 1];
+      float sg = dot(r0, ri) < 0.0 ? -1.0 : 1.0;
+      r += (wi * sg) * ri;
+      d += (wi * sg) * di;
+#ifdef HAS_COR
+      lc += wi * dqPoint(ri, di, c);
+#endif
+    }
     float l = length(r);
     r /= l; d /= l;
-    p += 2.0 * cross(r.xyz, cross(r.xyz, p) + r.w * p) + 2.0 * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz));
+#ifdef HAS_COR
+    p = lc + (dqPoint(r, vec4(0.0), p - c));
+#else
+    p = dqPoint(r, d, p);
+#endif
     n += 2.0 * cross(r.xyz, cross(r.xyz, n) + r.w * n);
   }
 #endif
@@ -500,6 +529,7 @@ export interface MaterialOptions {
   hasUv?: boolean;
   hasFiber?: boolean;
   hasSkin?: boolean;
+  corScale?: number;    // > 0: centre-of-rotation skinning (cor attribute)
   hasCorr?: boolean;
   shell?: number;      // fur shell offset (m)
   shellK?: number;     // fur shell index 0..1
@@ -515,6 +545,7 @@ export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, o: Materia
   if (o.hasUv) defines.HAS_UV = 1;
   if (o.hasFiber) defines.HAS_FIBER = 1;
   if (o.hasSkin) defines.HAS_SKIN = 1;
+  if (o.hasSkin && (o.corScale ?? 0) > 0) defines.HAS_COR = 1;
   if (o.hasCorr) defines.HAS_CORR = 1;
   if (o.mat === MAT.fur) defines.COAT = o.coat ?? 0;
   const m = new THREE.RawShaderMaterial({
@@ -526,6 +557,7 @@ export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, o: Materia
       ...shared,
       uDeltaScale: { value: o.deltaScale },
       uDeltaScaleNeg: { value: o.deltaScaleNeg ?? o.deltaScale },
+      uCorScale: { value: o.corScale ?? 0 },
       uTex: { value: o.texture ?? null },
       uShell: { value: o.shell ?? 0 },
       uShellK: { value: o.shellK ?? 0 },

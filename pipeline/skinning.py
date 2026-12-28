@@ -83,27 +83,107 @@ def _dq(Rm: np.ndarray, T: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return q, d
 
 
-def vertex_transforms(skin: np.ndarray, Rm: np.ndarray, T: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Per-vertex blended rigid transform (rotation (n,3,3), translation (n,3)) as in the shader."""
+def _unpack(skin: np.ndarray):
+    b = skin[:, :4].astype(np.int64)
+    w = skin[:, 4:8].astype(np.float64) / 255.0
+    return b, w
+
+
+def vertex_transforms(skin: np.ndarray, Rm: np.ndarray, T: np.ndarray, cor: np.ndarray | None = None,
+                      x: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Per-vertex blended rigid transform (rotation (n,3,3), translation (n,3)), as in the shader.
+    Rotation: normalised blend of the (sign-aligned) bone quaternions. Without `cor`: dual-quaternion
+    skinning. With `cor` (centre offsets c - x, see centres_of_rotation) and the rest positions x:
+    centre-of-rotation skinning, the vertex turns with the blended rotation about its centre c and c
+    follows the linear blend of the bone transforms: y = R (x - c) + sum_i w_i T_i(c). The returned
+    affine (R, t = LBS(c) - R c) is exact for x and for small rest-space offsets of it."""
     qs, ds = _dq(Rm, T)
-    b0, b1 = skin[:, 0].astype(int), skin[:, 1].astype(int)
-    w = (skin[:, 2].astype(np.float64) / 255.0)[:, None]
-    r0, d0, r1, d1 = qs[b0], ds[b0], qs[b1].copy(), ds[b1].copy()
-    flip = (r0 * r1).sum(1) < 0
-    r1[flip] *= -1
-    d1[flip] *= -1
-    r = w * r0 + (1 - w) * r1
-    d = w * d0 + (1 - w) * d1
+    b, w = _unpack(skin)
+    r0 = qs[b[:, 0]]
+    r = np.zeros((len(b), 4))
+    d = np.zeros((len(b), 4))
+    for i in range(4):
+        ri, di = qs[b[:, i]], ds[b[:, i]]
+        sg = np.where((r0 * ri).sum(1) < 0, -1.0, 1.0)[:, None]
+        r += w[:, i:i + 1] * sg * ri
+        d += w[:, i:i + 1] * sg * di
     ln = np.linalg.norm(r, axis=1, keepdims=True)
     r, d = r / ln, d / ln
     Rv = Rotation.from_quat(r).as_matrix()
-    rv, rw, dv, dw = r[:, :3], r[:, 3:], d[:, :3], d[:, 3:]
-    tv = 2 * (rw * dv - dw * rv + np.cross(rv, dv))
-    return Rv, tv
+    if cor is None:
+        rv, rw, dv, dw = r[:, :3], r[:, 3:], d[:, :3], d[:, 3:]
+        tv = 2 * (rw * dv - dw * rv + np.cross(rv, dv))
+        return Rv, tv
+    c = x + cor
+    lc = np.zeros_like(c)
+    for i in range(4):
+        lc += w[:, i:i + 1] * (np.einsum("nij,nj->ni", Rm[b[:, i]], c) + T[b[:, i]])
+    return Rv, lc - np.einsum("nij,nj->ni", Rv, c)
 
 
 def apply(Rv, tv, x):
     return np.einsum("nij,nj->ni", Rv, x) + tv
+
+
+COR_SIGMA = 0.1      # weight-space similarity width (Le & Hodgins 2016)
+COR_STEP = 0.05      # weight-space grid used to sum the similar vertices
+
+
+def centres_of_rotation(x: np.ndarray, skin: np.ndarray, tris: np.ndarray, nseg: int) -> np.ndarray:
+    """Per-vertex centre of rotation, as offset c - x, over ONE part (welded vertices): the
+    area-weighted centroid of the part's vertices whose weight vectors are similar (Gaussian in
+    weight space, COR_SIGMA). Inside a muscle crossing a joint the iso-weight set is a cross-section
+    of the belly, so the belly follows the chord between its two ends (a stretching band) instead of
+    swinging around the joint; around a joint (skin, capsule) the set circles the joint and the
+    centre falls on it (dual-quaternion-like). Single-bone vertices get 0 (rigid either way)."""
+    n = len(x)
+    out = np.zeros((n, 3))
+    b, w = _unpack(skin)
+    blend = w.max(1) < 0.985
+    if not blend.any():
+        return out
+    W = np.zeros((n, nseg))
+    for i in range(4):
+        np.add.at(W, (np.arange(n), b[:, i]), w[:, i])
+    used = np.nonzero(W.max(0) > 0)[0]
+    W = W[:, used]
+    area = np.zeros(n)
+    if len(tris):
+        a = 0.5 * np.linalg.norm(np.cross(x[tris[:, 1]] - x[tris[:, 0]], x[tris[:, 2]] - x[tris[:, 0]]), axis=1)
+        for k in range(3):
+            np.add.at(area, tris[:, k], a / 3)
+    area += 1e-12
+    # sum the part on a weight-space grid, then evaluate the Gaussian against the grid cells
+    key = np.round(W / COR_STEP).astype(np.int32)
+    _, cell, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    inv = inv.ravel()
+    A = np.bincount(inv, area)
+    P = np.stack([np.bincount(inv, area * x[:, k]) for k in range(3)], 1)
+    Wc = np.stack([np.bincount(inv, area * W[:, j]) for j in range(W.shape[1])], 1) / A[:, None]
+    idx = np.nonzero(blend)[0]
+    from scipy.spatial import cKDTree as _T
+    tree = _T(Wc)
+    for s in range(0, len(idx), 8192):
+        ii = idx[s:s + 8192]
+        nb = tree.query_ball_point(W[ii], 3 * COR_SIGMA, workers=-1)
+        cnt = np.fromiter((len(j) for j in nb), np.int64, len(nb))
+        rows = np.repeat(np.arange(len(ii)), cnt)
+        cols = np.concatenate([np.asarray(j, np.int64) for j in nb])
+        g = np.exp(-((Wc[cols] - W[ii[rows]]) ** 2).sum(1) / COR_SIGMA ** 2) * A[cols]
+        num = np.stack([np.bincount(rows, g * P[cols, k] / A[cols], len(ii)) for k in range(3)], 1)
+        out[ii] = num / np.bincount(rows, g, len(ii))[:, None] - x[ii]
+    return out
+
+
+def part_centres(p: Part, nseg: int) -> np.ndarray | None:
+    """centres_of_rotation for a Part (computed on its welded surface), float32 (n, 3)."""
+    sk = p.info.get("_skin")
+    if sk is None or (sk[:, 4] == 255).all():
+        return None
+    x, inv, tris = weld(p)
+    first = np.unique(inv, return_index=True)[1]
+    c = centres_of_rotation(x, sk[first], tris, nseg)
+    return c[inv].astype(np.float32)
 
 
 # ------------------------------------------------------------------------------------------
@@ -146,6 +226,26 @@ def smooth(field: np.ndarray, e: np.ndarray, iters: int, fixed: np.ndarray | Non
         f = nf
     return f
 
+
+
+def smooth_geodesic(X: np.ndarray, tris: np.ndarray, W: np.ndarray, sigma: float) -> np.ndarray:
+    """Smooth per-vertex fields W (n, k) over a length scale `sigma` (m) along the surface,
+    independent of the mesh resolution: implicit diffusion (I + sigma^2 L) W' = W with edge
+    weights 1 / length^2 (lengths floored at 0.2 mm). Rows are renormalised to sum 1."""
+    e = edges_of(tris)
+    n = len(X)
+    if len(e) == 0:
+        return W
+    l = np.maximum(np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1), 2e-4)
+    A = sp.csr_matrix((1 / l ** 2, (e[:, 0], e[:, 1])), shape=(n, n))
+    A = A + A.T
+    L = sp.diags(np.asarray(A.sum(1)).ravel()) - A
+    M = (sp.identity(n) + (sigma ** 2 / 1.5) * L).tocsc()
+    cols = np.nonzero(W.max(0) > 0)[0]
+    lu = spla.splu(M)
+    out = np.zeros_like(W)
+    out[:, cols] = np.clip(lu.solve(np.ascontiguousarray(W[:, cols])), 0, None)
+    return out / np.maximum(out.sum(1, keepdims=True), 1e-12)
 
 
 def _distal_segments(rig: dict, seg: int) -> set[int]:

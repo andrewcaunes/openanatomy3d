@@ -20,11 +20,12 @@ export interface SystemEntry {
   visible: boolean;
   vertexCount: number;
   indexCount: number;
-  streams: Record<'pos' | 'nrm' | 'idx', [number, number]> & Partial<Record<'dlt' | 'dnm' | 'dln' | 'uv' | 'fib' | 'skn' | 'cix', [number, number]>>;
+  streams: Record<'pos' | 'nrm' | 'idx', [number, number]> & Partial<Record<'dlt' | 'dnm' | 'dln' | 'uv' | 'fib' | 'skn' | 'cor' | 'cix', [number, number]>>;
   bytes: number;
   gzipBytes: number;
   deltaScale: number;
   deltaScaleNeg?: number;
+  corScale?: number;
   texture?: string;
 }
 
@@ -82,6 +83,7 @@ export interface DecodedSystem {
   uv?: Uint16Array;
   fib?: Int8Array;
   skn?: Uint8Array;
+  cor?: Int16Array;
   cix?: Uint32Array;
 }
 
