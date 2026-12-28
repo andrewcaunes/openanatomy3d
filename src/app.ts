@@ -49,6 +49,8 @@ const POSE_PRESETS: [string, Pose][] = [
   ['Reach', { 'shoulder.*/flex': 90, 'shoulder.*/rot': -20, 'elbow.*/flex': 15, 'wrist.*/flex': -10 }],
   ['Sitting', { 'hip.*/flex': 90, 'knee.*/flex': 90, 'shoulder.*/flex': 15, 'elbow.*/flex': 60 }],
   ['Squat', { 'hip.*/flex': 110, 'hip.*/abd': 15, 'hip.*/rot': 15, 'knee.*/flex': 125, 'ankle.*/flex': 18, 'shoulder.*/flex': 90 }],
+  ['Side split', { 'hip.*/abd': 85, 'hip.*/rot': 20, 'shoulder.*/abd': 90 }],
+  ['High kick', { 'hip.L/flex': 150, 'ankle.L/flex': -30, 'shoulder.*/abd': 80 }],
   ['Stride', { 'hip.L/flex': 35, 'knee.L/flex': 10, 'hip.R/flex': -15, 'knee.R/flex': 20, 'ankle.R/flex': -15, 'shoulder.L/flex': -25, 'shoulder.R/flex': 30, 'elbow.*/flex': 30 }],
 ];
 function expandPose(p: Pose): Pose {
@@ -431,7 +433,18 @@ export class App {
     const L = this.el.layers;
     const scroll = L.scrollTop;
     L.replaceChildren(
-      h('h4', {}, 'Layers', h('button', { onclick: () => this.reset() }, 'Show all')),
+      h(
+        'h4',
+        {},
+        'Layers',
+        h(
+          'span.hbtns',
+          {},
+          h('button', { onclick: () => (this.pushUndo(), m.hideAll(), this.renderLayers()), title: 'Hide every structure (Shift+A)' }, 'Hide all'),
+          h('button', { onclick: () => this.reset(), title: 'Show the default layers (Shift+H)' }, 'Show all'),
+        ),
+      ),
+      this.globalDepthSlider(),
     );
     for (const s of m.manifest.systems) {
       const rt = m.systems.get(s.id)!;
@@ -454,6 +467,39 @@ export class App {
       if (open) L.append(this.renderGroups(s.id));
     }
     L.scrollTop = scroll;
+  }
+
+  /** Layers the global depth slider drives: those showing something, else the default ones. */
+  private depthTargets(): string[] {
+    const m = this.model!;
+    const sys = m.manifest.systems;
+    const on = sys.filter((s) => m.systemMode(s.id) !== 'hidden').map((s) => s.id);
+    return on.length ? on : sys.filter((s) => s.visible).map((s) => s.id);
+  }
+
+  /** One deep-to-superficial slider for all the layers in view, ranked together by depth under
+   * the skin: drag it down to dissect the whole body from the surface inwards. */
+  private globalDepthSlider() {
+    const m = this.model!;
+    let targets = this.depthTargets();
+    const input = h('input', {
+      type: 'range',
+      min: '0',
+      max: '1000',
+      step: '1',
+      value: String(Math.round(m.depthLevelOf(targets) * 1000)),
+      title: 'All layers in view at once: build the body up from the deepest structures to the surface',
+      'aria-label': 'Depth of all layers',
+    }) as HTMLInputElement;
+    const start = () => {
+      this.pushUndo();
+      targets = this.depthTargets();
+    };
+    input.addEventListener('pointerdown', start);
+    input.addEventListener('keydown', start);
+    input.addEventListener('input', () => m.setDepthLevelOf(targets, Number(input.value) / 1000));
+    input.addEventListener('change', () => this.renderLayers());
+    return h('div.depth.all', {}, h('span.all-lbl', {}, 'All layers'), h('span', {}, 'deep'), input, h('span', {}, 'surface'));
   }
 
   /** Deep-to-superficial slider: 0 = nothing, 1 = the whole layer, adding structures from the deepest. */
@@ -831,6 +877,7 @@ export class App {
       if (k === '/') return e.preventDefault(), this.el.search.focus();
       if (!this.model) return;
       if (k === 'h' && e.shiftKey) return this.reset();
+      if (k === 'a' && e.shiftKey) return this.pushUndo(), this.model.hideAll(), this.renderLayers();
       if (k === 'h' || k === 'delete' || k === 'backspace') return this.hideSelected();
       if (k === 'i') return this.isolateSelected();
       if (k === 'g') return this.ghostOthers();
@@ -886,6 +933,7 @@ export class App {
       ['Drag · Right-drag · Wheel', 'Rotate · Pan · Zoom (to cursor)'],
       ['H / Delete', 'Hide selection'],
       ['Shift+H', 'Show everything (reset layers)'],
+      ['Shift+A', 'Hide everything (then build up with the "All layers" depth slider or the layer toggles)'],
       ['I', 'Isolate selection'],
       ['G', 'X-ray everything except the selection'],
       ['X', 'X-ray toggle for all visible structures'],

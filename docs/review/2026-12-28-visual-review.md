@@ -50,4 +50,41 @@ Status legend: [ ] open, [x] fixed, [~] partially / mitigated.
 ## Audit after the rebuild (female, pipeline/audit.py --json)
 - (structure, pose) with tear ratio > 8: 137 -> 53; > 4: 305 -> 180; edges stretched > 3x: 39k -> 15k
 - remaining worst: small vessels / cutaneous nerves at extreme angles (anterior circumflex humeral vein x23 at flex 180, genicular / popliteal vessels at knee 140)
-- [ ] rest-pose crossings remain (e.g. rectus abdominis through the external oblique aponeurosis): layers.resolve_crossings needs bone-safe, crease-free pushes before it can be enabled
+- [x] rest-pose crossings: layers.resolve_crossings now on by default. Pushes split into a translation
+  and a thinning with a smooth inner/outer weight (no seam on thin sheets), then an exact guard
+  (winding number against the bones, per-triangle fold/flip/collapse check) scales the move down
+  where needed. Female: crossing pairs > 5% & > 2 mm 263 -> 151; vertices newly inside bone 0
+  (was 3708 with the old push), flipped triangles 9 of 127k touched (was 9537), 99.9th-pct
+  strain 0.77 (was 2.7). Rectus abdominis / external oblique and serratus posterior /
+  latissimus patches gone.
+- [x] duplicate quadratus plantae (Z-Anatomy import) dropped: BodyParts3D has it as flexor accessorius
+- [ ] still crossing: overlaps the sources model as one block (adductor minimus within adductor
+  magnus, plantaris / popliteus within soleus, triceps long / medial heads); a push of more than
+  1 cm would be needed
+
+## Hip abduction / range (user report: gracilis still bad in abduction, range limited)
+- [x] gracilis kinked below the pubis in abduction (male mesh: pelvis weight ~0.5 down to 40% of
+  its length, then a drop). skinweights._cord_ramp: for two-joint muscles over hip and knee
+  (gracilis, sartorius, rectus femoris, hamstrings) the pelvis weight fades linearly from the
+  end of the origin to where the knee hand-over begins. Skinning-only stretch (99.9th pct) at
+  hip flexion 120: semitendinosus 7.2 -> 4.1, biceps femoris long head 7.3 -> 4.2; abduction 90:
+  gracilis 4.7 -> 3.8. One-joint muscles keep the bone-heat hand-over (the ramp doubled the
+  quadratus femoris / piriformis stretch). Shoulder muscles unchanged.
+- [x] midline structures (perineal body, perineal membrane, linea alba) follow the trunk only:
+  the perineal body was dragged 3 cm down by the thighs in abduction (tear x8.6 / x11 at 90)
+- [x] hip range widened to a flexible person's: abduction 90 (was 45), flexion 150 (was 120),
+  extension -30 (was -20); bake samples hip abd 30/60/90, flex 45/90/120/150; presets
+  "Side split" and "High kick"
+- [ ] no pelvic tilt / lumbar joint: true front splits need the pelvis to tilt
+
+## Eyes (user report: nerves anterior to the eye)
+- [x] maxillary and facial nerve (VII) twigs crossed in front of both eyeballs (about 900
+  vertices per maxillary nerve, down to 0.3 mm from the corneal axis): Z-Anatomy trees fitted on
+  the BodyParts3D head. build.clear_eyes cuts the nerve tubes lying in front of an eyeball and
+  the crumbs left beside it (moving them onto the orbit rim flattened them into sheets)
+- [x] stray patch of the right cornea (and right choroid) sitting on the left eye dropped
+
+## Layers panel (user request)
+- [x] "Hide all" next to "Show all" (Shift+A), and an "All layers" deep-to-surface slider: the
+  parts of every layer in view ranked together by depth under the skin, one dissection through
+  the whole body (after Hide all it rebuilds the default layers)

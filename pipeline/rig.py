@@ -368,8 +368,10 @@ def compute(parts: list[Part]) -> dict | None:
              ]},
             {"id": f"hip.{s}", "label": f"{side_label} hip", "seg": SEG[f"femur.{s}"],
              "dofs": [
-                 {"id": "abd", "label": "Adduction / Abduction", "axis": _signed(fwd, down, lat), "min": -30, "max": 45},
-                 {"id": "flex", "label": "Extension / Flexion", "axis": _signed(lat, down, fwd), "min": -20, "max": 120},
+                 # ranges of a highly flexible person (gymnast: side and front splits); typical
+                 # adults reach about 45 deg abduction and 120 deg flexion
+                 {"id": "abd", "label": "Adduction / Abduction", "axis": _signed(fwd, down, lat), "min": -30, "max": 90},
+                 {"id": "flex", "label": "Extension / Flexion", "axis": _signed(lat, down, fwd), "min": -30, "max": 150},
                  {"id": "rot", "label": "Internal / External rotation", "axis": hip_ext, "min": -40, "max": 45},
              ]},
             {"id": f"knee.{s}", "label": f"{side_label} knee", "seg": SEG[f"leg.{s}"],

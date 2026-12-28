@@ -47,7 +47,7 @@ FACTORS: list[tuple[str, float]] = [
     (r"intercostal|subcostal|transversus thoracis|levatores costarum|levator costae", 0.1),
     (r"orbicularis|zygomatic|buccinat|mentalis|nasalis|risorius|depressor|levator labii|levator anguli|procerus|frontal|occipitofront|corrugator|platysma|epicranius", 0.1),
     (r"rotator|multifid|intertransvers|interspin|obliquus capitis|rectus capitis|longus colli|longus capitis", 0.2),
-    (r"interosse|lumbrical|of (left |right )?(hand|foot)|hallucis brevis|pollicis brevis|digiti minimi|quadratus plantae|adductor pollicis|abductor hallucis|opponens|palmaris brevis|digitorum brevis", 0.15),
+    (r"interosse|lumbrical|of (left |right )?(hand|foot)|hallucis brevis|pollicis brevis|digiti minimi|quadratus plantae|flexor accessorius|adductor pollicis|abductor hallucis|opponens|palmaris brevis|digitorum brevis", 0.15),
     (r"psoas|iliacus|iliopsoas|quadratus lumborum|transversus abdominis|internal oblique|obliquus internus", 0.05),
     (r"masseter|temporal|pterygoid|digastric|mylohyoid|geniohyoid|stylohyoid|omohyoid|sternohyoid|thyrohyoid|sternothyroid", 0.25),
     # the show muscles

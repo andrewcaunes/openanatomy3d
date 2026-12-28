@@ -122,6 +122,56 @@ def _with_side(name: str, side: str) -> str:
     return f"{side.capitalize()} {name[:1].lower()}{name[1:]}"
 
 
+def clear_eyes(parts: list[Part], margin: float = 0.002) -> list[str]:
+    """Nerve twigs lying in front of an eyeball (Z-Anatomy trees fitted onto the BodyParts3D head:
+    maxillary and facial nerve branches crossed the pupils) are cut there: there is no place in
+    the orbit to move them to. Spikes of the eye meshes (sliver triangles from the right cornea to
+    the left eye) are dropped too. Returns the parts changed."""
+    changed = []
+    for p in parts:
+        if not re.fullmatch(r"(left |right )?(cornea|sclera|lens|iris|retina|choroid)", p.name, re.I) or len(p.indices) < 3:
+            continue
+        x, t = p.positions, p.indices.reshape(-1, 3)
+        L = np.linalg.norm(x[t] - x[t[:, [1, 2, 0]]], axis=2).max(1)
+        # spikes, and stray pieces away from the part (a patch of the right cornea on the left eye)
+        keep = (L < 0.02) & (np.linalg.norm(x[t].mean(1) - np.median(x[t].mean(1), 0), axis=1) < 0.02)
+        if not keep.all():
+            p.indices = t[keep].ravel().astype(p.indices.dtype)
+            changed.append(p.name)
+    eyes = [q for q in parts if re.fullmatch(r"(left|right) sclera", q.name, re.I)]
+    for p in parts:
+        if p.system != "nervous":
+            continue
+        x = p.positions.astype(np.float64)
+        front = np.zeros(len(x), bool)
+        for e in eyes:
+            c = np.median(e.positions, 0).astype(np.float64)
+            R0 = float(np.median(np.linalg.norm(e.positions - c, axis=1)))
+            d = x - c
+            # in front of the eyeball (outside it, front half, within its outline seen from the
+            # front): not the optic nerve behind it nor the orbital nerves beside it
+            front |= (np.hypot(d[:, 0], d[:, 1]) < R0 + margin) & (d[:, 2] > 0) & (np.linalg.norm(d, axis=1) > R0)
+        if front.any():
+            t = p.indices.reshape(-1, 3)
+            keep = ~front[t].any(1)
+            # crumbs the cut leaves by the eye (small pieces within 2 cm of an eye centre)
+            from scipy.sparse import coo_matrix, csgraph
+            tk = t[keep]
+            n = len(x)
+            g = coo_matrix((np.ones(2 * len(tk)), (np.r_[tk[:, 0], tk[:, 1]], np.r_[tk[:, 1], tk[:, 2]])), shape=(n, n))
+            lab = csgraph.connected_components(g, directed=False)[1][tk[:, 0]]
+            size = np.bincount(lab)
+            near = np.zeros(len(tk), bool)
+            for e in eyes:
+                near |= np.linalg.norm(x[tk].mean(1) - np.median(e.positions, 0), axis=1) < 0.02
+            crumbs = np.isin(lab, np.unique(lab[near & (size[lab] < 40)]))
+            idx = np.nonzero(keep)[0]
+            keep[idx[crumbs]] = False
+            p.indices = t[keep].ravel().astype(p.indices.dtype)
+            changed.append(f"{p.name} ({int((~keep).sum())} tris cut)")
+    return changed
+
+
 def fix_human_parts(parts: list[Part]) -> list[Part]:
     """Source data fixes: drop the pregnancy layer and duplicates, name unsided copies of paired
     structures by the side they lie on, mirror structures present on one side only, file the
@@ -505,10 +555,10 @@ def build_model(model_id: str) -> dict:
     nflip = sum(orient_outward(p) for p in parts if p.system not in ("integumentary", "skeletal"))
     if nflip:
         print(f"  {nflip} inside-out pieces turned outward")
-    if meta["kind"] == "human" and os.environ.get("LAYERS"):
-        # (off by default: the current push still drives some muscles into bone and creases thin
-        # ones; layers.robust_crossings reports crossings) -- muscles poking through each other in the sources (Z-Anatomy imports fitted onto the
-        # BodyParts3D body ignore its layers): the deeper one is pushed under (layers.py)
+    if meta["kind"] == "human" and os.environ.get("LAYERS", "1") != "0":
+        # muscles poking through each other in the sources (Z-Anatomy imports fitted onto the
+        # BodyParts3D body ignore its layers): the deeper one is pushed under, never into bone and
+        # without folding a triangle (layers.py; LAYERS=0 skips it)
         def _resolve():
             layers.resolve_crossings(parts)
             return {p.id: (p.positions, p.normals) for p in parts if p.system == "muscular"}
@@ -517,6 +567,11 @@ def build_model(model_id: str) -> dict:
             if p.id in moved and len(moved[p.id][0]) == len(p.positions):
                 p.positions, p.normals = moved[p.id]
         print("  muscle layer crossings resolved")
+    if meta["kind"] == "human":
+        # after the layer step: its cache is keyed on the geometry before this
+        fixed = clear_eyes(parts)
+        if fixed:
+            print(f"  eye region cleared: {', '.join(fixed)}")
     hypertrophy.compute(parts)
     print(f"  fibre directions and tendons: {tendons.compute(parts)} muscles")
     rig_desc = rigged(parts) if meta["kind"] == "human" else None

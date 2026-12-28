@@ -173,10 +173,11 @@ def lift_off_bone(parts: list[Part], muscles: list[Part], clearance: float = 0.0
 
 
 # ------------------------------------------------------------------------------------------
-# body muscles the BodyParts3D atlas lacks (latissimus dorsi, rectus abdominis, ...)
+# body muscles the BodyParts3D atlas lacks (latissimus dorsi, rectus abdominis, ...); not
+# quadratus plantae: BodyParts3D has it as flexor accessorius
 # ------------------------------------------------------------------------------------------
 BODY_TARGET = re.compile(r"latissimus dorsi|rectus abdominis|internal abdominal oblique|transversus abdominis|"
-                         r"quadratus lumborum|pyramidalis|multifidus (thoracis|lumborum)|rotatores|quadratus plantae|"
+                         r"quadratus lumborum|pyramidalis|multifidus (thoracis|lumborum)|rotatores|"
                          r"interossei muscles of foot|palpebral part of orbicularis oculi|extensor digitorum brevis|"
                          r"depressor anguli oris", re.I)
 BODY_NAMES = {"Internal abdominal oblique": "internal oblique", "Transversus abdominis": "transversus abdominis",

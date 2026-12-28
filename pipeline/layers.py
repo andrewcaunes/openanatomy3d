@@ -529,6 +529,42 @@ def _task_requests(item):
     return key, st, out
 
 
+def _inside_bone(x: np.ndarray, reach: float = 0.012) -> np.ndarray:
+    """Exact inside-bone test (winding number |w| > 0.5 of any bone with a surface sample within
+    `reach`; points further than `reach` from every bone are only tested against nothing, which
+    is exact for points that moved less than `reach` from outside the bones)."""
+    out = np.zeros(len(x), bool)
+    bt = _C.get("btree")
+    if bt is None or not len(x):
+        return out
+    d, k = bt.query(x, distance_upper_bound=reach)
+    near = np.nonzero(np.isfinite(d))[0]
+    if not len(near):
+        return out
+    lst = bt.query_ball_point(x[near], reach)
+    lab = _C["blab"]
+    pairs = np.array([(q, b) for q, l in zip(near, lst) for b in set(lab[l].tolist())], np.int64)
+    for b in np.unique(pairs[:, 1]):
+        qs = pairs[pairs[:, 1] == b, 0]
+        W = _C["bw"].get(b)
+        if W is None:
+            W = _C["bw"][b] = Winding(*_C["bones"][b])
+        out[qs] |= np.abs(W(x[qs])) > 0.5
+    return out
+
+
+def _bad_triangles(x0, x1, t, verts):
+    """Vertices of the triangles touching `verts` that the move flips, folds (normal turned by more
+    than ~70 deg) or squashes (area below a quarter of the rest area)."""
+    tt = t[np.isin(t, verts).any(1)]
+    n0 = np.cross(x0[tt[:, 1]] - x0[tt[:, 0]], x0[tt[:, 2]] - x0[tt[:, 0]])
+    n1 = np.cross(x1[tt[:, 1]] - x1[tt[:, 0]], x1[tt[:, 2]] - x1[tt[:, 0]])
+    a0, a1 = np.linalg.norm(n0, axis=1), np.linalg.norm(n1, axis=1)
+    ok = a0 > 1e-10
+    bad = ok & (((n0 * n1).sum(1) < 0.34 * a0 * a1) | (a1 < 0.25 * a0))
+    return np.unique(tt[bad])
+
+
 def _task_field(item):
     """Smooth displacement of one part from its requests [(pair, vertex ids, amounts)]:
     (part, new positions or None, moved mask)."""
@@ -549,24 +585,29 @@ def _task_field(item):
     rv = np.nonzero(tot)[0]
     if not len(rv):
         return i, None, None
-    # per face (outer / inner w.r.t. u): a one-sided push moves the muscle as a whole, opposite
-    # pushes on its two faces thin it
-    outer = (M.N[:n] * U0).sum(1) >= 0
-    mo = _envelope(M.x, rv[outer[rv]], tot[rv[outer[rv]]], sigma)
-    mi = _envelope(M.x, rv[~outer[rv]], tot[rv[~outer[rv]]], sigma)
-    own, oth = np.where(outer, mo, mi), np.where(outer, mi, mo)
-    m = np.where(own * oth < 0, own, np.where(np.abs(own) >= np.abs(oth), own, oth))
+    # upward pushes (from a muscle underneath) and downward ones (from one on top), each a smooth
+    # envelope over the whole part. Their sum translates the muscle as a whole; where both act it
+    # is also thinned: the inner face goes up and the outer face down by the smaller of the two.
+    # Inner / outer is a smooth weight (normal against the outward direction, diffused over the
+    # mesh), so thin sheets whose normals flicker are not torn along a seam.
+    pos = _envelope(M.x, rv[tot[rv] > 0], tot[rv[tot[rv] > 0]], sigma)
+    neg = _envelope(M.x, rv[tot[rv] < 0], tot[rv[tot[rv] < 0]], sigma)
+    th = np.minimum(pos, -neg)
+    m = pos + neg
+    if (th > 0).any():
+        wo = (M.N[:n] * U0).sum(1)
+        e = np.r_[M.t[:, [0, 1]], M.t[:, [1, 2]], M.t[:, [2, 0]]]
+        deg = np.maximum(np.bincount(e[:, 0], minlength=n), 1)
+        for _ in range(4):
+            wo = 0.5 * wo + 0.5 * np.bincount(e[:, 0], wo[e[:, 1]], n) / deg
+        wo = np.clip(0.5 + wo / 0.7, 0.0, 1.0)
+        m = m + (1.0 - 2.0 * wo) * th
     mv = np.nonzero(np.abs(m) > 5e-6)[0]
     if not len(mv):
         return i, None, None
     Dm = m[mv, None] * U0[mv]
     mag = np.abs(m[mv])
     c = np.ones(n)
-    # bone: stay in the bone-free ball (radius: distance to bone) unless moving away from it
-    db, bp = _bone_near(M.x[mv])
-    away = (Dm * (M.x[mv] - bp)).sum(1) > 0.5 * mag * db
-    room = np.maximum(db - prm["bone_gap"], 0.0)
-    c[mv] = np.where(~away & (mag > room), room / np.maximum(mag, 1e-12), 1.0)
     # skin: never out through it
     allow = np.maximum(_depth(i, mv) - prm["skin_gap"], 0.0)
     c[mv] = np.minimum(c[mv], np.where(m[mv] > allow, allow / np.maximum(m[mv], 1e-12), 1.0))
@@ -575,11 +616,26 @@ def _task_field(item):
     c[mv] = np.minimum(c[mv], np.where(tl > prm["max_total"], 1.0 - (tl - prm["max_total"]) / np.maximum(mag, 1e-12), 1.0).clip(0, 1))
     if (c[mv] < 0.999).any():
         c = _smooth_scalar(M.x, c, 0.5 * sigma, mv)
+    # guard (exact): no vertex newly inside bone, no flipped / folded / squashed triangle.
+    # Offending vertices take a smaller share of the move, smoothed (never raised) around them.
+    in0 = _inside_bone(M.x[mv])
+    for it in range(8):
+        x = M.x.copy()
+        x[mv] += Dm * c[mv, None]
+        bad_b = mv[_inside_bone(x[mv]) & ~in0]
+        bad_t = _bad_triangles(x0, x, M.t, mv[c[mv] > 0])
+        bad = np.union1d(bad_b, bad_t)
+        bad = bad[c[bad] > 0]
+        if not len(bad):
+            break
+        c[bad] *= 0.0 if it >= 5 else 0.35
+        c = _smooth_scalar(M.x, c, 0.5 * sigma, mv)
+    else:
+        x = M.x.copy()
+        x[mv] += Dm * c[mv, None]
     D = Dm * c[mv, None]
     if np.abs(D).max() < 5e-5:
         return i, None, None
-    x = M.x.copy()
-    x[mv] += D
     dm = np.zeros(n)
     dm[mv] = np.linalg.norm(D, axis=1)
     return i, x, (dm > prm["recheck"], dm)
@@ -606,8 +662,9 @@ def resolve_crossings(parts: list[Part], system: str = "muscular", gap: float = 
     Requests become a smooth field over each moved part: upper envelope of Gaussian bumps (sigma)
     per face (outer / inner face w.r.t. u); a one-sided push moves both faces (the muscle moves
     as a whole), opposite pushes on the two faces thin it (a muscle squeezed between two others).
-    A vertex never enters bone (it stays in its bone-free ball unless it moves away from the
-    nearest bone point) nor leaves the skin, and its total displacement stays below max_total.
+    A vertex never enters bone and no triangle flips, folds or collapses (exact winding-number
+    and per-triangle checks; offending spots take a smaller, smoothed share of the move), no
+    vertex leaves the skin, and the total displacement stays below max_total.
     Detection and moves are iterated `rounds` times, re-checking only what moved by more than
     `recheck`. Work is spread over WORKERS forked processes. Returns a report dict."""
     t0 = time.time()
@@ -647,8 +704,13 @@ def resolve_crossings(parts: list[Part], system: str = "muscular", gap: float = 
               prm=dict(gap=gap, sigma=sigma, ray=ray, bone_gap=bone_gap, skin_gap=skin_gap,
                        max_move=max_move, max_total=max_total, recheck=recheck))
     if bones:
-        _C["bP"] = np.concatenate([_surface(b.positions.astype(np.float64), b.indices.reshape(-1, 3).astype(np.int64))[0] for b in bones])
+        bm = [(b.positions.astype(np.float64), b.indices.reshape(-1, 3).astype(np.int64)) for b in bones]
+        bs = [_surface(*m)[0] for m in bm]
+        _C["bP"] = np.concatenate(bs)
+        _C["blab"] = np.concatenate([np.full(len(q), k) for k, q in enumerate(bs)])
         _C["btree"] = cKDTree(_C["bP"])
+        _C["bones"] = bm
+        _C["bw"] = {k: Winding(*m) for k, m in enumerate(bm)}
 
     all_pairs = _bbox_pairs(meshes, idx, 0.0)
     pair_state: dict = {}

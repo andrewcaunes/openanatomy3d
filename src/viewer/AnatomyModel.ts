@@ -442,6 +442,33 @@ export class AnatomyModel {
     this.flush();
   }
 
+  /** Parts of several systems together, from deepest to most superficial. */
+  depthOrderOf(ids: string[]): number[] {
+    const o = ids.flatMap((id) => this.depthOrder(id));
+    return o.sort((x, y) => (this.parts[y].d ?? 0) - (this.parts[x].d ?? 0) || x - y);
+  }
+
+  /** depthLevel over several systems at once (their parts ranked together by depth). */
+  depthLevelOf(ids: string[]): number {
+    const o = this.depthOrderOf(ids);
+    let n = 0;
+    for (const i of o) if (this.alpha[i] > 0) n++;
+    return o.length ? n / o.length : 0;
+  }
+
+  /** setDepthLevel over several systems at once: one dissection through all of them. */
+  setDepthLevelOf(ids: string[], t: number) {
+    const o = this.depthOrderOf(ids);
+    const k = Math.round(Math.max(0, Math.min(1, t)) * o.length);
+    o.forEach((i, j) => (this.alpha[i] = j < k ? this.defaultAlpha(i) : 0));
+    this.flush();
+  }
+
+  hideAll() {
+    this.alpha.fill(0);
+    this.flush();
+  }
+
   /** opacity of part i when its layer is shown */
   defaultAlpha(i: number) {
     return this.parts[i].a ?? OPAQUE;

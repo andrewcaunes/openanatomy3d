@@ -42,6 +42,9 @@ aside.side { grid-row: 2; display: flex; flex-direction: column; min-height: 0; 
 .layers { flex: 1; overflow: auto; padding: 6px 0 20px; }
 .layers h4 { margin: 10px 12px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
 .layers h4 button { font-size: 11px; text-transform: none; letter-spacing: 0; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; }
+.layers h4 .hbtns { display: flex; gap: 12px; }
+.depth.all { padding: 2px 12px 8px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 11px; }
+.depth.all .all-lbl { color: var(--text); font-weight: 600; margin-right: 2px; white-space: nowrap; }
 .sys { display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 8px; cursor: pointer; user-select: none; }
 .sys:hover { background: #1c2028; }
 .sys .caret { width: 14px; color: var(--muted); font-size: 10px; transition: transform 0.15s; }

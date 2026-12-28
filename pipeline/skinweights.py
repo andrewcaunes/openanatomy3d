@@ -342,21 +342,31 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
     # smoothed along its own (welded) surface, within the bones it attaches to.
     seg_trees = _bone_trees(parts, nseg)
     depth = _seg_depths(rig)
+    cord = frozenset(i for i, sg in enumerate(rig["segments"]) if sg["name"].startswith("femur"))
+    root = next(i for i, sg in enumerate(rig["segments"]) if sg["parent"] is None)
     for p in parts:
         if p.system not in ("muscular", "connective") or "_skin" not in p.info:
             continue                 # tendons, aponeuroses, ligaments move like muscles
         W = _weights_matrix(p.info["_skin"], nseg)
         if (W.max(1) > 0.999).all() and len(np.unique(W.argmax(1))) == 1:
             continue
+        xs = p.positions[:, 0]
+        if xs.min() < -0.005 and xs.max() > 0.005 and abs(float(np.median(xs))) < 0.015:
+            # a midline structure (perineal body and membrane, linea alba) belongs to the trunk:
+            # following either thigh stretches it across the perineum in abduction
+            W = np.zeros_like(W)
+            W[:, root] = 1.0
+            p.info["_skin"] = _topk(W)
+            continue
         X, inv, tris = weld(p)
         first = np.zeros(len(X), int)
         first[inv] = np.arange(len(inv))
         if p.system == "connective":
-            Wa = along_muscle(X, tris, W[first], None, seg_trees, depth)
+            Wa = along_muscle(X, tris, W[first], None, seg_trees, depth, cord=cord)
             if Wa is not None:
                 p.info["_skin"] = _topk(smooth_geodesic(X, tris, Wa, MUSCLE_SMOOTH)[inv])
             continue
-        Wa = along_muscle(X, tris, W[first], p.info.get("_segallow"), seg_trees, depth)
+        Wa = along_muscle(X, tris, W[first], p.info.get("_segallow"), seg_trees, depth, cord=cord)
         Ws = smooth_geodesic(X, tris, W[first] if Wa is None else Wa, MUSCLE_SMOOTH)
         al = p.info.get("_segallow")
         if al is not None:
@@ -405,7 +415,7 @@ def _seg_depths(rig: dict) -> np.ndarray:
 
 
 def along_muscle(X: np.ndarray, tris: np.ndarray, W: np.ndarray, allow: np.ndarray | None,
-                 seg_trees: dict, depth: np.ndarray, touch: float = 0.005) -> np.ndarray | None:
+                 seg_trees: dict, depth: np.ndarray, touch: float = 0.005, cord: frozenset = frozenset()) -> np.ndarray | None:
     """Weights made constant across the muscle: s = harmonic coordinate on the muscle surface,
     0 on the vertices touching the bones of its most proximal attachment, 1 on those of its most
     distal one; the weights become the mean weights of the vertices at the same s (40 bins, linear
@@ -477,9 +487,52 @@ def along_muscle(X: np.ndarray, tris: np.ndarray, W: np.ndarray, allow: np.ndarr
     kk = np.nonzero(ok)[0]
     fill = kk[np.abs(np.arange(nb)[:, None] - kk[None]).argmin(1)]
     Wb = Wb[fill] / wsum[fill][:, None]
+    pseg = [segs[touched[i]] for i in np.nonzero(dp == dp.min())[0]]
+    Wb = _cord_ramp(Wb, sval, prox & use, dist & use, pseg, cord)
     out = W.copy()
     out[use] = (1 - f[use, None]) * Wb[i0[use]] + f[use, None] * Wb[i0[use] + 1]
     return out
+def _cord_ramp(Wb: np.ndarray, sval: np.ndarray, prox: np.ndarray, dist: np.ndarray, pseg: list[int],
+               cord: frozenset) -> np.ndarray:
+    """Between its attachments a two-joint muscle is a cord: the hand-over from its proximal bone
+    to the middle one (which it does not attach to) runs from the end of the origin to where the
+    hand-over at the next joint begins, linear in s. The bone-heat profile hands it
+    over within a few centimetres of the origin instead, so the gracilis, which does not attach
+    to the femur, kinked below the pubis in hip abduction instead of running straight."""
+    nb = len(Wb)
+    sb = np.arange(nb) / (nb - 1)
+    if not prox.any() or not dist.any():
+        return Wb
+    wp = Wb[:, pseg].sum(1)
+    s0 = float(np.quantile(sval[prox], 0.9))
+    others = [k for k in np.nonzero(Wb.max(0) > 0.5)[0] if k not in pseg]
+    if not others:
+        return Wb
+    # mid: the bone taking over from the proximal one; far: the one after it, if any
+    half = int(np.argmax(wp < 0.5)) if (wp < 0.5).any() else nb - 1
+    mid = max(others, key=lambda k: Wb[half, k])
+    if mid not in cord:                             # only across the hip for now (the shoulder
+        return Wb                                   # muscles are tuned with their own handling)
+    far = [k for k in others if k != mid]
+    if not far:                                     # one-joint muscles (glutei, short rotators,
+        return Wb                                   # adductors) keep the bone-heat hand-over
+    rise = np.nonzero(Wb[:, far].sum(1) > 0.05)[0]
+    s1 = sb[rise[0]] if len(rise) else 1.0
+    if s1 - s0 < 0.1:
+        return Wb
+    r = np.clip((s1 - sb) / (s1 - s0), 0.0, 1.0)
+    out = Wb.copy()
+    rest = np.maximum(1.0 - wp, 0.0)
+    for k in pseg:                                  # proximal weights become the ramp
+        out[:, k] = r * np.where(wp > 1e-9, Wb[:, k] / np.maximum(wp, 1e-9), 1.0 / len(pseg))
+    # the remainder keeps the proportions of the other bones; the mid bone where there were none
+    oth = np.where(rest[:, None] > 1e-6, Wb / np.maximum(rest, 1e-9)[:, None], 0.0)
+    oth[:, pseg] = 0.0
+    oth[rest <= 1e-6, mid] = 1.0
+    out += (1.0 - r)[:, None] * oth
+    return out / out.sum(1, keepdims=True)
+
+
 SKIN_SMOOTH = 0.02
 TUBE_SMOOTH = 0.03
 
