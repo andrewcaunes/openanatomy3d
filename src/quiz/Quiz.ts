@@ -377,11 +377,12 @@ export class Quiz {
       });
     }
     this.items = [...map.values()];
-    // whole muscles for the fact games
+    // whole muscles for the fact games: human anatomy textbooks (a dog's biceps is another story)
+    const human = m.manifest.kind === 'human';
     this.mfByGroup.clear();
-    for (const mf of MUSCLES) for (const g of mf.parts) this.mfByGroup.set(g.toLowerCase(), mf);
+    if (human) for (const mf of MUSCLES) for (const g of mf.parts) this.mfByGroup.set(g.toLowerCase(), mf);
     this.mfItems = [];
-    for (const mf of MUSCLES) {
+    for (const mf of human ? MUSCLES : []) {
       const groups = new Set(mf.parts.map((g) => g.toLowerCase()));
       const it: Item = { key: `mf|${mf.name}`, sys: 'muscular', name: mf.name, sides: new Map(), centres: [], r: 0, region: mf.region === 'neck' ? 'head' : mf.region, diff: 0, mf };
       m.parts.forEach((p, i) => {
@@ -398,7 +399,7 @@ export class Quiz {
     }
     this.mfItems.sort((a, b) => b.r - a.r).forEach((it, k, l) => (it.diff = k / Math.max(1, l.length - 1)));
     this.grpItems = [];
-    for (const g of GROUPS) {
+    for (const g of human ? GROUPS : []) {
       const names = new Set([...g.members, ...(g.optional ?? [])].map((n) => n.toLowerCase()));
       const it: Item = { key: `grp|${g.name}`, sys: g.sys, name: g.name, sides: new Map(), centres: [], r: 0, region: g.region, diff: 0, grp: g };
       m.parts.forEach((p, i) => {
@@ -1078,9 +1079,16 @@ export class Quiz {
     const modes = h('div.modes');
     const drawModes = () => {
       modes.replaceChildren(
-        ...MODES.map((md) =>
-          h('button.mode', { class: this.cfg.mode === md.id ? 'on' : '', onclick: () => ((this.cfg.mode = md.id), this.render()) }, h('span.ico', {}, md.icon), md.label),
-        ),
+        ...MODES.map((md) => {
+          // a mode with nothing to ask on this model (landmarks of the animals...) is greyed out
+          const empty = md.id === 'landmark' ? !this.lmItems.length : md.id === 'groups' ? !this.grpItems.length : FACT_MODES.includes(md.id) ? !this.mfItems.length : false;
+          return h(
+            'button.mode',
+            { class: (this.cfg.mode === md.id ? 'on ' : '') + (empty ? 'empty' : ''), title: empty ? 'Not available for this model yet' : '', onclick: () => ((this.cfg.mode = md.id), this.render()) },
+            h('span.ico', {}, md.icon),
+            md.label,
+          );
+        }),
       );
       modeHelp.textContent = MODES.find((md) => md.id === this.cfg.mode)!.help;
     };

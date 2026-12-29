@@ -263,3 +263,4 @@ body.quiz-q .tooltip { display: none !important; }
 .mfacts button.mini.on { background: #1d3a47; }
 .mfacts .play { margin-left: auto; font-size: 10px; padding: 1px 6px; }
 .mfacts button:hover { background: #222732; }
+.quiz .mode.empty { opacity: 0.35; }
