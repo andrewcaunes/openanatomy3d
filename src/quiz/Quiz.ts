@@ -4,7 +4,9 @@ import type { Viewer } from '../viewer/Viewer';
 import type { Pose } from '../viewer/pose';
 import { h } from '../ui/dom';
 import { wikiSummary } from '../ui/wiki';
-import { checkName, normalize } from './match';
+import { checkFacts, checkName, normalize } from './match';
+import { MUSCLES, type Fact, type MuscleFacts } from './muscleData';
+import { GROUPS, type StructureGroup } from './groups';
 
 /**
  * Learning quizzes on the 3D model. The structure asked about is staged on its own: coloured,
@@ -45,15 +47,22 @@ const LENGTHS: [string, number][] = [
   ['∞', Infinity],
 ];
 
-type Mode = 'type' | 'choice' | 'find' | 'mixed' | 'landmark';
-type Ask = 'type' | 'choice' | 'find';
+type Mode = 'type' | 'choice' | 'find' | 'mixed' | 'groups' | 'landmark' | 'attach' | 'action' | 'nerve';
+type Ask = 'type' | 'choice' | 'find' | 'facts' | 'select';
+const FACT_MODES: Mode[] = ['attach', 'action', 'nerve'];
 const MODES: { id: Mode; icon: string; label: string; help: string }[] = [
   { id: 'type', icon: '⌨', label: 'Name it', help: 'A structure lights up: type its name (small typos are fine, left / right not needed).' },
   { id: 'choice', icon: '☰', label: 'Multiple choice', help: 'A structure lights up: pick its name among four neighbours or look-alikes (keys 1–4).' },
   { id: 'find', icon: '⌖', label: 'Find it', help: 'A name is given: click that structure on the model. Alt+click peels away what is in the way.' },
   { id: 'mixed', icon: '🔀', label: 'Mixed', help: 'Name it, multiple choice and find it, shuffled.' },
+  { id: 'groups', icon: '⬚', label: 'Groups', help: 'Select every member of a group on the model (all the hamstrings, the rotator cuff, the carpal bones…), then Check. Alt+click peels away what hides them.' },
   { id: 'landmark', icon: '◎', label: 'Bone landmarks', help: 'A bone is shown with an area circled: name the landmark (process, tubercle, condyle…). Choices are there if you are stuck.' },
+  { id: 'attach', icon: '⚓', label: 'Attachments', help: 'A muscle is shown: type its origin and insertion (e.g. "coracoid process, supraglenoid tubercle"). The bones light up on the answer.' },
+  { id: 'action', icon: '↻', label: 'Actions', help: 'A muscle is shown: type what it does (e.g. "elbow flexion, supination"). Play the movements on the model afterwards.' },
+  { id: 'nerve', icon: 'ϟ', label: 'Innervation', help: 'A muscle is shown: name the nerve that supplies it.' },
 ];
+const ORIGIN = '#3ccf78';
+const INSERTION = '#ff9f40';
 
 interface Landmark {
   name: string;
@@ -107,6 +116,10 @@ interface Item {
   diff: number;
   /** bone landmark items: the landmark by side (sides then hold the bone's parts) */
   lms?: Map<string, Landmark>;
+  /** whole-muscle items of the fact games */
+  mf?: MuscleFacts;
+  /** groups game */
+  grp?: StructureGroup;
 }
 
 interface Question {
@@ -115,6 +128,10 @@ interface Question {
   label: string;
   mode: Ask;
   lm?: Landmark;
+  /** fact games: what the answer named, per list */
+  hits?: Record<string, boolean[]>;
+  /** groups game: group names selected (lower case) */
+  sel?: Set<string>;
   options?: Item[];
   hints: number;
   tries: number;
@@ -170,6 +187,10 @@ export class Quiz {
   private stageToken = 0;
   private landmarks: Landmark[] = [];
   private lmItems: Item[] = [];
+  private mfItems: Item[] = [];
+  private grpItems: Item[] = [];
+  /** muscle facts by the model's muscle group name */
+  private mfByGroup = new Map<string, MuscleFacts>();
   /** projected overlay: the circled landmark, the answer's label */
   readonly overlay = h('div.overlay.qmark', { style: { display: 'none' } }, h('div.ring'), h('div.tag'));
   private mark: { p: THREE.Vector3; r: number; ring: boolean; text: string } | null = null;
@@ -244,7 +265,11 @@ export class Quiz {
     Object.assign(ring.style, { left: `${x - rad}px`, top: `${y - rad}px`, width: `${2 * rad}px`, height: `${2 * rad}px` });
     tag.style.display = mk.text ? '' : 'none';
     tag.textContent = mk.text;
-    Object.assign(tag.style, { left: `${x}px`, top: `${y + (mk.ring ? rad + 6 : 0)}px` });
+    // not under the quiz panel
+    const panel = this.el.getBoundingClientRect();
+    const stage = V.container.getBoundingClientRect();
+    const minX = panel.width && panel.right - stage.left < w * 0.6 ? panel.right - stage.left + tag.offsetWidth / 2 + 8 : 0;
+    Object.assign(tag.style, { left: `${Math.max(x, minX)}px`, top: `${y + (mk.ring ? rad + 6 : 0)}px` });
   }
 
   private setMark(mk: Quiz['mark']) {
@@ -290,6 +315,7 @@ export class Quiz {
   onPick(id: number): boolean {
     if (!this.active || this.state !== 'question' || !this.q) return false;
     if (this.q.mode === 'find' && id >= 0) this.findClick(id);
+    if (this.q.mode === 'select' && id >= 0) this.toggleSelect(id);
     return true;
   }
 
@@ -332,13 +358,65 @@ export class Quiz {
       });
     }
     this.items = [...map.values()];
+    // whole muscles for the fact games
+    this.mfByGroup.clear();
+    for (const mf of MUSCLES) for (const g of mf.parts) this.mfByGroup.set(g.toLowerCase(), mf);
+    this.mfItems = [];
+    for (const mf of MUSCLES) {
+      const groups = new Set(mf.parts.map((g) => g.toLowerCase()));
+      const it: Item = { key: `mf|${mf.name}`, sys: 'muscular', name: mf.name, sides: new Map(), centres: [], r: 0, region: mf.region === 'neck' ? 'head' : mf.region, diff: 0, mf };
+      m.parts.forEach((p, i) => {
+        if (p.sys !== 'muscular' || !groups.has(p.group.toLowerCase())) return;
+        const sd = p.side ?? '';
+        let arr = it.sides.get(sd);
+        if (!arr) it.sides.set(sd, (arr = []));
+        arr.push(i);
+        it.r = Math.max(it.r, p.r);
+      });
+      if (!it.sides.size) continue;
+      for (const ids of it.sides.values()) it.centres.push(m.sphereOf(ids).center);
+      this.mfItems.push(it);
+    }
+    this.mfItems.sort((a, b) => b.r - a.r).forEach((it, k, l) => (it.diff = k / Math.max(1, l.length - 1)));
+    this.grpItems = [];
+    for (const g of GROUPS) {
+      const names = new Set([...g.members, ...(g.optional ?? [])].map((n) => n.toLowerCase()));
+      const it: Item = { key: `grp|${g.name}`, sys: g.sys, name: g.name, sides: new Map(), centres: [], r: 0, region: g.region, diff: 0, grp: g };
+      m.parts.forEach((p, i) => {
+        if (p.sys !== g.sys || !names.has(p.group.toLowerCase())) return;
+        const sd = p.side ?? '';
+        let arr = it.sides.get(sd);
+        if (!arr) it.sides.set(sd, (arr = []));
+        arr.push(i);
+      });
+      // midline members (lumbar vertebrae) join each side
+      const mid = it.sides.get('');
+      if (mid && it.sides.size > 1) {
+        it.sides.delete('');
+        for (const arr of it.sides.values()) arr.push(...mid);
+      }
+      if (it.sides.size) this.grpItems.push(it);
+    }
   }
 
   private pool(): Item[] {
+    if (FACT_MODES.includes(this.cfg.mode)) {
+      const lim = DIFFS[this.cfg.diff][1] + 0.12;
+      return this.mfItems.filter((it) => it.diff <= lim && (!this.cfg.regions.length || this.cfg.regions.includes(it.region)));
+    }
+    if (this.cfg.mode === 'groups') return this.grpItems.filter((it) => !this.cfg.regions.length || this.cfg.regions.includes(it.region));
     if (this.cfg.mode === 'landmark') return this.lmItems.filter((it) => !this.cfg.regions.length || this.cfg.regions.includes(it.region));
     const sys = new Set(CATEGORIES.filter((c) => this.cfg.cats.includes(c.id)).flatMap((c) => c.sys));
     const lim = DIFFS[this.cfg.diff][1];
-    return this.items.filter((it) => sys.has(it.sys) && it.diff <= lim && (!this.cfg.regions.length || this.cfg.regions.includes(it.region)));
+    const inRegion = (it: Item) => !this.cfg.regions.length || this.cfg.regions.includes(it.region);
+    let pool = this.items.filter((it) => sys.has(it.sys) && it.diff <= lim && inRegion(it));
+    if (sys.has('muscular') && this.cfg.diff < 2) {
+      // Easy / Medium: whole muscles ("deltoid"), not their parts ("acromial part of deltoid")
+      const split = new Set(this.mfItems.filter((it) => it.mf!.parts.length > 1).flatMap((it) => it.mf!.parts.map((g) => `muscular|${g}`.toLowerCase())));
+      pool = pool.filter((it) => !split.has(it.key.toLowerCase()));
+      pool.push(...this.mfItems.filter((it) => it.mf!.parts.length > 1 && it.diff <= lim + 0.12 && inRegion(it)));
+    }
+    return pool;
   }
 
   /** Weighted shuffle: structures missed before come back sooner. */
@@ -391,8 +469,9 @@ export class Quiz {
     const lm = item.lms?.get(side);
     const label = lm ? lm.name : ids.length === 1 ? m.parts[ids[0]].name : side ? `${cap(side)} ${item.name[0].toLowerCase()}${item.name.slice(1)}` : item.name;
     const cm = this.cfg.mode;
-    const mode: Ask = cm === 'mixed' ? (['type', 'choice', 'find'] as Ask[])[Math.floor(Math.random() * 3)] : cm === 'landmark' ? 'type' : cm;
-    this.q = { item, ids, label, mode, lm, hints: 0, tries: 0, removed: new Set(), score: 0, given: '', done: false };
+    const mode: Ask = cm === 'mixed' ? (['type', 'choice', 'find'] as Ask[])[Math.floor(Math.random() * 3)] : cm === 'landmark' ? 'type' : cm === 'groups' ? 'select' : FACT_MODES.includes(cm) ? 'facts' : (cm as Ask);
+    if (Object.keys(this.host.pose()).length) this.host.setPose({}, false);
+    this.q = { item, ids, label, mode, lm, hints: 0, tries: 0, removed: new Set(), score: 0, given: '', done: false, sel: mode === 'select' ? new Set() : undefined };
     if (mode === 'choice') this.q.options = shuffle([item, ...this.distractors(item, ids)]);
     this.state = 'question';
     this.host.lock(true, true);
@@ -400,7 +479,7 @@ export class Quiz {
     this.setMark(null);
     this.render();
     if (lm) this.stageLandmark(ids, lm);
-    else this.stage(ids, mode === 'find');
+    else this.stage(ids, mode === 'find', mode === 'select');
   }
 
   private answer(score: number, given: string) {
@@ -428,12 +507,21 @@ export class Quiz {
       m.clearTint();
       this.stage(q.ids, false).then(() => this.q === q && m.tint(q.ids, ANSWER));
     }
-    if (q.lm) this.setMark({ p: new THREE.Vector3(...q.lm.p), r: q.lm.r, ring: true, text: q.lm.name });
-    else {
+    if (q.mode === 'select') {
+      // tints set by submitSelection
+    } else if (q.lm) this.setMark({ p: new THREE.Vector3(...q.lm.p), r: q.lm.r, ring: true, text: q.lm.name });
+    else if (q.mode === 'facts') {
+      m.tint(q.ids, ANSWER);
+      this.setMark({ p: m.sphereOf(q.ids).center, r: 0, ring: false, text: q.item.name });
+      if (this.cfg.mode === 'attach') {
+        this.showBones(q, q.item.mf!.origin, ORIGIN);
+        this.showBones(q, q.item.mf!.insertion, INSERTION);
+      }
+    } else {
       m.tint(q.ids, ANSWER);
       this.setMark({ p: m.sphereOf(q.ids).center, r: 0, ring: false, text: q.item.name });
     }
-    m.setSelection(q.lm ? [] : q.ids);
+    m.setSelection(q.lm || q.mode === 'select' ? [] : q.ids);
     this.render();
   }
 
@@ -479,6 +567,99 @@ export class Quiz {
     this.answer(ok ? 1 - 0.5 * q.hints : 0, q.options[k].name);
   }
 
+  /** fact games: score the named facts */
+  private submitFacts(texts: Record<string, string>) {
+    const q = this.q!;
+    const mf = q.item.mf!;
+    if (!Object.values(texts).some((t) => t.trim())) return;
+    const frac = (hits: boolean[]) => (hits.length ? hits.filter(Boolean).length / hits.length : 1);
+    let score = 0;
+    q.hits = {};
+    if (this.cfg.mode === 'attach') {
+      q.hits.origin = checkFacts(texts.origin ?? '', mf.origin);
+      q.hits.insertion = checkFacts(texts.insertion ?? '', mf.insertion);
+      score = (frac(q.hits.origin) + frac(q.hits.insertion)) / 2;
+    } else if (this.cfg.mode === 'action') {
+      q.hits.actions = checkFacts(texts.actions ?? '', mf.actions);
+      score = Math.min(1, q.hits.actions.filter(Boolean).length / Math.min(2, mf.actions.length));
+    } else {
+      q.hits.nerve = checkFacts(texts.nerve ?? '', mf.nerve);
+      score = q.hits.nerve.some(Boolean) ? 1 : 0;
+    }
+    score = Math.round(score * 4) / 4;
+    this.verdictNote = q.hints && score > 0.5 ? 'Hint used: half a point at most.' : '';
+    this.answer(Math.min(score, q.hints ? 0.5 : 1), Object.values(texts).filter((t) => t.trim()).join(' · '));
+  }
+
+  /** bones a list of attachments is on (same side as the muscle shown), made visible and tinted */
+  private showBones(q: Question, facts: Fact[], color: string) {
+    const m = this.host.model()!;
+    const side = m.parts[q.ids[0]].side;
+    const names = new Set(facts.flatMap((f) => f.bones ?? []).map((b) => b.toLowerCase()));
+    const ids = m.parts.map((p, i) => ((p.sys === 'skeletal' || p.sys === 'connective') && names.has(p.group.toLowerCase()) && (!p.side || !side || p.side === side) ? i : -1)).filter((i) => i >= 0);
+    for (const i of ids) m.alpha[i] = OPAQUE;
+    m.flush();
+    m.tint(ids, color);
+  }
+
+  /** play an action's movement on the model, then come back */
+  private playMove(f: Fact, q: Question) {
+    if (!f.move) return;
+    const m = this.host.model()!;
+    const sd = m.parts[q.ids[0]].side === 'right' ? 'R' : 'L';
+    this.host.setPose({ [`${f.move.joint}.${sd}/${f.move.dof}`]: f.move.angle }, true);
+    setTimeout(() => this.q === q && this.host.setPose({}, true), 1700);
+  }
+
+  /** groups game: a click (de)selects that structure (all its parts on the side shown) */
+  private toggleSelect(id: number) {
+    const q = this.q!;
+    const m = this.host.model()!;
+    const p = m.parts[id];
+    const key = p.group.toLowerCase();
+    const side = m.parts[q.ids[0]].side;
+    const ids = m.parts.map((x, i) => (x.group.toLowerCase() === key && x.sys === p.sys && (!x.side || x.side === (p.side ?? side)) ? i : -1)).filter((i) => i >= 0);
+    if (q.sel!.has(key)) {
+      q.sel!.delete(key);
+      m.tint(ids, null);
+    } else {
+      q.sel!.add(key);
+      m.tint(ids, TARGET);
+    }
+    this.render();
+  }
+
+  private submitSelection() {
+    const q = this.q!;
+    const g = q.item.grp!;
+    const m = this.host.model()!;
+    const req = new Set(g.members.map((n) => n.toLowerCase()));
+    const opt = new Set((g.optional ?? []).map((n) => n.toLowerCase()));
+    const sel = q.sel!;
+    const tp = [...sel].filter((k) => req.has(k)).length;
+    const fp = [...sel].filter((k) => !req.has(k) && !opt.has(k));
+    q.hits = { members: g.members.map((n) => sel.has(n.toLowerCase())) };
+    this.wrongPicks = fp.map((k) => cap(m.parts.find((p) => p.group.toLowerCase() === k)?.group ?? k));
+    const score = Math.min(q.hints ? 0.5 : 1, Math.round(Math.max(0, (tp - fp.length) / req.size) * 4) / 4);
+    this.verdictNote = g.note ?? '';
+    this.answer(score, `${sel.size} selected`);
+    // members: found green, missed yellow (shown), wrong picks red
+    const side = m.parts[q.ids[0]].side;
+    const ofGroup = (k: string) => m.parts.map((x, i) => (x.sys === g.sys && x.group.toLowerCase() === k && (!x.side || !side || x.side === side) ? i : -1)).filter((i) => i >= 0);
+    m.clearTint();
+    for (const n of [...req, ...opt]) {
+      const ids = ofGroup(n);
+      if (!req.has(n) && !sel.has(n)) continue;
+      for (const i of ids) m.alpha[i] = OPAQUE;
+      m.tint(ids, sel.has(n) ? ANSWER : '#ffd23f');
+    }
+    for (const k of fp) m.tint(ofGroup(k), '#ff6b5e');
+    m.flush();
+    this.setMark(null);
+    this.render();
+  }
+  private wrongPicks: string[] = [];
+
   /** name it: stuck? four choices instead, for half a point */
   private showChoices() {
     const q = this.q!;
@@ -519,6 +700,23 @@ export class Quiz {
       q.removed.add(wrong[Math.floor(Math.random() * wrong.length)]);
       q.removed.add(wrong.filter((k) => !q.removed.has(k))[0]);
       q.hints = 1;
+    } else if (q.mode === 'select') {
+      if (q.hints) return;
+      q.hints = 1;
+      const g = q.item.grp!;
+      this.verdictNote = '';
+      const m = this.host.model()!;
+      const missing = g.members.find((n) => !q.sel!.has(n.toLowerCase()));
+      const ids = q.ids.filter((i) => m.parts[i].group.toLowerCase() === missing?.toLowerCase());
+      if (ids.length) {
+        m.setSelection(ids);
+        setTimeout(() => this.q === q && !q.done && m.setSelection([]), 2500);
+      }
+    } else if (q.mode === 'facts') {
+      if (q.hints) return;
+      q.hints = 1;
+      const mf = q.item.mf!;
+      if (this.cfg.mode === 'attach') this.showBones(q, [...mf.origin, ...mf.insertion], '#ffd23f');
     } else if (q.mode === 'find') {
       if (q.hints) return;
       q.hints = 1;
@@ -547,7 +745,7 @@ export class Quiz {
     const c0 = lm ? new THREE.Vector3(...lm.p) : m.sphereOf(ids).center;
     const lim = Math.min(1.01, DIFFS[this.cfg.diff][1] + 0.25);
     const own = normalize(item.name);
-    const cands = (item.lms ? this.lmItems : this.items).filter((o) => o.sys === item.sys && o !== item && o.diff <= lim && normalize(o.name) !== own);
+    const cands = (item.lms ? this.lmItems : item.mf ? [...this.mfItems, ...this.items.filter((o) => o.sys === 'muscular' && !this.mfByGroup.get(o.name.toLowerCase())?.parts.length)] : this.items).filter((o) => o.sys === item.sys && o !== item && o.diff <= lim && normalize(o.name) !== own);
     const near = cands
       // landmarks: the same bone's first (an arm hangs beside the pelvis)
       .map((o) => ({ o, d: Math.min(...o.centres.map((c) => c.distanceTo(c0))) + (lm && o.lms && [...o.lms.values()][0].bone !== lm.bone ? 1 : 0) }))
@@ -650,18 +848,25 @@ export class Quiz {
     this.setMark({ p, r: lm.r, ring: true, text: '' });
   }
 
-  private async stage(ids: number[], find: boolean) {
+  private async stage(ids: number[], find: boolean, group = false) {
     const token = ++this.stageToken;
     const m = this.host.model()!;
     const V = this.host.viewer;
     const T = new Set(ids);
     const sph = m.sphereOf(ids);
-    const tc = sph.center.clone();
-    const tr = Math.max(sph.radius, 0.006);
+    let tc = sph.center.clone();
+    let tr = Math.max(sph.radius, 0.006);
+    if (group) {
+      // frame the members' bodies, not their tendons out to the fingertips
+      const cs = ids.map((i) => new THREE.Vector3(...m.parts[i].c));
+      tc = cs.reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(cs.length);
+      const rs = ids.map((i) => m.parts[i].r).sort((a, b) => a - b);
+      tr = Math.min(tr, Math.max(...cs.map((c) => c.distanceTo(tc))) + rs[rs.length >> 1] * 0.6);
+    }
     const p0 = m.parts[ids[0]];
     const ctx = this.contextSystems(p0.sys);
     const R = Math.min(0.22, Math.max(0.05, tr * 1.8 + 0.03)) * (find ? 1.5 : 1);
-    const dt = p0.d ?? 0;
+    const dt = Math.min(...ids.map((i) => m.parts[i].d ?? 0));
     const region = p0.region;
     const tree = ['arterial', 'venous', 'nervous', 'lymphatic'].includes(p0.sys);
     m.alpha.fill(0);
@@ -671,24 +876,25 @@ export class Quiz {
       if (!ctx.has(p.sys)) return;
       const d = Math.hypot(p.c[0] - tc.x, p.c[1] - tc.y, p.c[2] - tc.z);
       // other body regions only right next to it (not the thigh beside a hanging hand)
-      if (d > (p.region === region ? R : R * 0.35) + p.r * 0.6) return;
+      if (p.region === region ? d > R + p.r * 0.6 : d > R * 0.35 + p.r * 0.15) return;
       // find it: the layers over the structure are dissected away (not ghosted: that would point at it)
       if (find && p.sys !== 'skeletal' && (p.d ?? 0) < dt - 2) return;
       // a vessel or nerve among its look-alike neighbours: they stay, see-through
       m.alpha[i] = tree && p.sys === p0.sys ? 110 : m.defaultAlpha(i);
     });
     for (const i of ids) m.alpha[i] = OPAQUE;
-    if (!find) m.tint(ids, TARGET);
-    m.setSelection(find ? [] : ids);
+    if (!find && !group) m.tint(ids, TARGET);
+    m.setSelection(find || group ? [] : ids);
     this.host.refresh();
     const need = new Set<string>();
     m.parts.forEach((p, i) => m.alpha[i] > 0 && need.add(p.sys));
     await Promise.all([...need].map((s) => m.ensureSystem(s, true)));
     if (token !== this.stageToken) return;
-    const dir = this.viewDir(m, ids, tc, tr);
-    const radius = Math.max(tr * (find ? 3.2 : 1.9), find ? 0.09 : 0.045);
+    const gv = this.q?.item.grp?.view;
+    const dir = group && gv ? new THREE.Vector3(p0.side === 'right' ? -gv[0] : gv[0], gv[1], gv[2]).normalize() : this.viewDir(m, ids, tc, tr);
+    const radius = Math.max(tr * (group ? 1.25 : find ? 3.2 : 1.9), find ? 0.09 : 0.045);
     let center = tc;
-    if (find) {
+    if (find && !group) {
       // not centred on the answer
       const right = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
       center = tc.clone().addScaledVector(right, (Math.random() - 0.5) * radius * 0.7).add(new THREE.Vector3(0, (Math.random() - 0.5) * radius * 0.5, 0));
@@ -869,10 +1075,34 @@ export class Quiz {
     if (q.mode === 'find') {
       out.push(h('div.prompt', {}, 'Find the ', h('b', {}, q.item.name.toLowerCase())), h('div.sub', {}, `${sysLabel} · click it on the model · Alt+click peels away what hides it`));
       if (!feedback && q.tries) out.push(h('div.miss', {}, `✗ That is the ${this.wrongName.toLowerCase()}. ${3 - q.tries} more tr${3 - q.tries === 1 ? 'y' : 'ies'}.`));
+    } else if (q.mode === 'select') {
+      out.push(h('div.prompt', {}, 'Select all the ', h('b', {}, q.item.name.toLowerCase())), h('div.sub', {}, `Click to select or unselect · Alt+click peels away · ${q.sel!.size} selected`));
+    } else if (q.mode === 'facts') {
+      const ask = { attach: 'where does it attach?', action: 'what does it do?', nerve: 'which nerve supplies it?' }[this.cfg.mode as 'attach'];
+      out.push(h('div.prompt', {}, h('b', {}, q.label), h('span.ask', {}, ` — ${ask}`)), h('div.sub', {}, 'Several answers: separate them with commas'));
     } else if (q.lm) out.push(h('div.prompt', {}, 'Name the circled landmark'), h('div.sub', {}, `${q.lm.side ? cap(q.lm.side) + ' ' + q.lm.bone.toLowerCase() : q.lm.bone}`));
     else out.push(h('div.prompt', {}, 'What is the highlighted structure?'), h('div.sub', {}, sysLabel));
     if (!feedback) {
-      if (q.mode === 'type') {
+      if (q.mode === 'select') {
+        out.push(h('div.answer', {}, h('span.grow'), h('button.primary', { onclick: () => this.submitSelection() }, 'Check')));
+      } else if (q.mode === 'facts') {
+        const fields = this.cfg.mode === 'attach' ? [['origin', 'Origin'], ['insertion', 'Insertion']] : this.cfg.mode === 'action' ? [['actions', 'Actions, e.g. elbow flexion, supination']] : [['nerve', 'Nerve']];
+        const inputs = fields.map(([k, ph]) => [k, h('input', { type: 'text', placeholder: ph + '…', spellcheck: false, autocomplete: 'off' }) as HTMLInputElement] as const);
+        const submit = () => this.submitFacts(Object.fromEntries(inputs.map(([k, inp]) => [k, inp.value])));
+        inputs.forEach(([, inp], k) =>
+          inp.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            if (k < inputs.length - 1) inputs[k + 1][1].focus();
+            else submit();
+          }),
+        );
+        out.push(h('div.fields', {}, inputs.map(([k, inp]) => h('label', {}, h('span', {}, cap(k)), inp))), h('div.answer', {}, h('span.grow'), h('button.primary', { onclick: submit }, 'Check')));
+        if (q.hints) {
+          const mf = q.item.mf!;
+          out.push(h('div.hint', {}, this.cfg.mode === 'attach' ? 'The bones it attaches to are lit in yellow.' : (this.cfg.mode === 'action' ? mf.actions : mf.nerve).slice(0, 2).map((f) => this.masked(f.label, 1)).join(' · ')));
+        }
+        setTimeout(() => inputs[0][1].focus(), 0);
+      } else if (q.mode === 'type') {
         const inp = h('input', { type: 'text', placeholder: 'Name…', spellcheck: false, autocomplete: 'off' }) as HTMLInputElement;
         inp.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') this.submitTyped(inp.value);
@@ -893,7 +1123,7 @@ export class Quiz {
         h(
           'div.qbtns',
           {},
-          h('button', { onclick: () => this.hint(), title: q.mode === 'choice' ? 'Remove two wrong answers (half a point)' : q.mode === 'find' ? 'Zoom to the area' : 'Show some letters (−¼ point each)' }, '💡 Hint'),
+          h('button', { onclick: () => this.hint(), title: q.mode === 'choice' ? 'Remove two wrong answers (half a point)' : q.mode === 'find' ? 'Zoom to the area' : q.mode === 'facts' ? 'A clue (half a point at most)' : 'Show some letters (−¼ point each)' }, '💡 Hint'),
           q.mode === 'type' ? h('button', { onclick: () => this.showChoices(), title: 'Pick among four names instead (half a point)' }, '☰ Choices') : null,
           h('button', { onclick: () => ((this.verdictNote = ''), this.answer(0, '')) }, "I don't know"),
         ),
@@ -907,10 +1137,54 @@ export class Quiz {
         { class: ok ? 'ok' : q.score > 0 ? 'part' : 'bad' },
         h('div.v', {}, ok ? '✓ Correct' : q.score > 0 ? `◐ ${fmt(q.score)} point` : q.given ? '✗ Not quite' : '— Answer'),
         h('div.name', {}, q.label),
-        q.given && !ok && q.mode !== 'find' ? h('div.given', {}, 'Your answer: ', h('s', {}, q.given)) : null,
+        q.given && !ok && q.mode !== 'find' && q.mode !== 'facts' && q.mode !== 'select' ? h('div.given', {}, 'Your answer: ', h('s', {}, q.given)) : null,
         this.verdictNote ? h('div.note', {}, this.verdictNote) : null,
       ),
     );
+    if (q.mode === 'select') {
+      const g = q.item.grp!;
+      out.push(
+        h(
+          'div.facts',
+          {},
+          h('div.lbl', {}, 'Members'),
+          g.members.map((n, k) => h('div.fact', { class: q.hits?.members[k] ? 'hit' : 'miss' }, h('span.mk', {}, q.hits?.members[k] ? '✓' : '·'), h('span', {}, cap(n)))),
+          g.optional?.length ? h('div.fact', {}, h('span.mk', {}, '+'), h('span', { style: { color: 'var(--muted)' } }, `Also accepted: ${g.optional.join(', ').toLowerCase()}`)) : null,
+          this.wrongPicks.length ? h('div.fact.miss', {}, h('span.mk', { style: { color: '#ff8f86' } }, '✗'), h('span', {}, `Not in the group: ${this.wrongPicks.join(', ').toLowerCase()}`)) : null,
+        ),
+        h('div.legend', {}, h('i', { style: { background: ANSWER } }), 'found ', h('i', { style: { background: '#ffd23f' } }), 'missed ', h('i', { style: { background: '#ff6b5e' } }), 'wrong'),
+      );
+      const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && Number.isFinite(this.cfg.len) ? 'Results ⏎' : 'Next ⏎');
+      out.push(h('div.qbtns', {}, h('span.tip', {}, 'Hover the model to name them'), nextBtn));
+      setTimeout(() => nextBtn.focus(), 0);
+      return out;
+    }
+    const mf = q.item.mf ?? (q.item.sys === 'muscular' ? this.mfByGroup.get(q.item.name.toLowerCase()) : undefined);
+    if (q.mode === 'facts' && mf) {
+      const list = (title: string, facts: Fact[], hits: boolean[] | undefined, color?: string) =>
+        h(
+          'div.facts',
+          {},
+          h('div.lbl', {}, color ? h('i', { style: { background: color } }) : null, title),
+          facts.map((f, k) =>
+            h(
+              'div.fact',
+              { class: hits?.[k] ? 'hit' : 'miss' },
+              h('span.mk', {}, hits?.[k] ? '✓' : '·'),
+              h('span', {}, f.label),
+              f.move ? h('button.play', { onclick: () => this.playMove(f, q), title: 'Play this movement on the model' }, '▶') : null,
+            ),
+          ),
+        );
+      if (this.cfg.mode === 'attach') out.push(list('Origin', mf.origin, q.hits?.origin, ORIGIN), list('Insertion', mf.insertion, q.hits?.insertion, INSERTION));
+      if (this.cfg.mode === 'action') out.push(list('Actions', mf.actions, q.hits?.actions));
+      if (this.cfg.mode === 'nerve') out.push(list('Nerve', mf.nerve, q.hits?.nerve));
+      const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && Number.isFinite(this.cfg.len) ? 'Results ⏎' : 'Next ⏎');
+      out.push(h('div.qbtns', {}, nextBtn));
+      setTimeout(() => nextBtn.focus(), 0);
+      return out;
+    }
+    if (mf) out.push(h('div.mf', {}, h('b', {}, 'Action '), mf.actions[0]?.label ?? '', h('br'), h('b', {}, 'Nerve '), mf.nerve.map((f) => f.label).join(', ')));
     const desc = h('div.desc');
     out.push(desc);
     wikiSummary(q.item.name).then((w) => {

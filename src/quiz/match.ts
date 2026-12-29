@@ -68,6 +68,14 @@ export function parentName(name: string): string | null {
   return m ? m[1] : null;
 }
 
+/** "Fibularis (peroneus) longus" -> itself, "Fibularis longus", "peroneus longus" */
+export function nameVariants(name: string): string[] {
+  const out = [name];
+  const m = name.match(/^(.*?)(\S+) \(([^)]+)\)(.*)$/);
+  if (m) out.push(`${m[1]}${m[2]}${m[4]}`, `${m[1]}${m[3]}${m[4]}`, m[3]);
+  return out;
+}
+
 export interface NameVerdict {
   /** 1 right, 0.5 partly right (the whole muscle for one of its parts), 0 wrong */
   score: number;
@@ -84,6 +92,7 @@ export interface NameVerdict {
 export function checkName(answer: string, names: string[]): NameVerdict {
   const a = normalize(answer);
   if (!a) return { score: 0, typo: false, close: false };
+  names = names.flatMap(nameVariants);
   let best = 1;
   for (const n of names) best = Math.min(best, distance(a, normalize(n)));
   const ok = (d: number, len: number) => d * len <= Math.max(1, Math.floor(len * 0.15));
@@ -111,13 +120,16 @@ export function clauses(answer: string): string[] {
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/peroneal/g, 'fibular')
-    .split(/[,;\n+&]|\band\b|\bplus\b|\bwith\b/)
+    // commas, not "and": "flexion and adduction of the shoulder" is one clause about the shoulder
+    .split(/[,;\n+]/)
     .map((s) => s.trim())
     .filter(Boolean);
 }
 
 function stemIn(stem: string, words: string[]): boolean {
   const s = stem.toLowerCase();
+  // roman numerals and very short stems: whole words only (cn VI is not cn VII)
+  if (/^[ivxl]+$/.test(s) || s.length <= 2) return words.includes(s);
   // a stem matches the start of a word (or the whole of a short one), or anywhere in a long word
   // with a one-letter slip allowed for stems of 6+ letters
   return words.some((w) => w.startsWith(s) || (s.length >= 4 && w.includes(s)) || (s.length >= 6 && w.length >= s.length - 1 && levenshtein(w.slice(0, s.length), s) <= 1));
