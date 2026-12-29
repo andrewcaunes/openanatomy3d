@@ -166,6 +166,7 @@ export class App {
       setPose: (p, animate) => {
         if (animate) this.animatePose(p);
         else {
+          this.cancelPoseAnim();
           this.model?.setPose(p);
           this.showConflicts();
           this.renderPoseSliders();
@@ -174,7 +175,12 @@ export class App {
       },
       explore: (ids) => this.select(ids),
       lock: (on, hideNames) => {
-        if (on) this.endBoneShow();
+        if (on) {
+          this.endBoneShow();
+          this.cancelPoseAnim();
+          if (this.playBefore && this.model) this.model.setPose(this.playBefore);   // a ▶ still playing
+          this.playBefore = null;
+        }
         document.body.classList.toggle('quiz-on', on);
         document.body.classList.toggle('quiz-q', hideNames);
         this.el.search.disabled = on;
@@ -242,7 +248,9 @@ export class App {
       const before = { ...(m.pose ?? {}) };
       const sd = side === 'right' ? 'R' : 'L';
       this.animatePose({ ...before, [`${f.move.joint}.${sd}/${f.move.dof}`]: f.move.angle });
-      setTimeout(() => this.animatePose(before), 1700);
+      clearTimeout(this.playTimer);
+      this.playBefore = before;
+      this.playTimer = window.setTimeout(() => ((this.playBefore = null), this.animatePose(before)), 1700);
     };
     const list = (title: string, facts: Fact[], color?: string, playable = false) =>
       h(
@@ -293,6 +301,7 @@ export class App {
     this.model = model;
     this.undoStack = [];
     this.viewer.setModel(model);
+    this.quiz.modelChanged();   // now: the quiz must not touch the new model with the old one's indices
     this.el.explode.value = '0';
     this.el.clipAxis.value = '';
     this.el.clipPos.disabled = true;
@@ -315,7 +324,6 @@ export class App {
     if (token !== this.loadToken) return;
     this.el.loading.style.display = 'none';
     this.writeHash();
-    this.quiz.modelChanged();
   }
 
   private setProgress(f: number) {
@@ -472,14 +480,24 @@ export class App {
 
   private renderPoseSliders = () => {};
 
+  private poseAnim = 0;
+  private playTimer = 0;
+  private playBefore: Pose | null = null;
+  /** stop a running pose animation (an explicit pose wins) */
+  private cancelPoseAnim() {
+    this.poseAnim++;
+    clearTimeout(this.playTimer);
+  }
   private animatePose(target: Pose) {
     const m = this.model!;
+    const tok = ++this.poseAnim;
     const from = { ...m.pose };
     target = this.limitPose(from, target);
     const keys = new Set([...Object.keys(from), ...Object.keys(target)]);
     const t0 = performance.now(),
       dur = 700;
     const step = () => {
+      if (tok !== this.poseAnim || m !== this.model) return;
       const k = Math.min(1, (performance.now() - t0) / dur);
       const e = k * k * (3 - 2 * k);
       const p: Pose = {};

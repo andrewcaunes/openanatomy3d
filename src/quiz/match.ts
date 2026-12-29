@@ -26,6 +26,8 @@ const SYNONYMS: [RegExp, string][] = [
 const ORDINAL = ['zero', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 
 /** lower case, no accents, no punctuation, synonyms unified, filler words (left, muscle...) dropped */
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
+
 export function normalize(s: string): string {
   let t = s
     .normalize('NFD')
@@ -33,6 +35,8 @@ export function normalize(s: string): string {
     .toLowerCase()
     .replace(/[-_/]/g, ' ');
   for (const [re, by] of SYNONYMS) t = t.replace(re, by);
+  // roman numerals (segment II, CN VI) and digits both become ordinal words
+  t = t.replace(/\b(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\b/g, (m) => String(ROMAN.indexOf(m) + 1));
   t = t.replace(/\b(\d{1,2})\b/g, (m, d) => ORDINAL[Number(d)] ?? m);
   t = t.replace(/[^a-z0-9 ]+/g, ' ');
   return t
@@ -72,7 +76,7 @@ export function parentName(name: string): string | null {
 export function nameVariants(name: string): string[] {
   const out = [name];
   const m = name.match(/^(.*?)(\S+) \(([^)]+)\)(.*)$/);
-  if (m) out.push(`${m[1]}${m[2]}${m[4]}`, `${m[1]}${m[3]}${m[4]}`, m[3]);
+  if (m) out.push(`${m[1]}${m[2]}${m[4]}`, `${m[1]}${m[3]}${m[4]}`);
   return out;
 }
 
@@ -92,12 +96,18 @@ export interface NameVerdict {
 export function checkName(answer: string, names: string[]): NameVerdict {
   const a = normalize(answer);
   if (!a) return { score: 0, typo: false, close: false };
-  names = names.flatMap(nameVariants);
-  let best = 1;
-  for (const n of names) best = Math.min(best, distance(a, normalize(n)));
   const ok = (d: number, len: number) => d * len <= Math.max(1, Math.floor(len * 0.15));
-  const len = normalize(names[0]).length;
-  if (ok(best, len)) return { score: 1, typo: best > 0, close: false };
+  // numbers (segment II, third rib) are not typos: they must match exactly
+  const ordinals = new Set(Object.values(ORDINAL));
+  const nums = (x: string) => x.split(' ').filter((w) => /^\d+$/.test(w) || ordinals.has(w)).sort().join(' ');
+  const an = nums(a);
+  let best = 1;
+  for (const n of names.flatMap(nameVariants)) {
+    const nn = normalize(n);
+    const d = distance(a, nn);
+    best = Math.min(best, d);
+    if (ok(d, nn.length) && nums(nn) === an) return { score: 1, typo: d > 0, close: false };
+  }
   const parent = parentName(names[0]);
   if (parent) {
     const pn = normalize(parent);

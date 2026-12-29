@@ -139,6 +139,8 @@ interface Question {
   score: number;
   given: string;
   done: boolean;
+  /** best score still possible after the hints taken */
+  cap?: number;
 }
 
 interface Stats {
@@ -213,25 +215,31 @@ export class Quiz {
     const m = this.host.model();
     if (!m) return;
     this.active = true;
+    this.host.lock(true, false);   // first: it ends the explorer's own temporary states
     if (!this.saved) this.saved = { alpha: m.snapshot(), pose: { ...this.host.pose() } };
     this.el.style.display = '';
     const cw = this.host.viewer.container.clientWidth;
     // the panel covers the left of a wide stage, the top of a narrow one
     this.host.viewer.setShift(cw > 900 ? 190 : 0, cw <= 760 ? Math.round(this.host.viewer.container.clientHeight * 0.17) : 0);
     this.state = 'setup';
-    this.host.lock(true, false);
     this.render();
-    if (this.lmItems.length === 0) this.loadLandmarks(m);
+    if (this.lmOf !== m) this.loadLandmarks(m);
   }
 
+  private lmOf: AnatomyModel | null = null;
   private async loadLandmarks(m: AnatomyModel) {
+    this.lmOf = m;
+    this.lmItems = [];
+    let data;
     try {
       const r = await fetch(`${m.baseUrl}/landmarks.json`);
       if (!r.ok) return;
-      this.landmarks = await r.json();
+      data = await r.json();
     } catch {
       return;
     }
+    if (this.host.model() !== m) return;   // another model was loaded meanwhile
+    this.landmarks = data;
     const byKey = new Map<string, Item>();
     for (const lm of this.landmarks) {
       const ids = m.parts.map((p, i) => (p.sys === 'skeletal' && p.group.toLowerCase() === lm.bone.toLowerCase() && (!lm.side || !p.side || p.side === lm.side) ? i : -1)).filter((i) => i >= 0);
@@ -284,6 +292,8 @@ export class Quiz {
     const m = this.host.model();
     this.active = false;
     this.stageToken++;
+    this.clearTimers();
+    this.q = null;
     this.el.style.display = 'none';
     this.setMark(null);
     this.host.viewer.setShift(0);
@@ -296,6 +306,7 @@ export class Quiz {
       this.host.viewer.setView('front');
     }
     this.saved = null;
+    this.host.explore([]);   // no stale info card
     this.host.refresh();
   }
 
@@ -303,6 +314,12 @@ export class Quiz {
   modelChanged() {
     this.items = [];
     this.itemsOf = null;
+    this.lmItems = [];
+    this.lmOf = null;
+    this.stageToken++;
+    this.clearTimers();
+    this.q = null;
+    this.setMark(null);
     if (!this.active) return;
     this.saved = null;
     this.open();
@@ -408,7 +425,7 @@ export class Quiz {
     }
     if (this.cfg.mode === 'groups') return this.grpItems.filter((it) => !this.cfg.regions.length || this.cfg.regions.includes(it.region));
     if (this.cfg.mode === 'landmark') return this.lmItems.filter((it) => !this.cfg.regions.length || this.cfg.regions.includes(it.region));
-    const sys = new Set(CATEGORIES.filter((c) => this.cfg.cats.includes(c.id)).flatMap((c) => c.sys));
+    const sys = new Set(CATEGORIES.filter((c) => !this.cfg.cats.length || this.cfg.cats.includes(c.id)).flatMap((c) => c.sys));
     const lim = DIFFS[this.cfg.diff][1];
     const inRegion = (it: Item) => !this.cfg.regions.length || this.cfg.regions.includes(it.region);
     let pool = this.items.filter((it) => sys.has(it.sys) && it.diff <= lim && inRegion(it));
@@ -441,7 +458,9 @@ export class Quiz {
     const m = this.host.model();
     if (!m) return;
     this.ensureItems(m);
-    localStorage.setItem(CFG_STORE, JSON.stringify({ ...this.cfg, len: Number.isFinite(this.cfg.len) ? this.cfg.len : 0 }));
+    try {
+      localStorage.setItem(CFG_STORE, JSON.stringify({ ...this.cfg, len: Number.isFinite(this.cfg.len) ? this.cfg.len : 0 }));
+    } catch {}
     const pool = items ?? this.pool();
     if (!pool.length) return;
     this.seq = items ? shuffle([...items]) : this.order(pool);
@@ -457,6 +476,7 @@ export class Quiz {
   }
 
   private ask() {
+    this.clearTimers();
     const m = this.host.model()!;
     if (this.pos >= this.seq.length) {
       if (!Number.isFinite(this.cfg.len)) {
@@ -488,7 +508,7 @@ export class Quiz {
     const q = this.q;
     if (!q || q.done) return;
     q.done = true;
-    q.score = Math.max(0, score);
+    q.score = Math.max(0, Math.min(score, q.cap ?? 1));
     q.given = given;
     this.total += q.score;
     this.streak = q.score >= 1 ? this.streak + 1 : 0;
@@ -532,6 +552,7 @@ export class Quiz {
   }
 
   private finish() {
+    this.clearTimers();
     this.state = 'end';
     this.q = null;
     this.stageToken++;
@@ -610,7 +631,7 @@ export class Quiz {
     const m = this.host.model()!;
     const sd = m.parts[q.ids[0]].side === 'right' ? 'R' : 'L';
     this.host.setPose({ [`${f.move.joint}.${sd}/${f.move.dof}`]: f.move.angle }, true);
-    setTimeout(() => this.q === q && this.host.setPose({}, true), 1700);
+    this.later(() => this.q === q && this.host.setPose({}, true), 1700);
   }
 
   /** groups game: a click (de)selects that structure (all its parts on the side shown) */
@@ -668,6 +689,8 @@ export class Quiz {
     if (q.done || q.mode !== 'type') return;
     q.options = shuffle([q.item, ...this.distractors(q.item, q.ids)]);
     q.mode = 'choice';
+    // letters already shown keep their cost
+    q.cap = Math.min(q.cap ?? 1, 1 - 0.25 * q.hints, 0.5);
     q.hints = 1;
     this.render();
   }
@@ -675,9 +698,9 @@ export class Quiz {
   private findClick(id: number) {
     const q = this.q!;
     const m = this.host.model()!;
-    const key = `${m.parts[id].sys}|${m.parts[id].group}`;
     q.tries++;
-    if (key === q.item.key) {
+    // any part of the structure, either side (whole muscles span several groups)
+    if ([...q.item.sides.values()].some((a) => a.includes(id))) {
       this.verdictNote = q.tries > 1 ? `Found on try ${q.tries}.` : '';
       this.answer(([1, 0.5, 0.25][q.tries - 1] ?? 0) * (q.hints ? 0.5 : 1), '');
       return;
@@ -692,6 +715,14 @@ export class Quiz {
     this.render();
   }
   private wrongName = '';
+  private timers: number[] = [];
+  private later(fn: () => void, ms: number) {
+    this.timers.push(window.setTimeout(fn, ms));
+  }
+  private clearTimers() {
+    this.timers.forEach((t) => clearTimeout(t));
+    this.timers = [];
+  }
 
   private hint() {
     const q = this.q!;
@@ -699,8 +730,9 @@ export class Quiz {
     if (q.mode === 'choice' && q.options) {
       const wrong = q.options.map((o, k) => (o !== q.item && !q.removed.has(k) ? k : -1)).filter((k) => k >= 0);
       if (wrong.length <= 1) return;
+      // two out, but never all of them
       q.removed.add(wrong[Math.floor(Math.random() * wrong.length)]);
-      q.removed.add(wrong.filter((k) => !q.removed.has(k))[0]);
+      if (wrong.length > 2) q.removed.add(wrong.filter((k) => !q.removed.has(k))[0]);
       q.hints = 1;
     } else if (q.mode === 'select') {
       if (q.hints) return;
@@ -712,7 +744,7 @@ export class Quiz {
       const ids = q.ids.filter((i) => m.parts[i].group.toLowerCase() === missing?.toLowerCase());
       if (ids.length) {
         m.setSelection(ids);
-        setTimeout(() => this.q === q && !q.done && m.setSelection([]), 2500);
+        this.later(() => this.q === q && !q.done && m.setSelection([]), 2500);
       }
     } else if (q.mode === 'facts') {
       if (q.hints) return;
@@ -961,9 +993,13 @@ export class Quiz {
     if (['h', 'i', 'g', 'delete', 'backspace', 'escape', '/', 'a'].includes(k)) e.stopPropagation();
   };
 
+  private renderedQ: Question | null = null;
   private render() {
     const el = this.el;
+    const typed = this.state === 'question' && this.q && this.renderedQ === this.q ? [...el.querySelectorAll<HTMLInputElement>('input[type=text]')].map((i) => i.value) : null;
+    this.renderedQ = this.state === 'question' ? this.q : null;
     el.replaceChildren();
+    if (typed) queueMicrotask(() => el.querySelectorAll<HTMLInputElement>('input[type=text]').forEach((inp, k) => typed[k] && (inp.value = typed[k])));
     const close = h('button.tog.close', { onclick: () => this.exit(), title: 'Leave the quiz (Q)' }, '✕');
     if (this.state === 'setup') return el.append(close, ...this.renderSetup().filter((n): n is Node => !!n));
     if (this.state === 'end') return el.append(close, ...this.renderEnd());
@@ -1144,7 +1180,7 @@ export class Quiz {
           {},
           h('button', { onclick: () => this.hint(), title: q.mode === 'choice' ? 'Remove two wrong answers (half a point)' : q.mode === 'find' ? 'Zoom to the area' : q.mode === 'facts' ? 'A clue (half a point at most)' : 'Show some letters (−¼ point each)' }, '💡 Hint'),
           q.mode === 'type' ? h('button', { onclick: () => this.showChoices(), title: 'Pick among four names instead (half a point)' }, '☰ Choices') : null,
-          h('button', { onclick: () => ((this.verdictNote = ''), this.answer(0, '')) }, "I don't know"),
+          h('button', { onclick: () => (q.mode === 'select' ? (q.sel!.clear(), this.submitSelection()) : ((this.verdictNote = ''), this.answer(0, ''))) }, "I don't know"),
         ),
       );
       return out;
