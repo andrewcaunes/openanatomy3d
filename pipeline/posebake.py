@@ -39,6 +39,10 @@ def todo_any(jobs, cfile) -> bool:
     return any(not cfile(jb).exists() for jb in jobs)
 
 
+def _solve_indexed(ij):
+    return ij[0], _solve_job(ij[1])
+
+
 def _solve_job(args):
     jid, key, a = args
     parts, rig, lats = _JOB["parts"], _JOB["rig"], _JOB["lats"]
@@ -90,11 +94,14 @@ def bake(parts: list[Part], rig: dict, samples: dict = SAMPLES, verbose: bool = 
     if verbose:
         print(f"  pose samples: {len(jobs) - len(todo)} cached, {len(todo)} to solve on {workers} workers")
     if todo:
+        # each sample is saved as soon as it is solved: an interrupted bake resumes where it stopped
         with mp.get_context("fork").Pool(min(workers, len(todo))) as pool:
-            results = pool.map(_solve_job, todo, chunksize=1)
-        for jb, res in zip(todo, results):
-            out[(jb[1], jb[2])] = res
-            np.savez(cfile(jb), **{str(k): v for k, v in res.items()})
+            for n, (i, res) in enumerate(pool.imap_unordered(_solve_indexed, list(enumerate(todo)), chunksize=1), 1):
+                jb = todo[i]
+                out[(jb[1], jb[2])] = res
+                np.savez(cfile(jb), **{str(k): v for k, v in res.items()})
+                if verbose and n % 6 == 0:
+                    print(f"    {n}/{len(todo)} pose samples solved", flush=True)
     table = []
     for g, j, d, angles in meta:
         per_part: dict[int, list] = {}

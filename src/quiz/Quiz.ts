@@ -1219,7 +1219,7 @@ export class Quiz {
           {},
           h('div.lbl', {}, 'Members'),
           g.members.map((n, k) => h('div.fact', { class: q.hits?.members[k] ? 'hit' : 'miss' }, h('span.mk', {}, q.hits?.members[k] ? '✓' : '·'), h('span', {}, cap(n.split('|')[0])))),
-          g.optional?.length ? h('div.fact', {}, h('span.mk', {}, '+'), h('span', { style: { color: 'var(--muted)' } }, `Also accepted: ${g.optional.join(', ').toLowerCase()}`)) : null,
+          g.optional?.length ? h('div.fact', {}, h('span.mk', {}, '+'), h('span', { style: { color: 'var(--muted)' } }, `Also accepted: ${g.optional.length > 6 ? `${g.optional.slice(0, 5).join(', ').toLowerCase()} and ${g.optional.length - 5} smaller branches` : g.optional.join(', ').toLowerCase()}`)) : null,
           this.wrongPicks.length ? h('div.fact.miss', {}, h('span.mk', { style: { color: '#ff8f86' } }, '✗'), h('span', {}, `Not in the group: ${this.wrongPicks.join(', ').toLowerCase()}`)) : null,
         ),
         h('div.legend', {}, h('i', { style: { background: ANSWER } }), 'found ', h('i', { style: { background: '#ffd23f' } }), 'missed ', h('i', { style: { background: '#ff6b5e' } }), 'wrong'),

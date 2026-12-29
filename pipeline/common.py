@@ -186,6 +186,30 @@ def fix_sides(parts: list[Part]) -> list[str]:
     return fixed
 
 
+_CHAMBER = re.compile(r"ventric|atri|coronary|hepatic|portal|caudate|lobe|cusp", re.I)
+
+
+def fix_swapped_pairs(parts: list[Part]) -> list[str]:
+    """Left/right pairs whose halves cross the midline (the pharyngeal constrictors wrap round to
+    the raphe), so fix_sides does not see them, but with each half lying mostly on the other
+    side: the two names were swapped in the source."""
+    by: dict[tuple[str, str], dict[str, list[Part]]] = {}
+    for p in parts:
+        m = re.search(r"\b(left|right)\b", p.name, re.I)
+        if m and not _CHAMBER.search(p.name):      # (heart chambers, liver lobes: not body sides)
+            key = (p.system, (p.name[:m.start()] + p.name[m.end():]).lower())
+            by.setdefault(key, {}).setdefault(m.group(1).lower(), []).append(p)
+    fixed = []
+    for d in by.values():
+        if len(d.get("left", [])) != 1 or len(d.get("right", [])) != 1:
+            continue
+        L, R = d["left"][0], d["right"][0]
+        if float(L.positions[:, 0].mean()) < -0.006 and float(R.positions[:, 0].mean()) > 0.006:
+            L.name, R.name = R.name, L.name
+            fixed.append(L.name.lower().replace("right ", ""))
+    return fixed
+
+
 def _pieces(p: Part) -> tuple[np.ndarray, np.ndarray]:
     """Connected pieces of a part (vertices welded by position): (label per vertex, per triangle)."""
     from scipy.sparse import coo_matrix

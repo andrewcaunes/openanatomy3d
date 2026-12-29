@@ -24,12 +24,13 @@ import tendons
 import makehuman
 import zanatomy
 import zviscera
+import zvessels
 import collide
 import skinning
 import skinweights
 import rig
 import posebake
-from common import fix_sides, drop_duplicates, drop_wrong_side_pieces, orient_outward, cached, code_hash, parts_hash, OUT, SOURCES, Part, base_name, side_of, vertex_normals
+from common import fix_sides, fix_swapped_pairs, drop_duplicates, drop_wrong_side_pieces, orient_outward, cached, code_hash, parts_hash, OUT, SOURCES, Part, base_name, side_of, vertex_normals
 from encode import encode_system, optimise_part, write_json
 from read_glb import GLB
 from read_human_atlas import read_atlas
@@ -320,6 +321,14 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
         for p in nerves:
             p.info["src"] = len(meta["sources"]) - 1
         parts += nerves
+    vessels = cached(f"zvessels-{sex}", [here / "zvessels.py", here / "zanatomy.py", zanatomy.NPZ, zvessels.NPZ, atlas_file]
+                     + [f for f in (zanatomy.BONES,) if f.exists()],
+                     lambda: zvessels.add_vessels(parts, sex))
+    if vessels:
+        meta["sources"].append(zvessels.SOURCE)
+        for p in vessels:
+            p.info["src"] = len(meta["sources"]) - 1
+        parts += vessels
     visc = cached(f"zviscera-{sex}", [here / "zviscera.py", here / "zanatomy.py", atlas_file]
                   + [f for f in (zviscera.NPZ, zanatomy.NPZ) if f.exists()],
                   lambda: zviscera.add_viscera(parts))
@@ -592,6 +601,11 @@ def build_model(model_id: str) -> dict:
         table = posebake.bake(parts, rig_desc)
         corr = posebake.CorrTexture()
         print(f"  pose correctives: {len(table)} dofs baked ({time.time()-t1:.1f}s)")
+    if meta["kind"] == "human":
+        # after the bake: names key its caches
+        pairs = fix_swapped_pairs(parts)
+        if pairs:
+            print(f"  left/right names swapped back: {', '.join(pairs)}")
 
     allp = np.concatenate([p.positions for p in parts])
     lo, hi = allp.min(0).astype(np.float64), allp.max(0).astype(np.float64)
@@ -736,6 +750,9 @@ def main(argv: list[str]) -> None:
     index = {m["id"]: m for m in json.loads(index_path.read_text())["models"]} if index_path.exists() else {}
     for mid in ids:
         index[mid] = build_model(mid)
+        if mid in ("male", "female"):
+            import landmarks   # bone landmarks for the quiz, from the built model
+            print(f"  {landmarks.write(mid)} bone landmarks")
     ordered = [index[m] for m in MODELS if m in index]
     write_json(index_path, {"models": ordered})
 

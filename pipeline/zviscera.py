@@ -109,6 +109,22 @@ def _out_of_bone(v: np.ndarray, tri: np.ndarray, bones: list[Part], clearance: f
     return wv[inv]
 
 
+def _lower_thyroid(out: list[Part], by: dict[str, Part]) -> None:
+    """Z-Anatomy's thyroid gland wraps the thyroid cartilage, its isthmus at the cricoid: about 2 cm
+    too high. The isthmus lies over tracheal rings 2-4, the lobes from the thyroid cartilage's
+    oblique line to the 6th ring: the gland's middle goes 6 mm below the cricoid's lower border,
+    a little back (onto the trachea, which lies behind the larynx's prominence)."""
+    cric = by.get("cricoid cartilage")
+    for p in out:
+        if p.name != "Thyroid gland" or cric is None:
+            continue
+        y = p.positions[:, 1]
+        dy = float(cric.positions[:, 1].min()) - 0.006 - float(y.min() + y.max()) / 2
+        if dy < -0.004:
+            p.positions = (p.positions + np.array([0.0, max(dy, -0.03), 0.4 * max(dy, -0.03)], np.float32)).astype(np.float32)
+            print(f"  thyroid gland lowered {-dy*1000:.0f} mm onto the trachea")
+
+
 def add_viscera(parts: list[Part]) -> list[Part]:
     if not NPZ.exists():
         print("  (Z-Anatomy viscera export not found: lungs, thyroid gland skipped)")
@@ -209,5 +225,6 @@ def add_viscera(parts: list[Part]) -> list[Part]:
                     p.normals = vertex_normals(pos, p.indices)
             out.append(p)
             have.add(nm.lower())
+    _lower_thyroid(out, by)
     print(f"  Z-Anatomy viscera: added {len(out)} organs")
     return out
