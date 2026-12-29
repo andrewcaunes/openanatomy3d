@@ -246,3 +246,17 @@ body.quiz-q .tooltip { display: none !important; }
 .quiz .mf b { color: var(--muted); font-weight: 600; }
 .quiz .legend { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); margin-top: 6px; }
 .quiz .legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-left: 4px; }
+
+/* muscle facts in the info panel */
+.mfacts { margin: 10px 0 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: #12161d; font-size: 12.5px; }
+.mfacts .mf-whole { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 4px; }
+.mfacts .mf-sec { margin-top: 6px; }
+.mfacts .mf-t { display: flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.mfacts .mf-t i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.mfacts .mf-l { display: flex; gap: 6px; align-items: baseline; line-height: 1.4; padding: 1px 0; color: #d6dbe3; }
+.mfacts .mf-l::before { content: '·'; color: var(--muted); }
+.mfacts .mf-btns { margin-top: 6px; }
+.mfacts button.mini, .mfacts .play { border: 1px solid var(--line); background: transparent; color: var(--accent); border-radius: 6px; cursor: pointer; font-size: 11px; padding: 2px 8px; flex: none; }
+.mfacts button.mini.on { background: #1d3a47; }
+.mfacts .play { margin-left: auto; font-size: 10px; padding: 1px 6px; }
+.mfacts button:hover { background: #222732; }

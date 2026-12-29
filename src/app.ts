@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import type { ModelIndexEntry, PartEntry } from './types';
 import { AnatomyModel } from './viewer/AnatomyModel';
 import type { Pose } from './viewer/pose';
@@ -5,6 +6,12 @@ import { Viewer, type ViewName } from './viewer/Viewer';
 import { h } from './ui/dom';
 import { wikiSummary } from './ui/wiki';
 import { Quiz } from './quiz/Quiz';
+import { MUSCLES, type Fact, type MuscleFacts } from './quiz/muscleData';
+
+/** model group name (lower case) -> textbook muscle facts */
+const MUSCLE_OF = new Map<string, MuscleFacts>(MUSCLES.flatMap((mf) => mf.parts.map((g) => [g.toLowerCase(), mf] as [string, MuscleFacts])));
+const ORIGIN_C = '#3ccf78';
+const INSERTION_C = '#ff9f40';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const MUSCLE_PRESETS: [string, number][] = [
@@ -167,6 +174,7 @@ export class App {
       },
       explore: (ids) => this.select(ids),
       lock: (on, hideNames) => {
+        if (on) this.endBoneShow();
         document.body.classList.toggle('quiz-on', on);
         document.body.classList.toggle('quiz-q', hideNames);
         this.el.search.disabled = on;
@@ -188,6 +196,73 @@ export class App {
     this.init();
   }
 
+  /** Origin, insertion, actions (playable on the rig) and nerve of the selected muscle. */
+  private muscleFacts(mf: MuscleFacts, ids: number[]): Node {
+    const m = this.model!;
+    const p = m.parts[ids[0]];
+    const side = p.side;
+    const whole = mf.parts.length > 1;
+    const allIds = whole ? m.parts.map((x, i) => (x.sys === 'muscular' && mf.parts.some((g) => g.toLowerCase() === x.group.toLowerCase()) && (!side || !x.side || x.side === side) ? i : -1)).filter((i) => i >= 0) : [];
+    let shown = !!this.boneShow;
+    const showBtn = h('button.mini', { class: shown ? 'on' : '' }, 'Show on the bones');
+    const bonesOf = (facts: Fact[]) => {
+      const names = new Set(facts.flatMap((f) => f.bones ?? []).map((b) => b.toLowerCase()));
+      return m.parts.map((x, i) => ((x.sys === 'skeletal' || x.sys === 'connective') && names.has(x.group.toLowerCase()) && (!x.side || !side || x.side === side) ? i : -1)).filter((i) => i >= 0);
+    };
+    showBtn.onclick = async () => {
+      shown = !shown;
+      showBtn.classList.toggle('on', shown);
+      const o = bonesOf(mf.origin);
+      const ins = bonesOf(mf.insertion);
+      if (!shown) {
+        this.endBoneShow();
+      } else {
+        await m.ensureSystem('skeletal', true);
+        this.boneShow = m.snapshot();
+        const keep = new Set([...m.selected, ...o, ...ins]);
+        m.parts.forEach((x, i) => {
+          if (keep.has(i)) m.alpha[i] = 255;
+          else if (x.sys !== 'skeletal' && m.alpha[i] > m.ghostAlpha) m.alpha[i] = m.ghostAlpha;
+        });
+        m.flush();
+        m.tint(o, ORIGIN_C);
+        m.tint(ins, INSERTION_C);
+        this.renderLayers();
+        // from the front and the muscle's side: origin and insertion both in view
+        const sph = m.sphereOf([...m.selected, ...o, ...ins]);
+        const sx = side === 'right' ? -1 : side === 'left' ? 1 : 0;
+        const f = m.manifest.front;
+        this.viewer.flyTo(sph.center, sph.radius * 0.9, new THREE.Vector3(f[0] * 0.35 + sx, f[1] + 0.15, f[2] * 0.35).normalize());
+        this.viewer.animateFor(1500);
+      }
+      this.viewer.requestRender();
+    };
+    const play = (f: Fact) => {
+      if (!f.move) return;
+      const before = { ...(m.pose ?? {}) };
+      const sd = side === 'right' ? 'R' : 'L';
+      this.animatePose({ ...before, [`${f.move.joint}.${sd}/${f.move.dof}`]: f.move.angle });
+      setTimeout(() => this.animatePose(before), 1700);
+    };
+    const list = (title: string, facts: Fact[], color?: string, playable = false) =>
+      h(
+        'div.mf-sec',
+        {},
+        h('div.mf-t', {}, color ? h('i', { style: { background: color } }) : null, title),
+        facts.map((f) => h('div.mf-l', {}, h('span', {}, f.label), playable && f.move ? h('button.play', { onclick: () => play(f), title: 'Play this movement' }, '▶') : null)),
+      );
+    return h(
+      'div.mfacts',
+      {},
+      whole ? h('div.mf-whole', {}, `Part of the ${mf.name.toLowerCase()}`, ids.length < allIds.length ? h('button.mini', { onclick: () => this.select(allIds) }, 'Select whole muscle') : null) : null,
+      list('Origin', mf.origin, ORIGIN_C),
+      list('Insertion', mf.insertion, INSERTION_C),
+      h('div.mf-btns', {}, showBtn),
+      list('Actions', mf.actions, undefined, true),
+      list('Nerve', mf.nerve),
+    );
+  }
+
   // ---------------------------------------------------------------------------------------------
   private async init() {
     try {
@@ -207,6 +282,7 @@ export class App {
 
   private async loadModel(id: string, st: HashState = {}) {
     const token = ++this.loadToken;
+    this.boneShow = null;
     for (const b of this.el.models.querySelectorAll('button')) b.classList.toggle('active', (b as HTMLElement).dataset.id === id);
     this.el.loading.style.display = '';
     this.el.loading.firstChild!.textContent = 'Loading…';
@@ -613,8 +689,20 @@ export class App {
   // ---------------------------------------------------------------------------------------------
   // Selection & info
 
+  private boneShow: ReturnType<AnatomyModel['snapshot']> | null = null;
+  private endBoneShow() {
+    const m = this.model;
+    if (!this.boneShow || !m) return;
+    m.restore(this.boneShow);
+    m.clearTint();
+    this.boneShow = null;
+    this.renderLayers();
+    this.viewer.requestRender();
+  }
+
   private select(ids: number[], focus = false, additive = false) {
     const m = this.model!;
+    this.endBoneShow();
     let next: Set<number>;
     if (additive) {
       next = new Set(m.selected);
@@ -671,6 +759,8 @@ export class App {
       );
       box.replaceChildren(close, h('h3', {}, p.name), h('div.latin'), chips, actions);
     }
+    const mf = m.manifest.kind === 'human' && p.sys === 'muscular' ? MUSCLE_OF.get(p.group.toLowerCase()) : undefined;
+    if (mf) box.append(this.muscleFacts(mf, ids));
     const desc = h('div', {}, h('p', { style: { color: 'var(--muted)' } }, '…'));
     box.append(desc);
     const src = p.src !== undefined ? m.manifest.sources[p.src] : m.manifest.kind === 'human' ? m.manifest.sources[0] : null;

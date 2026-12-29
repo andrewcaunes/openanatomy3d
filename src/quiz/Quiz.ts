@@ -1020,6 +1020,9 @@ export class Quiz {
     };
     const modeHelp = h('div.help');
     const lmMode = this.cfg.mode === 'landmark';
+    // categories only for the identification games; no level for the curated lists
+    const noCats = lmMode || this.cfg.mode === 'groups' || FACT_MODES.includes(this.cfg.mode);
+    const noLevel = lmMode || this.cfg.mode === 'groups';
     const modes = h('div.modes');
     const drawModes = () => {
       modes.replaceChildren(
@@ -1036,8 +1039,8 @@ export class Quiz {
       h('h3', {}, '🎓 Anatomy quiz'),
       modes,
       modeHelp,
-      lmMode ? null : h('div.lbl', {}, 'Structures'),
-      lmMode
+      noCats ? null : h('div.lbl', {}, 'Structures'),
+      noCats
         ? null
         : chips(
             cats.map((c) => [c.id, c.label]),
@@ -1047,7 +1050,7 @@ export class Quiz {
           ),
       h('div.lbl', {}, 'Region'),
       chips(REGIONS, () => this.cfg.regions, (l) => (this.cfg.regions = l), 'Whole body'),
-      h('div.row2', {}, lmMode ? null : h('div', {}, h('div.lbl', {}, 'Level'), seg(DIFFS.map(([l, , tip], k) => [l, k, tip] as [string, number, string]), () => this.cfg.diff, (v) => (this.cfg.diff = v))), h('div', {}, h('div.lbl', {}, 'Questions'), seg(LENGTHS.map(([l, v]) => [l, v] as [string, number]), () => this.cfg.len, (v) => (this.cfg.len = v)))),
+      h('div.row2', {}, noLevel ? null : h('div', {}, h('div.lbl', {}, 'Level'), seg(DIFFS.map(([l, , tip], k) => [l, k, tip] as [string, number, string]), () => this.cfg.diff, (v) => (this.cfg.diff = v))), h('div', {}, h('div.lbl', {}, 'Questions'), seg(LENGTHS.map(([l, v]) => [l, v] as [string, number]), () => this.cfg.len, (v) => (this.cfg.len = v)))),
       h('div.go', {}, count, startBtn),
       s.answered ? h('div.stat', {}, `${s.answered} answers so far · ${Math.round((100 * s.correct) / s.answered)} % right · missed structures come back more often`) : null,
     ];
