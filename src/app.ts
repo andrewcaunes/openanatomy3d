@@ -1075,17 +1075,19 @@ export class App {
       ['1–6', 'Front, back, left, right, top, bottom views'],
       ['/', 'Search'],
       ['Esc', 'Clear selection'],
+      ['Q', 'Anatomy quiz: name it, multiple choice, find it, groups, bone landmarks, attachments, actions, innervation'],
+      ['Enter · 1–4', 'Quiz: check / next · pick a choice'],
     ];
     this.el.help.replaceChildren(
       h(
         'div.card',
         {},
         h('h2', {}, 'OpenAnatomy3D'),
-        h('p', {}, 'A fast anatomy explorer. Toggle layers on the left, click structures to read about them, peel them away to look underneath. On human models, the muscularity slider morphs the body from skinny to Mr. Olympia.'),
+        h('p', {}, 'A fast anatomy explorer. Toggle layers on the left, click structures to read about them, peel them away to look underneath. On human models, the muscularity slider morphs the body from skinny to Mr. Olympia; a selected muscle shows its origin, insertion, actions (▶ plays them on the model) and nerve. The 🎓 Quiz button turns it all into games.'),
         h('table', {}, keys.map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v)))),
         h('h2', {}, 'Credits & licences'),
         m ? h('ul', {}, m.manifest.sources.map((s) => h('li', {}, s.url ? h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.name) : s.name, s.license ? ` · ${s.license}` : ''))) : null,
-        h('p', { style: { color: 'var(--muted)' } }, 'The bodybuilder morph is procedural (an artistic approximation, not scanned anatomy). Descriptions of human structures come from Wikipedia (CC BY-SA). Educational use only, not for diagnosis.'),
+        h('p', { style: { color: 'var(--muted)' } }, 'The bodybuilder morph is procedural (an artistic approximation, not scanned anatomy). Descriptions of human structures come from Wikipedia (CC BY-SA); muscle attachments, actions and innervation follow standard anatomy textbooks. Educational use only, not for diagnosis.'),
         h('button.icon-btn', { onclick: () => this.el.help.classList.remove('show') }, 'Close'),
       ),
     );

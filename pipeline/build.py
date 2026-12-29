@@ -29,7 +29,7 @@ import skinning
 import skinweights
 import rig
 import posebake
-from common import fix_sides, orient_outward, cached, code_hash, parts_hash, OUT, SOURCES, Part, base_name, side_of, vertex_normals
+from common import fix_sides, drop_duplicates, drop_wrong_side_pieces, orient_outward, cached, code_hash, parts_hash, OUT, SOURCES, Part, base_name, side_of, vertex_normals
 from encode import encode_system, optimise_part, write_json
 from read_glb import GLB
 from read_human_atlas import read_atlas
@@ -550,6 +550,13 @@ def build_model(model_id: str) -> dict:
     swapped = fix_sides(parts)
     if swapped:
         print(f"  side fixed in the name of {len(swapped)} parts: {', '.join(swapped[:6])}")
+    if meta["kind"] == "human":
+        parts, gone = drop_duplicates(parts)
+        if gone:
+            print(f"  {len(gone)} duplicate parts dropped: {', '.join(gone)}")
+        cut = drop_wrong_side_pieces(parts)
+        if cut:
+            print(f"  pieces lying over the other side's part cut: {', '.join(cut)}")
     classify_parts(model_id, parts)
     # source pieces wound inside-out shade inverted, shrink under the muscularity morph (slits)
     # and fool every inside/outside test

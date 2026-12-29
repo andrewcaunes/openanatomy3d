@@ -160,7 +160,7 @@ def orient_outward(p: Part) -> int:
     return int(flip.sum())
 
 
-_ORGAN_SIDE = re.compile(r"ventric|coronary|aortic|pulmonary|conus|marginal|hepatic|portal|caudate|colliculus|"
+_ORGAN_SIDE = re.compile(r"ventric|coronary|aortic|pulmonary|conus|marginal|hepatic|portal|caudate|"
                          r"pharyngeal|atri|septal|cusp|lobe", re.I)
 
 
@@ -176,9 +176,103 @@ def fix_sides(parts: list[Part]) -> list[str]:
             continue
         x = p.positions[:, 0]
         on = (x > 0).mean() if m.group(1).lower() == "left" else (x < 0).mean()
-        if on == 0 and abs(float(x.mean())) > 0.015:
+        # (the brachia of the colliculi lie 1 cm from the midline; they were named the other way)
+        thr = 0.008 if re.search(r"colliculus", p.name, re.I) else 0.015
+        if on == 0 and abs(float(x.mean())) > thr:
             other = {"left": "right", "right": "left", "Left": "Right", "Right": "Left",
                      "LEFT": "RIGHT", "RIGHT": "LEFT"}[m.group(1)]
             p.name = p.name[:m.start()] + other + p.name[m.end():]
             fixed.append(p.name)
     return fixed
+
+
+def _pieces(p: Part) -> tuple[np.ndarray, np.ndarray]:
+    """Connected pieces of a part (vertices welded by position): (label per vertex, per triangle)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    x = p.positions
+    t = p.indices.reshape(-1, 3)
+    _, w = np.unique(np.round(x / 1e-5).astype(np.int64), axis=0, return_inverse=True)
+    w = w.ravel()
+    n = int(w.max()) + 1
+    e = np.concatenate([w[t[:, [0, 1]]], w[t[:, [1, 2]]]])
+    lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)[1]
+    return lab[w], lab[w[t[:, 0]]]
+
+
+def _cover(a: np.ndarray, b_tree, tol: float) -> float:
+    return float((b_tree.query(a[:: max(1, len(a) // 500)])[0] < tol).mean())
+
+
+def drop_duplicates(parts: list[Part]) -> tuple[list[Part], list[str]]:
+    """The sources hold some structures twice (hyoid bone, cricoid cartilage, celiac trunk as
+    'celiac artery' too, the external anal sphincter also as 'superficial perineal muscle', a
+    mirrored copy of the left iliococcygeus over the native one): two parts of one system that
+    cover each other (each within 1.5 mm of the other for 90 % of it) are one structure. The
+    copy kept carries the name most parts in the model share (else a native id)."""
+    from scipy.spatial import cKDTree
+    from collections import Counter
+    freq = Counter(p.name.lower() for p in parts)
+    info = []
+    for p in parts:
+        x = p.positions.astype(np.float64)
+        info.append((x.mean(0), x.max(0) - x.min(0)))
+    drop: set[int] = set()
+    kept: dict[int, int] = {}
+    trees: dict[int, object] = {}
+    by_sys: dict[str, list[int]] = {}
+    for i, p in enumerate(parts):
+        if p.system != "sensory":            # eye layers share their surfaces (cornea / anterior chamber)
+            by_sys.setdefault(p.system, []).append(i)
+    for idx in by_sys.values():
+        c = np.array([info[i][0] for i in idx])
+        near = cKDTree(c).query_pairs(0.008)
+        for a, b in sorted(near):
+            i, j = idx[a], idx[b]
+            if i in drop or j in drop or np.abs(info[i][1] - info[j][1]).max() > 0.006:
+                continue
+            for k in (i, j):
+                if k not in trees:
+                    trees[k] = cKDTree(parts[k].positions)
+            if _cover(parts[i].positions, trees[j], 0.0015) > 0.9 and _cover(parts[j].positions, trees[i], 0.0015) > 0.9:
+                key = lambda k: (freq[parts[k].name.lower()], not parts[k].id.endswith("M"), -k)
+                d_ = min((i, j), key=key)
+                drop.add(d_)
+                kept[d_] = (j if d_ == i else i)
+    gone = [f"{parts[i].name} ({parts[i].id} = {parts[kept[i]].name})" for i in sorted(drop)]
+    return [p for i, p in enumerate(parts) if i not in drop], gone
+
+
+def drop_wrong_side_pieces(parts: list[Part]) -> list[str]:
+    """Pieces of a left / right part lying on the other side, over the other side's own part (the
+    right sternocleidomastoid and right iliococcygeus carried copies of the left ones), are cut."""
+    from scipy.spatial import cKDTree
+    by = {p.name.lower(): p for p in parts}
+    cut = []
+    for p in parts:
+        m = re.search(r"\b(left|right)\b", p.name, re.I)
+        if not m or _ORGAN_SIDE.search(p.name):
+            continue
+        sgn = 1.0 if m.group(1).lower() == "left" else -1.0
+        x = p.positions[:, 0] * sgn
+        if (x < -0.01).sum() < 3:
+            continue
+        other = by.get((p.name[:m.start()] + ("right" if sgn > 0 else "left") + p.name[m.end():]).lower())
+        if other is None:
+            continue
+        vlab, tlab = _pieces(p)
+        tree = None
+        bad = []
+        for c in np.unique(vlab):
+            sel = vlab == c
+            if float(np.median(x[sel])) > -0.01:
+                continue
+            if tree is None:
+                tree = cKDTree(other.positions)
+            if _cover(p.positions[sel], tree, 0.002) > 0.7:
+                bad.append(c)
+        if bad:
+            keep = ~np.isin(tlab, bad)
+            p.indices = p.indices.reshape(-1, 3)[keep].ravel().astype(p.indices.dtype)
+            cut.append(f"{p.name} ({int((~keep).sum())} tris)")
+    return cut
