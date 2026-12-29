@@ -150,6 +150,8 @@ interface Stats {
 }
 
 const STORE = 'oa3d.quiz.v1';
+/** a group member's names: "Celiac trunk|Celiac artery" */
+const alts = (n: string) => n.toLowerCase().split('|');
 const CFG_STORE = 'oa3d.quiz.cfg.v1';
 
 function loadStats(): Stats {
@@ -400,7 +402,7 @@ export class Quiz {
     this.mfItems.sort((a, b) => b.r - a.r).forEach((it, k, l) => (it.diff = k / Math.max(1, l.length - 1)));
     this.grpItems = [];
     for (const g of human ? GROUPS : []) {
-      const names = new Set([...g.members, ...(g.optional ?? [])].map((n) => n.toLowerCase()));
+      const names = new Set([...g.members, ...(g.optional ?? [])].flatMap(alts));
       const it: Item = { key: `grp|${g.name}`, sys: g.sys, name: g.name, sides: new Map(), centres: [], r: 0, region: g.region, diff: 0, grp: g };
       m.parts.forEach((p, i) => {
         if (p.sys !== g.sys || !names.has(p.group.toLowerCase())) return;
@@ -418,7 +420,7 @@ export class Quiz {
       if (g.side) for (const sd of [...it.sides.keys()]) if (sd !== g.side) it.sides.delete(sd);
       // playable only if every required member is in this model
       const present = new Set(m.parts.filter((p) => p.sys === g.sys).map((p) => p.group.toLowerCase()));
-      if (it.sides.size && g.members.every((n) => present.has(n.toLowerCase()))) this.grpItems.push(it);
+      if (it.sides.size && g.members.every((n) => alts(n).some((a) => present.has(a)))) this.grpItems.push(it);
     }
   }
 
@@ -660,26 +662,28 @@ export class Quiz {
     const q = this.q!;
     const g = q.item.grp!;
     const m = this.host.model()!;
-    const req = new Set(g.members.map((n) => n.toLowerCase()));
-    const opt = new Set((g.optional ?? []).map((n) => n.toLowerCase()));
+    const R = g.members.map(alts);
+    const req = new Set(R.flat());
+    const opt = new Set((g.optional ?? []).flatMap(alts));
     const sel = q.sel!;
-    const tp = [...sel].filter((k) => req.has(k)).length;
+    const hit = R.map((a) => a.some((x) => sel.has(x)));
+    const tp = hit.filter(Boolean).length;
     const fp = [...sel].filter((k) => !req.has(k) && !opt.has(k));
-    q.hits = { members: g.members.map((n) => sel.has(n.toLowerCase())) };
+    q.hits = { members: hit };
     this.wrongPicks = fp.map((k) => cap(m.parts.find((p) => p.group.toLowerCase() === k)?.group ?? k));
-    const score = Math.min(q.hints ? 0.5 : 1, Math.round(Math.max(0, (tp - fp.length) / req.size) * 4) / 4);
+    const score = Math.min(q.hints ? 0.5 : 1, Math.round(Math.max(0, (tp - fp.length) / R.length) * 4) / 4);
     this.verdictNote = g.note ?? '';
     this.answer(score, `${sel.size} selected`);
     // members: found green, missed yellow (shown), wrong picks red
     const side = m.parts[q.ids[0]].side;
     const ofGroup = (k: string) => m.parts.map((x, i) => (x.sys === g.sys && x.group.toLowerCase() === k && (!x.side || !side || x.side === side) ? i : -1)).filter((i) => i >= 0);
     m.clearTint();
-    for (const n of [...req, ...opt]) {
-      const ids = ofGroup(n);
-      if (!req.has(n) && !sel.has(n)) continue;
+    R.forEach((a, k) => {
+      const ids = a.flatMap(ofGroup);
       for (const i of ids) m.alpha[i] = OPAQUE;
-      m.tint(ids, sel.has(n) ? ANSWER : '#ffd23f');
-    }
+      m.tint(ids, hit[k] ? ANSWER : '#ffd23f');
+    });
+    for (const n of opt) if (sel.has(n)) m.tint(ofGroup(n), ANSWER);
     for (const k of fp) m.tint(ofGroup(k), '#ff6b5e');
     m.flush();
     this.setMark(null);
@@ -744,8 +748,8 @@ export class Quiz {
       const g = q.item.grp!;
       this.verdictNote = '';
       const m = this.host.model()!;
-      const missing = g.members.find((n) => !q.sel!.has(n.toLowerCase()));
-      const ids = q.ids.filter((i) => m.parts[i].group.toLowerCase() === missing?.toLowerCase());
+      const missing = g.members.map(alts).find((a) => !a.some((x) => q.sel!.has(x))) ?? [];
+      const ids = q.ids.filter((i) => missing.includes(m.parts[i].group.toLowerCase()));
       if (ids.length) {
         m.setSelection(ids);
         this.later(() => this.q === q && !q.done && m.setSelection([]), 2500);
@@ -1214,7 +1218,7 @@ export class Quiz {
           'div.facts',
           {},
           h('div.lbl', {}, 'Members'),
-          g.members.map((n, k) => h('div.fact', { class: q.hits?.members[k] ? 'hit' : 'miss' }, h('span.mk', {}, q.hits?.members[k] ? '✓' : '·'), h('span', {}, cap(n)))),
+          g.members.map((n, k) => h('div.fact', { class: q.hits?.members[k] ? 'hit' : 'miss' }, h('span.mk', {}, q.hits?.members[k] ? '✓' : '·'), h('span', {}, cap(n.split('|')[0])))),
           g.optional?.length ? h('div.fact', {}, h('span.mk', {}, '+'), h('span', { style: { color: 'var(--muted)' } }, `Also accepted: ${g.optional.join(', ').toLowerCase()}`)) : null,
           this.wrongPicks.length ? h('div.fact.miss', {}, h('span.mk', { style: { color: '#ff8f86' } }, '✗'), h('span', {}, `Not in the group: ${this.wrongPicks.join(', ').toLowerCase()}`)) : null,
         ),

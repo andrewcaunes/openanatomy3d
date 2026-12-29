@@ -4,6 +4,8 @@ const DROP = new Set(['left', 'right', 'the', 'a', 'an', 'muscle', 'muscles', 'm
 const SYNONYMS: [RegExp, string][] = [
   [/\bperoneus\b/g, 'fibularis'],
   [/\bperoneal\b/g, 'fibular'],
+  [/\b(coeliac|celiac) (trunk|artery)\b/g, 'celiac trunk'],
+  [/\bbrachiocephalic (trunk|artery)\b/g, 'brachiocephalic trunk'],
   [/\bm\.\s*/g, ''],
   [/\bmusculus\b/g, ''],
   [/\bscm\b/g, 'sternocleidomastoid'],

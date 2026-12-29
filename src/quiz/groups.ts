@@ -7,6 +7,7 @@ export interface StructureGroup {
   name: string;
   sys: 'muscular' | 'skeletal' | 'arterial' | 'venous';
   region: 'head' | 'trunk' | 'upper-limb' | 'lower-limb';
+  /** group names; 'a|b': either name (the models do not always agree) */
   members: string[];
   optional?: string[];
   note?: string;
@@ -56,7 +57,7 @@ export const GROUPS: StructureGroup[] = [
   { name: 'Branches of the aortic arch', sys: 'arterial', region: 'trunk', side: 'left', members: ['Brachiocephalic artery', 'Common carotid artery', 'Subclavian artery'], note: 'On the right, the common carotid and subclavian arise from the brachiocephalic trunk.' },
   { name: 'Branches of the subclavian artery', sys: 'arterial', region: 'trunk', members: ['Vertebral artery', 'Thyrocervical trunk', 'Internal thoracic artery', 'Costocervical trunk'], optional: ['Dorsal scapular artery'], note: '"VITamin C & D": vertebral, internal thoracic, thyrocervical, costocervical, dorsal scapular.' },
   { name: 'Branches of the external carotid artery', sys: 'arterial', region: 'head', members: ['Ascending pharyngeal artery', 'Facial artery', 'Occipital artery', 'Maxillary artery', 'Superficial temporal artery'], optional: ['Superior thyroid artery', 'Lingual artery', 'Posterior auricular artery'], note: '"Some anatomists like freaking out poor medical students": superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular, maxillary, superficial temporal (the model lacks three of them).' },
-  { name: 'Unpaired branches of the abdominal aorta', sys: 'arterial', region: 'trunk', members: ['Celiac trunk', 'Superior mesenteric artery', 'Inferior mesenteric artery'], optional: ['Median sacral artery', 'Celiac artery'], note: 'Foregut, midgut, hindgut.' },
+  { name: 'Unpaired branches of the abdominal aorta', sys: 'arterial', region: 'trunk', members: ['Celiac trunk|Celiac artery', 'Superior mesenteric artery', 'Inferior mesenteric artery'], optional: ['Median sacral artery'], note: 'Foregut, midgut, hindgut.' },
   { name: 'Branches of the internal iliac artery', sys: 'arterial', region: 'trunk', members: ['Superior gluteal artery', 'Inferior gluteal artery', 'Internal pudendal artery', 'Obturator artery', 'Iliolumbar artery'], optional: ['Iliacus branch of iliolumbar artery', 'Lumbar branch of iliolumbar artery'] },
   { name: 'Dural venous sinuses', sys: 'venous', region: 'head', members: ['Superior sagittal sinus', 'Inferior sagittal sinus', 'Straight sinus', 'Transverse sinus', 'Sigmoid sinus'], optional: ['Occipital sinus', 'Superior petrosal sinus', 'Inferior petrosal sinus', 'Anterior intercavernous sinus', 'Posterior intercavernous sinus'], view: [0.9, 0.35, -0.3], note: 'Superior sagittal → confluence → transverse → sigmoid → internal jugular vein.' },
   { name: 'Arteries of the leg', sys: 'arterial', region: 'lower-limb', members: ['Popliteal artery', 'Anterior tibial artery', 'Posterior tibial artery', 'Fibular artery'], optional: ['Dorsalis pedis artery', 'Femoral artery'] },
