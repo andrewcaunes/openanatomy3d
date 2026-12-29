@@ -180,6 +180,10 @@ def part_centres(p: Part, nseg: int) -> np.ndarray | None:
     sk = p.info.get("_skin")
     if sk is None or (sk[:, 4] == 255).all():
         return None
+    if p.info.get("_lbs"):
+        # fibre-weighted fan muscles (skinweights.fibre_weights): each point blends its two bones
+        # linearly (centre = the point itself), so it stays on the line between its fibre's ends
+        return np.zeros((len(p.positions), 3), np.float32)
     x, inv, tris = weld(p)
     first = np.unique(inv, return_index=True)[1]
     c = centres_of_rotation(x, sk[first], tris, nseg)

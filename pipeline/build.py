@@ -122,7 +122,7 @@ def _with_side(name: str, side: str) -> str:
     return f"{side.capitalize()} {name[:1].lower()}{name[1:]}"
 
 
-def clear_eyes(parts: list[Part], margin: float = 0.002) -> list[str]:
+def clear_eyes(parts: list[Part], margin: float = 0.003) -> list[str]:
     """Nerve twigs lying in front of an eyeball (Z-Anatomy trees fitted onto the BodyParts3D head:
     maxillary and facial nerve branches crossed the pupils) are cut there: there is no place in
     the orbit to move them to. Spikes of the eye meshes (sliver triangles from the right cornea to
@@ -148,9 +148,9 @@ def clear_eyes(parts: list[Part], margin: float = 0.002) -> list[str]:
             c = np.median(e.positions, 0).astype(np.float64)
             R0 = float(np.median(np.linalg.norm(e.positions - c, axis=1)))
             d = x - c
-            # in front of the eyeball (outside it, front half, within its outline seen from the
+            # in front of the eyeball or through its front half (within its outline seen from the
             # front): not the optic nerve behind it nor the orbital nerves beside it
-            front |= (np.hypot(d[:, 0], d[:, 1]) < R0 + margin) & (d[:, 2] > 0) & (np.linalg.norm(d, axis=1) > R0)
+            front |= (np.hypot(d[:, 0], d[:, 1]) < R0 + margin) & (d[:, 2] > 0)
         if front.any():
             t = p.indices.reshape(-1, 3)
             keep = ~front[t].any(1)
@@ -312,7 +312,8 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
         meta["sources"].append(za_src)
         for p in za_parts:
             p.info["src"] = len(meta["sources"]) - 1
-    nerves = cached(f"zanerves-{sex}", [here / "zanatomy.py", zanatomy.NPZ, zanatomy.NERVES, atlas_file],
+    nerves = cached(f"zanerves-{sex}", [here / "zanatomy.py", zanatomy.NPZ, zanatomy.NERVES, atlas_file]
+                    + [f for f in (zanatomy.BONES,) if f.exists()],
                     lambda: zanatomy.add_nerves(parts))
     if nerves:
         meta["sources"].append(zanatomy.NERVE_SOURCE)
@@ -567,6 +568,9 @@ def build_model(model_id: str) -> dict:
             if p.id in moved and len(moved[p.id][0]) == len(p.positions):
                 p.positions, p.normals = moved[p.id]
         print("  muscle layer crossings resolved")
+        trimmed = layers.trim_embedded(parts)
+        if trimmed:
+            print(f"  aponeuroses inside the rectus trimmed: {'; '.join(trimmed)}")
     if meta["kind"] == "human":
         # after the layer step: its cache is keyed on the geometry before this
         fixed = clear_eyes(parts)

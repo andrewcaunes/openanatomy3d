@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import time
 
+import re
+
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -712,7 +714,8 @@ def resolve_crossings(parts: list[Part], system: str = "muscular", gap: float = 
         _C["bones"] = bm
         _C["bw"] = {k: Winding(*m) for k, m in enumerate(bm)}
 
-    all_pairs = _bbox_pairs(meshes, idx, 0.0)
+    all_pairs = [(i, j) for i, j in _bbox_pairs(meshes, idx, 0.0)
+                 if not embedded_pair(parts[i].name, parts[j].name)]
     pair_state: dict = {}
     hits = _detect(meshes, all_pairs, reach, 0.0003)
     log = []
@@ -784,6 +787,56 @@ def resolve_crossings(parts: list[Part], system: str = "muscular", gap: float = 
         print(f"  layers: {len(report['moved'])} muscles moved, {len(pair_state)} pairs handled, "
               f"{summarize(report['remaining'])} pairs left > 5% & > 2 mm ({report['time']:.0f}s)")
     return report
+
+
+# Sheets the sources run straight through a thick muscle (the aponeuroses of the internal oblique
+# and transversus abdominis through the rectus abdominis, which in the body split around it or pass
+# behind it): no layering can separate them by moving the sheet, so the resolver leaves these pairs
+# and trim_embedded cuts the part of the sheet inside the muscle (it is hidden there anyway).
+EMBEDDED = [(re.compile(r"^(left|right) (internal oblique|transversus abdominis)$", re.I),
+             re.compile(r"^(left|right) rectus abdominis$", re.I))]
+
+
+def embedded_pair(a: str, b: str) -> bool:
+    """True for a (sheet, muscle) pair of EMBEDDED, either way round, on the same side."""
+    for s_, m_ in EMBEDDED:
+        for x, y in ((a, b), (b, a)):
+            if s_.match(x) and m_.match(y) and x.split()[0].lower() == y.split()[0].lower():
+                return True
+    return False
+
+
+def trim_embedded(parts: list[Part], near: float = 0.006) -> list[str]:
+    """Cuts the triangles of each EMBEDDED sheet lying inside its muscle or over it (centroid
+    inside by winding number, or within `near` of its surface): the sheet then ends at the
+    muscle's border (the source sheet also covered the front of the rectus, undulating through its
+    surface: patches of rectus showed through it). Vertices are kept (per-vertex arrays stay
+    valid). Returns a report."""
+    out = []
+    for p in parts:
+        for s_, m_ in EMBEDDED:
+            if not s_.match(p.name):
+                continue
+            side = p.name.split()[0].lower()
+            for q in parts:
+                if not (m_.match(q.name) and q.name.split()[0].lower() == side):
+                    continue
+                t = p.indices.reshape(-1, 3)
+                c = p.positions[t].astype(np.float64).mean(1)
+                lo, hi = q.positions.min(0) - near, q.positions.max(0) + near
+                box = ((c > lo) & (c < hi)).all(1)
+                if not box.any():
+                    continue
+                qx, qt = q.positions.astype(np.float64), q.indices.reshape(-1, 3).astype(np.int64)
+                w = np.zeros(len(t))
+                w[box] = Winding(qx, qt)(c[box])
+                d = np.full(len(t), np.inf)
+                d[box] = cKDTree(_surface(qx, qt)[0]).query(c[box], workers=WORKERS)[0]
+                cut = (w > 0.5) | (d < near)
+                if cut.any():
+                    p.indices = t[~cut].ravel().astype(p.indices.dtype)
+                    out.append(f"{p.name} in {q.name}: {int(cut.sum())}/{len(t)} triangles")
+    return out
 
 
 def _decide(parts, meshes, a, b, dirs, U0, depth, gdepth, reach, clear: float = 0.002):

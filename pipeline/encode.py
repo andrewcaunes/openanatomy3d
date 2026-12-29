@@ -52,8 +52,6 @@ def optimise_part(p: Part) -> Part:
         if k in p.info:
             p.info[k] = p.info[k][order]
     if "_corr" in p.info:
-        newpos = np.empty(len(order), np.int64)
-        newpos[order] = np.arange(len(order))
         keep = remap != 0xFFFFFFFF
         out = {}
         for g, (idx, D) in p.info["_corr"].items():

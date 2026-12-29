@@ -25,7 +25,7 @@ from common import Part, vertex_normals
 import rig as rigmod
 from skinning import (segment_transforms, vertex_transforms, apply, laplacian, smooth,
                       _distal_segments, weld, edges_of)
-from skinweights import (Lattice, lattice_weights, _weights_matrix, _topk, CORNERS, RADIUS, CELL,
+from skinweights import (PELVIC_HANGING, Lattice, lattice_weights, _weights_matrix, _topk, CORNERS, RADIUS, CELL,
                          AXILLA, TUBES)
 
 
@@ -291,13 +291,56 @@ class BoneSDF:
         return best, nrm
 
 
-def _bone_push(p: Part, x: np.ndarray, dv: np.ndarray, Rm, T, sdf: BoneSDF, segs, rounds: int = 5) -> np.ndarray:
+def _tear(p: Part, y: np.ndarray) -> float:
+    """p99.9 edge stretch over the median of posed positions y (as audit.py's tear)."""
+    X, inv, tris = weld(p)
+    e = edges_of(tris)
+    if len(e) == 0:
+        return 1.0
+    first = np.zeros(len(X), int)
+    first[inv] = np.arange(len(inv))
+    L0 = np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1)
+    ok = L0 > 1.5e-3
+    if ok.sum() < 20:
+        return 1.0
+    yw = y[first]
+    r = np.linalg.norm(yw[e[ok, 0]] - yw[e[ok, 1]], axis=1) / L0[ok]
+    return float(np.percentile(r, 99.9) / max(np.median(r), 0.5))
+
+
+def _guard(p: Part, y0: np.ndarray, d: np.ndarray, slack: float = 0.5) -> float:
+    """Share of the displacement d a structure posed at y0 takes: d must not tear it much more
+    than it is torn at y0. 1, 0.5, 0.25 or 0."""
+    t0 = _tear(p, y0)
+    for f in (1.0, 0.5, 0.25):
+        if _tear(p, y0 + f * d) <= max(1.25 * t0, t0 + slack):
+            return f
+    return 0.0
+
+
+def _tear_guard(p: Part, x: np.ndarray, dv: np.ndarray, Rm, T) -> float:
+    """Share of the lattice correction a structure takes: the correction must not tear it more than
+    its own skinning does. At hip flexion 150 the lattice pulled the gluteus maximus into the iliac
+    wing (tear x21)."""
+    Rv, tv = vertex_transforms(p.info["_skin"], Rm, T, p.info.get("_cor"), x)
+    return _guard(p, apply(Rv, tv, x), dv)
+
+
+PUSH_SMOOTH = (0.02, 0.04)   # m: a bone push spreads over this much of the structure's surface (the
+                             # wider one where the narrower tears it); 1 cm tore the gluteus maximus
+PUSH_SLACK = 1.0             # a push may raise the tear (p99.9 stretch) by this much
+
+
+def _bone_push(p: Part, x: np.ndarray, dv: np.ndarray, Rm, T, sdf: BoneSDF, segs, rounds: int = 6,
+               smooth: float = PUSH_SMOOTH[0], path: list | None = None) -> np.ndarray:
     """The structure's actual posed surface (its own skinning, centres of rotation included, plus the
     lattice correction dv) can still cut into a bone: a muscle crossing a joint takes the chord
     between its ends where it should wrap round the bone end (triceps over the back of the elbow).
     Vertices that were outside the bones at rest and are inside them (or closer than their rest
-    clearance) in pose are pushed out along the bone's distance gradient; the push is spread over
-    the structure's surface so it stays smooth. Returns the extra posed-space displacement."""
+    clearance) in pose are pushed out along the bone's distance gradient. The push is the smoothest
+    field (screened over PUSH_SMOOTH along the surface) that gives each such vertex its clearance:
+    a push diffused a few edges from fixed vertices made steps that tore the gluteus maximus x16 at
+    hip flexion 150. Returns the extra posed-space displacement."""
     I = np.broadcast_to(np.eye(3), (len(Rm), 3, 3))
     r0, _ = sdf.depth(x, I, np.zeros((len(Rm), 3)), segs)
     near = (r0 > -0.0005) & (r0 < 0.03)                 # outside the bone at rest, close to it
@@ -307,20 +350,81 @@ def _bone_push(p: Part, x: np.ndarray, dv: np.ndarray, Rm, T, sdf: BoneSDF, segs
     y0 = apply(Rv, tv, x) + dv
     clear = np.clip(r0, 0.0, PUSH_CLEAR)
     X, inv, tris = weld(p)
-    first = np.zeros(len(X), int)
+    n = len(X)
+    first = np.zeros(n, int)
     first[inv] = np.arange(len(inv))
     e = edges_of(tris)
-    push = np.zeros((len(X), 3))
+    if len(e) == 0:
+        return np.zeros_like(x)
+    l = np.maximum(np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1), 2e-4)
+    A = sp.csr_matrix((1 / l ** 2, (e[:, 0], e[:, 1])), shape=(n, n))
+    A = A + A.T
+    L = (smooth ** 2 / 1.5) * (sp.diags(np.asarray(A.sum(1)).ravel()) - A)
+    push = np.zeros((n, 3))
+    target = np.zeros((n, 3))
+    has = np.zeros(n, bool)
     nearw, clw = near[first], clear[first]
+    # a vertex carried right through a thin bone (the gluteus minimus, carried by the trochanter
+    # through the iliac wing in a split) ends outside it on the wrong side, which the distance alone
+    # does not see: follow the joint's path from rest; a vertex that enters a bone and is out of it
+    # again at the end is held where it entered
+    through = np.zeros(n, bool)
+    back = np.zeros((n, 3))
+    if path and p.system in ("muscular", "connective"):
+        # (vessels and nerves sweep transiently through the clavicle or the humeral head along an
+        # arm raise and end rightly on its far side: only flat tissue lying on a bone is held)
+        y0w = y0[first]
+        sk_w = p.info["_skin"][first]
+        cor = p.info.get("_cor")
+        cor_w = None if cor is None else cor[first]
+        entered = np.full(n, -1)
+        entry = np.zeros((n, 3))
+        entry_n = np.zeros((n, 3))
+        Rp, Tp = path[0]
+        prev = xw = x[first]
+        # tissue sunk a little into a bone in the source data (a third of the gluteus minimus lies
+        # in the ilium) starts inside it
+        emb = (r0[first] <= -0.0005) & (r0[first] > -0.012)
+        for sg in segs:
+            if sg in sdf.g:
+                loc = (xw - Tp[sg]) @ Rp[sg]
+                v_, g_ = sdf.query(sg, loc)
+                new = emb & (entered < 0) & (v_ < -0.0005)
+                entered[new], entry[new], entry_n[new] = sg, loc[new], g_[new]
+        for Rs, Ts in path[1:]:
+            Rv_s, tv_s = vertex_transforms(sk_w, Rs, Ts, cor_w, xw)
+            ys = apply(Rv_s, tv_s, xw)
+            for sg in segs:
+                if sg not in sdf.g:
+                    continue
+                v_, _ = sdf.query(sg, (ys - Ts[sg]) @ Rs[sg])
+                new = ((nearw & (r0[first] < 0.01)) | emb) & (entered < 0) & (v_ < -0.0005)
+                entered[new] = sg
+                entry[new] = (prev[new] - Tp[sg]) @ Rp[sg]
+                entry_n[new] = sdf.query(sg, entry[new])[1]
+            prev, Rp, Tp = ys, Rs, Ts
+        for sg in np.unique(entered[entered >= 0]):
+            ii = np.nonzero(entered == sg)[0]
+            v_, g_ = sdf.query(sg, (y0w[ii] - T[sg]) @ Rm[sg])
+            out = (v_ > 0) & ((g_ * entry_n[ii]).sum(1) < 0)     # out of it on the other side
+            ii = ii[out]
+            b_ = entry[ii] @ Rm[sg].T + T[sg] - y0w[ii]
+            ok = np.linalg.norm(b_, axis=1) < 0.025              # a wall's thickness, not a sweep
+            through[ii[ok]] = True
+            back[ii[ok]] = b_[ok]
     for _ in range(rounds):
-        y = y0[first] + push
-        dep, nrm = sdf.depth(y, Rm, T, segs)
-        hit = nearw & (dep < clw - 0.0003)
+        yw = y0[first] + push
+        dep, nrm = sdf.depth(yw, Rm, T, segs)
+        hit = nearw & (dep < clw - 0.0003) & ~through
+        hit |= through
         if not hit.any():
             break
-        add = np.zeros_like(push)
-        add[hit] = nrm[hit] * (clw[hit] - dep[hit])[:, None]
-        push += smooth(add, e, 12, fixed=hit)
+        target[through] = back[through]
+        hit_d = hit & ~through
+        target[hit_d] = push[hit_d] + nrm[hit_d] * (clw[hit_d] - dep[hit_d])[:, None]
+        has |= hit
+        w = np.where(has, 50.0, 1.0)
+        push = spla.splu((sp.diags(w) + L).tocsc()).solve(w[:, None] * target)
     return push[inv]
 
 
@@ -329,7 +433,10 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
     import trimesh
     lat = lat or Lattice(parts, rig, joint)
     Rm, T = segment_transforms(rig, pose)
+    path = [segment_transforms(rig, {k_: v_ * f_ for k_, v_ in pose.items()}) for f_ in np.linspace(0, 1, 13)]
     seg, par, piv, distal = lat.seg, lat.par, lat.piv, lat.distal
+    root_seg = next(i for i, sg in enumerate(rig["segments"]) if sg["parent"] is None)
+    side_x = 1.0 if joint["id"].endswith(".L") else -1.0 if joint["id"].endswith(".R") else 0.0
     X, e, n, h = lat.X, lat.e, lat.n, lat.h
     in_bone = lat.in_bone
     # ---- node pose by skinning with the harmonic weights (smooth: no tears)
@@ -453,6 +560,15 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
     for k, x in lat.near.items():
         if lat.kind[k] == "bone" or (lat.kind[k] == "skin" and not os.environ.get("SKIN")):
             continue                 # the skin is not shipped for now (build.KEEP_SKIN)
+        if PELVIC_HANGING.search(parts[k].name):
+            continue                 # genitals: moved by the trunk alone (skinweights)
+        sk_ = parts[k].info["_skin"]
+        if par == root_seg and (sk_[:, 4] == 255).all() and (sk_[:, 0] == par).all():
+            # a structure moved by the trunk alone, on the midline or across it (pyramidalis,
+            # perineum, larynx): the lattice of one hip or shoulder tore it
+            xm = float(np.median(parts[k].positions[:, 0]))
+            if abs(xm) < 0.015 or xm * side_x < 0:
+                continue
         dv, ok = lat.interp(x, D, None if parts[k].system == "muscular" else lat.vertex_side(parts[k].info["_skin"]))
         sk = parts[k].info["_skin"]
         Rv, _ = vertex_transforms(sk, Rm, T)
@@ -466,7 +582,15 @@ def solve_pose_lattice(parts: list[Part], rig: dict, joint: dict, pose: dict[str
             # structure: alone it tore the vessels of the axilla apart. Smoothed along the
             # structure's own surface it moves it as a whole.
             dv = smooth_field(parts[k], dv, CORR_SMOOTH)
-            dv = dv + _bone_push(parts[k], x, dv, Rm, T, sdf, push_segs)
+            dv = dv * _tear_guard(parts[k], x, dv, Rm, T)
+            Rv0, tv0 = vertex_transforms(parts[k].info["_skin"], Rm, T, parts[k].info.get("_cor"), x)
+            y0 = apply(Rv0, tv0, x) + dv
+            for sm in PUSH_SMOOTH:
+                push = _bone_push(parts[k], x, dv, Rm, T, sdf, push_segs, smooth=sm, path=path)
+                f = _guard(parts[k], y0, push, PUSH_SLACK) if np.abs(push).max() > 1e-5 else 1.0
+                if f == 1.0:
+                    break
+            dv = dv + f * push
         dr_ = np.einsum("nji,nj->ni", Rv, dv).astype(np.float32)
         if np.abs(dr_).max() > 1e-4:
             res[k] = dr_

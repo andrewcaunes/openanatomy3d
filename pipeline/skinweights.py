@@ -3,6 +3,8 @@ of the tissue inside the skin, with the arm/chest and thigh/thigh contacts cut, 
 their attachments, vessels smoothed along their length."""
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import scipy.sparse as sp
 from scipy.sparse import csgraph
@@ -366,6 +368,13 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
             if Wa is not None:
                 p.info["_skin"] = _topk(smooth_geodesic(X, tris, Wa, MUSCLE_SMOOTH)[inv])
             continue
+        if FAN.search(p.name):
+            f = max(cord, key=lambda i: W[:, i].sum())
+            Wf = fibre_weights(X, root, f, seg_trees, nseg)
+            if Wf is not None:
+                p.info["_skin"] = _topk(smooth_geodesic(X, tris, Wf, MUSCLE_SMOOTH)[inv])
+                p.info["_lbs"] = True
+                continue
         Wa = along_muscle(X, tris, W[first], p.info.get("_segallow"), seg_trees, depth, cord=cord)
         Ws = smooth_geodesic(X, tris, W[first] if Wa is None else Wa, MUSCLE_SMOOTH)
         al = p.info.get("_segallow")
@@ -386,7 +395,146 @@ def lattice_weights(parts: list[Part], rig: dict, kinds=tuple(RADIUS), verbose=T
         first = np.zeros(len(X), int)
         first[inv] = np.arange(len(inv))
         p.info["_skin"] = _topk(smooth_geodesic(X, tris, W[first], SKIN_SMOOTH)[inv])
+    insert_via(parts, nseg, root, seg_trees)
+    trunk_core(parts, nseg, root, seg_trees)
+    # External genitalia, the spermatic cord and the testicular vessels hang from the pelvis: the
+    # bone heat of the thighs reached them across the groin and warped the testes in abduction
+    for p in parts:
+        if "_skin" in p.info and PELVIC_HANGING.search(p.name):
+            W = np.zeros((len(p.positions), nseg))
+            W[:, root] = 1.0
+            p.info["_skin"] = _topk(W)
     return lats
+
+
+VISCERA = {"cardiac", "respiratory", "digestive", "urinary", "reproductive", "endocrine"}
+# axial structures with no limb attachment (the intercostal nerves took scapula weights: they slid
+# with it over the ribs)
+TRUNK_ONLY = re.compile(r"intercostal|subcostal|vocal|cricothyroid|thyrohyoid|epiglott|conus elasticus|"
+                        r"arytenoid|cricoid|thyroid cartilage|levator ani|coccygeus|puborectalis|"
+                        r"pubococcygeus|iliococcygeus|perine|pyramidalis", re.I)
+CORE_MARGIN = (0.005, 0.015)     # m inside the rib cage: limb weight fades to 0 over this band
+LIMB_REACH = (0.05, 0.10)        # m from a limb's bones: its weight on vessels / nerves fades out
+
+
+def trunk_core(parts: list[Part], nseg: int, root: int, seg_trees: dict) -> None:
+    """The bone-heat field reaches far into the trunk: the heart, the lung vessels and the aortic
+    arch took clavicle weights (a shrug moved the coronary arteries), the pelvic vessels femur
+    weights. Viscera move with the trunk alone; any soft vertex inside the rib cage loses its limb
+    weights (fading over CORE_MARGIN); vessels, nerves and lymphatics lose a limb's weight away from
+    its bones (LIMB_REACH). The changed weights are smoothed along each part."""
+    from scipy.spatial import ConvexHull
+    cage = [p.positions for p in parts if p.system == "skeletal" and
+            re.search(r"\brib\b|sternum|manubrium|xiphoid|thoracic vertebra|costal cartilage", p.name, re.I)]
+    hull = ConvexHull(np.vstack(cage).astype(np.float64)) if cage else None
+    for p in parts:
+        if "_skin" not in p.info or p.system in ("skeletal", "integumentary"):
+            continue
+        W = _weights_matrix(p.info["_skin"], nseg)
+        limb = np.ones(nseg, bool)
+        limb[root] = False
+        if not (W[:, limb] > 1e-4).any():
+            continue
+        if p.system in VISCERA or TRUNK_ONLY.search(p.name):
+            keep = np.zeros(len(W))
+            Wn = W * 0
+        else:
+            x = p.positions.astype(np.float64)
+            keep = np.ones(len(W))
+            if hull is not None:
+                depth = -(x @ hull.equations[:, :3].T + hull.equations[:, 3]).max(1)
+                lo, hi = CORE_MARGIN
+                keep = np.clip((hi - depth) / (hi - lo), 0, 1)
+            Wn = W * keep[:, None]
+            if p.system in TUBES and root in seg_trees:
+                # only where the trunk skeleton is the nearer one (a limb's own vessels far from
+                # its bones keep their weights)
+                lo, hi = LIMB_REACH
+                dt, _ = seg_trees[root].query(x, workers=-1)
+                for g in np.nonzero(limb & (W > 1e-4).any(0))[0]:
+                    if g in seg_trees:
+                        d, _ = seg_trees[g].query(x, workers=-1)
+                        Wn[:, g] *= np.where(dt < d, np.clip((hi - d) / (hi - lo), 0, 1), 1.0)
+        Wn[:, root] = W[:, root]
+        Wn[:, root] += 1 - Wn.sum(1)
+        if np.abs(Wn - W).max() < 1e-3:
+            continue
+        if (Wn[:, root] > 0.999).all():
+            Wn = np.zeros_like(W)
+            Wn[:, root] = 1
+        else:
+            X, inv, tris = weld(p)
+            first = np.zeros(len(X), int)
+            first[inv] = np.arange(len(inv))
+            Wn = smooth_geodesic(X, tris, Wn[first], TUBE_SMOOTH)[inv]
+        p.info["_skin"] = _topk(Wn)
+
+
+# Fan-shaped muscles from the pelvis along the whole femoral shaft: cross-section averages (along_muscle)
+# moved their bulk with the femur, a bag hanging under the thigh in a split. Each point instead
+# takes its place along its own fibre (fibre_weights) and blends its two bones linearly.
+FAN = re.compile(r"\badductor (longus|brevis|magnus|minimus)$|\bpectineus$", re.I)
+
+
+def fibre_weights(X: np.ndarray, a: int, b: int, seg_trees: dict, nseg: int, reach: float = 0.004):
+    """Weights of a one-joint muscle between bones a and b by its fibres: t = dA / (dA + dB), with
+    dA, dB the distances to the points attached to each bone (within `reach` of its closest
+    approach), eased (smoothstep over t in 0.1..0.9: both ends held by their bone). With linear
+    blending a straight fibre stays near the line between its posed ends. None when the muscle
+    does not reach both bones (within 2 cm)."""
+    if a not in seg_trees or b not in seg_trees:
+        return None
+    da, _ = seg_trees[a].query(X, workers=-1)
+    db, _ = seg_trees[b].query(X, workers=-1)
+    if da.min() > 0.02 or db.min() > 0.02:
+        return None
+    dA, _ = cKDTree(X[da < da.min() + reach]).query(X, workers=-1)
+    dB, _ = cKDTree(X[db < db.min() + reach]).query(X, workers=-1)
+    t = np.clip((dA / np.maximum(dA + dB, 1e-9) - 0.1) / 0.8, 0, 1)
+    t = t * t * (3 - 2 * t)
+    W = np.zeros((len(X), nseg))
+    W[:, a], W[:, b] = 1 - t, t
+    return W
+
+
+# muscles that insert into a fascia, not onto a bone: the bone heat gave the tensor fasciae latae
+# to the pelvis alone and it stayed vertical while the thigh went out to a split
+VIA = [(re.compile(r"^(left|right) tensor fasciae latae$", re.I), "iliotibial tract")]
+
+
+def insert_via(parts: list[Part], nseg: int, root: int, seg_trees: dict):
+    """Such a muscle blends from the trunk at its origin (its end nearest the pelvis) to the weights
+    of the fascia it inserts into, along its long axis (smoothstep), with linear blending."""
+    for p in parts:
+        for rx, via in VIA:
+            if not rx.search(p.name) or "_skin" not in p.info or root not in seg_trees:
+                continue
+            side = p.name.split()[0].lower()
+            tract = next((q for q in parts if q.name.lower() == f"{side} {via}" and "_skin" in q.info), None)
+            if tract is None:
+                continue
+            X, inv, tris = weld(p)
+            c = X.mean(0)
+            ax = np.linalg.svd(X - c, full_matrices=False)[2][0]
+            s_ = (X - c) @ ax
+            dr, _ = seg_trees[root].query(X, workers=-1)
+            if np.corrcoef(s_, dr)[0, 1] < 0:     # s grows away from the pelvis
+                s_ = -s_
+            t = np.clip(((s_ - s_.min()) / max(np.ptp(s_), 1e-6) - 0.1) / 0.8, 0, 1)
+            t = t * t * (3 - 2 * t)
+            Wt = _weights_matrix(tract.info["_skin"], nseg)
+            _, j = cKDTree(tract.positions).query(X, workers=-1)
+            W = t[:, None] * Wt[j]
+            W[:, root] += 1 - t
+            p.info["_skin"] = _topk(smooth_geodesic(X, tris, W, MUSCLE_SMOOTH)[inv])
+            p.info["_lbs"] = True
+
+
+# structures moved by the trunk alone, with no pose corrective either (posebake)
+PELVIC_HANGING = re.compile(r"\btestis|testicular|scrot|epididym|spermatic|penis|penile|glans|"
+                            r"cavernosum|spongiosum|deferens|pampiniform|cremaster|dartos|prepuce|"
+                            r"external genitalia|genital branch|clitor|labi(um|a) (majus|minus|majora|minora)",
+                            re.I)
 
 
 MUSCLE_SMOOTH = 0.02   # m, along the surface

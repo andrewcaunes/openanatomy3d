@@ -306,6 +306,45 @@ def _push_out_of_bone(v, tri, btree, bx, bn, clearance=0.0012):
     return wv[inv]
 
 
+def surface_samples(parts: list[Part], spacing: float = 0.0015) -> tuple[np.ndarray, np.ndarray]:
+    """Points spread over the triangles of `parts` (about `spacing` apart) with their face normals:
+    the source bones are coarse (the fibula has 278 triangles, vertices centimetres apart along the
+    shaft), so their vertices alone misjudge depth."""
+    P, N = [], []
+    rng = np.random.default_rng(0)
+    for p in parts:
+        x = p.positions.astype(np.float64)
+        t = p.indices.reshape(-1, 3)
+        a, b, c = x[t[:, 0]], x[t[:, 1]], x[t[:, 2]]
+        fn = np.cross(b - a, c - a)
+        area = 0.5 * np.linalg.norm(fn, axis=1)
+        fn /= np.maximum(2 * area, 1e-20)[:, None]
+        k = np.maximum(1, np.round(area / spacing ** 2 * 2).astype(int))
+        tri = np.repeat(np.arange(len(t)), k)
+        u, v = rng.random(len(tri)), rng.random(len(tri))
+        f = u + v > 1
+        u[f], v[f] = 1 - u[f], 1 - v[f]
+        P.append(a[tri] + u[:, None] * (b - a)[tri] + v[:, None] * (c - a)[tri])
+        N.append(fn[tri])
+    return np.vstack(P), np.vstack(N)
+
+
+def _line_out_of_bone(line, edges, clearance, btree, bx, bn, iters: int = 8):
+    """The centre line of a nerve kept `clearance` (its radius and a margin) off bone, the push
+    spread along the line: the tube keeps its round section and a smooth course (pushing the tube's
+    own vertices folded it into steps where nerves hug the thin fibula)."""
+    x = line.copy()
+    for _ in range(iters):
+        d, j = btree.query(x, workers=-1)
+        dep = ((x - bx[j]) * bn[j]).sum(1)
+        need = np.where((dep < clearance) & (d < 0.02), clearance - dep, 0.0)
+        if not (need > 1e-4).any():
+            break
+        disp = bn[j] * need[:, None]
+        x = x + 0.5 * disp + 0.5 * _smooth_along(disp, edges, 3)
+    return x
+
+
 NERVES = NPZ.parent / "nerves.npz"
 NERVE_SOURCE = {
     "name": "Z-Anatomy (peripheral and cranial nerves), by Gauthier Kervyn and Marcin Zielinski",
@@ -314,22 +353,106 @@ NERVE_SOURCE = {
 }
 
 
-def add_nerves(parts: list[Part]) -> list[Part]:
-    """Peripheral and cranial nerves, which BodyParts3D lacks, from Z-Anatomy (curves exported as
-    tubes by zanatomy_nerves_export.py). Nerves are long, so instead of a per-object fit: a global
-    similarity fit on all the muscles both atlases share, then the residual offsets of those
-    muscles (each Z-Anatomy muscle matched onto its own counterpart), interpolated with a 2.5 cm
-    Gaussian, carry every nerve point; finally kept out of bone."""
-    if not (NPZ.exists() and NERVES.exists()):
-        print("  (Z-Anatomy nerve export not found: peripheral nerves skipped)")
-        return []
+BONES = NPZ.parent / "bones.npz"       # zanatomy_bones_export.py
+_ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+        "eleventh", "twelfth"]
+_DIGIT = {"foot": dict(first="big toe", second="second toe", third="third toe", fourth="fourth toe", fifth="little toe"),
+          "hand": dict(first="thumb", second="index finger", third="middle finger", fourth="ring finger",
+                       fifth="little finger")}
+_BONE_NAMES = {"atlas c1": "atlas", "axis c2": "axis", "manubrium of sternum": "manubrium",
+               "triquetrum bone": "triquetral"}
+
+
+def _bone_name(n: str) -> str:
+    """Z-Anatomy bone object name -> BodyParts3D name (lower case)."""
+    m = re.match(r"(.*)\.(l|r)$", n)
+    base, side = (m.group(1), "left" if m.group(2) == "l" else "right") if m else (n, "")
+    base = re.sub(r"[()]", "", base).lower().strip()
+    m = re.match(r"(proximal|middle|distal) phalanx of (\w+) finger of (foot|hand)$", base)
+    if m and side:
+        return f"{m.group(1)} phalanx of {side} {_DIGIT[m.group(3)][m.group(2)]}"
+    m = re.match(r"vertebra ([ctl])(\d+)$", base)
+    if m:
+        return f"{_ORD[int(m.group(2)) - 1]} {dict(c='cervical', t='thoracic', l='lumbar')[m.group(1)]} vertebra"
+    if base == "navicular bone" and side:
+        return f"navicular bone of {side} foot"
+    base = _BONE_NAMES.get(base, base)
+    if re.fullmatch(r"(scaphoid|lunate|pisiform|trapezium|trapezoid|capitate|hamate) bone", base):
+        base = base[:-5]
+    return f"{side} {base}".strip()
+
+
+def _smooth_along(disp: np.ndarray, edges: np.ndarray, iters: int = 12) -> np.ndarray:
+    """Displacements averaged along a polyline graph: the curve keeps its own shape (no zigzag where
+    neighbouring anchors disagree by a few millimetres)."""
+    if len(edges) == 0:
+        return disp
+    e = np.asarray(edges, np.int64)
+    deg = np.bincount(e.ravel(), minlength=len(disp)).astype(np.float64)[:, None]
+    for _ in range(iters):
+        acc = np.zeros_like(disp)
+        np.add.at(acc, e[:, 0], disp[e[:, 1]])
+        np.add.at(acc, e[:, 1], disp[e[:, 0]])
+        disp = np.where(deg > 0, 0.5 * disp + 0.5 * acc / np.maximum(deg, 1), disp)
+    return disp
+
+
+def anchor_pairs(parts: list[Part]) -> list[tuple[np.ndarray, Part, bool]]:
+    """(Z-Anatomy points y-up, BodyParts3D counterpart, is a bone): every muscle and bone both atlases
+    share."""
+    out = []
     z = np.load(NPZ)
-    names = sorted({k[2:] for k in z.files if k.startswith("v|")})
     bp = {_key(p.name): p for p in parts if p.system == "muscular"}
-    pairs = [(n, bp[_key(n)]) for n in names if _key(n) in bp]
-    zv = {n: _to_y_up(z["v|" + n]) for n, _ in pairs}
-    S = np.vstack([zv[n][::5] for n, _ in pairs])
-    D = np.vstack([p.positions for _, p in pairs]).astype(np.float64)
+    for n in sorted({k[2:] for k in z.files if k.startswith("v|")}):
+        if _key(n) in bp:
+            out.append((_to_y_up(z["v|" + n]), bp[_key(n)], False))
+    if BONES.exists():
+        b = np.load(BONES)
+        bk = {p.name.lower(): p for p in parts if p.system == "skeletal"}
+        bk.update({_key(p.name): p for p in parts if p.system == "skeletal"})
+        for n in sorted({k[2:] for k in b.files if k.startswith("v|")}):
+            q = bk.get(_bone_name(n)) or bk.get(_key(n))
+            if q is not None and len(q.positions) >= 20:
+                out.append((_to_y_up(b["v|" + n]), q, True))
+    return out
+
+
+def _fit_onto(src: np.ndarray, dst: np.ndarray, iters: int = 25):
+    """Trimmed similarity ICP of src onto dst from a centroid start, matched both ways (no part of
+    dst left uncovered). Returns the fitted src points, their distances to dst and the rotation angle."""
+    dt = cKDTree(dst)
+    ds = dst[:: max(1, len(dst) // 4000)]
+    ls, lR, lt = 1.0, np.eye(3), dst.mean(0) - src.mean(0)
+    for _ in range(iters):
+        x = ls * src @ lR.T + lt
+        d, j = dt.query(x, workers=-1)
+        d2, j2 = cKDTree(x).query(ds, workers=-1)
+        k1, k2 = d < np.percentile(d, 85), d2 < np.percentile(d2, 85)
+        a, b = np.r_[src[k1], src[j2[k2]]], np.r_[dst[j[k1]], ds[k2]]
+        ls_, lR, lt = _similarity(a, b)
+        ls = float(np.clip(ls_, 0.8, 1.25))
+        if ls != ls_:
+            lt = b.mean(0) - ls * a.mean(0) @ lR.T
+    x = ls * src @ lR.T + lt
+    d, _ = dt.query(x, workers=-1)
+    d2, _ = cKDTree(x).query(ds, workers=-1)
+    ang = float(np.degrees(np.arccos(np.clip((np.trace(lR) - 1) / 2, -1, 1))))
+    return x, max(float(np.median(d)), float(np.median(d2))), ang
+
+
+def anchor_warp(pairs: list[tuple[np.ndarray, Part, bool]]):
+    """A warp from Z-Anatomy into this body, in two stages.
+    1. Bones (rigid, segmented alike in both atlases): after a global similarity, each bone is fitted
+       onto its own counterpart (trimmed similarity ICP from a centroid start, no reach limit: the
+       two figures' proportions differ, the feet by 5-6 cm); the displacements of their points,
+       interpolated (Gaussian of 3 cm relative to the nearest anchor: sparse places follow their
+       nearest bone), carry any point.
+    2. Muscles, in that frame: each point onto the nearest point of its own counterpart when within
+       1.5 cm (whole-muscle fits are unreliable: the atlases split tendons differently), applied as a
+       local correction that fades out away from muscles.
+    Returns warp(points) and a short report."""
+    S = np.vstack([v[::5] for v, _, _ in pairs])
+    D = np.vstack([p.positions for _, p, _ in pairs]).astype(np.float64)
     tree = cKDTree(D)
     s, R, t = 1.0, np.eye(3), D.mean(0) - S.mean(0)
     for _ in range(40):
@@ -337,42 +460,77 @@ def add_nerves(parts: list[Part]) -> list[Part]:
         keep = d < np.percentile(d, 80)
         s, R, t = _similarity(S[keep], D[j[keep]])
     G = lambda v: s * v @ R.T + t
-    # residual field samples: each muscle's points onto its own counterpart
-    X, OFF = [], []
-    for n, p in pairs:
-        x = G(zv[n][::3])
-        d_, j_ = cKDTree(p.positions).query(x, workers=-1)
-        ok = d_ < 0.03
-        X.append(x[ok])
-        OFF.append(p.positions[j_[ok]] - x[ok])
+    X, OFF, bad = [], [], []
+    for v, p, is_bone in pairs:
+        if not is_bone:
+            continue
+        src = G(v)
+        if len(src) > 5000:
+            src = src[:: len(src) // 5000 + 1]
+        x, res, ang = _fit_onto(src, p.positions.astype(np.float64))
+        if res > 0.004 or ang > 30:
+            bad.append(p.name)
+            continue
+        X.append(src)
+        OFF.append(x - src)
+    nb = len(X)
     X, OFF = np.vstack(X), np.vstack(OFF)
-    ftree = cKDTree(X)
-    bones = [p for p in parts if p.system == "skeletal"]
-    bx = np.vstack([p.positions for p in bones]).astype(np.float64)
-    bn = np.vstack([p.normals for p in bones]).astype(np.float64)
+    btree = cKDTree(X)
+
+    def coarse(w: np.ndarray) -> np.ndarray:
+        dk, jk = btree.query(w, k=48, workers=-1)
+        g = np.exp(-((dk - dk[:, :1]) / 0.03) ** 2) + 1e-12
+        return w + (OFF[jk] * g[..., None]).sum(1) / g.sum(1, keepdims=True)
+    MX, MOFF = [], []
+    for v, p, is_bone in pairs:
+        if is_bone:
+            continue
+        x = coarse(G(v[::3]))
+        d, j = cKDTree(p.positions).query(x, workers=-1)
+        ok = d < 0.015
+        MX.append(x[ok])
+        MOFF.append(p.positions[j[ok]] - x[ok])
+    MX, MOFF = np.vstack(MX), np.vstack(MOFF)
+    mtree = cKDTree(MX)
+
+    def warp(v: np.ndarray) -> np.ndarray:
+        w = coarse(G(v))
+        dk, jk = mtree.query(w, k=32, workers=-1)
+        g = np.exp(-(dk / 0.02) ** 2)
+        return w + (MOFF[jk] * g[..., None]).sum(1) / (g.sum(1, keepdims=True) + 1.0)
+    return warp, f"scale {s:.3f}, {nb} bones fitted ({len(bad)} left out), {len(MX)} muscle points"
+
+
+def add_nerves(parts: list[Part]) -> list[Part]:
+    """Peripheral and cranial nerves, which BodyParts3D lacks, from Z-Anatomy (curves exported as
+    tubes by zanatomy_nerves_export.py), carried by anchor_warp (the bones and muscles both atlases
+    share, each fitted onto its own counterpart); finally kept out of bone."""
+    if not (NPZ.exists() and NERVES.exists()):
+        print("  (Z-Anatomy nerve export not found: peripheral nerves skipped)")
+        return []
+    warp, rep = anchor_warp(anchor_pairs(parts))
+    print(f"  Z-Anatomy nerve warp: {rep}")
+    bx, bn = surface_samples([p for p in parts if p.system == "skeletal"])
     btree = cKDTree(bx)
     zn = np.load(NERVES)
     have = {p.name.lower() for p in parts}
-    out, res = [], []
+    out = []
     for n in sorted({k[2:] for k in zn.files if k.startswith("v|")}):
         name = _body_name(n.replace("(", "").replace(")", "")).replace(" ,", ",")
         if name.lower() in have:
             continue
-        w = G(_to_y_up(zn["v|" + n]))
-        dk, jk = ftree.query(w, k=48, workers=-1)
-        g = np.exp(-(dk / 0.025) ** 2) + 1e-12
-        line = w + (OFF[jk] * g[..., None]).sum(1) / g.sum(1, keepdims=True)
-        res.append(float(np.median(dk[:, 0])))
+        src = _to_y_up(zn["v|" + n])
+        line = src + _smooth_along(warp(src) - src, zn["e|" + n])
+        line = _line_out_of_bone(line, zn["e|" + n], nerve_radius(n) + 0.0008, btree, bx, bn)
         v, tri = _tubes(line, zn["e|" + n], nerve_radius(n))
         if len(tri) == 0:
             continue
-        v = _push_out_of_bone(v, tri, btree, bx, bn, clearance=0.0008)
         pos = v.astype(np.float32)
         have.add(name.lower())
         out.append(Part(id="ZN_" + re.sub(r"\W+", "_", n), name=name, system="nervous", positions=pos,
                         normals=vertex_normals(pos, tri.ravel()), indices=tri.ravel().astype(np.uint32),
                         info={"concepts": ["nerve"], "src": "zanat_nerves"}))
-    print(f"  Z-Anatomy nerves: {len(out)} placed (median distance to a matched muscle {np.median(res)*1000:.0f} mm)")
+    print(f"  Z-Anatomy nerves: {len(out)} placed")
     return out
 
 
