@@ -149,7 +149,7 @@ export class App {
     el.stage.append(el.musclePanel, toolbar, el.info, el.tooltip, el.loading, el.stats);
     root.append(header, side, el.stage, el.help);
     this.viewer = new Viewer(el.stage);
-    this.viewer.onFrame = () => this.updateStats();
+    this.viewer.onFrame = () => (this.updateStats(), this.quiz?.onFrame());
     el.stage.prepend(this.viewer.renderer.domElement);
     this.quiz = new Quiz({
       viewer: this.viewer,
@@ -183,7 +183,7 @@ export class App {
         }
       },
     });
-    el.stage.append(this.quiz.el);
+    el.stage.append(this.quiz.el, this.quiz.overlay);
     this.bindEvents();
     this.init();
   }

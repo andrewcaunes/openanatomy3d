@@ -219,3 +219,8 @@ body.quiz-q .tooltip { display: none !important; }
 @media (max-width: 760px) {
   .quiz { left: 8px; right: 8px; width: auto; top: 8px; max-height: 50%; }
 }
+.qmark { inset: 0; pointer-events: none !important; z-index: 2; overflow: hidden; }
+.qmark .ring { position: absolute; border: 2.5px solid #ffd23f; border-radius: 50%; box-shadow: 0 0 0 2px #0007, 0 0 14px #ffd23f88; animation: qpulse 1.4s ease-in-out infinite; }
+.qmark .tag { position: absolute; transform: translate(-50%, 0); background: #1f9d55; color: #fff; font-weight: 600; font-size: 12.5px; padding: 3px 9px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px #0008; }
+@keyframes qpulse { 50% { box-shadow: 0 0 0 2px #0007, 0 0 22px #ffd23fcc; } }
+.quiz .modes { grid-template-columns: repeat(3, 1fr); }

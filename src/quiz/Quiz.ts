@@ -15,6 +15,7 @@ import { checkName, normalize } from './match';
 const OPAQUE = 255;
 const FAINT = 14;
 const TARGET = '#29c8ff';
+const ANSWER = '#3ccf78';
 const ORGANS = ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'];
 const CATEGORIES: { id: string; label: string; sys: string[] }[] = [
   { id: 'muscles', label: 'Muscles', sys: ['muscular'] },
@@ -44,12 +45,40 @@ const LENGTHS: [string, number][] = [
   ['∞', Infinity],
 ];
 
-type Mode = 'type' | 'choice' | 'find';
+type Mode = 'type' | 'choice' | 'find' | 'mixed' | 'landmark';
+type Ask = 'type' | 'choice' | 'find';
 const MODES: { id: Mode; icon: string; label: string; help: string }[] = [
   { id: 'type', icon: '⌨', label: 'Name it', help: 'A structure lights up: type its name (small typos are fine, left / right not needed).' },
   { id: 'choice', icon: '☰', label: 'Multiple choice', help: 'A structure lights up: pick its name among four neighbours or look-alikes (keys 1–4).' },
   { id: 'find', icon: '⌖', label: 'Find it', help: 'A name is given: click that structure on the model. Alt+click peels away what is in the way.' },
+  { id: 'mixed', icon: '🔀', label: 'Mixed', help: 'Name it, multiple choice and find it, shuffled.' },
+  { id: 'landmark', icon: '◎', label: 'Bone landmarks', help: 'A bone is shown with an area circled: name the landmark (process, tubercle, condyle…). Choices are there if you are stuck.' },
 ];
+
+interface Landmark {
+  name: string;
+  bone: string;
+  side: string | null;
+  p: [number, number, number];
+  r: number;
+}
+
+/** accepted answers for a landmark: "Spinous process of L3" also as "spinous process", the
+ * parts of "Vertebra prominens (spinous process of C7)", "femoral head" for "head of femur" */
+function landmarkNames(name: string): string[] {
+  const out = [name];
+  const paren = name.match(/^(.+?) \((.+)\)$/);
+  if (paren) out.push(paren[1], paren[2]);
+  for (const n of [...out]) {
+    const of = n.match(/^(.+?) of (?:the )?(\w+)$/);
+    if (of) {
+      out.push(of[1]);
+      const adj: Record<string, string> = { femur: 'femoral', humerus: 'humeral', radius: 'radial', ulna: 'ulnar', tibia: 'tibial', fibula: 'fibular', scapula: 'scapular', talus: 'talar', mandible: 'mandibular', patella: 'patellar' };
+      if (adj[of[2]]) out.push(`${adj[of[2]]} ${of[1]}`);
+    }
+  }
+  return out;
+}
 
 export interface QuizHost {
   readonly viewer: Viewer;
@@ -76,13 +105,16 @@ interface Item {
   region: string;
   /** 0 (large, short name) .. 1 (tiny, long name) within its system */
   diff: number;
+  /** bone landmark items: the landmark by side (sides then hold the bone's parts) */
+  lms?: Map<string, Landmark>;
 }
 
 interface Question {
   item: Item;
   ids: number[];
   label: string;
-  mode: Mode;
+  mode: Ask;
+  lm?: Landmark;
   options?: Item[];
   hints: number;
   tries: number;
@@ -136,6 +168,11 @@ export class Quiz {
   private t0 = 0;
   private saved: { alpha: Uint8Array; pose: Pose } | null = null;
   private stageToken = 0;
+  private landmarks: Landmark[] = [];
+  private lmItems: Item[] = [];
+  /** projected overlay: the circled landmark, the answer's label */
+  readonly overlay = h('div.overlay.qmark', { style: { display: 'none' } }, h('div.ring'), h('div.tag'));
+  private mark: { p: THREE.Vector3; r: number; ring: boolean; text: string } | null = null;
 
   constructor(private host: QuizHost) {
     try {
@@ -161,6 +198,59 @@ export class Quiz {
     this.state = 'setup';
     this.host.lock(true, false);
     this.render();
+    if (this.lmItems.length === 0) this.loadLandmarks(m);
+  }
+
+  private async loadLandmarks(m: AnatomyModel) {
+    try {
+      const r = await fetch(`${m.baseUrl}/landmarks.json`);
+      if (!r.ok) return;
+      this.landmarks = await r.json();
+    } catch {
+      return;
+    }
+    const byKey = new Map<string, Item>();
+    for (const lm of this.landmarks) {
+      const ids = m.parts.map((p, i) => (p.sys === 'skeletal' && p.group.toLowerCase() === lm.bone.toLowerCase() && (!lm.side || !p.side || p.side === lm.side) ? i : -1)).filter((i) => i >= 0);
+      if (!ids.length) continue;
+      let it = byKey.get(lm.name);
+      if (!it) byKey.set(lm.name, (it = { key: `lm|${lm.name}`, sys: 'skeletal', name: lm.name, sides: new Map(), centres: [], r: lm.r, region: m.parts[ids[0]].region ?? '', diff: 0, lms: new Map() }));
+      it.sides.set(lm.side ?? '', ids);
+      it.lms!.set(lm.side ?? '', lm);
+      it.centres.push(new THREE.Vector3(...lm.p));
+    }
+    this.lmItems = [...byKey.values()];
+    if (this.active && this.state === 'setup') this.render();
+  }
+
+  /** keep the circled landmark and the answer label on their 3D point (called every frame) */
+  onFrame() {
+    const mk = this.mark;
+    if (!mk || !this.active) return;
+    const V = this.host.viewer;
+    const cam = V.camera;
+    const w = V.container.clientWidth;
+    const hh = V.container.clientHeight;
+    const a = mk.p.clone().project(cam);
+    const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
+    const b = mk.p.clone().addScaledVector(right, mk.r).project(cam);
+    const x = ((a.x + 1) / 2) * w;
+    const y = ((1 - a.y) / 2) * hh;
+    const rad = Math.max(10, Math.abs(((b.x - a.x) / 2) * w));
+    const ring = this.overlay.firstChild as HTMLElement;
+    const tag = this.overlay.lastChild as HTMLElement;
+    this.overlay.style.display = a.z < 1 ? '' : 'none';
+    ring.style.display = mk.ring ? '' : 'none';
+    Object.assign(ring.style, { left: `${x - rad}px`, top: `${y - rad}px`, width: `${2 * rad}px`, height: `${2 * rad}px` });
+    tag.style.display = mk.text ? '' : 'none';
+    tag.textContent = mk.text;
+    Object.assign(tag.style, { left: `${x}px`, top: `${y + (mk.ring ? rad + 6 : 0)}px` });
+  }
+
+  private setMark(mk: Quiz['mark']) {
+    this.mark = mk;
+    if (!mk) this.overlay.style.display = 'none';
+    this.host.viewer.requestRender();
   }
 
   exit() {
@@ -168,6 +258,7 @@ export class Quiz {
     this.active = false;
     this.stageToken++;
     this.el.style.display = 'none';
+    this.setMark(null);
     this.host.viewer.setShift(0);
     this.host.lock(false, false);
     if (m && this.saved) {
@@ -244,6 +335,7 @@ export class Quiz {
   }
 
   private pool(): Item[] {
+    if (this.cfg.mode === 'landmark') return this.lmItems.filter((it) => !this.cfg.regions.length || this.cfg.regions.includes(it.region));
     const sys = new Set(CATEGORIES.filter((c) => this.cfg.cats.includes(c.id)).flatMap((c) => c.sys));
     const lim = DIFFS[this.cfg.diff][1];
     return this.items.filter((it) => sys.has(it.sys) && it.diff <= lim && (!this.cfg.regions.length || this.cfg.regions.includes(it.region)));
@@ -296,14 +388,19 @@ export class Quiz {
     const sides = [...item.sides.keys()];
     const side = sides[Math.floor(Math.random() * sides.length)];
     const ids = item.sides.get(side)!;
-    const label = ids.length === 1 ? m.parts[ids[0]].name : side ? `${cap(side)} ${item.name[0].toLowerCase()}${item.name.slice(1)}` : item.name;
-    this.q = { item, ids, label, mode: this.cfg.mode, hints: 0, tries: 0, removed: new Set(), score: 0, given: '', done: false };
-    if (this.q.mode === 'choice') this.q.options = shuffle([item, ...this.distractors(item, ids)]);
+    const lm = item.lms?.get(side);
+    const label = lm ? lm.name : ids.length === 1 ? m.parts[ids[0]].name : side ? `${cap(side)} ${item.name[0].toLowerCase()}${item.name.slice(1)}` : item.name;
+    const cm = this.cfg.mode;
+    const mode: Ask = cm === 'mixed' ? (['type', 'choice', 'find'] as Ask[])[Math.floor(Math.random() * 3)] : cm === 'landmark' ? 'type' : cm;
+    this.q = { item, ids, label, mode, lm, hints: 0, tries: 0, removed: new Set(), score: 0, given: '', done: false };
+    if (mode === 'choice') this.q.options = shuffle([item, ...this.distractors(item, ids)]);
     this.state = 'question';
     this.host.lock(true, true);
     m.clearTint();
+    this.setMark(null);
     this.render();
-    this.stage(ids, this.q.mode === 'find');
+    if (lm) this.stageLandmark(ids, lm);
+    else this.stage(ids, mode === 'find');
   }
 
   private answer(score: number, given: string) {
@@ -329,9 +426,14 @@ export class Quiz {
     const m = this.host.model()!;
     if (q.mode === 'find') {
       m.clearTint();
-      this.stage(q.ids, false);
+      this.stage(q.ids, false).then(() => this.q === q && m.tint(q.ids, ANSWER));
     }
-    m.setSelection(q.ids);
+    if (q.lm) this.setMark({ p: new THREE.Vector3(...q.lm.p), r: q.lm.r, ring: true, text: q.lm.name });
+    else {
+      m.tint(q.ids, ANSWER);
+      this.setMark({ p: m.sphereOf(q.ids).center, r: 0, ring: false, text: q.item.name });
+    }
+    m.setSelection(q.lm ? [] : q.ids);
     this.render();
   }
 
@@ -343,6 +445,7 @@ export class Quiz {
     this.state = 'end';
     this.q = null;
     this.stageToken++;
+    this.setMark(null);
     const m = this.host.model()!;
     m.setSelection([]);
     m.clearTint();
@@ -359,7 +462,7 @@ export class Quiz {
   private submitTyped(text: string) {
     const q = this.q!;
     if (!text.trim()) return;
-    const v = checkName(text, [q.item.name, q.label]);
+    const v = checkName(text, q.lm ? landmarkNames(q.lm.name) : [q.item.name, q.label]);
     const capMax = 1 - 0.25 * q.hints;
     this.verdictNote =
       v.score >= 1 && v.typo ? 'Watch the spelling.' : v.score === 0.5 ? 'Half a point: that names the whole structure, this is one of its parts.' : v.close ? 'Close, but not quite.' : '';
@@ -374,6 +477,16 @@ export class Quiz {
     const ok = q.options[k] === q.item;
     this.verdictNote = '';
     this.answer(ok ? 1 - 0.5 * q.hints : 0, q.options[k].name);
+  }
+
+  /** name it: stuck? four choices instead, for half a point */
+  private showChoices() {
+    const q = this.q!;
+    if (q.done || q.mode !== 'type') return;
+    q.options = shuffle([q.item, ...this.distractors(q.item, q.ids)]);
+    q.mode = 'choice';
+    q.hints = 1;
+    this.render();
   }
 
   private findClick(id: number) {
@@ -430,12 +543,14 @@ export class Quiz {
 
   private distractors(item: Item, ids: number[]): Item[] {
     const m = this.host.model()!;
-    const c0 = m.sphereOf(ids).center;
+    const lm = this.q?.lm;
+    const c0 = lm ? new THREE.Vector3(...lm.p) : m.sphereOf(ids).center;
     const lim = Math.min(1.01, DIFFS[this.cfg.diff][1] + 0.25);
     const own = normalize(item.name);
-    const cands = this.items.filter((o) => o.sys === item.sys && o !== item && o.diff <= lim && normalize(o.name) !== own);
+    const cands = (item.lms ? this.lmItems : this.items).filter((o) => o.sys === item.sys && o !== item && o.diff <= lim && normalize(o.name) !== own);
     const near = cands
-      .map((o) => ({ o, d: Math.min(...o.centres.map((c) => c.distanceTo(c0))) }))
+      // landmarks: the same bone's first (an arm hangs beside the pelvis)
+      .map((o) => ({ o, d: Math.min(...o.centres.map((c) => c.distanceTo(c0))) + (lm && o.lms && [...o.lms.values()][0].bone !== lm.bone ? 1 : 0) }))
       .sort((a, b) => a.d - b.d)
       .slice(0, 7)
       .map((x) => x.o);
@@ -500,6 +615,39 @@ export class Quiz {
     if (dir.dot(front) > -0.5) dir.addScaledVector(front, 0.3);
     dir.y += 0.12;
     return dir.normalize();
+  }
+
+  /** a bone with one of its landmarks circled; the bones around it as ghosts */
+  private async stageLandmark(ids: number[], lm: Landmark) {
+    const token = ++this.stageToken;
+    const m = this.host.model()!;
+    const V = this.host.viewer;
+    const p = new THREE.Vector3(...lm.p);
+    const bs = m.sphereOf(ids);
+    const T = new Set(ids);
+    m.alpha.fill(0);
+    m.clearTint();
+    m.setSelection([]);
+    m.parts.forEach((q, i) => {
+      if (q.sys !== 'skeletal') return;
+      if (T.has(i)) m.alpha[i] = OPAQUE;
+      else if (Math.hypot(q.c[0] - bs.center.x, q.c[1] - bs.center.y, q.c[2] - bs.center.z) < bs.radius + q.r * 0.5 + 0.03) m.alpha[i] = 45;
+    });
+    m.flush();
+    this.host.refresh();
+    await m.ensureSystem('skeletal', true);
+    if (token !== this.stageToken) return;
+    const front = new THREE.Vector3(...m.manifest.front).normalize();
+    const dir = p.clone().sub(bs.center);
+    dir.y *= 0.5;
+    if (dir.length() < 1e-3) dir.copy(front);
+    dir.normalize();
+    if (dir.dot(front) > -0.5) dir.addScaledVector(front, 0.25);
+    dir.y += 0.1;
+    dir.normalize();
+    V.flyTo(bs.center.clone().lerp(p, 0.5), Math.max(bs.radius * 0.6, 0.05), dir);
+    V.animateFor(1200);
+    this.setMark({ p, r: lm.r, ring: true, text: '' });
   }
 
   private async stage(ids: number[], find: boolean) {
@@ -665,11 +813,12 @@ export class Quiz {
       return box;
     };
     const modeHelp = h('div.help');
+    const lmMode = this.cfg.mode === 'landmark';
     const modes = h('div.modes');
     const drawModes = () => {
       modes.replaceChildren(
         ...MODES.map((md) =>
-          h('button.mode', { class: this.cfg.mode === md.id ? 'on' : '', onclick: () => ((this.cfg.mode = md.id), drawModes()) }, h('span.ico', {}, md.icon), md.label),
+          h('button.mode', { class: this.cfg.mode === md.id ? 'on' : '', onclick: () => ((this.cfg.mode = md.id), this.render()) }, h('span.ico', {}, md.icon), md.label),
         ),
       );
       modeHelp.textContent = MODES.find((md) => md.id === this.cfg.mode)!.help;
@@ -681,16 +830,18 @@ export class Quiz {
       h('h3', {}, '🎓 Anatomy quiz'),
       modes,
       modeHelp,
-      h('div.lbl', {}, 'Structures'),
-      chips(
-        cats.map((c) => [c.id, c.label]),
-        () => this.cfg.cats,
-        (l) => (this.cfg.cats = l),
-        'All',
-      ),
+      lmMode ? null : h('div.lbl', {}, 'Structures'),
+      lmMode
+        ? null
+        : chips(
+            cats.map((c) => [c.id, c.label]),
+            () => this.cfg.cats,
+            (l) => (this.cfg.cats = l),
+            'All',
+          ),
       h('div.lbl', {}, 'Region'),
       chips(REGIONS, () => this.cfg.regions, (l) => (this.cfg.regions = l), 'Whole body'),
-      h('div.row2', {}, h('div', {}, h('div.lbl', {}, 'Level'), seg(DIFFS.map(([l, , tip], k) => [l, k, tip] as [string, number, string]), () => this.cfg.diff, (v) => (this.cfg.diff = v))), h('div', {}, h('div.lbl', {}, 'Questions'), seg(LENGTHS.map(([l, v]) => [l, v] as [string, number]), () => this.cfg.len, (v) => (this.cfg.len = v)))),
+      h('div.row2', {}, lmMode ? null : h('div', {}, h('div.lbl', {}, 'Level'), seg(DIFFS.map(([l, , tip], k) => [l, k, tip] as [string, number, string]), () => this.cfg.diff, (v) => (this.cfg.diff = v))), h('div', {}, h('div.lbl', {}, 'Questions'), seg(LENGTHS.map(([l, v]) => [l, v] as [string, number]), () => this.cfg.len, (v) => (this.cfg.len = v)))),
       h('div.go', {}, count, startBtn),
       s.answered ? h('div.stat', {}, `${s.answered} answers so far · ${Math.round((100 * s.correct) / s.answered)} % right · missed structures come back more often`) : null,
     ];
@@ -718,7 +869,8 @@ export class Quiz {
     if (q.mode === 'find') {
       out.push(h('div.prompt', {}, 'Find the ', h('b', {}, q.item.name.toLowerCase())), h('div.sub', {}, `${sysLabel} · click it on the model · Alt+click peels away what hides it`));
       if (!feedback && q.tries) out.push(h('div.miss', {}, `✗ That is the ${this.wrongName.toLowerCase()}. ${3 - q.tries} more tr${3 - q.tries === 1 ? 'y' : 'ies'}.`));
-    } else out.push(h('div.prompt', {}, 'What is the highlighted structure?'), h('div.sub', {}, sysLabel));
+    } else if (q.lm) out.push(h('div.prompt', {}, 'Name the circled landmark'), h('div.sub', {}, `${q.lm.side ? cap(q.lm.side) + ' ' + q.lm.bone.toLowerCase() : q.lm.bone}`));
+    else out.push(h('div.prompt', {}, 'What is the highlighted structure?'), h('div.sub', {}, sysLabel));
     if (!feedback) {
       if (q.mode === 'type') {
         const inp = h('input', { type: 'text', placeholder: 'Name…', spellcheck: false, autocomplete: 'off' }) as HTMLInputElement;
@@ -742,6 +894,7 @@ export class Quiz {
           'div.qbtns',
           {},
           h('button', { onclick: () => this.hint(), title: q.mode === 'choice' ? 'Remove two wrong answers (half a point)' : q.mode === 'find' ? 'Zoom to the area' : 'Show some letters (−¼ point each)' }, '💡 Hint'),
+          q.mode === 'type' ? h('button', { onclick: () => this.showChoices(), title: 'Pick among four names instead (half a point)' }, '☰ Choices') : null,
           h('button', { onclick: () => ((this.verdictNote = ''), this.answer(0, '')) }, "I don't know"),
         ),
       );
