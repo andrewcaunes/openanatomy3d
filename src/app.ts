@@ -4,6 +4,7 @@ import type { Pose } from './viewer/pose';
 import { Viewer, type ViewName } from './viewer/Viewer';
 import { h } from './ui/dom';
 import { wikiSummary } from './ui/wiki';
+import { Quiz } from './quiz/Quiz';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const MUSCLE_PRESETS: [string, number][] = [
@@ -76,6 +77,7 @@ export class App {
   private hover = -1;
   private hoverPending = false;
   private lastPointer = { x: 0, y: 0 };
+  private quiz!: Quiz;
 
   // dom
   private el = {
@@ -110,6 +112,7 @@ export class App {
       h('div.brand', {}, 'OpenAnatomy', h('span', {}, '3D')),
       el.models,
       h('div.spacer'),
+      h('button.icon-btn.quiz-btn', { onclick: () => this.quiz.toggle(), title: 'Quiz yourself: name, pick or find structures (Q)' }, '🎓 Quiz'),
       h('button.icon-btn', { onclick: () => this.showHelp(), title: 'Help & credits' }, '?'),
     );
     const side = h('aside.side', {}, h('div.search', {}, el.search, el.results), el.layers);
@@ -148,6 +151,39 @@ export class App {
     this.viewer = new Viewer(el.stage);
     this.viewer.onFrame = () => this.updateStats();
     el.stage.prepend(this.viewer.renderer.domElement);
+    this.quiz = new Quiz({
+      viewer: this.viewer,
+      model: () => this.model,
+      refresh: () => this.renderLayers(),
+      pose: () => this.model?.pose ?? {},
+      setPose: (p, animate) => {
+        if (animate) this.animatePose(p);
+        else {
+          this.model?.setPose(p);
+          this.showConflicts();
+          this.renderPoseSliders();
+          this.viewer.requestRender();
+        }
+      },
+      explore: (ids) => this.select(ids),
+      lock: (on, hideNames) => {
+        document.body.classList.toggle('quiz-on', on);
+        document.body.classList.toggle('quiz-q', hideNames);
+        this.el.search.disabled = on;
+        if (hideNames) {
+          this.setHover(-1);
+          this.el.info.style.display = 'none';
+        }
+        if (on) {
+          this.el.explode.value = '0';
+          if (this.model) this.model.shared.uExplode.value = 0;
+          this.el.clipAxis.value = '';
+          this.el.clipPos.disabled = true;
+          this.viewer.setClip(null, 0, false);
+        }
+      },
+    });
+    el.stage.append(this.quiz.el);
     this.bindEvents();
     this.init();
   }
@@ -203,6 +239,7 @@ export class App {
     if (token !== this.loadToken) return;
     this.el.loading.style.display = 'none';
     this.writeHash();
+    this.quiz.modelChanged();
   }
 
   private setProgress(f: number) {
@@ -596,7 +633,7 @@ export class App {
     const m = this.model!;
     const box = this.el.info;
     const ids = [...m.selected];
-    if (!ids.length) {
+    if (!ids.length || this.quiz.hidesNames) {
       box.style.display = 'none';
       return;
     }
@@ -804,6 +841,7 @@ export class App {
       down = null;
       if (moved > 5 || !quick || e.button !== 0) return;
       const id = this.viewer.pick(e.clientX, e.clientY);
+      if (!(this.peel || e.altKey) && this.quiz.onPick(id)) return;
       if ((this.peel || e.altKey) && id >= 0) {
         this.pushUndo();
         this.model.setAlpha([id], 0);
@@ -875,6 +913,7 @@ export class App {
       if ((e.ctrlKey || e.metaKey) && k === 'z') return e.preventDefault(), this.undo();
       if (e.ctrlKey || e.metaKey) return;
       if (k === '/') return e.preventDefault(), this.el.search.focus();
+      if (k === 'q') return this.quiz.toggle();
       if (!this.model) return;
       if (k === 'h' && e.shiftKey) return this.reset();
       if (k === 'a' && e.shiftKey) return this.pushUndo(), this.model.hideAll(), this.renderLayers();
@@ -906,6 +945,10 @@ export class App {
       return;
     }
     const rect = this.el.stage.getBoundingClientRect();
+    if (this.quiz.hidesNames) {
+      tt.style.display = 'none';
+      return;
+    }
     tt.textContent = this.model.parts[id].name;
     tt.style.left = `${this.lastPointer.x - rect.left}px`;
     tt.style.top = `${this.lastPointer.y - rect.top}px`;

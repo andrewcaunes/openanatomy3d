@@ -1,0 +1,811 @@
+import * as THREE from 'three';
+import type { AnatomyModel } from '../viewer/AnatomyModel';
+import type { Viewer } from '../viewer/Viewer';
+import type { Pose } from '../viewer/pose';
+import { h } from '../ui/dom';
+import { wikiSummary } from '../ui/wiki';
+import { checkName, normalize } from './match';
+
+/**
+ * Learning quizzes on the 3D model. The structure asked about is staged on its own: coloured,
+ * with the structures around it kept for orientation and the ones in front of it (found by an
+ * off-screen id render from the destination view) turned to ghosts.
+ */
+
+const OPAQUE = 255;
+const FAINT = 14;
+const TARGET = '#29c8ff';
+const ORGANS = ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'];
+const CATEGORIES: { id: string; label: string; sys: string[] }[] = [
+  { id: 'muscles', label: 'Muscles', sys: ['muscular'] },
+  { id: 'bones', label: 'Bones & cartilages', sys: ['skeletal'] },
+  { id: 'connective', label: 'Tendons & ligaments', sys: ['connective'] },
+  { id: 'arteries', label: 'Arteries', sys: ['arterial'] },
+  { id: 'veins', label: 'Veins', sys: ['venous'] },
+  { id: 'nerves', label: 'Nerves & brain', sys: ['nervous'] },
+  { id: 'organs', label: 'Organs', sys: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic'] },
+  { id: 'senses', label: 'Eye & ear', sys: ['sensory'] },
+];
+const REGIONS: [string, string][] = [
+  ['head', 'Head & neck'],
+  ['trunk', 'Trunk'],
+  ['upper-limb', 'Upper limb'],
+  ['lower-limb', 'Lower limb'],
+];
+const DIFFS: [string, number, string][] = [
+  ['Easy', 0.3, 'The large, well-known structures'],
+  ['Medium', 0.58, 'Most structures a student learns'],
+  ['Hard', 1.01, 'Everything in the model, down to the smallest branches'],
+];
+const LENGTHS: [string, number][] = [
+  ['10', 10],
+  ['20', 20],
+  ['50', 50],
+  ['∞', Infinity],
+];
+
+type Mode = 'type' | 'choice' | 'find';
+const MODES: { id: Mode; icon: string; label: string; help: string }[] = [
+  { id: 'type', icon: '⌨', label: 'Name it', help: 'A structure lights up: type its name (small typos are fine, left / right not needed).' },
+  { id: 'choice', icon: '☰', label: 'Multiple choice', help: 'A structure lights up: pick its name among four neighbours or look-alikes (keys 1–4).' },
+  { id: 'find', icon: '⌖', label: 'Find it', help: 'A name is given: click that structure on the model. Alt+click peels away what is in the way.' },
+];
+
+export interface QuizHost {
+  readonly viewer: Viewer;
+  model(): AnatomyModel | null;
+  /** redraw the layers panel */
+  refresh(): void;
+  /** current pose, and a pose to show (animated) */
+  pose(): Pose;
+  setPose(p: Pose, animate?: boolean): void;
+  /** select structures and open their info card */
+  explore(ids: number[]): void;
+  /** quiz on / names hidden: the host hides the panels and tooltips that would give answers away */
+  lock(on: boolean, hideNames: boolean): void;
+}
+
+interface Item {
+  key: string;
+  sys: string;
+  name: string;
+  /** part indices by side ('' for midline structures) */
+  sides: Map<string, number[]>;
+  centres: THREE.Vector3[];
+  r: number;
+  region: string;
+  /** 0 (large, short name) .. 1 (tiny, long name) within its system */
+  diff: number;
+}
+
+interface Question {
+  item: Item;
+  ids: number[];
+  label: string;
+  mode: Mode;
+  options?: Item[];
+  hints: number;
+  tries: number;
+  removed: Set<number>;
+  score: number;
+  given: string;
+  done: boolean;
+}
+
+interface Stats {
+  items: Record<string, [number, number]>;
+  answered: number;
+  correct: number;
+}
+
+const STORE = 'oa3d.quiz.v1';
+const CFG_STORE = 'oa3d.quiz.cfg.v1';
+
+function loadStats(): Stats {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE) ?? '');
+    if (s && s.items) return s;
+  } catch {}
+  return { items: {}, answered: 0, correct: 0 };
+}
+
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const shuffle = <T>(a: T[]) => {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+export class Quiz {
+  readonly el = h('div.overlay.quiz', { style: { display: 'none' } });
+  active = false;
+  private state: 'setup' | 'question' | 'feedback' | 'end' = 'setup';
+  private items: Item[] = [];
+  private itemsOf: AnatomyModel | null = null;
+  private cfg = { mode: 'type' as Mode, cats: ['muscles'], regions: [] as string[], diff: 0, len: 10 };
+  private stats = loadStats();
+  private seq: Item[] = [];
+  private pos = 0;
+  private q: Question | null = null;
+  private log: Question[] = [];
+  private total = 0;
+  private streak = 0;
+  private best = 0;
+  private t0 = 0;
+  private saved: { alpha: Uint8Array; pose: Pose } | null = null;
+  private stageToken = 0;
+
+  constructor(private host: QuizHost) {
+    try {
+      Object.assign(this.cfg, JSON.parse(localStorage.getItem(CFG_STORE) ?? '{}'));
+      if (!this.cfg.len) this.cfg.len = Infinity;
+    } catch {}
+    window.addEventListener('keydown', this.onKey, true);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  toggle() {
+    if (this.active) this.exit();
+    else this.open();
+  }
+
+  open() {
+    const m = this.host.model();
+    if (!m) return;
+    this.active = true;
+    if (!this.saved) this.saved = { alpha: m.snapshot(), pose: { ...this.host.pose() } };
+    this.el.style.display = '';
+    this.host.viewer.setShift(this.host.viewer.container.clientWidth > 900 ? 190 : 0);
+    this.state = 'setup';
+    this.host.lock(true, false);
+    this.render();
+  }
+
+  exit() {
+    const m = this.host.model();
+    this.active = false;
+    this.stageToken++;
+    this.el.style.display = 'none';
+    this.host.viewer.setShift(0);
+    this.host.lock(false, false);
+    if (m && this.saved) {
+      m.clearTint();
+      m.setSelection([]);
+      m.restore(this.saved.alpha);
+      this.host.setPose(this.saved.pose, true);
+      this.host.viewer.setView('front');
+    }
+    this.saved = null;
+    this.host.refresh();
+  }
+
+  /** the model changed (another one was loaded): back to the setup screen */
+  modelChanged() {
+    this.items = [];
+    this.itemsOf = null;
+    if (!this.active) return;
+    this.saved = null;
+    this.open();
+  }
+
+  /** names must not show (tooltips, info card, layer list) while a question is open */
+  get hidesNames() {
+    return this.active && this.state === 'question';
+  }
+
+  /** A click on the model: returns true when the quiz used it. */
+  onPick(id: number): boolean {
+    if (!this.active || this.state !== 'question' || !this.q) return false;
+    if (this.q.mode === 'find' && id >= 0) this.findClick(id);
+    return true;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Pool
+
+  private ensureItems(m: AnatomyModel) {
+    if (this.itemsOf === m) return;
+    this.itemsOf = m;
+    const map = new Map<string, Item>();
+    m.parts.forEach((p, i) => {
+      if (p.sys === 'integumentary') return;
+      const key = `${p.sys}|${p.group}`;
+      let it = map.get(key);
+      if (!it) map.set(key, (it = { key, sys: p.sys, name: cap(p.group), sides: new Map(), centres: [], r: 0, region: p.region ?? '', diff: 0 }));
+      const s = p.side ?? '';
+      let arr = it.sides.get(s);
+      if (!arr) it.sides.set(s, (arr = []));
+      arr.push(i);
+      it.r = Math.max(it.r, p.r);
+    });
+    const bySys = new Map<string, Item[]>();
+    for (const it of map.values()) {
+      for (const ids of it.sides.values()) it.centres.push(m.sphereOf(ids).center);
+      let l = bySys.get(it.sys);
+      if (!l) bySys.set(it.sys, (l = []));
+      l.push(it);
+    }
+    for (const list of bySys.values()) {
+      list.sort((a, b) => b.r - a.r);
+      list.forEach((it, k) => {
+        const words = it.name.split(/\s+/).length;
+        const ofs = (it.name.match(/\bof\b/g) ?? []).length;
+        // small, long-named, and branches / tributaries / segments of something: harder
+        it.diff =
+          0.55 * (k / Math.max(1, list.length - 1)) +
+          0.25 * Math.min(1, (words - 1) / 6) +
+          0.15 * Math.min(1, ofs / 2) +
+          (/branch|tributar|segment|ramus|twig|plexus|proper|part of .+ (artery|vein|nerve)/i.test(it.name) ? 0.45 : 0);
+      });
+    }
+    this.items = [...map.values()];
+  }
+
+  private pool(): Item[] {
+    const sys = new Set(CATEGORIES.filter((c) => this.cfg.cats.includes(c.id)).flatMap((c) => c.sys));
+    const lim = DIFFS[this.cfg.diff][1];
+    return this.items.filter((it) => sys.has(it.sys) && it.diff <= lim && (!this.cfg.regions.length || this.cfg.regions.includes(it.region)));
+  }
+
+  /** Weighted shuffle: structures missed before come back sooner. */
+  private order(pool: Item[]): Item[] {
+    return pool
+      .map((it) => {
+        const s = this.stats.items[it.key];
+        const miss = s ? 1 - s[1] / Math.max(1, s[0]) : 0.4;
+        const w = 0.4 + 2 * miss;
+        return { it, k: Math.pow(Math.random(), 1 / w) };
+      })
+      .sort((a, b) => b.k - a.k)
+      .map((x) => x.it);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Game flow
+
+  private start(items?: Item[]) {
+    const m = this.host.model();
+    if (!m) return;
+    this.ensureItems(m);
+    localStorage.setItem(CFG_STORE, JSON.stringify({ ...this.cfg, len: Number.isFinite(this.cfg.len) ? this.cfg.len : 0 }));
+    const pool = items ?? this.pool();
+    if (!pool.length) return;
+    this.seq = items ? shuffle([...items]) : this.order(pool);
+    if (Number.isFinite(this.cfg.len) && !items) this.seq = this.seq.slice(0, this.cfg.len);
+    this.pos = 0;
+    this.log = [];
+    this.total = 0;
+    this.streak = 0;
+    this.best = 0;
+    this.t0 = performance.now();
+    if (Object.keys(this.host.pose()).length) this.host.setPose({}, false);
+    this.ask();
+  }
+
+  private ask() {
+    const m = this.host.model()!;
+    if (this.pos >= this.seq.length) {
+      if (!Number.isFinite(this.cfg.len)) {
+        this.seq = this.order(this.pool());
+        this.pos = 0;
+      } else return this.finish();
+    }
+    const item = this.seq[this.pos++];
+    const sides = [...item.sides.keys()];
+    const side = sides[Math.floor(Math.random() * sides.length)];
+    const ids = item.sides.get(side)!;
+    const label = ids.length === 1 ? m.parts[ids[0]].name : side ? `${cap(side)} ${item.name[0].toLowerCase()}${item.name.slice(1)}` : item.name;
+    this.q = { item, ids, label, mode: this.cfg.mode, hints: 0, tries: 0, removed: new Set(), score: 0, given: '', done: false };
+    if (this.q.mode === 'choice') this.q.options = shuffle([item, ...this.distractors(item, ids)]);
+    this.state = 'question';
+    this.host.lock(true, true);
+    m.clearTint();
+    this.render();
+    this.stage(ids, this.q.mode === 'find');
+  }
+
+  private answer(score: number, given: string) {
+    const q = this.q;
+    if (!q || q.done) return;
+    q.done = true;
+    q.score = Math.max(0, score);
+    q.given = given;
+    this.total += q.score;
+    this.streak = q.score >= 1 ? this.streak + 1 : 0;
+    this.best = Math.max(this.best, this.streak);
+    this.log.push(q);
+    const s = (this.stats.items[q.item.key] ??= [0, 0]);
+    s[0]++;
+    s[1] += q.score >= 1 ? 1 : 0;
+    this.stats.answered++;
+    if (q.score >= 1) this.stats.correct++;
+    try {
+      localStorage.setItem(STORE, JSON.stringify(this.stats));
+    } catch {}
+    this.state = 'feedback';
+    this.host.lock(true, false);
+    const m = this.host.model()!;
+    if (q.mode === 'find') {
+      m.clearTint();
+      this.stage(q.ids, false);
+    }
+    m.setSelection(q.ids);
+    this.render();
+  }
+
+  private next() {
+    if (this.state === 'feedback') this.ask();
+  }
+
+  private finish() {
+    this.state = 'end';
+    this.q = null;
+    this.stageToken++;
+    const m = this.host.model()!;
+    m.setSelection([]);
+    m.clearTint();
+    if (this.saved) m.restore(this.saved.alpha);
+    this.host.viewer.setView('front');
+    this.host.refresh();
+    this.host.lock(true, false);
+    this.render();
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Answers
+
+  private submitTyped(text: string) {
+    const q = this.q!;
+    if (!text.trim()) return;
+    const v = checkName(text, [q.item.name, q.label]);
+    const capMax = 1 - 0.25 * q.hints;
+    this.verdictNote =
+      v.score >= 1 && v.typo ? 'Watch the spelling.' : v.score === 0.5 ? 'Half a point: that names the whole structure, this is one of its parts.' : v.close ? 'Close, but not quite.' : '';
+    if (q.hints && v.score > capMax) this.verdictNote += ` ${q.hints} hint${q.hints > 1 ? 's' : ''} used.`;
+    this.answer(Math.min(v.score, capMax), text);
+  }
+  private verdictNote = '';
+
+  private choose(k: number) {
+    const q = this.q!;
+    if (!q.options || q.done || q.removed.has(k) || k >= q.options.length) return;
+    const ok = q.options[k] === q.item;
+    this.verdictNote = '';
+    this.answer(ok ? 1 - 0.5 * q.hints : 0, q.options[k].name);
+  }
+
+  private findClick(id: number) {
+    const q = this.q!;
+    const m = this.host.model()!;
+    const key = `${m.parts[id].sys}|${m.parts[id].group}`;
+    q.tries++;
+    if (key === q.item.key) {
+      this.verdictNote = q.tries > 1 ? `Found on try ${q.tries}.` : '';
+      this.answer(([1, 0.5, 0.25][q.tries - 1] ?? 0) * (q.hints ? 0.5 : 1), '');
+      return;
+    }
+    m.tint([id], '#e0605a');
+    this.wrongName = m.parts[id].name;
+    if (q.tries >= 3) {
+      this.verdictNote = `Three misses: the last one was the ${this.wrongName.toLowerCase()}.`;
+      this.answer(0, this.wrongName);
+      return;
+    }
+    this.render();
+  }
+  private wrongName = '';
+
+  private hint() {
+    const q = this.q!;
+    if (q.done) return;
+    if (q.mode === 'choice' && q.options) {
+      const wrong = q.options.map((o, k) => (o !== q.item && !q.removed.has(k) ? k : -1)).filter((k) => k >= 0);
+      if (wrong.length <= 1) return;
+      q.removed.add(wrong[Math.floor(Math.random() * wrong.length)]);
+      q.removed.add(wrong.filter((k) => !q.removed.has(k))[0]);
+      q.hints = 1;
+    } else if (q.mode === 'find') {
+      if (q.hints) return;
+      q.hints = 1;
+      // the side of the body and the system, then a pulse of the neighbourhood
+      this.host.viewer.focus(q.ids);
+    } else {
+      if (q.hints >= 3) return;
+      q.hints++;
+    }
+    this.render();
+  }
+
+  private masked(name: string, level: number): string {
+    return name
+      .split(' ')
+      .map((w) => {
+        const keep = level >= 3 ? Math.ceil(w.length / 2) : level === 2 ? Math.min(3, w.length) : 1;
+        return w.slice(0, keep) + w.slice(keep).replace(/[a-z]/gi, '·');
+      })
+      .join(' ');
+  }
+
+  private distractors(item: Item, ids: number[]): Item[] {
+    const m = this.host.model()!;
+    const c0 = m.sphereOf(ids).center;
+    const lim = Math.min(1.01, DIFFS[this.cfg.diff][1] + 0.25);
+    const own = normalize(item.name);
+    const cands = this.items.filter((o) => o.sys === item.sys && o !== item && o.diff <= lim && normalize(o.name) !== own);
+    const near = cands
+      .map((o) => ({ o, d: Math.min(...o.centres.map((c) => c.distanceTo(c0))) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 7)
+      .map((x) => x.o);
+    const words = new Set(own.split(' ').filter((w) => w.length > 3));
+    const similar = cands
+      .map((o) => {
+        const ws = normalize(o.name).split(' ');
+        return { o, s: ws.filter((w) => words.has(w)).length / Math.sqrt(ws.length + words.size) };
+      })
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 5)
+      .map((x) => x.o);
+    const out: Item[] = [];
+    const take = (list: Item[], n: number) => {
+      for (const o of shuffle([...list])) if (out.length < n && !out.includes(o)) out.push(o);
+    };
+    take(similar, 1);
+    take(near, 3);
+    take(cands, 3);
+    return out;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Staging
+
+  private contextSystems(sys: string): Set<string> {
+    if (sys === 'skeletal') return new Set(['skeletal', 'connective']);
+    if (sys === 'muscular' || sys === 'connective') return new Set(['skeletal', 'muscular', 'connective']);
+    if (sys === 'arterial' || sys === 'venous' || sys === 'nervous') return new Set(['skeletal', 'muscular', sys, ...ORGANS]);
+    return new Set(['skeletal', 'muscular', 'arterial', 'venous', ...ORGANS]);
+  }
+
+  /** View direction: from the bones around the structure out through it (a muscle is seen from
+   * the side away from its bone), else from the front, turned toward the structure's side. */
+  private viewDir(m: AnatomyModel, ids: number[], tc: THREE.Vector3, tr: number): THREE.Vector3 {
+    const T = new Set(ids);
+    const front = new THREE.Vector3(...m.manifest.front).normalize();
+    const acc = new THREE.Vector3();
+    let W = 0;
+    const v = new THREE.Vector3();
+    if (m.parts[ids[0]].sys !== 'skeletal')
+      m.parts.forEach((p, i) => {
+        if (p.sys !== 'skeletal' || T.has(i)) return;
+        v.set(...p.c);
+        const d = v.distanceTo(tc);
+        if (d > tr + 0.1 + p.r * 0.5) return;
+        const w = p.r / (d + 0.03);
+        acc.addScaledVector(v, w);
+        W += w;
+      });
+    const dir = new THREE.Vector3();
+    if (W) {
+      dir.copy(tc).sub(acc.divideScalar(W));
+      dir.y *= 0.75;
+    }
+    if (dir.length() < Math.max(0.01, tr * 0.25)) {
+      const side = tc.x - m.center.x;
+      dir.copy(front).add(new THREE.Vector3(Math.abs(side) > 0.03 ? Math.sign(side) * 0.6 : 0, 0, 0));
+    }
+    dir.normalize();
+    if (dir.dot(front) > -0.5) dir.addScaledVector(front, 0.3);
+    dir.y += 0.12;
+    return dir.normalize();
+  }
+
+  private async stage(ids: number[], find: boolean) {
+    const token = ++this.stageToken;
+    const m = this.host.model()!;
+    const V = this.host.viewer;
+    const T = new Set(ids);
+    const sph = m.sphereOf(ids);
+    const tc = sph.center.clone();
+    const tr = Math.max(sph.radius, 0.006);
+    const p0 = m.parts[ids[0]];
+    const ctx = this.contextSystems(p0.sys);
+    const R = Math.min(0.22, Math.max(0.05, tr * 1.8 + 0.03)) * (find ? 1.5 : 1);
+    const dt = p0.d ?? 0;
+    const region = p0.region;
+    const tree = ['arterial', 'venous', 'nervous', 'lymphatic'].includes(p0.sys);
+    m.alpha.fill(0);
+    m.clearTint();
+    m.parts.forEach((p, i) => {
+      if (p.sys === 'skeletal') m.alpha[i] = FAINT;
+      if (!ctx.has(p.sys)) return;
+      const d = Math.hypot(p.c[0] - tc.x, p.c[1] - tc.y, p.c[2] - tc.z);
+      // other body regions only right next to it (not the thigh beside a hanging hand)
+      if (d > (p.region === region ? R : R * 0.35) + p.r * 0.6) return;
+      // find it: the layers over the structure are dissected away (not ghosted: that would point at it)
+      if (find && p.sys !== 'skeletal' && (p.d ?? 0) < dt - 2) return;
+      // a vessel or nerve among its look-alike neighbours: they stay, see-through
+      m.alpha[i] = tree && p.sys === p0.sys ? 110 : m.defaultAlpha(i);
+    });
+    for (const i of ids) m.alpha[i] = OPAQUE;
+    if (!find) m.tint(ids, TARGET);
+    m.setSelection(find ? [] : ids);
+    this.host.refresh();
+    const need = new Set<string>();
+    m.parts.forEach((p, i) => m.alpha[i] > 0 && need.add(p.sys));
+    await Promise.all([...need].map((s) => m.ensureSystem(s, true)));
+    if (token !== this.stageToken) return;
+    const dir = this.viewDir(m, ids, tc, tr);
+    const radius = Math.max(tr * (find ? 3.2 : 1.9), find ? 0.09 : 0.045);
+    let center = tc;
+    if (find) {
+      // not centred on the answer
+      const right = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
+      center = tc.clone().addScaledVector(right, (Math.random() - 0.5) * radius * 0.7).add(new THREE.Vector3(0, (Math.random() - 0.5) * radius * 0.5, 0));
+    }
+    if (!find) this.ghostOccluders(m, V.cameraAt(center, radius, dir), T);
+    V.flyTo(center, radius, dir.clone());
+    V.animateFor(1200);
+    this.host.refresh();
+  }
+
+  /** Parts in front of the target in the destination view become ghosts (layer after layer). */
+  private ghostOccluders(m: AnatomyModel, cam: THREE.PerspectiveCamera, T: Set<number>) {
+    const V = this.host.viewer;
+    const w = 200;
+    const hh = Math.max(64, Math.round(w / cam.aspect));
+    const save = m.snapshot();
+    for (let i = 0; i < m.alpha.length; i++) if (!T.has(i) && m.alpha[i] === OPAQUE) m.alpha[i] = 0;
+    m.flush();
+    const fp = V.renderIds(cam, w, hh);
+    m.restore(save);
+    const mask: number[] = [];
+    fp.forEach((id, k) => T.has(id) && mask.push(k));
+    if (!mask.length) return;
+    for (let it = 0; it < 10; it++) {
+      const ids = V.renderIds(cam, w, hh);
+      const count = new Map<number, number>();
+      for (const k of mask) {
+        const id = ids[k];
+        if (id >= 0 && !T.has(id)) count.set(id, (count.get(id) ?? 0) + 1);
+      }
+      let n = 0;
+      for (const [id, c] of count)
+        if (c >= 2 || mask.length < 50) {
+          m.alpha[id] = m.ghostAlpha;
+          n++;
+        }
+      if (!n) break;
+      m.flush();
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // UI
+
+  private onKey = (e: KeyboardEvent) => {
+    if (!this.active) return;
+    const t = e.target as HTMLElement;
+    const typing = t.tagName === 'INPUT' && (t as HTMLInputElement).type === 'text';
+    const k = e.key.toLowerCase();
+    if (this.state === 'feedback' && e.key === 'Enter' && t.tagName !== 'BUTTON') {
+      e.preventDefault();
+      e.stopPropagation();
+      return this.next();
+    }
+    if (this.state !== 'question' || typing) return;
+    if (this.q?.mode === 'choice' && /^[1-4]$/.test(k)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return this.choose(Number(k) - 1);
+    }
+    // explorer shortcuts that would hide the structure asked about or name it
+    if (['h', 'i', 'g', 'delete', 'backspace', 'escape', '/', 'a'].includes(k)) e.stopPropagation();
+  };
+
+  private render() {
+    const el = this.el;
+    el.replaceChildren();
+    const close = h('button.tog.close', { onclick: () => this.exit(), title: 'Leave the quiz (Q)' }, '✕');
+    if (this.state === 'setup') return el.append(close, ...this.renderSetup().filter((n): n is Node => !!n));
+    if (this.state === 'end') return el.append(close, ...this.renderEnd());
+    el.append(close, ...this.renderQuestion());
+  }
+
+  private renderSetup(): (Node | null)[] {
+    const m = this.host.model()!;
+    this.ensureItems(m);
+    const present = new Set(m.manifest.systems.map((s) => s.id));
+    const cats = CATEGORIES.filter((c) => c.sys.some((s) => present.has(s)));
+    const count = h('span.count');
+    const startBtn = h('button.primary', { onclick: () => this.start() }, 'Start') as HTMLButtonElement;
+    const refresh = () => {
+      const n = this.pool().length;
+      count.textContent = `${n} structure${n === 1 ? '' : 's'}`;
+      startBtn.disabled = n === 0;
+    };
+    const seg = <T>(opts: [string, T, string?][], get: () => T, set: (v: T) => void) => {
+      const box = h('div.seg');
+      const draw = () =>
+        box.replaceChildren(
+          ...opts.map(([lbl, v, tip]) =>
+            h('button', { class: get() === v ? 'on' : '', title: tip ?? '', onclick: () => (set(v), draw(), refresh()) }, lbl),
+          ),
+        );
+      draw();
+      return box;
+    };
+    const chips = (opts: [string, string][], list: () => string[], set: (l: string[]) => void, allLabel: string) => {
+      const box = h('div.chips');
+      const draw = () => {
+        const cur = list();
+        box.replaceChildren(
+          h('button', { class: cur.length === 0 || cur.length === opts.length ? 'on' : '', onclick: () => (set(allLabel === 'Whole body' ? [] : opts.map((o) => o[0])), draw(), refresh()) }, allLabel),
+          ...opts.map(([id, lbl]) =>
+            h(
+              'button',
+              {
+                class: cur.includes(id) && cur.length !== opts.length ? 'on' : '',
+                onclick: () => {
+                  const l = cur.length === opts.length ? [] : cur.filter((x) => x !== id);
+                  if (!cur.includes(id) || cur.length === opts.length) l.push(id);
+                  set(l.length ? l : allLabel === 'Whole body' ? [] : [id]);
+                  draw();
+                  refresh();
+                },
+              },
+              lbl,
+            ),
+          ),
+        );
+      };
+      draw();
+      return box;
+    };
+    const modeHelp = h('div.help');
+    const modes = h('div.modes');
+    const drawModes = () => {
+      modes.replaceChildren(
+        ...MODES.map((md) =>
+          h('button.mode', { class: this.cfg.mode === md.id ? 'on' : '', onclick: () => ((this.cfg.mode = md.id), drawModes()) }, h('span.ico', {}, md.icon), md.label),
+        ),
+      );
+      modeHelp.textContent = MODES.find((md) => md.id === this.cfg.mode)!.help;
+    };
+    drawModes();
+    const s = this.stats;
+    refresh();
+    return [
+      h('h3', {}, '🎓 Anatomy quiz'),
+      modes,
+      modeHelp,
+      h('div.lbl', {}, 'Structures'),
+      chips(
+        cats.map((c) => [c.id, c.label]),
+        () => this.cfg.cats,
+        (l) => (this.cfg.cats = l),
+        'All',
+      ),
+      h('div.lbl', {}, 'Region'),
+      chips(REGIONS, () => this.cfg.regions, (l) => (this.cfg.regions = l), 'Whole body'),
+      h('div.row2', {}, h('div', {}, h('div.lbl', {}, 'Level'), seg(DIFFS.map(([l, , tip], k) => [l, k, tip] as [string, number, string]), () => this.cfg.diff, (v) => (this.cfg.diff = v))), h('div', {}, h('div.lbl', {}, 'Questions'), seg(LENGTHS.map(([l, v]) => [l, v] as [string, number]), () => this.cfg.len, (v) => (this.cfg.len = v)))),
+      h('div.go', {}, count, startBtn),
+      s.answered ? h('div.stat', {}, `${s.answered} answers so far · ${Math.round((100 * s.correct) / s.answered)} % right · missed structures come back more often`) : null,
+    ];
+  }
+
+  private header(): Node {
+    const n = Number.isFinite(this.cfg.len) ? this.seq.length : 0;
+    const done = this.log.length;
+    return h(
+      'div.progress',
+      {},
+      h('span', {}, n ? `${Math.min(this.pos, n)} / ${n}` : `#${this.pos}`),
+      h('span', {}, `Score ${fmt(this.total)}${done ? ` / ${done}` : ''}`),
+      this.streak >= 2 ? h('span.streak', {}, `🔥 ${this.streak}`) : h('span'),
+      n ? h('div.bar', {}, h('div', { style: { width: `${(100 * done) / n}%` } })) : null,
+    );
+  }
+
+  private renderQuestion(): Node[] {
+    const q = this.q!;
+    const m = this.host.model()!;
+    const sysLabel = m.manifest.systems.find((s) => s.id === q.item.sys)?.label ?? q.item.sys;
+    const out: Node[] = [this.header()];
+    const feedback = this.state === 'feedback';
+    if (q.mode === 'find') {
+      out.push(h('div.prompt', {}, 'Find the ', h('b', {}, q.item.name.toLowerCase())), h('div.sub', {}, `${sysLabel} · click it on the model · Alt+click peels away what hides it`));
+      if (!feedback && q.tries) out.push(h('div.miss', {}, `✗ That is the ${this.wrongName.toLowerCase()}. ${3 - q.tries} more tr${3 - q.tries === 1 ? 'y' : 'ies'}.`));
+    } else out.push(h('div.prompt', {}, 'What is the highlighted structure?'), h('div.sub', {}, sysLabel));
+    if (!feedback) {
+      if (q.mode === 'type') {
+        const inp = h('input', { type: 'text', placeholder: 'Name…', spellcheck: false, autocomplete: 'off' }) as HTMLInputElement;
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') this.submitTyped(inp.value);
+        });
+        out.push(h('div.answer', {}, inp, h('button.primary', { onclick: () => this.submitTyped(inp.value) }, 'Check')));
+        if (q.hints) out.push(h('div.hint', {}, this.masked(q.item.name, q.hints)));
+        setTimeout(() => inp.focus(), 0);
+      } else if (q.mode === 'choice') {
+        out.push(
+          h(
+            'div.options',
+            {},
+            q.options!.map((o, k) => h('button', { disabled: q.removed.has(k), onclick: () => this.choose(k) }, h('kbd', {}, k + 1), o.name)),
+          ),
+        );
+      }
+      out.push(
+        h(
+          'div.qbtns',
+          {},
+          h('button', { onclick: () => this.hint(), title: q.mode === 'choice' ? 'Remove two wrong answers (half a point)' : q.mode === 'find' ? 'Zoom to the area' : 'Show some letters (−¼ point each)' }, '💡 Hint'),
+          h('button', { onclick: () => ((this.verdictNote = ''), this.answer(0, '')) }, "I don't know"),
+        ),
+      );
+      return out;
+    }
+    const ok = q.score >= 1;
+    out.push(
+      h(
+        'div.verdict',
+        { class: ok ? 'ok' : q.score > 0 ? 'part' : 'bad' },
+        h('div.v', {}, ok ? '✓ Correct' : q.score > 0 ? `◐ ${fmt(q.score)} point` : q.given ? '✗ Not quite' : '— Answer'),
+        h('div.name', {}, q.label),
+        q.given && !ok && q.mode !== 'find' ? h('div.given', {}, 'Your answer: ', h('s', {}, q.given)) : null,
+        this.verdictNote ? h('div.note', {}, this.verdictNote) : null,
+      ),
+    );
+    const desc = h('div.desc');
+    out.push(desc);
+    wikiSummary(q.item.name).then((w) => {
+      if (!w || this.q !== q) return;
+      const short = w.extract.split(/(?<=\.)\s+/).slice(0, 2).join(' ');
+      desc.replaceChildren(h('p', {}, short), h('a', { href: w.url, target: '_blank', rel: 'noopener' }, 'Wikipedia ↗'));
+    });
+    const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && Number.isFinite(this.cfg.len) ? 'Results ⏎' : 'Next ⏎');
+    out.push(h('div.qbtns', {}, h('span.tip', {}, 'Hover the model to name the neighbours'), nextBtn));
+    setTimeout(() => nextBtn.focus(), 0);
+    return out;
+  }
+
+  private renderEnd(): Node[] {
+    const n = this.log.length;
+    const pct = n ? Math.round((100 * this.total) / n) : 0;
+    const secs = Math.round((performance.now() - this.t0) / 1000);
+    const missed = this.log.filter((q) => q.score < 1);
+    const medal = pct >= 90 ? '🏆' : pct >= 70 ? '🥈' : pct >= 50 ? '👍' : '📚';
+    return [
+      h('h3', {}, `${medal} ${fmt(this.total)} / ${n}`),
+      h('div.sub', {}, `${pct} % · best streak ${this.best} · ${Math.floor(secs / 60)} min ${secs % 60} s`),
+      missed.length
+        ? h(
+            'div.missed',
+            {},
+            h('div.lbl', {}, 'To review (click to see it)'),
+            missed.map((q) =>
+              h('button', { onclick: () => this.review(q) }, h('span', {}, q.score > 0 ? '◐' : '✗'), q.label, q.given ? h('small', {}, q.given) : null),
+            ),
+          )
+        : h('p', {}, 'Flawless!'),
+      h(
+        'div.qbtns',
+        {},
+        missed.length ? h('button', { onclick: () => this.start(missed.map((q) => q.item)) }, '↻ Retry the missed') : null,
+        h('button', { onclick: () => ((this.state = 'setup'), this.render()) }, 'New quiz'),
+        h('button.primary', { onclick: () => this.start() }, 'Play again'),
+      ),
+    ];
+  }
+
+  private review(q: Question) {
+    this.stage(q.ids, false);
+    this.host.explore(q.ids);
+  }
+}
+
+function fmt(x: number) {
+  return Number.isInteger(x) ? String(x) : x.toFixed(2).replace(/0$/, '');
+}

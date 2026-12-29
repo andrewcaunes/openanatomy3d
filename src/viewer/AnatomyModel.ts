@@ -494,6 +494,27 @@ export class AnatomyModel {
     this.flush();
   }
 
+  private tinted = new Set<number>();
+
+  /** Paint parts in a colour (null: back to their own colour), e.g. quiz feedback. */
+  tint(ids: Iterable<number>, color: string | null) {
+    const c = new THREE.Color();
+    for (const i of ids) {
+      c.set(color ?? this.parts[i].color);
+      this.stateData[i * 4] = c.r * 255;
+      this.stateData[i * 4 + 1] = c.g * 255;
+      this.stateData[i * 4 + 2] = c.b * 255;
+      if (color) this.tinted.add(i);
+      else this.tinted.delete(i);
+    }
+    this.stateTex.needsUpdate = true;
+    this.onChange();
+  }
+
+  clearTint() {
+    if (this.tinted.size) this.tint([...this.tinted], null);
+  }
+
   setSelection(ids: Iterable<number>) {
     this.selected.clear();
     for (const i of ids) this.selected.add(i);

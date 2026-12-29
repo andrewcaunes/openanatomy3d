@@ -87,8 +87,23 @@ export class Viewer {
       h = this.container.clientHeight;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / Math.max(h, 1);
-    this.camera.updateProjectionMatrix();
+    this.applyShift();
     this.requestRender();
+  }
+
+  private shift = 0;
+  /** Move the picture right by px (a panel covers the left of the stage); 0 = centred. */
+  setShift(px: number) {
+    this.shift = px;
+    this.applyShift();
+    this.requestRender();
+  }
+  private applyShift() {
+    const w = this.container.clientWidth,
+      h = this.container.clientHeight;
+    if (this.shift && w > 0 && h > 0) this.camera.setViewOffset(w, h, -this.shift, 0, w, h);
+    else this.camera.clearViewOffset();
+    this.camera.updateProjectionMatrix();
   }
 
   private frame(t: number) {
@@ -122,7 +137,7 @@ export class Viewer {
     const x = clientX - rect.left,
       y = clientY - rect.top;
     if (x < 0 || y < 0 || x > rect.width || y > rect.height) return -1;
-    this.camera.setViewOffset(rect.width, rect.height, x, y, 1, 1);
+    this.camera.setViewOffset(rect.width, rect.height, x - this.shift, y, 1, 1);
     const prevClear = this.renderer.getClearAlpha();
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.setRenderTarget(this.pickTarget);
@@ -131,7 +146,7 @@ export class Viewer {
     this.renderer.readRenderTargetPixels(this.pickTarget, 0, 0, 1, 1, this.pickBuf);
     this.renderer.setRenderTarget(null);
     this.renderer.setClearColor(0x000000, prevClear);
-    this.camera.clearViewOffset();
+    this.applyShift();
     const b = this.pickBuf;
     const id = b[0] + b[1] * 256 + b[2] * 65536 - 1;
     return id;
@@ -188,6 +203,38 @@ export class Viewer {
       fromTarget: this.controls.target.clone(),
       toTarget: center.clone(),
     };
+  }
+
+  /** Camera flyTo would end at (for off-screen renders of the destination view). */
+  cameraAt(center: THREE.Vector3, radius: number, dir: THREE.Vector3): THREE.PerspectiveCamera {
+    const cam = this.camera.clone();
+    const fov = (cam.fov * Math.PI) / 180;
+    const fitH = radius / Math.sin(fov / 2);
+    const fitW = radius / Math.sin(Math.atan(Math.tan(fov / 2) * cam.aspect));
+    cam.position.copy(center).add(dir.clone().normalize().multiplyScalar(Math.max(fitH, fitW) * 1.05));
+    cam.up.set(0, 1, 0);
+    cam.lookAt(center);
+    cam.updateMatrixWorld();
+    return cam;
+  }
+
+  private idTarget = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: true });
+
+  /** Part index under every pixel of a small off-screen render (opaque parts only; -1 = none). */
+  renderIds(cam: THREE.Camera, w: number, h: number): Int32Array {
+    this.idTarget.setSize(w, h);
+    const prevClear = this.renderer.getClearAlpha();
+    this.renderer.setClearColor(0x000000, 0);
+    this.renderer.setRenderTarget(this.idTarget);
+    this.renderer.clear();
+    this.renderer.render(this.pickScene, cam);
+    const buf = new Uint8Array(w * h * 4);
+    this.renderer.readRenderTargetPixels(this.idTarget, 0, 0, w, h, buf);
+    this.renderer.setRenderTarget(null);
+    this.renderer.setClearColor(0x000000, prevClear);
+    const ids = new Int32Array(w * h);
+    for (let i = 0; i < ids.length; i++) ids[i] = buf[i * 4] + buf[i * 4 + 1] * 256 + buf[i * 4 + 2] * 65536 - 1;
+    return ids;
   }
 
   focus(ids: Iterable<number>) {
