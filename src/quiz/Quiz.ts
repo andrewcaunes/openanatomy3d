@@ -215,7 +215,9 @@ export class Quiz {
     this.active = true;
     if (!this.saved) this.saved = { alpha: m.snapshot(), pose: { ...this.host.pose() } };
     this.el.style.display = '';
-    this.host.viewer.setShift(this.host.viewer.container.clientWidth > 900 ? 190 : 0);
+    const cw = this.host.viewer.container.clientWidth;
+    // the panel covers the left of a wide stage, the top of a narrow one
+    this.host.viewer.setShift(cw > 900 ? 190 : 0, cw <= 760 ? Math.round(this.host.viewer.container.clientHeight * 0.17) : 0);
     this.state = 'setup';
     this.host.lock(true, false);
     this.render();

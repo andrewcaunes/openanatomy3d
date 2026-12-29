@@ -92,16 +92,18 @@ export class Viewer {
   }
 
   private shift = 0;
-  /** Move the picture right by px (a panel covers the left of the stage); 0 = centred. */
-  setShift(px: number) {
+  private shiftY = 0;
+  /** Move the picture right by px and down by py (a panel covers part of the stage); 0 = centred. */
+  setShift(px: number, py = 0) {
     this.shift = px;
+    this.shiftY = py;
     this.applyShift();
     this.requestRender();
   }
   private applyShift() {
     const w = this.container.clientWidth,
       h = this.container.clientHeight;
-    if (this.shift && w > 0 && h > 0) this.camera.setViewOffset(w, h, -this.shift, 0, w, h);
+    if ((this.shift || this.shiftY) && w > 0 && h > 0) this.camera.setViewOffset(w, h, -this.shift, -this.shiftY, w, h);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
   }
@@ -137,7 +139,7 @@ export class Viewer {
     const x = clientX - rect.left,
       y = clientY - rect.top;
     if (x < 0 || y < 0 || x > rect.width || y > rect.height) return -1;
-    this.camera.setViewOffset(rect.width, rect.height, x - this.shift, y, 1, 1);
+    this.camera.setViewOffset(rect.width, rect.height, x - this.shift, y - this.shiftY, 1, 1);
     const prevClear = this.renderer.getClearAlpha();
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.setRenderTarget(this.pickTarget);
