@@ -415,7 +415,10 @@ export class Quiz {
         it.sides.delete('');
         for (const arr of it.sides.values()) arr.push(...mid);
       }
-      if (it.sides.size) this.grpItems.push(it);
+      if (g.side) for (const sd of [...it.sides.keys()]) if (sd !== g.side) it.sides.delete(sd);
+      // playable only if every required member is in this model
+      const present = new Set(m.parts.filter((p) => p.sys === g.sys).map((p) => p.group.toLowerCase()));
+      if (it.sides.size && g.members.every((n) => present.has(n.toLowerCase()))) this.grpItems.push(it);
     }
   }
 
@@ -490,7 +493,7 @@ export class Quiz {
     const side = sides[Math.floor(Math.random() * sides.length)];
     const ids = item.sides.get(side)!;
     const lm = item.lms?.get(side);
-    const label = lm ? lm.name : ids.length === 1 ? m.parts[ids[0]].name : side ? `${cap(side)} ${item.name[0].toLowerCase()}${item.name.slice(1)}` : item.name;
+    const label = lm ? lm.name : ids.length === 1 ? m.parts[ids[0]].name : side && !item.grp?.side ? `${cap(side)} ${item.name[0].toLowerCase()}${item.name.slice(1)}` : item.name;
     const cm = this.cfg.mode;
     const mode: Ask = cm === 'mixed' ? (['type', 'choice', 'find'] as Ask[])[Math.floor(Math.random() * 3)] : cm === 'landmark' ? 'type' : cm === 'groups' ? 'select' : FACT_MODES.includes(cm) ? 'facts' : (cm as Ask);
     if (Object.keys(this.host.pose()).length) this.host.setPose({}, false);
@@ -915,7 +918,7 @@ export class Quiz {
       // find it: the layers over the structure are dissected away (not ghosted: that would point at it)
       if (find && p.sys !== 'skeletal' && (p.d ?? 0) < dt - 2) return;
       // a vessel or nerve among its look-alike neighbours: they stay, see-through
-      m.alpha[i] = tree && p.sys === p0.sys ? 110 : m.defaultAlpha(i);
+      m.alpha[i] = tree && p.sys === p0.sys && !group ? 110 : m.defaultAlpha(i);   // (groups: they must stay clickable)
     });
     for (const i of ids) m.alpha[i] = OPAQUE;
     if (!find && !group) m.tint(ids, TARGET);
