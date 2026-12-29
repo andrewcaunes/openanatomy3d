@@ -1261,6 +1261,16 @@ export class Quiz {
     return out;
   }
 
+  /** the review row's note: the answer to learn for the fact games, else the wrong guess */
+  private reviewNote(q: Question): Node | null {
+    const mf = q.item.mf;
+    if (q.mode === 'facts' && mf) {
+      const f = this.cfg.mode === 'nerve' ? mf.nerve : this.cfg.mode === 'action' ? mf.actions : [...mf.origin, ...mf.insertion];
+      return h('small.learn', {}, f.map((x) => x.label.replace(/\s*\(.*?\)/g, '')).slice(0, 2).join(' · '));
+    }
+    return q.given && q.mode !== 'select' ? h('small', {}, q.given) : null;
+  }
+
   private renderEnd(): Node[] {
     const n = this.log.length;
     const pct = n ? Math.round((100 * this.total) / n) : 0;
@@ -1276,7 +1286,7 @@ export class Quiz {
             {},
             h('div.lbl', {}, 'To review (click to see it)'),
             missed.map((q) =>
-              h('button', { onclick: () => this.review(q) }, h('span', {}, q.score > 0 ? '◐' : '✗'), q.label, q.given ? h('small', {}, q.given) : null),
+              h('button', { onclick: () => this.review(q) }, h('span', {}, q.score > 0 ? '◐' : '✗'), q.label, this.reviewNote(q)),
             ),
           )
         : h('p', {}, 'Flawless!'),

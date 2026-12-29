@@ -264,3 +264,4 @@ body.quiz-q .tooltip { display: none !important; }
 .mfacts .play { margin-left: auto; font-size: 10px; padding: 1px 6px; }
 .mfacts button:hover { background: #222732; }
 .quiz .mode.empty { opacity: 0.35; }
+.quiz .missed small.learn { text-decoration: none; color: #8fd8a8; }
