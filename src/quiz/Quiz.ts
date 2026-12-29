@@ -975,10 +975,24 @@ export class Quiz {
     const cats = CATEGORIES.filter((c) => c.sys.some((s) => present.has(s)));
     const count = h('span.count');
     const startBtn = h('button.primary', { onclick: () => this.start() }, 'Start') as HTMLButtonElement;
+    // structures of this selection answered wrong more often than right: a session of just those
+    const missed = () =>
+      this.pool().filter((it) => {
+        const st = this.stats.items[it.key];
+        return st && st[1] < st[0] * 0.5;
+      });
+    const mistakesBtn = h('button', { title: 'Only the structures you got wrong more often than right' }) as HTMLButtonElement;
+    mistakesBtn.onclick = () => {
+      const l = missed();
+      if (l.length) this.start(this.order(l).slice(0, Number.isFinite(this.cfg.len) ? this.cfg.len : l.length));
+    };
     const refresh = () => {
       const n = this.pool().length;
       count.textContent = `${n} structure${n === 1 ? '' : 's'}`;
       startBtn.disabled = n === 0;
+      const k = missed().length;
+      mistakesBtn.textContent = `↺ My mistakes (${k})`;
+      mistakesBtn.style.display = k ? '' : 'none';
     };
     const seg = <T>(opts: [string, T, string?][], get: () => T, set: (v: T) => void) => {
       const box = h('div.seg');
@@ -1051,7 +1065,7 @@ export class Quiz {
       h('div.lbl', {}, 'Region'),
       chips(REGIONS, () => this.cfg.regions, (l) => (this.cfg.regions = l), 'Whole body'),
       h('div.row2', {}, noLevel ? null : h('div', {}, h('div.lbl', {}, 'Level'), seg(DIFFS.map(([l, , tip], k) => [l, k, tip] as [string, number, string]), () => this.cfg.diff, (v) => (this.cfg.diff = v))), h('div', {}, h('div.lbl', {}, 'Questions'), seg(LENGTHS.map(([l, v]) => [l, v] as [string, number]), () => this.cfg.len, (v) => (this.cfg.len = v)))),
-      h('div.go', {}, count, startBtn),
+      h('div.go', {}, count, mistakesBtn, startBtn),
       s.answered ? h('div.stat', {}, `${s.answered} answers so far · ${Math.round((100 * s.correct) / s.answered)} % right · missed structures come back more often`) : null,
     ];
   }

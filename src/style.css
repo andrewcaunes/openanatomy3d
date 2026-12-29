@@ -173,7 +173,10 @@ body.quiz-q .tooltip { display: none !important; }
 .quiz .chips button.on, .quiz .seg button.on { border-color: var(--accent); color: var(--accent); background: #13303b; }
 .quiz .seg { display: flex; gap: 3px; }
 .quiz .row2 { display: flex; gap: 14px; flex-wrap: wrap; }
-.quiz .go { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.quiz .go { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.quiz .go .count { margin-right: auto; }
+.quiz .go > button:not(.primary) { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 8px; padding: 7px 10px; cursor: pointer; font-size: 12px; }
+.quiz .go > button:not(.primary):hover { background: #222732; }
 .quiz .count { color: var(--muted); font-size: 12px; }
 .quiz button.primary { padding: 7px 16px; border-radius: 8px; border: 1px solid #2c6d85; background: #1d6f8c; color: #fff; cursor: pointer; font-weight: 600; }
 .quiz button.primary:hover { background: #2285a8; }
