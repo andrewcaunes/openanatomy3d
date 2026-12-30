@@ -3,6 +3,7 @@
  * Sources: standard references (Gray's Anatomy, Moore's Clinically Oriented Anatomy, Netter).
  * `parts` are the model's muscular group names; `bones` are skeletal / connective group names.
  */
+import type { Zone } from './zones';
 
 /** A fact the player must name: `keys` are alternatives, each alternative a list of word stems that must ALL appear (case-insensitive, accents ignored) in one comma/semicolon/"and"-separated clause of the answer. Keep stems short and robust to wording: e.g. ['coracoid'] ; ['greater', 'tubercle'] or ['greater', 'tuberosity'] ; ['elbow', 'flex'] ; ['supinat'] . */
 export interface Fact {
@@ -16,7 +17,7 @@ export interface Fact {
 export interface MuscleFacts {
   name: string;            // textbook muscle name, e.g. "Biceps brachii"
   parts: string[];         // muscular group names from groups.json making up this muscle (exact strings; ≥1)
-  region: 'head' | 'neck' | 'trunk' | 'upper-limb' | 'lower-limb';
+  zone: Zone;              // body zone of its textbook section (zones.ts)
   origin: Fact[];
   insertion: Fact[];
   actions: Fact[];         // main actions, most important first (2–5)
@@ -28,7 +29,7 @@ export interface MuscleFacts {
 // ---------------------------------------------------------------------------
 
 type Move = NonNullable<Fact['move']>;
-type Region = MuscleFacts['region'];
+type Region = Zone;
 
 /** "a b | c" -> [['a','b'],['c']] : alternatives separated by '|', stems by spaces. */
 const K = (s: string): string[][] =>
@@ -51,7 +52,7 @@ const mu = (
   insertion: Fact[],
   actions: Fact[],
   nerve: Fact[],
-): MuscleFacts => ({ name, parts, region, origin, insertion, actions, nerve });
+): MuscleFacts => ({ name, parts, zone: region, origin, insertion, actions, nerve });
 
 // Bone name helpers ----------------------------------------------------------
 const ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth'];
@@ -146,7 +147,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // TRUNK — superficial back / pectoral region (axio-appendicular)
   // =========================================================================
-  mu('Trapezius', 'trunk',
+  mu('Trapezius', 'back',
     ['Descending part of trapezius', 'Transverse part of trapezius', 'Ascending part of trapezius'],
     [
       at('External occipital protuberance and medial third of the superior nuchal line', 'occipit | nuchal line | superior nuchal', ['Occipital bone']),
@@ -166,7 +167,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Spinal accessory nerve (CN XI), with C3–C4 proprioceptive fibres', 'accessory | cn xi | cranial xi | cn 11 | eleventh cranial')],
   ),
-  mu('Latissimus dorsi', 'trunk', ['Latissimus dorsi'],
+  mu('Latissimus dorsi', 'back', ['Latissimus dorsi'],
     [
       at('Spinous processes of the inferior six thoracic vertebrae (T7–T12)', 'spinous | thoracic vertebra | t7', T(7, 12)),
       at('Thoracolumbar fascia (to lumbar and sacral spines)', 'thoracolumbar | lumbodorsal | lumbar fascia', [...L(1, 5), 'Sacrum']),
@@ -177,7 +178,7 @@ export const MUSCLES: MuscleFacts[] = [
     [SH_EXT(), SH_ADD(), SH_MROT()],
     [nv('Thoracodorsal nerve (C6–C8)', 'thoracodorsal | middle subscapular')],
   ),
-  mu('Rhomboid major', 'trunk', ['Rhomboid major'],
+  mu('Rhomboid major', 'back', ['Rhomboid major'],
     [at('Spinous processes of T2–T5', 'spinous | thoracic vertebra | t2', T(2, 5))],
     [at('Medial border of the scapula, from the root of the spine to the inferior angle', 'medial border | vertebral border | medial scapul', ['Scapula'])],
     [
@@ -187,7 +188,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Dorsal scapular nerve (C4–C5)', 'dorsal scapular')],
   ),
-  mu('Rhomboid minor', 'trunk', ['Rhomboid minor'],
+  mu('Rhomboid minor', 'back', ['Rhomboid minor'],
     [
       at('Ligamentum nuchae', 'nuch', C(7, 7)),
       at('Spinous processes of C7 and T1', 'spinous | c7 | t1 | vertebra', [...C(7, 7), ...T(1, 1)]),
@@ -200,7 +201,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Dorsal scapular nerve (C4–C5)', 'dorsal scapular')],
   ),
-  mu('Levator scapulae', 'trunk', ['Levator scapulae'],
+  mu('Levator scapulae', 'back', ['Levator scapulae'],
     [at('Posterior tubercles of the transverse processes of C1–C4', 'transverse | cervical | c1 | atlas', C(1, 4))],
     [at('Medial border of the scapula, from the superior angle to the root of the spine', 'superior angle | medial border | vertebral border', ['Scapula'])],
     [
@@ -213,7 +214,7 @@ export const MUSCLES: MuscleFacts[] = [
       nv('Cervical spinal nerves (C3–C4)', 'cervical | c3 | c4 | cervical plexus'),
     ],
   ),
-  mu('Serratus anterior', 'trunk', ['Serratus anterior'],
+  mu('Serratus anterior', 'thorax', ['Serratus anterior'],
     [at('External surfaces of the lateral parts of ribs 1–8', 'rib', R(1, 8))],
     [at('Anterior (costal) surface of the medial border of the scapula', 'medial border | vertebral border | medial scapul', ['Scapula'])],
     [
@@ -223,7 +224,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Long thoracic nerve (C5–C7)', 'long thoracic | bell')],
   ),
-  mu('Pectoralis major', 'trunk',
+  mu('Pectoralis major', 'thorax',
     ['Clavicular part of pectoralis major', 'Sternocostal part of pectoralis major', 'Abdominal part of pectoralis major'],
     [
       at('Clavicular head: anterior surface of the medial half of the clavicle', 'clavic', ['Clavicle']),
@@ -243,7 +244,7 @@ export const MUSCLES: MuscleFacts[] = [
       nv('Medial pectoral nerve (C8–T1)', 'medial pectoral'),
     ],
   ),
-  mu('Pectoralis minor', 'trunk', ['Pectoralis minor'],
+  mu('Pectoralis minor', 'thorax', ['Pectoralis minor'],
     [at('Ribs 3–5, near their costal cartilages', 'rib', R(3, 5))],
     [at('Medial border and superior surface of the coracoid process of the scapula', 'coracoid', ['Scapula'])],
     [
@@ -252,7 +253,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Medial pectoral nerve (C8–T1)', 'medial pectoral')],
   ),
-  mu('Subclavius', 'trunk', ['Subclavius'],
+  mu('Subclavius', 'thorax', ['Subclavius'],
     [at('Junction of the first rib and its costal cartilage', 'first rib | 1st rib | rib | costal', ['First rib', 'First costal cartilage'])],
     [at('Inferior surface of the middle third of the clavicle', 'clavic', ['Clavicle'])],
     [
@@ -265,7 +266,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // UPPER LIMB — scapulohumeral
   // =========================================================================
-  mu('Deltoid', 'upper-limb',
+  mu('Deltoid', 'shoulder',
     ['Clavicular part of deltoid', 'Acromial part of deltoid', 'Spinal part of deltoid'],
     [
       at('Lateral third of the clavicle', 'clavic', ['Clavicle']),
@@ -282,7 +283,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Axillary nerve (C5–C6)', 'axillary | circumflex')],
   ),
-  mu('Supraspinatus', 'upper-limb', ['Supraspinatus'],
+  mu('Supraspinatus', 'shoulder', ['Supraspinatus'],
     [at('Supraspinous fossa of the scapula', 'supraspin', ['Scapula'])],
     [at('Superior facet of the greater tubercle of the humerus', 'greater tuber', ['Humerus'])],
     [
@@ -291,25 +292,25 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Suprascapular nerve (C5–C6)', 'suprascapular')],
   ),
-  mu('Infraspinatus', 'upper-limb', ['Infraspinatus muscle'],
+  mu('Infraspinatus', 'shoulder', ['Infraspinatus muscle'],
     [at('Infraspinous fossa of the scapula', 'infraspin', ['Scapula'])],
     [at('Middle facet of the greater tubercle of the humerus', 'greater tuber', ['Humerus'])],
     [SH_LROT(), SH_STAB],
     [nv('Suprascapular nerve (C5–C6)', 'suprascapular')],
   ),
-  mu('Teres minor', 'upper-limb', ['Teres minor'],
+  mu('Teres minor', 'shoulder', ['Teres minor'],
     [at('Middle part of the lateral border of the scapula', 'lateral border | axillary border | lateral scapul', ['Scapula'])],
     [at('Inferior facet of the greater tubercle of the humerus', 'greater tuber', ['Humerus'])],
     [SH_LROT(), SH_STAB],
     [nv('Axillary nerve (C5–C6)', 'axillary | circumflex')],
   ),
-  mu('Subscapularis', 'upper-limb', ['Subscapularis'],
+  mu('Subscapularis', 'shoulder', ['Subscapularis'],
     [at('Subscapular fossa (anterior/costal surface of the scapula)', 'subscapular | costal surface | anterior surface', ['Scapula'])],
     [at('Lesser tubercle of the humerus', 'lesser tuber', ['Humerus'])],
     [SH_MROT(), SH_ADD(), SH_STAB],
     [nv('Upper and lower subscapular nerves (C5–C6)', 'subscapular')],
   ),
-  mu('Teres major', 'upper-limb', ['Teres major'],
+  mu('Teres major', 'shoulder', ['Teres major'],
     [at('Posterior surface of the inferior angle of the scapula', 'inferior angle | lateral border', ['Scapula'])],
     [at('Medial lip of the intertubercular sulcus of the humerus', 'medial lip', ['Humerus'])],
     [SH_ADD(), SH_MROT(), SH_EXT()],
@@ -319,7 +320,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // UPPER LIMB — arm
   // =========================================================================
-  mu('Coracobrachialis', 'upper-limb', ['Coracobrachialis'],
+  mu('Coracobrachialis', 'arm', ['Coracobrachialis'],
     [at('Tip of the coracoid process of the scapula', 'coracoid', ['Scapula'])],
     [at('Middle third of the medial surface of the humerus', 'humer | shaft', ['Humerus'])],
     [
@@ -328,7 +329,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Musculocutaneous nerve (C5–C7)', 'musculocutaneous')],
   ),
-  mu('Biceps brachii', 'upper-limb', ['Long head of biceps brachii', 'Short head of biceps brachii'],
+  mu('Biceps brachii', 'arm', ['Long head of biceps brachii', 'Short head of biceps brachii'],
     [
       at('Short head: tip of the coracoid process of the scapula', 'coracoid', ['Scapula']),
       at('Long head: supraglenoid tubercle of the scapula', 'supraglenoid', ['Scapula']),
@@ -344,7 +345,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Musculocutaneous nerve (C5–C6)', 'musculocutaneous')],
   ),
-  mu('Brachialis', 'upper-limb', ['Brachialis'],
+  mu('Brachialis', 'arm', ['Brachialis'],
     [at('Distal half of the anterior surface of the humerus', 'humer', ['Humerus'])],
     [at('Coronoid process and tuberosity of the ulna', 'coronoid | ulna', ['Ulna'])],
     [
@@ -353,7 +354,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Musculocutaneous nerve (C5–C6); small lateral part from the radial nerve (C7)', 'musculocutaneous')],
   ),
-  mu('Triceps brachii', 'upper-limb',
+  mu('Triceps brachii', 'arm',
     ['Long head of triceps brachii', 'Lateral head of triceps brachii', 'Medial head of triceps brachii'],
     [
       at('Long head: infraglenoid tubercle of the scapula', 'infraglenoid', ['Scapula']),
@@ -368,7 +369,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Radial nerve (C6–C8)', 'radial')],
   ),
-  mu('Anconeus', 'upper-limb', ['Anconeus'],
+  mu('Anconeus', 'arm', ['Anconeus'],
     [at('Lateral epicondyle of the humerus', kLatEpi, ['Humerus'])],
     [at('Lateral surface of the olecranon and superior part of the posterior surface of the ulna', 'olecran | ulna', ['Ulna'])],
     [
@@ -382,7 +383,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // UPPER LIMB — anterior forearm
   // =========================================================================
-  mu('Pronator teres', 'upper-limb', ['Humeral head of pronator teres', 'Ulnar head of pronator teres'],
+  mu('Pronator teres', 'forearm', ['Humeral head of pronator teres', 'Ulnar head of pronator teres'],
     [
       at('Humeral head: medial epicondyle of the humerus (common flexor origin)', kMedEpi, ['Humerus']),
       at('Ulnar head: coronoid process of the ulna', 'coronoid | ulna', ['Ulna']),
@@ -391,19 +392,19 @@ export const MUSCLES: MuscleFacts[] = [
     [PRON(), EL_FLEX('Weak flexion of the elbow', 60)],
     [nv('Median nerve (C6–C7)', 'median')],
   ),
-  mu('Flexor carpi radialis', 'upper-limb', ['Flexor carpi radialis'],
+  mu('Flexor carpi radialis', 'forearm', ['Flexor carpi radialis'],
     [at('Medial epicondyle of the humerus (common flexor origin)', kMedEpi, ['Humerus'])],
     [at('Base of the second metacarpal (and third)', 'metacarp', MC(2, 3))],
     [WR_FLEX(), WR_RAD()],
     [nv('Median nerve (C6–C7)', 'median')],
   ),
-  mu('Palmaris longus', 'upper-limb', ['Palmaris longus'],
+  mu('Palmaris longus', 'forearm', ['Palmaris longus'],
     [at('Medial epicondyle of the humerus (common flexor origin)', kMedEpi, ['Humerus'])],
     [at('Distal half of the flexor retinaculum and apex of the palmar aponeurosis', 'palmar aponeuro | aponeuro | retinacul | palmar fascia', [FR])],
     [WR_FLEX('Flexion of the wrist', 50), ac('Tenses the palmar aponeurosis', 'tens | aponeuro')],
     [nv('Median nerve (C7–C8)', 'median')],
   ),
-  mu('Flexor carpi ulnaris', 'upper-limb', ['Humeral head of flexor carpi ulnaris', 'Ulnar head of flexor carpi ulnaris'],
+  mu('Flexor carpi ulnaris', 'forearm', ['Humeral head of flexor carpi ulnaris', 'Ulnar head of flexor carpi ulnaris'],
     [
       at('Humeral head: medial epicondyle of the humerus (common flexor origin)', kMedEpi, ['Humerus']),
       at('Ulnar head: olecranon and posterior border of the ulna', 'olecran | ulna', ['Ulna']),
@@ -415,7 +416,7 @@ export const MUSCLES: MuscleFacts[] = [
     [WR_FLEX(), WR_ULN()],
     [nv('Ulnar nerve (C7–C8)', 'ulnar')],
   ),
-  mu('Flexor digitorum superficialis', 'upper-limb', ['Flexor digitorum superficialis'],
+  mu('Flexor digitorum superficialis', 'forearm', ['Flexor digitorum superficialis'],
     [
       at('Humero-ulnar head: medial epicondyle of the humerus and coronoid process of the ulna', `${kMedEpi} | coronoid`, ['Humerus', 'Ulna']),
       at('Radial head: superior half of the anterior border of the radius', 'radi', ['Radius']),
@@ -428,7 +429,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Median nerve (C7–T1)', 'median')],
   ),
-  mu('Flexor digitorum profundus', 'upper-limb', ['Flexor digitorum profundus'],
+  mu('Flexor digitorum profundus', 'forearm', ['Flexor digitorum profundus'],
     [
       at('Proximal three-quarters of the medial and anterior surfaces of the ulna', 'ulna', ['Ulna']),
       at('Interosseous membrane', 'interosseous', [IOM_F]),
@@ -444,7 +445,7 @@ export const MUSCLES: MuscleFacts[] = [
       nv('Lateral part (digits 2–3): anterior interosseous branch of the median nerve (C8–T1)', 'median | anterior interosseous'),
     ],
   ),
-  mu('Flexor pollicis longus', 'upper-limb', ['Flexor pollicis longus'],
+  mu('Flexor pollicis longus', 'forearm', ['Flexor pollicis longus'],
     [
       at('Anterior surface of the radius', 'radi', ['Radius']),
       at('Adjacent interosseous membrane', 'interosseous', [IOM_F]),
@@ -456,7 +457,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Anterior interosseous nerve, branch of the median nerve (C8–T1)', 'anterior interosseous | median')],
   ),
-  mu('Pronator quadratus', 'upper-limb', ['Pronator quadratus'],
+  mu('Pronator quadratus', 'forearm', ['Pronator quadratus'],
     [at('Distal quarter of the anterior surface of the ulna', 'ulna', ['Ulna'])],
     [at('Distal quarter of the anterior surface of the radius', 'radi', ['Radius'])],
     [PRON('Pronation of the forearm (prime pronator)'), ac('Binds the radius and ulna together (resists separation)', 'bind | hold | together | stabili')],
@@ -466,7 +467,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // UPPER LIMB — posterior forearm
   // =========================================================================
-  mu('Brachioradialis', 'upper-limb', ['Brachioradialis'],
+  mu('Brachioradialis', 'forearm', ['Brachioradialis'],
     [at('Proximal two-thirds of the lateral supracondylar ridge of the humerus', 'supracondyl | humer', ['Humerus'])],
     [at('Lateral surface of the distal radius, proximal to the styloid process', 'styloid | radi', ['Radius'])],
     [
@@ -475,19 +476,19 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Radial nerve (C5–C6)', 'radial')],
   ),
-  mu('Extensor carpi radialis longus', 'upper-limb', ['Extensor carpi radialis longus'],
+  mu('Extensor carpi radialis longus', 'forearm', ['Extensor carpi radialis longus'],
     [at('Lateral supracondylar ridge of the humerus', 'supracondyl | humer', ['Humerus'])],
     [at('Dorsal surface of the base of the second metacarpal', 'metacarp', MC(2))],
     [WR_EXT(), WR_RAD()],
     [nv('Radial nerve (C6–C7)', 'radial')],
   ),
-  mu('Extensor carpi radialis brevis', 'upper-limb', ['Extensor carpi radialis brevis'],
+  mu('Extensor carpi radialis brevis', 'forearm', ['Extensor carpi radialis brevis'],
     [at('Lateral epicondyle of the humerus (common extensor origin)', kLatEpi, ['Humerus'])],
     [at('Dorsal surface of the base of the third metacarpal', 'metacarp', MC(3))],
     [WR_EXT(), WR_RAD()],
     [nv('Deep branch of the radial nerve (C7–C8)', 'radial | posterior interosseous')],
   ),
-  mu('Extensor digitorum', 'upper-limb', ['Extensor digitorum'],
+  mu('Extensor digitorum', 'forearm', ['Extensor digitorum'],
     [at('Lateral epicondyle of the humerus (common extensor origin)', kLatEpi, ['Humerus'])],
     [at('Extensor expansions of the medial four digits (to middle and distal phalanges)', 'expans | hood | phalan', [...PF('Middle', 2, 3, 4, 5), ...PF('Distal', 2, 3, 4, 5)])],
     [
@@ -496,7 +497,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior interosseous nerve, branch of the radial nerve (C7–C8)', 'posterior interosseous | radial')],
   ),
-  mu('Extensor digiti minimi', 'upper-limb', ['Extensor digiti minimi'],
+  mu('Extensor digiti minimi', 'forearm', ['Extensor digiti minimi'],
     [at('Lateral epicondyle of the humerus (common extensor origin)', kLatEpi, ['Humerus'])],
     [at('Extensor expansion of the fifth digit', 'expans | hood | little | fifth | 5th | phalan', [...PF('Proximal', 5), ...PF('Middle', 5), ...PF('Distal', 5)])],
     [
@@ -505,7 +506,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior interosseous nerve, branch of the radial nerve (C7–C8)', 'posterior interosseous | radial')],
   ),
-  mu('Extensor carpi ulnaris', 'upper-limb', ['Extensor carpi ulnaris'],
+  mu('Extensor carpi ulnaris', 'forearm', ['Extensor carpi ulnaris'],
     [
       at('Lateral epicondyle of the humerus (common extensor origin)', kLatEpi, ['Humerus']),
       at('Posterior border of the ulna', 'ulna', ['Ulna']),
@@ -514,7 +515,7 @@ export const MUSCLES: MuscleFacts[] = [
     [WR_EXT(), WR_ULN()],
     [nv('Posterior interosseous nerve, branch of the radial nerve (C7–C8)', 'posterior interosseous | radial')],
   ),
-  mu('Supinator', 'upper-limb', ['Supinator'],
+  mu('Supinator', 'forearm', ['Supinator'],
     [
       at('Lateral epicondyle of the humerus', kLatEpi, ['Humerus']),
       at('Radial collateral and annular ligaments', 'annular | collateral | ligament'),
@@ -524,7 +525,7 @@ export const MUSCLES: MuscleFacts[] = [
     [SUP('Supination of the forearm (especially with the elbow extended)'), ac('Holds the forearm supinated (slow, unopposed supination)', 'hold | slow | unresist')],
     [nv('Deep branch of the radial nerve (C5–C6)', 'radial | posterior interosseous')],
   ),
-  mu('Abductor pollicis longus', 'upper-limb', ['Abductor pollicis longus'],
+  mu('Abductor pollicis longus', 'forearm', ['Abductor pollicis longus'],
     [
       at('Posterior surface of the proximal half of the ulna', 'ulna', ['Ulna']),
       at('Posterior surface of the proximal half of the radius', 'radi', ['Radius']),
@@ -538,7 +539,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior interosseous nerve, branch of the radial nerve (C7–C8)', 'posterior interosseous | radial')],
   ),
-  mu('Extensor pollicis brevis', 'upper-limb', ['Extensor pollicis brevis'],
+  mu('Extensor pollicis brevis', 'forearm', ['Extensor pollicis brevis'],
     [
       at('Posterior surface of the distal third of the radius', 'radi', ['Radius']),
       at('Interosseous membrane', 'interosseous', [IOM_F]),
@@ -550,7 +551,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior interosseous nerve, branch of the radial nerve (C7–C8)', 'posterior interosseous | radial')],
   ),
-  mu('Extensor pollicis longus', 'upper-limb', ['Extensor pollicis longus'],
+  mu('Extensor pollicis longus', 'forearm', ['Extensor pollicis longus'],
     [
       at('Posterior surface of the middle third of the ulna', 'ulna', ['Ulna']),
       at('Interosseous membrane', 'interosseous', [IOM_F]),
@@ -562,7 +563,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior interosseous nerve, branch of the radial nerve (C7–C8)', 'posterior interosseous | radial')],
   ),
-  mu('Extensor indicis', 'upper-limb', ['Extensor indicis'],
+  mu('Extensor indicis', 'forearm', ['Extensor indicis'],
     [
       at('Posterior surface of the distal third of the ulna', 'ulna', ['Ulna']),
       at('Interosseous membrane', 'interosseous', [IOM_F]),
@@ -578,7 +579,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // UPPER LIMB — hand
   // =========================================================================
-  mu('Abductor pollicis brevis', 'upper-limb', ['Abductor pollicis brevis'],
+  mu('Abductor pollicis brevis', 'hand', ['Abductor pollicis brevis'],
     [
       at('Flexor retinaculum', 'retinacul | transverse carpal', [FR]),
       at('Tubercles of the scaphoid and trapezium', 'scaphoid | trapezium', ['Scaphoid', 'Trapezium']),
@@ -587,7 +588,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Abduction of the thumb', 'abduct'), ac('Assists opposition of the thumb', 'oppos')],
     [nv('Recurrent (thenar) branch of the median nerve (C8–T1)', 'median | recurrent | thenar')],
   ),
-  mu('Flexor pollicis brevis', 'upper-limb', ['Flexor pollicis brevis', 'Superficial head of flexor pollicis brevis'],
+  mu('Flexor pollicis brevis', 'hand', ['Flexor pollicis brevis', 'Superficial head of flexor pollicis brevis'],
     [
       at('Superficial head: flexor retinaculum and tubercle of the trapezium', 'retinacul | trapezium | transverse carpal', [FR, 'Trapezium']),
       at('Deep head: trapezoid and capitate', 'trapezoid | capitat', ['Trapezoid', 'Capitate']),
@@ -596,7 +597,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Flexion of the thumb at the metacarpophalangeal joint', 'flex'), ac('Assists opposition of the thumb', 'oppos')],
     [nv('Recurrent (thenar) branch of the median nerve (C8–T1); deep head often ulnar nerve', 'median | recurrent | thenar')],
   ),
-  mu('Opponens pollicis', 'upper-limb', ['Opponens pollicis'],
+  mu('Opponens pollicis', 'hand', ['Opponens pollicis'],
     [
       at('Flexor retinaculum', 'retinacul | transverse carpal', [FR]),
       at('Tubercle of the trapezium', 'trapezium', ['Trapezium']),
@@ -605,7 +606,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Opposition of the thumb (draws the first metacarpal medially, rotates it medially)', 'oppos')],
     [nv('Recurrent (thenar) branch of the median nerve (C8–T1)', 'median | recurrent | thenar')],
   ),
-  mu('Adductor pollicis', 'upper-limb', ['Oblique head of adductor pollicis', 'Transverse head of adductor pollicis'],
+  mu('Adductor pollicis', 'hand', ['Oblique head of adductor pollicis', 'Transverse head of adductor pollicis'],
     [
       at('Oblique head: bases of the 2nd and 3rd metacarpals, capitate and adjacent carpals', 'capitat | metacarp', [...MC(2, 3), 'Capitate']),
       at('Transverse head: anterior surface of the shaft of the 3rd metacarpal', 'third metacarp | 3rd metacarp | metacarp', MC(3)),
@@ -614,13 +615,13 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Adduction of the thumb (toward the palm)', 'adduct'), ac('Gives power to the grip (pinch)', 'grip | grasp | pinch')],
     [nv('Deep branch of the ulnar nerve (C8–T1)', 'ulnar')],
   ),
-  mu('Abductor digiti minimi (hand)', 'upper-limb', ['Abductor digiti minimi of hand'],
+  mu('Abductor digiti minimi (hand)', 'hand', ['Abductor digiti minimi of hand'],
     [at('Pisiform', 'pisiform', ['Pisiform'])],
     [at('Medial side of the base of the proximal phalanx of the fifth digit', 'proximal phalan | little | fifth | 5th', PF('Proximal', 5))],
     [ac('Abduction of the little finger', 'abduct'), ac('Assists flexion of its metacarpophalangeal joint', 'flex')],
     [nv('Deep branch of the ulnar nerve (C8–T1)', 'ulnar')],
   ),
-  mu('Flexor digiti minimi brevis (hand)', 'upper-limb', ['Flexor digiti minimi brevis of hand'],
+  mu('Flexor digiti minimi brevis (hand)', 'hand', ['Flexor digiti minimi brevis of hand'],
     [
       at('Hook of the hamate', 'hamat | hamulus', ['Hamate']),
       at('Flexor retinaculum', 'retinacul | transverse carpal', [FR]),
@@ -629,7 +630,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Flexion of the proximal phalanx of the little finger (MCP joint)', 'flex')],
     [nv('Deep branch of the ulnar nerve (C8–T1)', 'ulnar')],
   ),
-  mu('Opponens digiti minimi (hand)', 'upper-limb', ['Opponens digiti minimi of hand'],
+  mu('Opponens digiti minimi (hand)', 'hand', ['Opponens digiti minimi of hand'],
     [
       at('Hook of the hamate', 'hamat | hamulus', ['Hamate']),
       at('Flexor retinaculum', 'retinacul | transverse carpal', [FR]),
@@ -638,7 +639,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Draws the fifth metacarpal anteriorly and rotates it laterally, bringing the little finger into opposition with the thumb', 'oppos | cup')],
     [nv('Deep branch of the ulnar nerve (C8–T1)', 'ulnar')],
   ),
-  mu('Lumbricals (hand)', 'upper-limb', ['Set of lumbricals of hand'],
+  mu('Lumbricals (hand)', 'hand', ['Set of lumbricals of hand'],
     [at('Tendons of flexor digitorum profundus (lateral two: unipennate; medial two: bipennate)', 'profundus | fdp | tendon')],
     [at('Lateral sides of the extensor expansions of digits 2–5', 'expans | hood', PF('Proximal', 2, 3, 4, 5))],
     [
@@ -650,7 +651,7 @@ export const MUSCLES: MuscleFacts[] = [
       nv('Medial two (3rd and 4th): deep branch of the ulnar nerve (C8–T1)', 'ulnar'),
     ],
   ),
-  mu('Dorsal interossei (hand)', 'upper-limb', ['Set of dorsal interossei of hand'],
+  mu('Dorsal interossei (hand)', 'hand', ['Set of dorsal interossei of hand'],
     [at('Adjacent sides of two metacarpals (bipennate)', 'metacarp', MC(1, 2, 3, 4, 5))],
     [at('Bases of the proximal phalanges and extensor expansions of digits 2–4', 'proximal phalan | expans | hood | phalan', PF('Proximal', 2, 3, 4))],
     [
@@ -659,7 +660,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Deep branch of the ulnar nerve (C8–T1)', 'ulnar')],
   ),
-  mu('Palmar interossei (hand)', 'upper-limb', ['Set of palmar interossei of hand'],
+  mu('Palmar interossei (hand)', 'hand', ['Set of palmar interossei of hand'],
     [at('Palmar surfaces of the 2nd, 4th and 5th metacarpals (unipennate)', 'metacarp', MC(2, 4, 5))],
     [at('Extensor expansions and bases of the proximal phalanges of digits 2, 4 and 5', 'proximal phalan | expans | hood | phalan', PF('Proximal', 2, 4, 5))],
     [
@@ -672,7 +673,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // TRUNK — posterior abdominal wall / hip flexors
   // =========================================================================
-  mu('Psoas major', 'trunk', ['Psoas major'],
+  mu('Psoas major', 'abdomen', ['Psoas major'],
     [
       at('Sides of the bodies of T12–L5 and the intervening intervertebral discs', 'bod | lumbar | vertebra | disc | disk | t12', [...T(12, 12), ...L(1, 5)]),
       at('Transverse processes of the lumbar vertebrae', 'transverse | lumbar', L(1, 5)),
@@ -685,7 +686,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Anterior rami of lumbar nerves (L1–L3)', `${kAntRami} | lumbar | l1 | l2 | lumbar plexus`)],
   ),
-  mu('Iliacus', 'trunk', ['Iliacus'],
+  mu('Iliacus', 'abdomen', ['Iliacus'],
     [
       at('Iliac fossa (superior two-thirds)', 'iliac fossa | fossa | ili', ['Hip bone']),
       at('Iliac crest and ala of the sacrum', 'crest | ala | sacr', ['Hip bone', 'Sacrum']),
@@ -698,7 +699,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // LOWER LIMB — gluteal region
   // =========================================================================
-  mu('Gluteus maximus', 'lower-limb', ['Gluteus maximus'],
+  mu('Gluteus maximus', 'hip', ['Gluteus maximus'],
     [
       at('Ilium posterior to the posterior gluteal line', 'ili | gluteal line', ['Hip bone']),
       at('Dorsal surface of the sacrum and coccyx', 'sacr | coccy', ['Sacrum']),
@@ -715,7 +716,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Inferior gluteal nerve (L5–S2)', 'inferior gluteal')],
   ),
-  mu('Gluteus medius', 'lower-limb', ['Gluteus medius'],
+  mu('Gluteus medius', 'hip', ['Gluteus medius'],
     [at('External surface of the ilium between the anterior and posterior gluteal lines', 'ili | gluteal line', ['Hip bone'])],
     [at('Lateral surface of the greater trochanter of the femur', 'greater trochanter', ['Femur'])],
     [
@@ -725,7 +726,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Superior gluteal nerve (L4–S1)', 'superior gluteal')],
   ),
-  mu('Gluteus minimus', 'lower-limb', ['Gluteus minimus'],
+  mu('Gluteus minimus', 'hip', ['Gluteus minimus'],
     [at('External surface of the ilium between the anterior and inferior gluteal lines', 'ili | gluteal line', ['Hip bone'])],
     [at('Anterior surface of the greater trochanter of the femur', 'greater trochanter', ['Femur'])],
     [
@@ -735,7 +736,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Superior gluteal nerve (L4–S1)', 'superior gluteal')],
   ),
-  mu('Tensor fasciae latae', 'lower-limb', ['Tensor fasciae latae'],
+  mu('Tensor fasciae latae', 'hip', ['Tensor fasciae latae'],
     [
       at('Anterior superior iliac spine (ASIS)', 'asis | anterior superior iliac | anterior superior spine', ['Hip bone']),
       at('Anterior part of the external lip of the iliac crest', 'iliac crest | ili crest', ['Hip bone']),
@@ -749,7 +750,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Superior gluteal nerve (L4–S1)', 'superior gluteal')],
   ),
-  mu('Piriformis', 'lower-limb', ['Piriformis'],
+  mu('Piriformis', 'hip', ['Piriformis'],
     [
       at('Anterior (pelvic) surface of the sacrum (S2–S4)', 'sacr', ['Sacrum']),
       at('Superior margin of the greater sciatic notch and sacrotuberous ligament', 'sciatic notch | sacrotuberous | ili', ['Hip bone']),
@@ -762,31 +763,31 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Nerve to piriformis, anterior rami of S1–S2', `piriformis | ${kAntRami} | s1 | s2 | sacral`)],
   ),
-  mu('Obturator internus', 'lower-limb', ['Obturator internus'],
+  mu('Obturator internus', 'hip', ['Obturator internus'],
     [at('Pelvic surface of the obturator membrane and surrounding bones', 'obturator | ischi | pubi | ili', ['Hip bone'])],
     [at('Medial surface of the greater trochanter (trochanteric fossa)', 'greater trochanter | trochanter', ['Femur'])],
     [HIP_LROT('Lateral rotation of the extended hip'), ac('Abduction of the flexed hip', 'abduct'), ac('Steadies the femoral head in the acetabulum', 'stabili | steady | acetabul')],
     [nv('Nerve to obturator internus (L5–S2)', 'internus')],
   ),
-  mu('Gemellus superior', 'lower-limb', ['Gemellus superior'],
+  mu('Gemellus superior', 'hip', ['Gemellus superior'],
     [at('Ischial spine', 'ischial spine | ischi | spine', ['Hip bone'])],
     [at('Medial surface of the greater trochanter (via the obturator internus tendon)', 'trochanter | internus', ['Femur'])],
     [HIP_LROT('Lateral rotation of the extended hip'), ac('Steadies the femoral head in the acetabulum', 'stabili | steady | acetabul')],
     [nv('Nerve to obturator internus (L5–S2)', 'internus')],
   ),
-  mu('Gemellus inferior', 'lower-limb', ['Gemellus inferior'],
+  mu('Gemellus inferior', 'hip', ['Gemellus inferior'],
     [at('Ischial tuberosity (upper part)', 'ischial tuber | ischi', ['Hip bone'])],
     [at('Medial surface of the greater trochanter (via the obturator internus tendon)', 'trochanter | internus', ['Femur'])],
     [HIP_LROT('Lateral rotation of the extended hip'), ac('Steadies the femoral head in the acetabulum', 'stabili | steady | acetabul')],
     [nv('Nerve to quadratus femoris (L4–S1)', 'quadratus')],
   ),
-  mu('Quadratus femoris', 'lower-limb', ['Quadratus femoris'],
+  mu('Quadratus femoris', 'hip', ['Quadratus femoris'],
     [at('Lateral border of the ischial tuberosity', 'ischial tuber | ischi', ['Hip bone'])],
     [at('Quadrate tubercle on the intertrochanteric crest of the femur', 'quadrate | intertrochanteric | trochanter', ['Femur'])],
     [HIP_LROT(), ac('Steadies the femoral head in the acetabulum', 'stabili | steady | acetabul')],
     [nv('Nerve to quadratus femoris (L4–S1)', 'quadratus')],
   ),
-  mu('Obturator externus', 'lower-limb', ['Obturator externus'],
+  mu('Obturator externus', 'hip', ['Obturator externus'],
     [at('External surface of the obturator membrane and margins of the obturator foramen', 'obturator | pubi | ischi', ['Hip bone'])],
     [at('Trochanteric fossa of the femur', 'trochanteric fossa | trochanter', ['Femur'])],
     [HIP_LROT(), ac('Steadies the femoral head in the acetabulum', 'stabili | steady | acetabul')],
@@ -796,7 +797,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // LOWER LIMB — anterior thigh
   // =========================================================================
-  mu('Sartorius', 'lower-limb', ['Sartorius'],
+  mu('Sartorius', 'thigh', ['Sartorius'],
     [at('Anterior superior iliac spine (ASIS)', 'asis | anterior superior iliac | anterior superior spine', ['Hip bone'])],
     [PES],
     [
@@ -807,7 +808,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Femoral nerve (L2–L3)', 'femoral')],
   ),
-  mu('Rectus femoris', 'lower-limb', ['Rectus femoris'],
+  mu('Rectus femoris', 'thigh', ['Rectus femoris'],
     [
       at('Straight head: anterior inferior iliac spine (AIIS)', 'aiis | anterior inferior iliac | anterior inferior spine', ['Hip bone']),
       at('Reflected head: ilium superior to the acetabulum', 'acetabul | supra-acetabular | ili', ['Hip bone']),
@@ -816,7 +817,7 @@ export const MUSCLES: MuscleFacts[] = [
     [KN_EXT(), HIP_FLEX('Flexion of the hip', 45)],
     [nv('Femoral nerve (L2–L4)', 'femoral')],
   ),
-  mu('Vastus lateralis', 'lower-limb', ['Vastus lateralis'],
+  mu('Vastus lateralis', 'thigh', ['Vastus lateralis'],
     [
       at('Greater trochanter of the femur', 'greater trochanter', ['Femur']),
       at('Lateral lip of the linea aspera', 'aspera', ['Femur']),
@@ -825,7 +826,7 @@ export const MUSCLES: MuscleFacts[] = [
     [KN_EXT()],
     [nv('Femoral nerve (L2–L4)', 'femoral')],
   ),
-  mu('Vastus medialis', 'lower-limb', ['Vastus medialis'],
+  mu('Vastus medialis', 'thigh', ['Vastus medialis'],
     [
       at('Intertrochanteric line of the femur', 'intertrochanteric', ['Femur']),
       at('Medial lip of the linea aspera', 'aspera', ['Femur']),
@@ -834,7 +835,7 @@ export const MUSCLES: MuscleFacts[] = [
     [KN_EXT(), ac('Stabilises the patella (resists lateral displacement)', 'patell | stabili')],
     [nv('Femoral nerve (L2–L4)', 'femoral')],
   ),
-  mu('Vastus intermedius', 'lower-limb', ['Vastus intermedius'],
+  mu('Vastus intermedius', 'thigh', ['Vastus intermedius'],
     [at('Anterior and lateral surfaces of the shaft of the femur', 'femur | femoral | shaft', ['Femur'])],
     QUAD_INS,
     [KN_EXT()],
@@ -844,25 +845,25 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // LOWER LIMB — medial thigh
   // =========================================================================
-  mu('Pectineus', 'lower-limb', ['Pectineus'],
+  mu('Pectineus', 'thigh', ['Pectineus'],
     [at('Superior ramus of the pubis (pecten pubis)', 'pubi | pecten | pectineal', ['Hip bone'])],
     [at('Pectineal line of the femur, just inferior to the lesser trochanter', 'pectineal | femur | lesser trochanter', ['Femur'])],
     [HIP_ADD(), HIP_FLEX('Flexion of the hip', 45)],
     [nv('Femoral nerve (L2–L3); may receive a branch of the obturator nerve', 'femoral')],
   ),
-  mu('Adductor longus', 'lower-limb', ['Adductor longus'],
+  mu('Adductor longus', 'thigh', ['Adductor longus'],
     [at('Body of the pubis, inferior to the pubic crest', 'pubi', ['Hip bone'])],
     [at('Middle third of the linea aspera of the femur', 'aspera', ['Femur'])],
     [HIP_ADD(), HIP_FLEX('Assists flexion of the hip', 30)],
     [nv('Obturator nerve, anterior branch (L2–L4)', 'obturator')],
   ),
-  mu('Adductor brevis', 'lower-limb', ['Adductor brevis'],
+  mu('Adductor brevis', 'thigh', ['Adductor brevis'],
     [at('Body and inferior ramus of the pubis', 'pubi', ['Hip bone'])],
     [at('Pectineal line and proximal part of the linea aspera of the femur', 'pectineal | aspera', ['Femur'])],
     [HIP_ADD(), HIP_FLEX('Assists flexion of the hip', 30)],
     [nv('Obturator nerve (L2–L4)', 'obturator')],
   ),
-  mu('Adductor magnus', 'lower-limb', ['Adductor magnus', 'Adductor minimus'],
+  mu('Adductor magnus', 'thigh', ['Adductor magnus', 'Adductor minimus'],
     [
       at('Adductor part: inferior ramus of the pubis and ramus of the ischium', 'pubi | ischi | ramus', ['Hip bone']),
       at('Hamstring part: ischial tuberosity', 'ischial tuber | ischi', ['Hip bone']),
@@ -881,7 +882,7 @@ export const MUSCLES: MuscleFacts[] = [
       nv('Hamstring part: tibial division of the sciatic nerve (L4)', 'tibial | sciatic'),
     ],
   ),
-  mu('Gracilis', 'lower-limb', ['Gracilis'],
+  mu('Gracilis', 'thigh', ['Gracilis'],
     [at('Body and inferior ramus of the pubis', 'pubi', ['Hip bone'])],
     [PES],
     [HIP_ADD(), KN_FLEX('Flexion of the knee', 60), ac('Medial rotation of the leg at the flexed knee', 'medial rotat | internal rotat')],
@@ -891,19 +892,19 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // LOWER LIMB — posterior thigh (hamstrings)
   // =========================================================================
-  mu('Semitendinosus', 'lower-limb', ['Semitendinosus'],
+  mu('Semitendinosus', 'thigh', ['Semitendinosus'],
     [ISCH_TUB],
     [PES],
     [HIP_EXT(), KN_FLEX(), ac('Medial rotation of the tibia at the flexed knee', 'medial rotat | internal rotat')],
     [nv('Tibial division of the sciatic nerve (L5–S2)', 'tibial | sciatic')],
   ),
-  mu('Semimembranosus', 'lower-limb', ['Semimembranosus'],
+  mu('Semimembranosus', 'thigh', ['Semimembranosus'],
     [ISCH_TUB],
     [at('Posterior part of the medial condyle of the tibia', 'medial condyl | tibia', ['Tibia'])],
     [HIP_EXT(), KN_FLEX(), ac('Medial rotation of the tibia at the flexed knee', 'medial rotat | internal rotat')],
     [nv('Tibial division of the sciatic nerve (L5–S2)', 'tibial | sciatic')],
   ),
-  mu('Biceps femoris', 'lower-limb', ['Long head of biceps femoris', 'Short head of biceps femoris'],
+  mu('Biceps femoris', 'thigh', ['Long head of biceps femoris', 'Short head of biceps femoris'],
     [
       at('Long head: ischial tuberosity', 'ischial tuber | ischi', ['Hip bone']),
       at('Short head: lateral lip of the linea aspera and lateral supracondylar line of the femur', 'aspera | supracondyl | femur', ['Femur']),
@@ -923,7 +924,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // LOWER LIMB — anterior and lateral leg
   // =========================================================================
-  mu('Tibialis anterior', 'lower-limb', ['Tibialis anterior'],
+  mu('Tibialis anterior', 'leg', ['Tibialis anterior'],
     [
       at('Lateral condyle and superior half of the lateral surface of the tibia', 'tibia | lateral condyl', ['Tibia']),
       at('Interosseous membrane', 'interosseous', [IOM_L]),
@@ -935,7 +936,7 @@ export const MUSCLES: MuscleFacts[] = [
     [DORSI(), INVERT(), ac('Supports the medial longitudinal arch', 'arch')],
     [nv('Deep fibular (peroneal) nerve (L4–L5)', 'deep fibular | deep peroneal | anterior tibial')],
   ),
-  mu('Extensor hallucis longus', 'lower-limb', ['Extensor hallucis longus'],
+  mu('Extensor hallucis longus', 'leg', ['Extensor hallucis longus'],
     [
       at('Middle part of the anterior surface of the fibula', 'fibul', ['Fibula']),
       at('Interosseous membrane', 'interosseous', [IOM_L]),
@@ -944,7 +945,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Extension of the great toe', kGreatToe), DORSI()],
     [nv('Deep fibular (peroneal) nerve (L5–S1)', 'deep fibular | deep peroneal | anterior tibial')],
   ),
-  mu('Extensor digitorum longus', 'lower-limb', ['Extensor digitorum longus'],
+  mu('Extensor digitorum longus', 'leg', ['Extensor digitorum longus'],
     [
       at('Lateral condyle of the tibia', 'tibia | lateral condyl', ['Tibia']),
       at('Superior three-quarters of the anterior surface of the fibula', 'fibul', ['Fibula']),
@@ -954,7 +955,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Extension of the lateral four toes', 'toe | digit'), DORSI()],
     [nv('Deep fibular (peroneal) nerve (L5–S1)', 'deep fibular | deep peroneal | anterior tibial')],
   ),
-  mu('Fibularis tertius', 'lower-limb', ['Fibularis tertius'],
+  mu('Fibularis tertius', 'leg', ['Fibularis tertius'],
     [
       at('Inferior third of the anterior surface of the fibula', 'fibul', ['Fibula']),
       at('Interosseous membrane', 'interosseous', [IOM_L]),
@@ -963,7 +964,7 @@ export const MUSCLES: MuscleFacts[] = [
     [DORSI(), EVERT()],
     [nv('Deep fibular (peroneal) nerve (L5–S1)', 'deep fibular | deep peroneal | anterior tibial')],
   ),
-  mu('Fibularis (peroneus) longus', 'lower-limb', ['Fibularis longus'],
+  mu('Fibularis (peroneus) longus', 'leg', ['Fibularis longus'],
     [at('Head and superior two-thirds of the lateral surface of the fibula', 'fibul', ['Fibula'])],
     [
       at('Base of the first metatarsal', 'metatars', MT(1)),
@@ -972,7 +973,7 @@ export const MUSCLES: MuscleFacts[] = [
     [EVERT(), PLANTAR('Weak plantarflexion of the ankle'), ac('Supports the transverse (and lateral longitudinal) arch', 'arch')],
     [nv('Superficial fibular (peroneal) nerve (L5–S2)', 'superficial fibular | superficial peroneal')],
   ),
-  mu('Fibularis (peroneus) brevis', 'lower-limb', ['Fibularis brevis'],
+  mu('Fibularis (peroneus) brevis', 'leg', ['Fibularis brevis'],
     [at('Inferior two-thirds of the lateral surface of the fibula', 'fibul', ['Fibula'])],
     [at('Tuberosity on the lateral side of the base of the fifth metatarsal', 'metatars', MT(5))],
     [EVERT(), PLANTAR('Weak plantarflexion of the ankle')],
@@ -982,7 +983,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // LOWER LIMB — posterior leg
   // =========================================================================
-  mu('Gastrocnemius', 'lower-limb', ['Lateral head of gastrocnemius', 'Medial head of gastrocnemius'],
+  mu('Gastrocnemius', 'leg', ['Lateral head of gastrocnemius', 'Medial head of gastrocnemius'],
     [
       at('Lateral head: lateral aspect of the lateral condyle of the femur', 'lateral condyl | lateral femoral | femur', ['Femur']),
       at('Medial head: popliteal surface of the femur, superior to the medial condyle', 'medial condyl | medial femoral | popliteal | femur', ['Femur']),
@@ -991,7 +992,7 @@ export const MUSCLES: MuscleFacts[] = [
     [PLANTAR(), KN_FLEX('Flexion of the knee', 45), ac('Raises the heel during walking / running', 'heel | walk | run | jump | propul')],
     [nv('Tibial nerve (S1–S2)', 'tibial')],
   ),
-  mu('Soleus', 'lower-limb', ['Soleus'],
+  mu('Soleus', 'leg', ['Soleus'],
     [
       at('Posterior aspect of the head and superior quarter of the posterior surface of the fibula', 'fibul', ['Fibula']),
       at('Soleal line and medial border of the tibia', 'soleal | tibia', ['Tibia']),
@@ -1000,13 +1001,13 @@ export const MUSCLES: MuscleFacts[] = [
     [PLANTAR(), ac('Steadies the leg on the foot during standing (posture)', 'postur | stead | stabili | stand | balanc')],
     [nv('Tibial nerve (S1–S2)', 'tibial')],
   ),
-  mu('Plantaris', 'lower-limb', ['Plantaris'],
+  mu('Plantaris', 'leg', ['Plantaris'],
     [at('Inferior end of the lateral supracondylar line of the femur and oblique popliteal ligament', 'supracondyl | femur | popliteal', ['Femur'])],
     [CALC_INS],
     [PLANTAR('Weakly assists plantarflexion of the ankle'), KN_FLEX('Weakly assists flexion of the knee', 45)],
     [nv('Tibial nerve (S1–S2)', 'tibial')],
   ),
-  mu('Popliteus', 'lower-limb', ['Popliteus'],
+  mu('Popliteus', 'leg', ['Popliteus'],
     [
       at('Lateral surface of the lateral condyle of the femur', 'lateral condyl | femur', ['Femur']),
       at('Lateral meniscus', 'menisc'),
@@ -1019,7 +1020,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Tibial nerve (L4–S1)', 'tibial')],
   ),
-  mu('Flexor hallucis longus', 'lower-limb', ['Flexor hallucis longus'],
+  mu('Flexor hallucis longus', 'leg', ['Flexor hallucis longus'],
     [
       at('Inferior two-thirds of the posterior surface of the fibula', 'fibul', ['Fibula']),
       at('Interosseous membrane', 'interosseous', [IOM_L]),
@@ -1028,13 +1029,13 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Flexion of the great toe (all joints)', kGreatToe), PLANTAR('Weak plantarflexion of the ankle'), ac('Supports the medial longitudinal arch', 'arch')],
     [nv('Tibial nerve (S2–S3)', 'tibial')],
   ),
-  mu('Flexor digitorum longus', 'lower-limb', ['Flexor digitorum longus'],
+  mu('Flexor digitorum longus', 'leg', ['Flexor digitorum longus'],
     [at('Medial part of the posterior surface of the tibia, inferior to the soleal line', 'tibia', ['Tibia'])],
     [at('Bases of the distal phalanges of the lateral four toes', 'distal phalan | toe', PT('Distal', 2, 3, 4, 5))],
     [ac('Flexion of the lateral four toes', 'toe | digit'), PLANTAR('Weak plantarflexion of the ankle'), ac('Supports the longitudinal arches', 'arch')],
     [nv('Tibial nerve (S2–S3)', 'tibial')],
   ),
-  mu('Tibialis posterior', 'lower-limb', ['Tibialis posterior'],
+  mu('Tibialis posterior', 'leg', ['Tibialis posterior'],
     [
       at('Interosseous membrane', 'interosseous', [IOM_L]),
       at('Posterior surface of the tibia, inferior to the soleal line', 'tibia', ['Tibia']),
@@ -1052,19 +1053,19 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // LOWER LIMB — foot
   // =========================================================================
-  mu('Extensor digitorum brevis', 'lower-limb', ['Extensor digitorum brevis'],
+  mu('Extensor digitorum brevis', 'foot', ['Extensor digitorum brevis'],
     [at('Superolateral surface of the calcaneus (floor of the tarsal sinus)', 'calcane', ['Calcaneus'])],
     [at('Long extensor (EDL) tendons of toes 2–4', 'tendon | toe | phalan | expans', [...PT('Middle', 2, 3, 4), ...PT('Distal', 2, 3, 4)])],
     [ac('Assists extension of toes 2–4', 'toe | digit')],
     [nv('Deep fibular (peroneal) nerve (L5–S1)', 'deep fibular | deep peroneal | anterior tibial')],
   ),
-  mu('Extensor hallucis brevis', 'lower-limb', ['Extensor hallucis brevis'],
+  mu('Extensor hallucis brevis', 'foot', ['Extensor hallucis brevis'],
     [at('Superolateral surface of the calcaneus', 'calcane', ['Calcaneus'])],
     [at('Dorsal surface of the base of the proximal phalanx of the great toe', `proximal phalan | ${kGreatToe}`, PT('Proximal', 1))],
     [ac('Extension of the great toe at the metatarsophalangeal joint', `${kGreatToe} | metatarsophalang | mtp`)],
     [nv('Deep fibular (peroneal) nerve (L5–S1)', 'deep fibular | deep peroneal | anterior tibial')],
   ),
-  mu('Abductor hallucis', 'lower-limb', ['Abductor hallucis'],
+  mu('Abductor hallucis', 'foot', ['Abductor hallucis'],
     [
       at('Medial process of the calcaneal tuberosity', 'calcane', ['Calcaneus']),
       at('Flexor retinaculum and plantar aponeurosis', 'retinacul | aponeuro | plantar fascia'),
@@ -1073,7 +1074,7 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Abduction of the great toe', 'abduct'), ac('Flexion of the great toe (MTP joint)', 'flex'), ac('Supports the medial longitudinal arch', 'arch')],
     [nv('Medial plantar nerve (S2–S3)', 'medial plantar')],
   ),
-  mu('Flexor digitorum brevis', 'lower-limb', ['Flexor digitorum brevis'],
+  mu('Flexor digitorum brevis', 'foot', ['Flexor digitorum brevis'],
     [
       at('Medial process of the calcaneal tuberosity', 'calcane', ['Calcaneus']),
       at('Plantar aponeurosis', 'aponeuro | plantar fascia'),
@@ -1082,19 +1083,19 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Flexion of the lateral four toes (PIP joints)', 'toe | digit | flex'), ac('Supports the longitudinal arches', 'arch')],
     [nv('Medial plantar nerve (S2–S3)', 'medial plantar')],
   ),
-  mu('Abductor digiti minimi (foot)', 'lower-limb', ['Abductor digiti minimi of foot'],
+  mu('Abductor digiti minimi (foot)', 'foot', ['Abductor digiti minimi of foot'],
     [at('Medial and lateral processes of the calcaneal tuberosity', 'calcane', ['Calcaneus'])],
     [at('Lateral side of the base of the proximal phalanx of the fifth toe', 'proximal phalan | little toe | fifth | 5th', PT('Proximal', 5))],
     [ac('Abduction of the little toe', 'abduct'), ac('Flexion of the little toe', 'flex'), ac('Supports the lateral longitudinal arch', 'arch')],
     [nv('Lateral plantar nerve (S2–S3)', 'lateral plantar')],
   ),
-  mu('Quadratus plantae (flexor accessorius)', 'lower-limb', ['Flexor accessorius'],
+  mu('Quadratus plantae (flexor accessorius)', 'foot', ['Flexor accessorius'],
     [at('Medial surface and lateral margin of the plantar surface of the calcaneus', 'calcane', ['Calcaneus'])],
     [at('Posterolateral margin of the flexor digitorum longus tendon', 'flexor digitorum longus | fdl | tendon')],
     [ac('Assists flexor digitorum longus in flexing the lateral four toes (corrects its oblique pull)', 'assist | fdl | flexor digitorum longus | toe | oblique')],
     [nv('Lateral plantar nerve (S2–S3)', 'lateral plantar')],
   ),
-  mu('Lumbricals (foot)', 'lower-limb',
+  mu('Lumbricals (foot)', 'foot',
     ['First lumbrical of foot', 'Second lumbrical of foot', 'Third lumbrical of foot', 'Fourth lumbrical of foot'],
     [at('Tendons of flexor digitorum longus', 'flexor digitorum longus | fdl | tendon')],
     [at('Medial aspect of the extensor expansions of the lateral four toes', 'expans | hood | phalan', PT('Proximal', 2, 3, 4, 5))],
@@ -1107,13 +1108,13 @@ export const MUSCLES: MuscleFacts[] = [
       nv('Lateral three lumbricals: lateral plantar nerve (S2–S3)', 'lateral plantar'),
     ],
   ),
-  mu('Flexor hallucis brevis', 'lower-limb', ['Medial head of flexor hallucis brevis', 'Lateral head of flexor hallucis brevis'],
+  mu('Flexor hallucis brevis', 'foot', ['Medial head of flexor hallucis brevis', 'Lateral head of flexor hallucis brevis'],
     [at('Plantar surfaces of the cuboid and lateral cuneiform', 'cuboid | cuneiform', ['Cuboid bone', 'Lateral cuneiform bone'])],
     [at('Both sides of the base of the proximal phalanx of the great toe (via sesamoid bones)', `proximal phalan | sesamoid | ${kGreatToe}`, [...PT('Proximal', 1), 'Sesamoid bone of foot'])],
     [ac('Flexion of the proximal phalanx of the great toe (MTP joint)', 'flex')],
     [nv('Medial plantar nerve (S2–S3)', 'medial plantar')],
   ),
-  mu('Adductor hallucis', 'lower-limb', ['Oblique head of adductor hallucis', 'Transverse head of adductor hallucis'],
+  mu('Adductor hallucis', 'foot', ['Oblique head of adductor hallucis', 'Transverse head of adductor hallucis'],
     [
       at('Oblique head: bases of metatarsals 2–4', 'metatars', MT(2, 3, 4)),
       at('Transverse head: plantar ligaments of the metatarsophalangeal joints 3–5', 'ligament | metatarsophalang | mtp | metatars', MT(3, 4, 5)),
@@ -1122,20 +1123,20 @@ export const MUSCLES: MuscleFacts[] = [
     [ac('Adduction of the great toe', 'adduct'), ac('Assists in maintaining the transverse arch', 'arch')],
     [nv('Deep branch of the lateral plantar nerve (S2–S3)', 'lateral plantar')],
   ),
-  mu('Flexor digiti minimi brevis (foot)', 'lower-limb', ['Flexor digiti minimi brevis of foot', 'Opponens digiti minimi of foot'],
+  mu('Flexor digiti minimi brevis (foot)', 'foot', ['Flexor digiti minimi brevis of foot', 'Opponens digiti minimi of foot'],
     [at('Base of the fifth metatarsal', 'metatars', MT(5))],
     [at('Base of the proximal phalanx of the fifth toe', 'proximal phalan | little toe | fifth | 5th', PT('Proximal', 5))],
     [ac('Flexion of the little toe at the metatarsophalangeal joint', 'flex')],
     [nv('Superficial branch of the lateral plantar nerve (S2–S3)', 'lateral plantar')],
   ),
-  mu('Plantar interossei (foot)', 'lower-limb',
+  mu('Plantar interossei (foot)', 'foot',
     ['First plantar interosseous of foot', 'Second plantar interosseous of foot', 'Third plantar interosseous of foot'],
     [at('Bases and medial sides of metatarsals 3–5', 'metatars', MT(3, 4, 5))],
     [at('Medial sides of the bases of the proximal phalanges of toes 3–5', 'proximal phalan | phalan', PT('Proximal', 3, 4, 5))],
     [ac('Adduction of toes 3–5 toward the second toe (PAD)', 'adduct'), ac('Flexion of the metatarsophalangeal joints', 'metatarsophalang | mtp')],
     [nv('Lateral plantar nerve (S2–S3)', 'lateral plantar')],
   ),
-  mu('Dorsal interossei (foot)', 'lower-limb', ['Dorsal interossei of foot'],
+  mu('Dorsal interossei (foot)', 'foot', ['Dorsal interossei of foot'],
     [at('Adjacent sides of metatarsals 1–5 (bipennate)', 'metatars', MT(1, 2, 3, 4, 5))],
     [at('Bases of the proximal phalanges of toes 2–4 (first: medial side of 2nd toe; others: lateral sides of 2–4)', 'proximal phalan | phalan | expans', PT('Proximal', 2, 3, 4))],
     [ac('Abduction of toes 2–4 from the axis of the second toe (DAB)', 'abduct'), ac('Flexion of the metatarsophalangeal joints', 'metatarsophalang | mtp')],
@@ -1145,7 +1146,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // TRUNK — anterolateral abdominal wall
   // =========================================================================
-  mu('Rectus abdominis', 'trunk', ['Rectus abdominis'],
+  mu('Rectus abdominis', 'abdomen', ['Rectus abdominis'],
     [at('Pubic symphysis and pubic crest', 'pubi | symphys', ['Hip bone'])],
     [
       at('Xiphoid process', 'xiphoid', ['Xiphoid process']),
@@ -1158,13 +1159,13 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Thoraco-abdominal nerves (anterior rami of T7–T11) and subcostal nerve (T12)', kThoracoAbd)],
   ),
-  mu('Pyramidalis', 'trunk', ['Pyramidalis'],
+  mu('Pyramidalis', 'abdomen', ['Pyramidalis'],
     [at('Anterior surface of the pubis and pubic symphysis (pubic crest)', 'pubi | symphys', ['Hip bone'])],
     [at('Linea alba', 'linea alba | alba', ['Linea alba'])],
     [ac('Tenses the linea alba', 'tens | alba')],
     [nv('Subcostal nerve (T12)', 'subcostal | t12 | iliohypogastric')],
   ),
-  mu('External oblique', 'trunk', ['External oblique'],
+  mu('External oblique', 'abdomen', ['External oblique'],
     [at('External surfaces of ribs 5–12', 'rib', R(5, 12))],
     [
       at('Linea alba (via its aponeurosis)', 'linea alba | alba | aponeuro', ['Linea alba']),
@@ -1178,7 +1179,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Thoraco-abdominal nerves (T7–T11) and subcostal nerve (T12)', kThoracoAbd)],
   ),
-  mu('Internal oblique', 'trunk', ['Internal oblique'],
+  mu('Internal oblique', 'abdomen', ['Internal oblique'],
     [
       at('Thoracolumbar fascia', 'thoracolumbar | lumbodorsal | lumbar fascia'),
       at('Anterior two-thirds of the iliac crest', 'iliac crest | ili crest | iliac', ['Hip bone']),
@@ -1196,7 +1197,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12) and first lumbar nerve (L1)', `${kThoracoAbd} | iliohypogastric | ilioinguinal | l1`)],
   ),
-  mu('Transversus abdominis', 'trunk', ['Transversus abdominis'],
+  mu('Transversus abdominis', 'abdomen', ['Transversus abdominis'],
     [
       at('Internal surfaces of costal cartilages 7–12', 'costal | cartilag | rib', [...CC(7, 7), ...R(8, 12)]),
       at('Thoracolumbar fascia', 'thoracolumbar | lumbodorsal | lumbar fascia'),
@@ -1213,7 +1214,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12) and first lumbar nerve (L1)', `${kThoracoAbd} | iliohypogastric | ilioinguinal | l1`)],
   ),
-  mu('Quadratus lumborum', 'trunk', ['Quadratus lumborum'],
+  mu('Quadratus lumborum', 'abdomen', ['Quadratus lumborum'],
     [at('Iliolumbar ligament and internal lip of the iliac crest', 'ili | iliolumbar', ['Hip bone'])],
     [
       at('Medial half of the inferior border of the 12th rib', 'twelfth | 12th | rib', ['Twelfth rib']),
@@ -1230,7 +1231,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // TRUNK — thoracic wall and diaphragm
   // =========================================================================
-  mu('Diaphragm', 'trunk', ['Diaphragm'],
+  mu('Diaphragm', 'thorax', ['Diaphragm'],
     [
       at('Sternal part: posterior surface of the xiphoid process', 'xiphoid | stern', ['Xiphoid process']),
       at('Costal part: internal surfaces of the inferior six costal cartilages and adjacent ribs', 'rib | costal | cartilag', [...CC(7, 7), ...R(7, 12)]),
@@ -1243,7 +1244,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Phrenic nerve (C3–C5)', 'phrenic')],
   ),
-  mu('External intercostal', 'trunk', ['External intercostal muscle'],
+  mu('External intercostal', 'thorax', ['External intercostal muscle'],
     [at('Inferior border of the rib above', 'rib', R(1, 11))],
     [at('Superior border of the rib below (fibres run inferoanteriorly)', 'rib', R(2, 12))],
     [
@@ -1252,7 +1253,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Intercostal nerves (T1–T11)', 'intercostal | thoracic')],
   ),
-  mu('Internal intercostal', 'trunk', ['Internal intercostal muscle'],
+  mu('Internal intercostal', 'thorax', ['Internal intercostal muscle'],
     [at('Inferior border of the rib above (costal groove)', 'rib', R(1, 11))],
     [at('Superior border of the rib below (fibres run inferoposteriorly)', 'rib', R(2, 12))],
     [
@@ -1262,7 +1263,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Intercostal nerves (T1–T11)', 'intercostal | thoracic')],
   ),
-  mu('Innermost intercostal', 'trunk', ['Innermost intercostal muscle'],
+  mu('Innermost intercostal', 'thorax', ['Innermost intercostal muscle'],
     [at('Internal surface of the rib above (near the costal groove)', 'rib', R(1, 11))],
     [at('Superior border of the rib below', 'rib', R(2, 12))],
     [
@@ -1271,25 +1272,25 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Intercostal nerves (T1–T11)', 'intercostal | thoracic')],
   ),
-  mu('Transversus thoracis', 'trunk', ['Transversus thoracis'],
+  mu('Transversus thoracis', 'thorax', ['Transversus thoracis'],
     [at('Posterior surface of the inferior sternum (body and xiphoid process)', 'stern | xiphoid', ['Body of sternum', 'Xiphoid process'])],
     [at('Internal surfaces of costal cartilages 2–6', 'costal | cartilag | rib', CC(2, 6))],
     [ac('Weakly depresses the ribs and costal cartilages (expiration)', 'depress | expir | exhal')],
     [nv('Intercostal nerves (T2–T6)', 'intercostal | thoracic')],
   ),
-  mu('Serratus posterior superior', 'trunk', ['Serratus posterior superior'],
+  mu('Serratus posterior superior', 'back', ['Serratus posterior superior'],
     [at('Ligamentum nuchae and spinous processes of C7–T3', `nuch | ${SPINOUS}`, [...C(7, 7), ...T(1, 3)])],
     [at('Superior borders of ribs 2–5', 'rib', R(2, 5))],
     [ac('Elevates the ribs (traditionally); now thought mainly proprioceptive', 'elevat | inspir | proprio')],
     [nv('Intercostal nerves (T2–T5)', 'intercostal | thoracic')],
   ),
-  mu('Serratus posterior inferior', 'trunk', ['Serratus posterior inferior'],
+  mu('Serratus posterior inferior', 'back', ['Serratus posterior inferior'],
     [at('Spinous processes of T11–L2 (via the thoracolumbar fascia)', `${SPINOUS} | thoracolumbar`, [...T(11, 12), ...L(1, 2)])],
     [at('Inferior borders of ribs 9–12', 'rib', R(9, 12))],
     [ac('Depresses the ribs (traditionally); now thought mainly proprioceptive', 'depress | expir | proprio')],
     [nv('Anterior rami of T9–T12 (intercostal and subcostal nerves)', `intercostal | subcostal | thoracic | ${kAntRami}`)],
   ),
-  mu('Levatores costarum', 'trunk', ['Set of levatores costarum breves', 'Set of levatores costarum longi'],
+  mu('Levatores costarum', 'back', ['Set of levatores costarum breves', 'Set of levatores costarum longi'],
     [at('Tips of the transverse processes of C7–T11', 'transverse', [...C(7, 7), ...T(1, 11)])],
     [at('Rib below (breves) or two below (longi), between the tubercle and the angle', 'rib', R(1, 12))],
     [ac('Elevates the ribs', 'elevat | inspir'), ac('Assists lateral flexion and rotation of the vertebral column', 'lateral flex | rotat')],
@@ -1299,7 +1300,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // TRUNK — deep (intrinsic) back muscles
   // =========================================================================
-  mu('Splenius capitis', 'trunk', ['Splenius capitis'],
+  mu('Splenius capitis', 'back', ['Splenius capitis'],
     [at('Inferior half of the ligamentum nuchae and spinous processes of C7–T3/T4', `nuch | ${SPINOUS}`, [...C(7, 7), ...T(1, 4)])],
     [
       at('Mastoid process of the temporal bone', 'mastoid', ['Temporal bone']),
@@ -1311,7 +1312,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior rami of the middle cervical spinal nerves (C3–C4)', `${kPostRami} | cervical`)],
   ),
-  mu('Splenius cervicis', 'trunk', ['Splenius cervicis'],
+  mu('Splenius cervicis', 'back', ['Splenius cervicis'],
     [at('Spinous processes of T3–T6', SPINOUS, T(3, 6))],
     [at('Posterior tubercles of the transverse processes of C1–C3', 'transverse | atlas | c1 | cervical', C(1, 3))],
     [
@@ -1320,7 +1321,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior rami of the lower cervical spinal nerves', `${kPostRami} | cervical`)],
   ),
-  mu('Iliocostalis', 'trunk', ['Iliocostalis lumborum', 'Iliocostalis thoracis', 'Iliocostalis cervicis'],
+  mu('Iliocostalis', 'back', ['Iliocostalis lumborum', 'Iliocostalis thoracis', 'Iliocostalis cervicis'],
     [
       at('Common tendon from the posterior iliac crest', 'iliac crest | ili | common tendon', ['Hip bone']),
       at('Posterior surface of the sacrum', 'sacr', ['Sacrum']),
@@ -1333,7 +1334,7 @@ export const MUSCLES: MuscleFacts[] = [
     [EXT_SPINE, LAT_FLEX_SPINE],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Longissimus', 'trunk', ['Longissimus thoracis', 'Longissimus cervicis', 'Longissimus capitis'],
+  mu('Longissimus', 'back', ['Longissimus thoracis', 'Longissimus cervicis', 'Longissimus capitis'],
     [
       at('Common erector spinae tendon (iliac crest, sacrum, lumbar spinous processes)', 'ili | sacr | common tendon | lumbar | spinous', ['Hip bone', 'Sacrum', ...L(1, 5)]),
       at('Transverse processes of the upper thoracic and lower cervical vertebrae (cervicis, capitis)', 'transverse | thoracic | cervical', [...C(4, 7), ...T(1, 5)]),
@@ -1346,13 +1347,13 @@ export const MUSCLES: MuscleFacts[] = [
     [EXT_SPINE, LAT_FLEX_SPINE, ac('Extension and rotation of the head to the same side (capitis)', 'head')],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Spinalis', 'trunk', ['Spinalis', 'Spinalis thoracis'],
+  mu('Spinalis', 'back', ['Spinalis', 'Spinalis thoracis'],
     [at('Spinous processes of the upper lumbar and lower thoracic vertebrae (T11–L2)', SPINOUS, [...T(11, 12), ...L(1, 2)])],
     [at('Spinous processes of the upper thoracic vertebrae (T1–T8) and cervical vertebrae', SPINOUS, [...C(2, 7), ...T(1, 8)])],
     [EXT_SPINE, LAT_FLEX_SPINE],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Semispinalis capitis', 'trunk', ['Semispinalis capitis'],
+  mu('Semispinalis capitis', 'back', ['Semispinalis capitis'],
     [at('Transverse processes of C7–T6 and articular processes of C4–C6', 'transverse | articular', [...C(4, 7), ...T(1, 6)])],
     [at('Occipital bone between the superior and inferior nuchal lines', 'occipit | nuchal', ['Occipital bone'])],
     [
@@ -1361,19 +1362,19 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior rami of the cervical spinal nerves', `${kPostRami} | cervical`)],
   ),
-  mu('Semispinalis cervicis', 'trunk', ['Semispinalis cervicis'],
+  mu('Semispinalis cervicis', 'back', ['Semispinalis cervicis'],
     [at('Transverse processes of T1–T6', 'transverse | thoracic', T(1, 6))],
     [at('Spinous processes of C2–C5', SPINOUS, C(2, 5))],
     [ac('Extension of the cervical spine (bilateral)', 'exten'), ac('Rotation to the opposite side (unilateral)', 'rotat opposite | rotat contralateral | turn opposite | turn contralateral')],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Semispinalis thoracis', 'trunk', ['Semispinalis thoracis'],
+  mu('Semispinalis thoracis', 'back', ['Semispinalis thoracis'],
     [at('Transverse processes of T6–T10', 'transverse | thoracic', T(6, 10))],
     [at('Spinous processes of C6–T4', SPINOUS, [...C(6, 7), ...T(1, 4)])],
     [ac('Extension of the thoracic spine (bilateral)', 'exten'), ac('Rotation to the opposite side (unilateral)', 'rotat opposite | rotat contralateral | turn opposite | turn contralateral')],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Multifidus', 'trunk', ['Multifidus lumborum', 'Multifidus thoracis'],
+  mu('Multifidus', 'back', ['Multifidus lumborum', 'Multifidus thoracis'],
     [
       at('Posterior sacrum, posterior superior iliac spine and aponeurosis of erector spinae', 'sacr | psis | ili', ['Sacrum', 'Hip bone']),
       at('Mammillary processes of lumbar vertebrae, transverse processes of thoracic vertebrae, articular processes of C4–C7', 'mam | transverse | articular', [...C(4, 7), ...T(1, 12), ...L(1, 5)]),
@@ -1386,7 +1387,7 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Rotatores', 'trunk', ['Rotatores', 'Cervical rotator', 'Thoracic rotator', 'Lumbar rotator'],
+  mu('Rotatores', 'back', ['Rotatores', 'Cervical rotator', 'Thoracic rotator', 'Lumbar rotator'],
     [at('Transverse processes of the vertebrae (best developed in the thoracic region)', 'transverse', [...C(3, 7), ...T(1, 12), ...L(1, 5)])],
     [at('Junction of the lamina and transverse process, or spinous process, of the vertebra 1–2 levels above', `lamina | ${SPINOUS}`, [...C(2, 7), ...T(1, 12), ...L(1, 4)])],
     [
@@ -1395,13 +1396,13 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Interspinales', 'trunk', ['Interspinalis thoracis', 'Set of interspinales cervicis', 'Set of interspinales lumborum'],
+  mu('Interspinales', 'back', ['Interspinalis thoracis', 'Set of interspinales cervicis', 'Set of interspinales lumborum'],
     [at('Superior surfaces of the spinous processes (cervical and lumbar regions)', SPINOUS, [...C(3, 7), ...T(1, 2), ...L(1, 5)])],
     [at('Inferior surfaces of the spinous processes of the vertebra above', SPINOUS, [...C(2, 7), ...T(1, 1), ...L(1, 4), ...T(12, 12)])],
     [ac('Aid extension of the vertebral column', 'exten'), ac('Stabilise the vertebral column; proprioception', 'stabili | proprio')],
     [nv('Posterior rami of the spinal nerves (segmental)', kPostRami)],
   ),
-  mu('Intertransversarii', 'trunk',
+  mu('Intertransversarii', 'back',
     ['Set of anterior cervical intertransversarii', 'Set of posterior cervical intertransversarii', 'Lateral lumbar intertransversarius', 'Medial lumbar intertransversarius'],
     [at('Transverse processes of cervical and lumbar vertebrae', 'transverse', [...C(1, 7), ...L(1, 5)])],
     [at('Transverse processes of the adjacent vertebra', 'transverse', [...C(1, 7), ...T(1, 1), ...L(1, 5)])],
@@ -1412,25 +1413,25 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // TRUNK — suboccipital muscles
   // =========================================================================
-  mu('Rectus capitis posterior major', 'trunk', ['Rectus capitis posterior major'],
+  mu('Rectus capitis posterior major', 'neck', ['Rectus capitis posterior major'],
     [at('Spinous process of the axis (C2)', 'axis | c2 | spinous', ['Axis'])],
     [at('Lateral part of the inferior nuchal line of the occipital bone', 'nuchal | occipit', ['Occipital bone'])],
     [ac('Extension of the head', 'exten'), ac('Rotation of the head to the same side', 'rotat same | rotat ipsilateral | turn same | turn ipsilateral')],
     [nv('Suboccipital nerve (posterior ramus of C1)', 'suboccipital | c1')],
   ),
-  mu('Rectus capitis posterior minor', 'trunk', ['Rectus capitis posterior minor'],
+  mu('Rectus capitis posterior minor', 'neck', ['Rectus capitis posterior minor'],
     [at('Posterior tubercle of the posterior arch of the atlas (C1)', 'atlas | c1 | posterior tubercle', ['Atlas'])],
     [at('Medial part of the inferior nuchal line of the occipital bone', 'nuchal | occipit', ['Occipital bone'])],
     [ac('Extension of the head', 'exten'), ac('Proprioception of the atlanto-occipital joint', 'proprio | stabili')],
     [nv('Suboccipital nerve (posterior ramus of C1)', 'suboccipital | c1')],
   ),
-  mu('Obliquus capitis inferior', 'trunk', ['Obliquus capitis inferior'],
+  mu('Obliquus capitis inferior', 'neck', ['Obliquus capitis inferior'],
     [at('Spinous process of the axis (C2)', 'axis | c2 | spinous', ['Axis'])],
     [at('Transverse process of the atlas (C1)', 'atlas | c1 | transverse', ['Atlas'])],
     [ac('Rotation of the head (atlas) to the same side at the atlanto-axial joint', 'rotat same | rotat ipsilateral | turn same | turn ipsilateral')],
     [nv('Suboccipital nerve (posterior ramus of C1)', 'suboccipital | c1')],
   ),
-  mu('Obliquus capitis superior', 'trunk', ['Obliquus capitis superior'],
+  mu('Obliquus capitis superior', 'neck', ['Obliquus capitis superior'],
     [at('Transverse process of the atlas (C1)', 'atlas | c1 | transverse', ['Atlas'])],
     [at('Occipital bone between the superior and inferior nuchal lines', 'occipit | nuchal', ['Occipital bone'])],
     [ac('Extension of the head', 'exten'), ac('Lateral flexion of the head to the same side', 'lateral flex | side bend | tilt')],
@@ -1440,7 +1441,7 @@ export const MUSCLES: MuscleFacts[] = [
   // =========================================================================
   // TRUNK — pelvic floor and perineum
   // =========================================================================
-  mu('Levator ani', 'trunk', ['Pubococcygeus', 'Puborectalis', 'Iliococcygeus'],
+  mu('Levator ani', 'pelvis', ['Pubococcygeus', 'Puborectalis', 'Iliococcygeus'],
     [
       at('Body of the pubis (pubococcygeus, puborectalis)', 'pubi', ['Hip bone']),
       at('Tendinous arch of the obturator fascia (iliococcygeus)', 'tendinous arch | arcus | obturator fascia', ['Tendinous arch of levator ani']),
@@ -1461,25 +1462,25 @@ export const MUSCLES: MuscleFacts[] = [
       nv('Inferior anal (rectal) nerve and coccygeal plexus', 'pudendal | inferior anal | inferior rectal | coccygeal'),
     ],
   ),
-  mu('Coccygeus (ischiococcygeus)', 'trunk', ['Coccygeus'],
+  mu('Coccygeus (ischiococcygeus)', 'pelvis', ['Coccygeus'],
     [at('Ischial spine', 'ischial spine | ischi', ['Hip bone'])],
     [at('Inferior end of the sacrum and the coccyx', 'sacr | coccy', ['Sacrum'])],
     [ac('Supports the pelvic viscera (forms part of the pelvic floor)', 'support | pelvic floor | viscera'), ac('Flexes the coccyx', 'coccy | flex')],
     [nv('Branches of the anterior rami of S4–S5', `s4 | s5 | sacral | ${kAntRami}`)],
   ),
-  mu('External anal sphincter', 'trunk', ['External anal sphincter'],
+  mu('External anal sphincter', 'pelvis', ['External anal sphincter'],
     [at('Skin and fascia surrounding the anus; coccyx via the anococcygeal ligament', 'skin | fascia | coccy | anococcygeal | anus')],
     [at('Perineal body', 'perineal body | perine')],
     [ac('Constricts the anal canal (voluntary faecal continence)', 'constrict | clos | contin | squeez')],
     [nv('Inferior anal (rectal) nerve, branch of the pudendal nerve (S2–S4)', 'pudendal | inferior anal | inferior rectal')],
   ),
-  mu('Superficial transverse perineal', 'trunk', ['Superficial transverse perineal muscle'],
+  mu('Superficial transverse perineal', 'pelvis', ['Superficial transverse perineal muscle'],
     [at('Internal surface of the ischial ramus and ischial tuberosity', 'ischi', ['Hip bone'])],
     [at('Perineal body', 'perineal body | perine')],
     [ac('Supports and fixes the perineal body (pelvic floor support)', 'support | fix | perineal body | stabili')],
     [nv('Perineal branch of the pudendal nerve (S2–S4)', 'pudendal | perineal')],
   ),
-  mu('Bulbospongiosus', 'trunk', ['Bulbospongiosus'],
+  mu('Bulbospongiosus', 'pelvis', ['Bulbospongiosus'],
     [at('Perineal body (and, in the male, the median raphe of the bulb of the penis)', 'perineal body | perine | raphe')],
     [at('Perineal membrane, corpus spongiosum and fascia of the penis / around the vestibular bulb to the corpora cavernosa of the clitoris', 'perineal membrane | spongios | bulb | clitori | penis | cavernos | fascia')],
     [
@@ -1488,37 +1489,37 @@ export const MUSCLES: MuscleFacts[] = [
     ],
     [nv('Perineal branch of the pudendal nerve (S2–S4)', 'pudendal | perineal')],
   ),
-  mu('Ischiocavernosus', 'trunk', ['Ischiocavernosus'],
+  mu('Ischiocavernosus', 'pelvis', ['Ischiocavernosus'],
     [at('Inner surface of the ischial tuberosity and ischial ramus', 'ischi', ['Hip bone'])],
     [at('Crus of the penis / clitoris and the perineal membrane', 'crus | crura | clitori | penis | perineal membrane')],
     [ac('Maintains erection by compressing the crus and slowing its venous outflow', 'erect | compress | crus')],
     [nv('Perineal branch of the pudendal nerve (S2–S4)', 'pudendal | perineal')],
   ),
-  mu('Deep transverse perineal', 'trunk', ['Deep transverse perineal muscle'],
+  mu('Deep transverse perineal', 'pelvis', ['Deep transverse perineal muscle'],
     [at('Internal surface of the ischial ramus', 'ischi', ['Hip bone'])],
     [at('Perineal body and the opposite muscle', 'perineal body | perine')],
     [ac('Fixes the perineal body and supports the pelvic floor', 'support | fix | perineal body | stabili | pelvic floor')],
     [nv('Perineal (deep) branches of the pudendal nerve (S2–S4)', 'pudendal | perineal')],
   ),
-  mu('External urethral sphincter', 'trunk', ['External urethral sphincter'],
+  mu('External urethral sphincter', 'pelvis', ['External urethral sphincter'],
     [at('Encircles the membranous (male) / middle (female) urethra; fibres from the ischiopubic ramus and perineal membrane', 'urethra | ischi | pub | perineal membrane | encircl', ['Hip bone'])],
     [at('Encircles the urethra (in the female, some fibres reach the vaginal wall)', 'urethra | encircl | vagin | ring')],
     [ac('Compresses the urethra: voluntary urinary continence', 'compress | constrict | contin | clos | urin')],
     [nv('Dorsal nerve of the penis / clitoris and perineal branches of the pudendal nerve (S2–S4)', 'pudendal | dorsal nerve | perineal')],
   ),
-  mu('Compressor urethrae', 'trunk', ['Compressor urethrae'],
+  mu('Compressor urethrae', 'pelvis', ['Compressor urethrae'],
     [at('Ischiopubic rami', 'ischi | pub', ['Hip bone'])],
     [at('Joins the opposite muscle in front of the urethra', 'urethra | opposite | anterior')],
     [ac('Compresses the urethra (urinary continence)', 'compress | constrict | contin | urin')],
     [nv('Perineal branches of the pudendal nerve (S2–S4)', 'pudendal | perineal')],
   ),
-  mu('Sphincter urethrovaginalis', 'trunk', ['Sphincter urethrovaginalis'],
+  mu('Sphincter urethrovaginalis', 'pelvis', ['Sphincter urethrovaginalis'],
     [at('Perineal body', 'perineal body | perine')],
     [at('Passes beside the vagina and urethra to join the opposite muscle in front of the urethra', 'urethra | vagin | opposite')],
     [ac('Compresses the urethra and the vagina', 'compress | constrict | urethra | vagin')],
     [nv('Perineal branches of the pudendal nerve (S2–S4)', 'pudendal | perineal')],
   ),
-  mu('Papillary muscles', 'trunk', ['Anterior papillary muscle of ventricle', 'Posterior papillary muscle of ventricle', 'Septal papillary muscle of ventricle', 'Lateral papillary muscle of ventricle', 'Anterolateral head of lateral papillary muscle of ventricle'],
+  mu('Papillary muscles', 'thorax', ['Anterior papillary muscle of ventricle', 'Posterior papillary muscle of ventricle', 'Septal papillary muscle of ventricle', 'Lateral papillary muscle of ventricle', 'Anterolateral head of lateral papillary muscle of ventricle'],
     [at('Inner wall of the ventricles (trabeculated myocardium)', 'ventric | myocard | wall | trabecul')],
     [at('Chordae tendineae, which hold the cusps of the tricuspid and mitral valves', 'chord | cusp | valv | tricusp | mitral')],
     [ac('Tense the chordae tendineae in systole, stopping the valve cusps from everting into the atria', 'tens | chord | prolap | evert | valv | prevent')],

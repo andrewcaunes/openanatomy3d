@@ -39,6 +39,8 @@ export interface PartEntry {
   color: string;
   side?: 'left' | 'right';
   region?: string;
+  /** body zone (forearm, thigh...): set in the app by quiz/zones.ts, not by the pipeline */
+  zone?: string;
   fma?: string;
   src?: number;
   /** default opacity when shown (see-through structures such as the cornea) */

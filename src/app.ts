@@ -7,6 +7,7 @@ import { h } from './ui/dom';
 import { icon } from './ui/icons';
 import { wikiSummary } from './ui/wiki';
 import { Quiz } from './quiz/Quiz';
+import { assignZones, ZONE_LABEL, type Zone } from './quiz/zones';
 import { MUSCLES, type Fact, type MuscleFacts } from './quiz/muscleData';
 
 /** model group name (lower case) -> textbook muscle facts */
@@ -369,6 +370,7 @@ export class App {
     this.el.info.style.display = 'none';
     const model = await AnatomyModel.load(`${BASE}/models/${id}`);
     if (token !== this.loadToken) return model.dispose();
+    assignZones(model.manifest);
     this.model = model;
     this.undoStack = [];
     this.viewer.setModel(model);
@@ -883,7 +885,7 @@ export class App {
         'div.meta',
         {},
         h('span.chip', {}, h('i', { style: { background: sys.color } }), sys.label),
-        p.region ? h('span.chip', {}, p.region.replace(/-/g, ' ')) : null,
+        p.zone ? h('span.chip', { title: p.region?.replace(/-/g, ' ') }, ZONE_LABEL[p.zone as Zone]) : p.region ? h('span.chip', {}, p.region.replace(/-/g, ' ')) : null,
         p.side ? h('span.chip', {}, p.side) : null,
         p.fma ? h('span.chip', { title: 'Foundational Model of Anatomy ID' }, p.fma) : null,
       );

@@ -330,3 +330,20 @@ body.quiz-q .tooltip { display: none !important; }
   .results div { padding: 10px; }
   kbd { display: none; }
 }
+
+/* quiz: body areas (a region, then its zones) */
+.quiz .areas { display: grid; grid-template-columns: auto 1fr; gap: 5px 6px; align-items: start; }
+.quiz .areas.flat { display: flex; flex-wrap: wrap; gap: 4px; }
+.quiz .areas .area { display: contents; }
+.quiz .areas .all { grid-column: 1 / -1; justify-self: start; }
+.quiz .areas .zones { display: flex; flex-wrap: wrap; gap: 3px; }
+.quiz .areas button { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; font-size: 12px; white-space: nowrap; }
+.quiz .areas button.reg { border-radius: 7px; text-align: left; font-weight: 600; color: #c3c9d4; }
+.quiz .areas button:hover { background: #222732; }
+.quiz .areas button.on { border-color: var(--accent); color: var(--accent); background: #13303b; }
+.quiz .areas button.empty { opacity: 0.4; }
+.quiz .areas .n { margin-left: 4px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.quiz .areas button.on .n { color: #6fb6c9; }
+@media (pointer: coarse) {
+  .quiz .areas button { padding: 7px 11px; font-size: 13px; }
+}

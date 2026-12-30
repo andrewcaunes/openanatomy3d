@@ -8,6 +8,7 @@ import { checkFacts, checkName, normalize } from './match';
 import { MUSCLES, type Fact, type MuscleFacts } from './muscleData';
 import { CORE, CORE_SYSTEMS } from './core';
 import { GROUPS, type StructureGroup } from './groups';
+import { REGIONS, REGION_OF, coarseRegion } from './zones';
 
 /**
  * Learning quizzes on the 3D model. The structure asked about is staged on its own: coloured,
@@ -30,12 +31,8 @@ const CATEGORIES: { id: string; label: string; sys: string[] }[] = [
   { id: 'organs', label: 'Organs', sys: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic'] },
   { id: 'senses', label: 'Eye & ear', sys: ['sensory'] },
 ];
-const REGIONS: [string, string][] = [
-  ['head', 'Head & neck'],
-  ['trunk', 'Trunk'],
-  ['upper-limb', 'Upper limb'],
-  ['lower-limb', 'Lower limb'],
-];
+/** the coarse regions, in an animal's words */
+const ANIMAL_REGION_LABEL: Record<string, string> = { 'upper-limb': 'Forelimb', 'lower-limb': 'Hind limb' };
 const DIFFS: [string, number, string][] = [
   ['Easy', 0.3, 'The large, well-known structures'],
   ['Medium', 0.58, 'Most structures a student learns'],
@@ -113,6 +110,8 @@ interface Item {
   centres: THREE.Vector3[];
   r: number;
   region: string;
+  /** body zone (forearm, thigh...; '' for the animals) */
+  zone: string;
   /** 0 (large, short name) .. 1 (tiny, long name) within its system */
   diff: number;
   /** bone landmark items: the landmark by side (sides then hold the bone's parts) */
@@ -178,7 +177,7 @@ export class Quiz {
   private state: 'setup' | 'question' | 'feedback' | 'end' = 'setup';
   private items: Item[] = [];
   private itemsOf: AnatomyModel | null = null;
-  private cfg = { mode: 'type' as Mode, cats: ['muscles'], regions: [] as string[], diff: 0, len: 10 };
+  private cfg = { mode: 'type' as Mode, cats: ['muscles'], zones: [] as string[], diff: 0, len: 10 };
   private stats = loadStats();
   private seq: Item[] = [];
   private pos = 0;
@@ -202,13 +201,17 @@ export class Quiz {
 
   constructor(private host: QuizHost) {
     try {
-      Object.assign(this.cfg, JSON.parse(localStorage.getItem(CFG_STORE) ?? '{}'));
+      const saved = JSON.parse(localStorage.getItem(CFG_STORE) ?? '{}');
+      // a config saved before the zones: its regions become all of their zones
+      if (Array.isArray(saved.regions) && !saved.zones) saved.zones = REGIONS.filter((r) => saved.regions.includes(r.id)).flatMap((r) => r.zones.map((z) => z[0]));
+      delete saved.regions;
+      Object.assign(this.cfg, saved);
       if (!this.cfg.len) this.cfg.len = Infinity;
     } catch {}
     // a config saved by an older version: unknown values fall back to the defaults
     if (!MODES.some((md) => md.id === this.cfg.mode)) this.cfg.mode = 'type';
     if (!Array.isArray(this.cfg.cats)) this.cfg.cats = ['muscles'];
-    if (!Array.isArray(this.cfg.regions)) this.cfg.regions = [];
+    if (!Array.isArray(this.cfg.zones)) this.cfg.zones = [];
     if (!DIFFS[this.cfg.diff]) this.cfg.diff = 0;
     window.addEventListener('keydown', this.onKey, true);
   }
@@ -253,7 +256,7 @@ export class Quiz {
       const ids = m.parts.map((p, i) => (p.sys === 'skeletal' && p.group.toLowerCase() === lm.bone.toLowerCase() && (!lm.side || !p.side || p.side === lm.side) ? i : -1)).filter((i) => i >= 0);
       if (!ids.length) continue;
       let it = byKey.get(lm.name);
-      if (!it) byKey.set(lm.name, (it = { key: `lm|${lm.name}`, sys: 'skeletal', name: lm.name, sides: new Map(), centres: [], r: lm.r, region: m.parts[ids[0]].region ?? '', diff: 0, lms: new Map() }));
+      if (!it) byKey.set(lm.name, (it = { key: `lm|${lm.name}`, sys: 'skeletal', name: lm.name, sides: new Map(), centres: [], r: lm.r, region: coarseRegion(m.parts[ids[0]]), zone: m.parts[ids[0]].zone ?? '', diff: 0, lms: new Map() }));
       it.sides.set(lm.side ?? '', ids);
       it.lms!.set(lm.side ?? '', lm);
       it.centres.push(new THREE.Vector3(...lm.p));
@@ -357,7 +360,7 @@ export class Quiz {
       if (p.sys === 'integumentary') return;
       const key = `${p.sys}|${p.group}`;
       let it = map.get(key);
-      if (!it) map.set(key, (it = { key, sys: p.sys, name: cap(p.group), sides: new Map(), centres: [], r: 0, region: p.region ?? '', diff: 0 }));
+      if (!it) map.set(key, (it = { key, sys: p.sys, name: cap(p.group), sides: new Map(), centres: [], r: 0, region: coarseRegion(p), zone: p.zone ?? '', diff: 0 }));
       const s = p.side ?? '';
       let arr = it.sides.get(s);
       if (!arr) it.sides.set(s, (arr = []));
@@ -394,7 +397,7 @@ export class Quiz {
     this.mfItems = [];
     for (const mf of human ? MUSCLES : []) {
       const groups = new Set(mf.parts.map((g) => g.toLowerCase()));
-      const it: Item = { key: `mf|${mf.name}`, sys: 'muscular', name: mf.name, sides: new Map(), centres: [], r: 0, region: mf.region === 'neck' ? 'head' : mf.region, diff: 0, mf };
+      const it: Item = { key: `mf|${mf.name}`, sys: 'muscular', name: mf.name, sides: new Map(), centres: [], r: 0, region: REGION_OF[mf.zone], zone: mf.zone, diff: 0, mf };
       m.parts.forEach((p, i) => {
         if (p.sys !== 'muscular' || !groups.has(p.group.toLowerCase())) return;
         const sd = p.side ?? '';
@@ -411,7 +414,7 @@ export class Quiz {
     this.grpItems = [];
     for (const g of human ? GROUPS : []) {
       const names = new Set([...g.members, ...(g.optional ?? [])].flatMap(alts));
-      const it: Item = { key: `grp|${g.name}`, sys: g.sys, name: g.name, sides: new Map(), centres: [], r: 0, region: g.region, diff: 0, grp: g };
+      const it: Item = { key: `grp|${g.name}`, sys: g.sys, name: g.name, sides: new Map(), centres: [], r: 0, region: REGION_OF[g.zone], zone: g.zone, diff: 0, grp: g };
       m.parts.forEach((p, i) => {
         if (p.sys !== g.sys || !names.has(p.group.toLowerCase())) return;
         const sd = p.side ?? '';
@@ -432,16 +435,20 @@ export class Quiz {
     }
   }
 
-  private pool(): Item[] {
+  /** the items of the chosen zones (all of them with `anyZone`) */
+  private pool(anyZone = false): Item[] {
+    const zones = new Set(anyZone ? [] : this.cfg.zones);
+    const regions = new Set([...zones].map((z) => REGION_OF[z as keyof typeof REGION_OF]));
+    // the animals have no zones: their coarse region decides
+    const inRegion = (it: Item) => !zones.size || (it.zone ? zones.has(it.zone) : regions.has(it.region));
     if (FACT_MODES.includes(this.cfg.mode)) {
       const lim = DIFFS[this.cfg.diff][1] + 0.12;
-      return this.mfItems.filter((it) => it.diff <= lim && (!this.cfg.regions.length || this.cfg.regions.includes(it.region)));
+      return this.mfItems.filter((it) => it.diff <= lim && inRegion(it));
     }
-    if (this.cfg.mode === 'groups') return this.grpItems.filter((it) => !this.cfg.regions.length || this.cfg.regions.includes(it.region));
-    if (this.cfg.mode === 'landmark') return this.lmItems.filter((it) => !this.cfg.regions.length || this.cfg.regions.includes(it.region));
+    if (this.cfg.mode === 'groups') return this.grpItems.filter(inRegion);
+    if (this.cfg.mode === 'landmark') return this.lmItems.filter(inRegion);
     const sys = new Set(CATEGORIES.filter((c) => !this.cfg.cats.length || this.cfg.cats.includes(c.id)).flatMap((c) => c.sys));
     const lim = DIFFS[this.cfg.diff][1];
-    const inRegion = (it: Item) => !this.cfg.regions.length || this.cfg.regions.includes(it.region);
     let pool = this.items.filter((it) => sys.has(it.sys) && it.diff <= lim && inRegion(it));
     if (sys.has('muscular') && this.cfg.diff < 2) {
       // Easy / Medium: whole muscles ("deltoid"), not their parts ("acromial part of deltoid")
@@ -1060,6 +1067,7 @@ export class Quiz {
       if (l.length) this.start(this.order(l).slice(0, Number.isFinite(this.cfg.len) ? this.cfg.len : l.length));
     };
     const refresh = () => {
+      drawAreas();
       const n = this.pool().length;
       count.textContent = `${n} structure${n === 1 ? '' : 's'}`;
       startBtn.disabled = n === 0;
@@ -1083,7 +1091,7 @@ export class Quiz {
       const draw = () => {
         const cur = list();
         box.replaceChildren(
-          h('button', { class: cur.length === 0 || cur.length === opts.length ? 'on' : '', onclick: () => (set(allLabel === 'Whole body' ? [] : opts.map((o) => o[0])), draw(), refresh()) }, allLabel),
+          h('button', { class: cur.length === 0 || cur.length === opts.length ? 'on' : '', onclick: () => (set(opts.map((o) => o[0])), draw(), refresh()) }, allLabel),
           ...opts.map(([id, lbl]) =>
             h(
               'button',
@@ -1092,7 +1100,7 @@ export class Quiz {
                 onclick: () => {
                   const l = cur.length === opts.length ? [] : cur.filter((x) => x !== id);
                   if (!cur.includes(id) || cur.length === opts.length) l.push(id);
-                  set(l.length ? l : allLabel === 'Whole body' ? [] : [id]);
+                  set(l.length ? l : [id]);
                   draw();
                   refresh();
                 },
@@ -1127,6 +1135,69 @@ export class Quiz {
       modeHelp.textContent = MODES.find((md) => md.id === this.cfg.mode)!.help;
     };
     drawModes();
+    // body areas: a region selects all of its zones; each zone shows how many structures it holds
+    const human = m.parts.some((p) => p.zone);
+    const areas = h('div.areas', { class: human ? '' : 'flat' });
+    const drawAreas = () => {
+      const nz = new Map<string, number>();
+      const nr = new Map<string, number>();
+      for (const it of this.pool(true)) {
+        if (it.zone) nz.set(it.zone, (nz.get(it.zone) ?? 0) + 1);
+        nr.set(it.region, (nr.get(it.region) ?? 0) + 1);
+      }
+      const cur = new Set(this.cfg.zones);
+      const setZones = (l: Set<string>) => ((this.cfg.zones = [...l]), refresh());
+      const many = (n: number) => `${n} structure${n === 1 ? '' : 's'}`;
+      areas.replaceChildren(
+        h('button.all', { class: cur.size ? '' : 'on', onclick: () => setZones(new Set()) }, 'Whole body'),
+        ...REGIONS.map((r) => {
+          const ids = r.zones.map((z) => z[0]);
+          // (an animal's region stands for any of its zones: the forearm chosen on a human is its forelimb)
+          const allOn = human ? ids.every((z) => cur.has(z)) : ids.some((z) => cur.has(z));
+          const n = human ? ids.reduce((a, z) => a + (nz.get(z) ?? 0), 0) : nr.get(r.id) ?? 0;
+          const head = h(
+            'button.reg',
+            {
+              class: (allOn ? 'on ' : '') + (n ? '' : 'empty'),
+              title: `${allOn ? 'Unselect' : 'All of the'} ${r.label.toLowerCase()} · ${many(n)}`,
+              onclick: () => {
+                const l = new Set(cur);
+                for (const z of ids) allOn ? l.delete(z) : l.add(z);
+                setZones(l);
+              },
+            },
+            human ? r.label : ANIMAL_REGION_LABEL[r.id] ?? r.label,
+          );
+          if (!human) return head;
+          return h(
+            'div.area',
+            {},
+            head,
+            h(
+              'div.zones',
+              {},
+              ...r.zones.map(([z, lbl, tip]) => {
+                const k = nz.get(z) ?? 0;
+                return h(
+                  'button',
+                  {
+                    class: (cur.has(z) ? 'on ' : '') + (k ? '' : 'empty'),
+                    title: `${tip} · ${many(k)}`,
+                    onclick: () => {
+                      const l = new Set(cur);
+                      if (!l.delete(z)) l.add(z);
+                      setZones(l);
+                    },
+                  },
+                  lbl,
+                  h('span.n', {}, String(k)),
+                );
+              }),
+            ),
+          );
+        }),
+      );
+    };
     const s = this.stats;
     refresh();
     return [
@@ -1142,8 +1213,8 @@ export class Quiz {
             (l) => (this.cfg.cats = l),
             'All',
           ),
-      h('div.lbl', {}, 'Region'),
-      chips(REGIONS, () => this.cfg.regions, (l) => (this.cfg.regions = l), 'Whole body'),
+      h('div.lbl', {}, 'Body area'),
+      areas,
       h('div.row2', {}, noLevel ? null : h('div', {}, h('div.lbl', {}, 'Level'), seg(DIFFS.map(([l, , tip], k) => [l, k, tip] as [string, number, string]), () => this.cfg.diff, (v) => (this.cfg.diff = v))), h('div', {}, h('div.lbl', {}, 'Questions'), seg(LENGTHS.map(([l, v]) => [l, v] as [string, number]), () => this.cfg.len, (v) => (this.cfg.len = v)))),
       h('div.go', {}, count, mistakesBtn, startBtn),
       s.answered ? h('div.stat', {}, `${s.answered} answers so far · ${Math.round((100 * s.correct) / s.answered)} % right · missed structures come back more often`) : null,
