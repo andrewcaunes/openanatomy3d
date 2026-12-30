@@ -958,7 +958,7 @@ export class Quiz {
     m.parts.forEach((p, i) => m.alpha[i] > 0 && need.add(p.sys));
     await Promise.all([...need].map((s) => m.ensureSystem(s, true)));
     if (token !== this.stageToken) return;
-    const gv = this.q?.item.grp?.view;
+    const gv = (this.q?.item ?? this.reviewed?.item)?.grp?.view;
     const dir = group && gv ? new THREE.Vector3(p0.side === 'right' ? -gv[0] : gv[0], gv[1], gv[2]).normalize() : this.viewDir(m, ids, tc, tr);
     const radius = Math.max(tr * (group ? 1.25 : find ? 2.2 : 1.9), find ? 0.09 : 0.045);
     let center = tc;
@@ -1334,9 +1334,21 @@ export class Quiz {
     ];
   }
 
+  private reviewed: Question | null = null;
   private review(q: Question) {
-    this.stage(q.ids, false);
-    this.host.explore(q.ids);
+    const m = this.host.model()!;
+    this.reviewed = q;
+    if (q.lm) {
+      // the bone with the landmark ringed and named
+      this.stageLandmark(q.ids, q.lm).then(() => this.state === 'end' && this.setMark({ p: new THREE.Vector3(...q.lm!.p), r: q.lm!.r, ring: true, text: q.lm!.name }));
+      return;
+    }
+    this.stage(q.ids, false, !!q.item.grp).then(() => {
+      if (this.state !== 'end') return;
+      if (q.item.grp) m.tint(q.ids, ANSWER);
+      this.setMark({ p: m.sphereOf(q.ids).center, r: 0, ring: false, text: q.label });
+    });
+    if (!q.item.grp) this.host.explore(q.ids);
   }
 }
 
