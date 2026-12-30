@@ -42,6 +42,8 @@ export function watchRenderer(renderer: THREE.WebGLRenderer) {
   gpu = `${name} · WebGL ${v2 ? 2 : 1} · max texture ${gl.getParameter(gl.MAX_TEXTURE_SIZE)} · vertex uniforms ${gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)} · ${navigator.userAgent}`;
   renderer.debug.onShaderError = (g, program, vs, fs) => {
     const log = [g.getProgramInfoLog(program), g.getShaderInfoLog(vs), g.getShaderInfoLog(fs)].filter(Boolean).join(' ');
+    // the outline/shading pass is optional: the viewer draws without it (PostFX.failed)
+    if (g.getShaderSource(fs)?.includes('uniform sampler2D tId')) return console.warn(`Outlines off on this device: ${log}`);
     reportProblem(`The graphics chip could not compile a shader: ${log || 'no details given'}`);
   };
   renderer.domElement.addEventListener('webglcontextlost', () =>
@@ -53,6 +55,6 @@ export function watchRenderer(renderer: THREE.WebGLRenderer) {
 export function checkGraphics() {
   if (!gl) return;
   const e = gl.getError();
-  if (e === gl.NO_ERROR || e === gl.CONTEXT_LOST_WEBGL) return;
-  reportProblem(e === gl.OUT_OF_MEMORY ? 'The graphics memory is full (WebGL OUT_OF_MEMORY): part of the model could not be drawn.' : `WebGL error ${e}.`);
+  // other errors follow from a failure already reported (or from the optional outline pass)
+  if (e === gl.OUT_OF_MEMORY) reportProblem('The graphics memory is full (WebGL OUT_OF_MEMORY): part of the model could not be drawn.');
 }

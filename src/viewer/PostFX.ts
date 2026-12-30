@@ -25,6 +25,8 @@ export class PostFX {
   partLineStrength = 0.55;
   /** AO radius in world units (model metres) */
   aoRadius = 0.025;
+  /** the graphics chip could not compile the pass: the viewer then draws without it */
+  failed = false;
 
   constructor() {
     const depth = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
@@ -88,6 +90,8 @@ export class PostFX {
     renderer.render(scene, camera);
     renderer.setRenderTarget(prev);
     renderer.render(this.quadScene, this.quadCam);
+    const prog = (renderer.properties.get(this.mat) as { currentProgram?: { diagnostics?: { runnable: boolean } } }).currentProgram;
+    if (prog?.diagnostics && !prog.diagnostics.runnable) this.failed = true;
   }
 
   dispose() {
@@ -159,7 +163,13 @@ void main() {
   // blends, which still differ from both sides, so they just read as part of the line.
   vec3 id0 = texture(tId, vUv).rgb;
   float edge = 0.0;
-  vec2 offs[4] = vec2[4](vec2(o.x, 0.0), vec2(-o.x, 0.0), vec2(0.0, o.y), vec2(0.0, -o.y));
+  // filled one by one: some Mali drivers refuse the vec2[4](...) array constructor
+  // ("no default precision defined for variable 'vec2[4]'") and the whole pass fails
+  vec2 offs[4];
+  offs[0] = vec2(o.x, 0.0);
+  offs[1] = vec2(-o.x, 0.0);
+  offs[2] = vec2(0.0, o.y);
+  offs[3] = vec2(0.0, -o.y);
   for (int i = 0; i < 4; i++) {
     vec3 idn = texture(tId, vUv + offs[i]).rgb;
     vec3 dd = abs(idn - id0);

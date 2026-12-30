@@ -290,8 +290,10 @@ export class Viewer {
 
   /** draw the main scene to the screen (through the post pass when enabled) */
   private draw() {
-    if (this._postFX) this.post.render(this.renderer, this.scene, this.camera);
-    else this.renderer.render(this.scene, this.camera);
+    if (this._postFX && !this.post.failed) {
+      this.post.render(this.renderer, this.scene, this.camera);
+      if (this.post.failed) this.requestRender();   // outlines unavailable here: draw plainly next frame
+    } else this.renderer.render(this.scene, this.camera);
   }
 
   screenshot(): string {
