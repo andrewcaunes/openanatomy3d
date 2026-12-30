@@ -11,7 +11,9 @@ const SYNONYMS: [RegExp, string][] = [
   [/\bscm\b/g, 'sternocleidomastoid'],
   [/\btfl\b/g, 'tensor fasciae latae'],
   [/\bfasciae?\b/g, 'fascia'],
-  [/\blats?\b/g, 'latissimus dorsi'],
+  [/\b(lats|lat dorsi)\b/g, 'latissimus dorsi'],
+  [/\blat\b/g, 'lateral'],
+  [/\bmed\b/g, 'medial'],
   [/\bpecs?\b/g, 'pectoralis'],
   [/\btraps?\b/g, 'trapezius'],
   [/\bglutes?\b/g, 'gluteus'],
@@ -21,8 +23,12 @@ const SYNONYMS: [RegExp, string][] = [
   [/\bmetacarpals?\b/g, 'metacarpal'],
   [/\bmetatarsals?\b/g, 'metatarsal'],
   [/\b(\d{1,2})(st|nd|rd|th)\b/g, '$1'],
+  // supra- / infra- / sub- change the structure (suprascapular is not subscapular): make them words of their own
+  [/\b(supra|infra|sub)(?=[a-z]{3,})/g, '$1 '],
   // T12, C7, L5
   [/\bt(\d{1,2})\b/g, 'thoracic vertebra $1'],
+  [/\bc1\b/g, 'atlas'],
+  [/\bc2\b/g, 'axis'],
   [/\bc(\d)\b/g, 'cervical vertebra $1'],
   [/\bl(\d)\b/g, 'lumbar vertebra $1'],
 ];
@@ -38,6 +44,10 @@ const CONTRASTS: string[][] = [
   ['tibial', 'fibular'], ['ulna', 'radius'], ['tibia', 'fibula'], ['humerus', 'femur'], ['scapula', 'clavicle'],
   ['medialis', 'lateralis', 'intermedius'], ['radialis', 'ulnaris'], ['superioris', 'inferioris'], ['capitis', 'cervicis', 'thoracis', 'lumborum'],
   ['profundus', 'superficialis'], ['anterius', 'posterius'], ['oculi', 'oris'], ['femoris', 'brachii'], ['ventricle', 'atrium'],
+  ['internus', 'externus'], ['interni', 'externi'], ['trapezium', 'trapezius', 'trapezoid'], ['basilar', 'basilic'],
+  ['cerebral', 'cerebellar'], ['ileal', 'iliac'], ['carotid', 'parotid'], ['malleus', 'malleolus'], ['supra', 'infra', 'sub'],
+  ['axillary', 'maxillary'], ['lingual', 'lingular'], ['carpal', 'tarsal'], ['perineal', 'peroneal'],
+  ['precommunicating', 'postcommunicating'], ['molar', 'premolar'], ['brachial', 'bronchial', 'antebrachial'], ['cochlear', 'trochlear'], ['splenic', 'splenial'],
 ];
 const CONTRAST_OF = new Map<string, string[][]>();
 for (const g of CONTRASTS) for (const w of g) CONTRAST_OF.set(w, [...(CONTRAST_OF.get(w) ?? []), g]);
@@ -79,14 +89,20 @@ export function normalize(s: string): string {
     .join(' ');
 }
 
+/** edit distance where swapping two neighbouring letters counts as one slip (brachailis, brachialis) */
 export function levenshtein(a: string, b: string): number {
   if (a === b) return 0;
   if (!a.length) return b.length;
   if (!b.length) return a.length;
+  let prev2: number[] = [];
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
-    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+    }
+    prev2 = prev;
     prev = cur;
   }
   return prev[b.length];
@@ -100,6 +116,22 @@ function distance(answer: string, expected: string): number {
   return Math.min(d1, d2) / Math.max(expected.length, 1);
 }
 
+/** A typo misspells words, it never swaps one for another (premolar for molar, splenial for splenic):
+ * every word on each side must be a near spelling of a word on the other (or of two run together). */
+function sameWords(a: string, b: string): boolean {
+  const near = (w: string, e: string) => levenshtein(w, e) <= Math.max(1, Math.floor(e.length / 4));
+  // word k of `from` is fine if it is near a word of `to`, near two of them run together,
+  // or if it run together with its neighbour is near a word of `to` (thoraco acromial / thoracoacromial)
+  const covered = (from: string[], to: string[]) =>
+    from.every((w, k) =>
+      to.some((e, m) => near(w, e) || (m + 1 < to.length && near(w, e + to[m + 1]))) ||
+      to.some((e) => (k + 1 < from.length && near(w + from[k + 1], e)) || (k > 0 && near(from[k - 1] + w, e))),
+    );
+  const A = a.split(' ').filter(Boolean);
+  const B = b.split(' ').filter(Boolean);
+  return covered(A, B) && covered(B, A);
+}
+
 /** The whole structure a part belongs to: "Acromial part of deltoid" -> "deltoid". */
 export function parentName(name: string): string | null {
   const m = name.match(/^(?:.+? )?(?:part|head|belly|portion|fibres|fibers|segment|lobe|branch|tributary) of (?:the )?(.+)$/i);
@@ -111,6 +143,9 @@ export function nameVariants(name: string): string[] {
   const out = [name];
   const m = name.match(/^(.*?)(\S+) \(([^)]+)\)(.*)$/);
   if (m) out.push(`${m[1]}${m[2]}${m[4]}`, `${m[1]}${m[3]}${m[4]}`);
+  // "Facial nerve VII": also "facial nerve", "cranial nerve VII", "CN VII"
+  const cn = name.match(/^(.+ nerve) ([IVX]+)$/);
+  if (cn) out.push(cn[1], `cranial nerve ${cn[2]}`, `CN ${cn[2]}`);
   return out;
 }
 
@@ -136,14 +171,38 @@ export function checkName(answer: string, names: string[], rivals: string[] = []
     return !own.has(rn) && Math.abs(rn.length - a.length) <= d * Math.max(rn.length, 1) + 1 && distance(a, rn) <= d + 1e-9;
   });
   if (!a) return { score: 0, typo: false, close: false };
+  // the exact name of another structure is that structure (the words in another order included:
+  // the superior branch of the medial segmental artery is not the medial branch of the superior one)
+  const par = parentName(names[0]);
+  if (!own.has(a) && (!par || normalize(par) !== a) && rivals.some((r) => normalize(r) === a)) return { score: 0, typo: false, close: true };
   const ok = (d: number, len: number) => d * len <= Math.max(1, Math.floor(len * 0.15));
   // numbers (segment II, third rib) and contrast words (major / minor) are not typos: they must match
   const ordinals = new Set(Object.values(ORDINAL));
-  const sig = (x: string) =>
-    x.split(' ').map((w) => (/^\d+$/.test(w) || ordinals.has(w) ? w : contrastWord(w))).filter(Boolean).sort().join(' ');
-  const as = sig(a);
+  const keyOf = (w: string) => (/^\d+$/.test(w) || ordinals.has(w) ? w : contrastWord(w));
+  // each number / contrast word of the name is in the answer (or misspelt by a letter, "scaplae" for
+  // "scapulae", "eigth" for "eighth"), and the answer names no other one
+  const sigMatch = (x: string, nn: string) => {
+    const words = nn.split(' ');
+    const exact = (w: string) => CONTRAST_OF.has(w) || /^\d+$/.test(w) || ordinals.has(w);
+    // a word one slip from a contrast word is that word, unless it is as near a plain word of the name
+    // ("digtal" in "palmar digital artery" is digital, not distal)
+    const A = x.split(' ').map((w) => ({ w, k: !exact(w) && words.some((e) => !keyOf(e) && levenshtein(w, e) <= 1) ? null : keyOf(w) }));
+    const E = words.map((w) => ({ w, k: keyOf(w) })).filter((e) => e.k);
+    const used = new Set<number>();
+    const left = E.filter((e) => {
+      const i = A.findIndex((y, j) => !used.has(j) && y.k === e.k);
+      if (i >= 0) used.add(i);
+      return i < 0;
+    });
+    for (const e of left) {
+      const i = A.findIndex((y, j) => !used.has(j) && !y.k && y.w.length >= 4 && levenshtein(y.w, e.w) <= 1);
+      if (i < 0) return false;
+      used.add(i);
+    }
+    return A.every((y, j) => !y.k || used.has(j));
+  };
   // "common carotid" for the common carotid artery: the kind of structure may be left out
-  const KIND = /\b(artery|arteries|vein|veins|nerve|nerves|sinus|ligament|tendon|gland|cartilage|bone)\b/;
+  const KIND = /\b(artery|arteries|vein|veins|nerve|nerves|sinus|ligament|tendon|gland|cartilage|bone|trunk)\b/;
   const bare = (x: string) => x.replace(new RegExp(KIND, 'g'), '').replace(/\s+/g, ' ').trim();
   let best = 1;
   for (const n of names.flatMap(nameVariants)) {
@@ -151,14 +210,14 @@ export function checkName(answer: string, names: string[], rivals: string[] = []
     for (const nn of KIND.test(a) || !KIND.test(full) ? [full] : [full, bare(full)]) {
       const d = distance(a, nn);
       best = Math.min(best, d);
-      if (ok(d, nn.length) && sig(nn) === as && (d === 0 || !rivalNear(d))) return { score: 1, typo: d > 0, close: false };
+      if (ok(d, nn.length) && sigMatch(a, nn) && (d === 0 || (sameWords(a, nn) && !rivalNear(d)))) return { score: 1, typo: d > 0, close: false };
     }
   }
   const parent = parentName(names[0]);
   if (parent) {
     const pn = normalize(parent);
     const d = distance(a, pn);
-    if (ok(d, pn.length) && sig(pn) === as && (d === 0 || !rivalNear(d))) return { score: 0.5, typo: d > 0, close: false };
+    if (ok(d, pn.length) && sigMatch(a, pn) && (d === 0 || (sameWords(a, pn) && !rivalNear(d)))) return { score: 0.5, typo: d > 0, close: false };
   }
   return { score: 0, typo: false, close: best < 0.34 };
 }
@@ -185,9 +244,12 @@ export function clauses(answer: string): string[] {
     .replace(/peroneal/g, 'fibular')
     // cranial nerve numbers: "cn 7", "7th cranial nerve", "seventh cranial nerve" -> roman
     .replace(/\bcn\s*(\d{1,2})\b/g, (_, d) => `cn ${ROMAN[Number(d) - 1] ?? d}`)
+    .replace(/\bcranial nerves?\s*(\d{1,2})\b/g, (_, d) => `cranial nerve ${ROMAN[Number(d) - 1] ?? d}`)
     .replace(/\b(\d{1,2})(st|nd|rd|th)?(?= cranial)/g, (_, d) => ROMAN[Number(d) - 1] ?? d)
     .replace(new RegExp(`\\b(${ORD_WORDS.join('|')})(?= cranial)`, 'g'), (w) => ROMAN[ORD_WORDS.indexOf(w)]);
-  for (const c of text.split(/[,;\n+]/).map((s) => s.trim()).filter(Boolean)) {
+  // a list in brackets stays with its clause: "extension of the thumb (IP, MCP, CMC)"
+  const flat = text.replace(/\(([^)]*)\)/g, (_, x: string) => `(${x.replace(/[,;+]/g, ' ')})`);
+  for (const c of flat.split(/[,;\n+]/).map((s) => s.trim()).filter(Boolean)) {
     const pieces = c.split(/\band\b|&/).map((s) => s.trim()).filter(Boolean);
     const acts = pieces.map((p) => p.match(ACTION) ?? []);
     const joints = pieces.map((p) => p.match(JOINT) ?? []);
@@ -205,6 +267,8 @@ export function clauses(answer: string): string[] {
 }
 
 function stemIn(stem: string, words: string[]): boolean {
+  // "!marginal": the word must NOT be there (the marginal mandibular branch is the facial nerve's)
+  if (stem.startsWith('!')) return !stemIn(stem.slice(1), words);
   const s = stem.toLowerCase();
   // roman numerals and very short stems: whole words only (cn VI is not cn VII)
   if (/^[ivxl]+$/.test(s) || s.length <= 2) return words.includes(s);
@@ -219,9 +283,45 @@ function stemIn(stem: string, words: string[]): boolean {
   );
 }
 
+/** movements and their opposites: an answer naming the opposite movement never names the fact */
+const MOVES: [string, RegExp][] = [
+  ['dorsiflex', /dorsi\s?flex/], ['plantarflex', /plantar\s?flex/],
+  ['latflex', /lateral(ly)?\s+(flex|bend)|side\s?bend/],
+  ['mrot', /(medial|internal)(ly)?\s+rotat/], ['lrot', /(lateral|external)(ly)?\s+rotat/],
+  ['rdev', /radial(ly)?\s+deviat/], ['udev', /ulnar(ly)?\s+deviat/],
+  ['flex', /flex/], ['exten', /exten/], ['abduct', /abduct/], ['adduct', /adduct/],
+  ['elevat', /elevat|\braise/], ['depress', /depress|\blower/], ['pronat', /pronat/], ['supinat', /supinat/],
+  ['inver', /\binver/], ['ever', /\bever(t|s|si)/], ['protract', /protra/], ['retract', /retra/],
+];
+const OPPOSITE: Record<string, string[]> = {
+  dorsiflex: ['plantarflex'], plantarflex: ['dorsiflex'], mrot: ['lrot'], lrot: ['mrot'], rdev: ['udev'], udev: ['rdev'],
+  flex: ['exten', 'latflex'], exten: ['flex'], latflex: ['flex'], abduct: ['adduct'], adduct: ['abduct'], elevat: ['depress'], depress: ['elevat'],
+  pronat: ['supinat'], supinat: ['pronat'], inver: ['ever'], ever: ['inver'], protract: ['retract'], retract: ['protract'],
+};
+/** the movements a text names (not muscle names such as "adductor", nor states such as "the flexed knee") */
+export function movesOf(text: string): Set<string> {
+  let t = ` ${text.toLowerCase()} `.replace(/\b\w+(or|ors|ores|oris)\b/g, ' ').replace(/\b(flexed|extended|elevated|depressed|abducted|adducted|pronated|supinated|everted|inverted|protracted|retracted)\b/g, ' ');
+  const out = new Set<string>();
+  for (const [id, re] of MOVES) {
+    const g = new RegExp(re.source, 'g');
+    if (g.test(t)) {
+      out.add(id);
+      t = t.replace(g, ' ');   // dorsiflexion is not also a flexion
+    }
+  }
+  return out;
+}
+
 /** Which facts the answer names (each clause may name several facts). */
 export function checkFacts(answer: string, facts: KeyedFact[]): boolean[] {
-  const cs = clauses(answer).map((c) => c.split(/[^a-z0-9]+/).filter(Boolean));
-  const all = cs.flat();
-  return facts.map((f) => f.keys.some((alt) => cs.some((words) => alt.every((st) => stemIn(st, words))) || (alt.length === 1 && stemIn(alt[0], all))));
+  const raw = clauses(answer);
+  const cs = raw.map((c) => c.split(/[^a-z0-9]+/).filter(Boolean));
+  const mv = raw.map(movesOf);
+  return facts.map((f) => {
+    const own = movesOf(f.label);
+    // a clause naming the opposite movement (and not this one) does not name this fact
+    const against = (k: number) => [...mv[k]].some((x) => (OPPOSITE[x] ?? []).some((o) => own.has(o))) && ![...mv[k]].some((x) => own.has(x));
+    const ok = cs.filter((_, k) => !against(k));
+    return f.keys.some((alt) => ok.some((words) => alt.every((st) => stemIn(st, words))));
+  });
 }

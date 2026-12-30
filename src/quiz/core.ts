@@ -12,6 +12,9 @@ export const CORE = new Set(
     'Popliteal artery', 'Anterior tibial artery', 'Posterior tibial artery', 'Fibular artery', 'Dorsalis pedis artery',
     'Pulmonary trunk', 'Pulmonary artery', 'Trunk of coronary artery', 'Facial artery', 'Superficial temporal artery',
     'Middle cerebral artery', 'Anterior cerebral artery', 'Testicular artery',
+    'Insular part of middle cerebral artery', 'Sphenoid part of middle cerebral artery', 'Anterior communicating artery',
+    'Posterior communicating artery', 'Precommunicating part of posterior cerebral artery', 'Postcommunicating part of posterior cerebral artery',
+    'Gastric artery',
     // veins
     'Superior vena cava', 'Inferior vena cava', 'Brachiocephalic vein', 'Internal jugular vein', 'External jugular vein',
     'Subclavian vein', 'Axillary vein', 'Cephalic vein', 'Basilic vein', 'Median cubital vein', 'Azygos vein',
@@ -28,6 +31,9 @@ export const CORE = new Set(
     'Cerebellum', 'Pons', 'Medulla oblongata', 'Midbrain', 'Corpus callosum', 'Thalamus', 'Hypothalamus', 'Hippocampus',
     'Lateral ventricle', 'Third ventricle', 'Fourth ventricle', 'Precentral gyrus', 'Postcentral gyrus', 'Insula',
     'Optic chiasm',
+    'Olfactory nerve I', 'Trochlear nerve', 'Abducens nerve VI', 'Vestibulocochlear nerve VIII', 'Glossopharyngeal nerve IX',
+    'Superior trunk of brachial plexus', 'Middle trunk of brachial plexus', 'Inferior trunk of brachial plexus',
+    'Posterior cord of brachial plexus', 'Lateral cord of brachial plexus', 'Medial cord of brachial plexus',
   ].map((n) => n.toLowerCase()),
 );
 /** systems whose Easy level is CORE rather than size */

@@ -36,7 +36,7 @@ L = [
     ("Medial malleolus", "Tibia", (0, 0.1), (-1, -0.6, 0), "y", 1.3),
     ("Tibial tuberosity", "Tibia", (0.78, 0.92), (0, 0, 1), "y", 1.4),
     ("Medial condyle of tibia", "Tibia", (0.9, 1), (-1, 0.3, 0), "y", 1.8),
-    ("Lateral condyle of tibia", "Tibia", (0.9, 1), (1, 0.3, 0), "y", 1.8),
+    ("Lateral condyle of tibia", "Tibia", (0.9, 1), (1, 0.3, 0.4), "y", 1.8),
     ("Intercondylar eminence", "Tibia", (0.95, 1), (0, 1, 0), "y", 1.0),
     ("Anterior border of tibia", "Tibia", (0.35, 0.65), (0, 0, 1), "y", 2.5),
     ("Head of fibula", "Fibula", (0.9, 1), (0.3, 1, 0), "y", 1.3),
@@ -78,9 +78,9 @@ L = [
     ("Posterior superior iliac spine", "Hip bone", (0.55, 0.95), (-0.3, 0.2, -1), "y", 1.4),
     ("Ischial tuberosity", "Hip bone", (0, 0.3), (0, -1, -0.6), "y", 1.8),
     ("Ischial spine", "Hip bone", (0.2, 0.5), (-1, 0, -0.6), "y", 1.2),
-    ("Pubic symphysis", "Hip bone", (0.05, 0.4), (-1, 0, 0.3), "y", 1.5),
+    ("Symphyseal surface of pubis (pubic symphysis)", "Hip bone", (0.05, 0.4), (-1, 0, 0.3), "y", 1.5),
     ("Acetabulum", "Hip bone", None, "Head of femur", "y", 2.2),
-    ("Sacral promontory", "Sacrum", (0.85, 1), (0, 0.2, 1), "y", 1.5),
+    ("Sacral promontory", "Sacrum", (0.6, 1), (0, 0.2, 1), "y", 1.5),
     ("Median sacral crest", "Sacrum", (0.3, 0.8), (0, 0, -1), "y", 2.0),
     # spine
     ("Spinous process of L3", "Third lumbar vertebra", (0, 1), (0, -0.2, -1), "y", 1.3),
@@ -139,7 +139,10 @@ def compute(mid: str) -> list[dict]:
                 if nrm[2] > 0:
                     nrm = -nrm
                 f = (x[:, 1] - x[:, 1].min()) / max(np.ptp(x[:, 1]), 1e-9)
-                xs = x[(f >= band[0]) & (f <= band[1])]
+                # and the middle of its length (its lateral end runs into the acromion)
+                lx = x[:, 0] * sx
+                fl = (lx - lx.min()) / max(np.ptp(lx), 1e-9)
+                xs = x[(f >= band[0]) & (f <= band[1]) & (fl >= 0.3) & (fl <= 0.7)]
                 s = (xs - ctr) @ nrm
                 c = xs[np.argsort(s)[-max(12, int(len(xs) * 0.01)):]].mean(0)
                 p = xs[np.argmin(np.linalg.norm(xs - c, axis=1))]
@@ -158,7 +161,9 @@ def compute(mid: str) -> list[dict]:
                 dv = np.array([d[0] * sx, d[1], d[2]], float)
                 dv /= np.linalg.norm(dv)
                 s = xs @ dv
-                k = max(12, int(len(xs) * 0.004))
+                # the few most extreme points (fewer where the mesh is coarse: an average of 12 drifts off
+                # a small bump such as the tibial tuberosity)
+                k = max(4, min(12, len(xs) // 8), int(len(xs) * 0.004))
                 top = np.argsort(s)[-k:]
                 c = xs[top].mean(0)
                 if mid_bone and d[0] == 0:
