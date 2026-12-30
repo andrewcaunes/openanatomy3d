@@ -551,13 +551,13 @@ def classify_parts(model_id: str, parts: list[Part]) -> None:
 
 
 # source parts carrying another structure's name (found by the model audit: position, mirror twin)
-RENAME_BY_ID = {
-    "FJ2190": "Set of perforating veins",                        # "Left fibular vein", at mid-thigh, twin of FJ2192
-    "FJ3522": "Left internal iliac vein",                        # "Left external iliac vein" beside L5, twins FJ3607-9
-    "FJ3523": "Left internal iliac vein",
-    "FJ3524": "Left internal iliac vein",
-    "FJ2041": "Anterior segmental branch of right renal artery",  # "Right anterior segmental artery" (the lung's name)
-    "FJ2044": "Anterior segmental branch of right renal artery",
+RENAME_BY_ID = {  # id: (source name, true name); applied only while the source name (side aside) still matches
+    "FJ2190": ("Left fibular vein", "Set of perforating veins"),              # at mid-thigh, twin of FJ2192
+    "FJ3522": ("Left external iliac vein", "Left internal iliac vein"),       # beside L5, twins FJ3607-9
+    "FJ3523": ("Left external iliac vein", "Left internal iliac vein"),
+    "FJ3524": ("Left external iliac vein", "Left internal iliac vein"),
+    "FJ2041": ("Right anterior segmental artery", "Anterior segmental branch of right renal artery"),  # the lung's name
+    "FJ2044": ("Right anterior segmental artery", "Anterior segmental branch of right renal artery"),
 }
 
 
@@ -567,9 +567,9 @@ def build_model(model_id: str) -> dict:
     parts, meta = spec["loader"]()
     parts = [p for p in parts if len(p.indices) >= 3 and len(p.positions) >= 3]
     print(f"[{model_id}] {len(parts)} parts loaded ({time.time()-t0:.1f}s)")
-    renamed = [p for p in parts if p.id in RENAME_BY_ID]
+    renamed = [p for p in parts if p.id in RENAME_BY_ID and base_name(p.name) == base_name(RENAME_BY_ID[p.id][0])]
     for p in renamed:
-        p.name = RENAME_BY_ID[p.id]
+        p.name = RENAME_BY_ID[p.id][1]
     if renamed:
         print(f"  {len(renamed)} mislabelled source parts renamed")
     swapped = fix_sides(parts)
