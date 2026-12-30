@@ -347,3 +347,10 @@ body.quiz-q .tooltip { display: none !important; }
 @media (pointer: coarse) {
   .quiz .areas button { padding: 7px 11px; font-size: 13px; }
 }
+/* what went wrong, in plain sight (a phone that cannot draw the model) */
+.problems { position: fixed; top: calc(64px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 60; width: min(560px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; background: var(--panel); border: 1px solid #ff6b5e; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--text, #e8eaed); user-select: text; -webkit-user-select: text; box-shadow: 0 8px 30px #0008; }
+.problems .ph { display: flex; justify-content: space-between; align-items: center; color: #ff8a80; }
+.problems .ph button { background: none; border: 0; color: inherit; font-size: 20px; cursor: pointer; }
+.problems ul { margin: 6px 0; padding-left: 18px; }
+.problems li { margin: 4px 0; overflow-wrap: anywhere; }
+.problems .gpu { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }

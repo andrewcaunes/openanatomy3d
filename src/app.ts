@@ -6,6 +6,7 @@ import { Viewer, type ViewName } from './viewer/Viewer';
 import { h } from './ui/dom';
 import { icon } from './ui/icons';
 import { wikiSummary } from './ui/wiki';
+import { checkGraphics } from './ui/problems';
 import { Quiz } from './quiz/Quiz';
 import { assignZones, ZONE_LABEL, type Zone } from './quiz/zones';
 import { MUSCLES, type Fact, type MuscleFacts } from './quiz/muscleData';
@@ -411,6 +412,7 @@ export class App {
     await model.loadVisible();
     if (token !== this.loadToken) return;
     this.el.loading.style.display = 'none';
+    setTimeout(checkGraphics, 1000);   // after a few frames have been drawn
     this.writeHash();
   }
 

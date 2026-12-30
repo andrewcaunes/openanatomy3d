@@ -4,6 +4,7 @@ import { COAT, makeMaterial, matForSystem, MAT, MAX_DOFS, type SharedUniforms } 
 import DecodeWorker from './decode.worker?worker';
 import { computeBones, computeDofs, identityBones, type Pose } from './pose';
 import { BoneCollider, type Conflict } from './collide';
+import { reportProblem } from '../ui/problems';
 
 // ---------------------------------------------------------------------------------------------
 // Worker pool shared by all models.
@@ -278,7 +279,7 @@ export class AnatomyModel {
       })
       .catch((e) => {
         s.state = 'error';
-        console.error(e);
+        reportProblem(`Could not load the ${s.entry.id} system: ${(e as Error)?.message ?? e}`);
         this.onSystemLoaded(s);
       });
     return s.load;

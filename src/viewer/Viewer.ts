@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { AnatomyModel } from './AnatomyModel';
 import { PostFX } from './PostFX';
+import { watchRenderer } from '../ui/problems';
 
 export type ViewName = 'front' | 'back' | 'left' | 'right' | 'top' | 'bottom';
 
@@ -41,6 +42,7 @@ export class Viewer {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(0x000000, 0);
     container.appendChild(this.renderer.domElement);
+    watchRenderer(this.renderer);
     this.camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
