@@ -23,7 +23,7 @@ export const CORE = new Set(
     'Brachial plexus', 'Musculocutaneous nerve', 'Axillary nerve', 'Radial nerve', 'Median nerve', 'Ulnar nerve',
     'Femoral nerve', 'Obturator nerve', 'Sciatic nerve', 'Tibial nerve', 'Common fibular nerve', 'Deep fibular nerve',
     'Superficial fibular nerve', 'Saphenous nerve', 'Sural nerve', 'Pudendal nerve', 'Vagus nerve X', 'Phrenic nerve',
-    'Intercostal nerves', 'Sympathetic trunk', 'Long thoracic nerve', 'Optic nerve II', 'Oculomotor nerve III',
+    'Intercostal nerves', 'Sympathetic trunk', 'Long thoracic nerve', 'Optic nerve', 'Optic nerve II', 'Oculomotor nerve III',
     'Trigeminal nerve V', 'Facial nerve VII', 'Hypoglossal nerve XII', 'Accessory nerve XI', 'Spinal cord', 'Cauda equina',
     'Cerebellum', 'Pons', 'Medulla oblongata', 'Midbrain', 'Corpus callosum', 'Thalamus', 'Hypothalamus', 'Hippocampus',
     'Lateral ventricle', 'Third ventricle', 'Fourth ventricle', 'Precentral gyrus', 'Postcentral gyrus', 'Insula',

@@ -253,11 +253,19 @@ def drop_duplicates(parts: list[Part]) -> tuple[list[Part], list[str]]:
         near = cKDTree(c).query_pairs(0.008)
         for a, b in sorted(near):
             i, j = idx[a], idx[b]
-            if i in drop or j in drop or np.abs(info[i][1] - info[j][1]).max() > 0.006:
+            same = parts[i].name.lower() == parts[j].name.lower()
+            if i in drop or j in drop or (not same and np.abs(info[i][1] - info[j][1]).max() > 0.006):
                 continue
             for k in (i, j):
                 if k not in trees:
                     trees[k] = cKDTree(parts[k].positions)
+            if same:
+                # one name twice (the atlas's two left optic nerves): the smaller copy lying inside the larger goes
+                small, big = sorted((i, j), key=lambda k: float(np.prod(info[k][1] + 1e-3)))
+                if _cover(parts[small].positions, trees[big], 0.003) > 0.95:   # (true copies >= 0.98; distinct pieces <= 0.86)
+                    drop.add(small)
+                    kept[small] = big
+                continue
             if _cover(parts[i].positions, trees[j], 0.0015) > 0.9 and _cover(parts[j].positions, trees[i], 0.0015) > 0.9:
                 key = lambda k: (freq[parts[k].name.lower()], not parts[k].id.endswith("M"), -k)
                 d_ = min((i, j), key=key)

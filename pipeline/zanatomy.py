@@ -501,6 +501,10 @@ def anchor_warp(pairs: list[tuple[np.ndarray, Part, bool]]):
     return warp, f"scale {s:.3f}, {nb} bones fitted ({len(bad)} left out), {len(MX)} muscle points"
 
 
+# Z-Anatomy names for structures the atlas already has under another name
+SAME_AS = {"central canal": "central canal of spinal cord"}
+
+
 def add_nerves(parts: list[Part]) -> list[Part]:
     """Peripheral and cranial nerves, which BodyParts3D lacks, from Z-Anatomy (curves exported as
     tubes by zanatomy_nerves_export.py), carried by anchor_warp (the bones and muscles both atlases
@@ -513,11 +517,16 @@ def add_nerves(parts: list[Part]) -> list[Part]:
     bx, bn = surface_samples([p for p in parts if p.system == "skeletal"])
     btree = cKDTree(bx)
     zn = np.load(NERVES)
-    have = {p.name.lower() for p in parts}
+    def key(name: str) -> str:
+        """'Left optic nerve II' and 'Left optic nerve' are the same nerve; so are 'Central canal''
+        and the atlas's 'Central canal of spinal cord'."""
+        k = re.sub(r"\s+(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$", "", name.lower().replace("'", "").strip())
+        return SAME_AS.get(k, k)
+    have = {key(p.name) for p in parts}
     out = []
     for n in sorted({k[2:] for k in zn.files if k.startswith("v|")}):
         name = _body_name(n.replace("(", "").replace(")", "")).replace(" ,", ",")
-        if name.lower() in have:
+        if key(name) in have:
             continue
         src = _to_y_up(zn["v|" + n])
         line = src + _smooth_along(warp(src) - src, zn["e|" + n])
@@ -526,7 +535,7 @@ def add_nerves(parts: list[Part]) -> list[Part]:
         if len(tri) == 0:
             continue
         pos = v.astype(np.float32)
-        have.add(name.lower())
+        have.add(key(name))
         out.append(Part(id="ZN_" + re.sub(r"\W+", "_", n), name=name, system="nervous", positions=pos,
                         normals=vertex_normals(pos, tri.ravel()), indices=tri.ravel().astype(np.uint32),
                         info={"concepts": ["nerve"], "src": "zanat_nerves"}))

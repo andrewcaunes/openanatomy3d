@@ -550,12 +550,28 @@ def classify_parts(model_id: str, parts: list[Part]) -> None:
                     p.color = color
 
 
+# source parts carrying another structure's name (found by the model audit: position, mirror twin)
+RENAME_BY_ID = {
+    "FJ2190": "Set of perforating veins",                        # "Left fibular vein", at mid-thigh, twin of FJ2192
+    "FJ3522": "Left internal iliac vein",                        # "Left external iliac vein" beside L5, twins FJ3607-9
+    "FJ3523": "Left internal iliac vein",
+    "FJ3524": "Left internal iliac vein",
+    "FJ2041": "Anterior segmental branch of right renal artery",  # "Right anterior segmental artery" (the lung's name)
+    "FJ2044": "Anterior segmental branch of right renal artery",
+}
+
+
 def build_model(model_id: str) -> dict:
     spec = MODELS[model_id]
     t0 = time.time()
     parts, meta = spec["loader"]()
     parts = [p for p in parts if len(p.indices) >= 3 and len(p.positions) >= 3]
     print(f"[{model_id}] {len(parts)} parts loaded ({time.time()-t0:.1f}s)")
+    renamed = [p for p in parts if p.id in RENAME_BY_ID]
+    for p in renamed:
+        p.name = RENAME_BY_ID[p.id]
+    if renamed:
+        print(f"  {len(renamed)} mislabelled source parts renamed")
     swapped = fix_sides(parts)
     if swapped:
         print(f"  side fixed in the name of {len(swapped)} parts: {', '.join(swapped[:6])}")

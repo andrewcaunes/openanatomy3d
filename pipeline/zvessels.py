@@ -1,7 +1,7 @@
 """Arteries and veins BodyParts3D lacks, from Z-Anatomy (Blender curves, exported by
 zanatomy_vessels_export.py): the external carotid and its tree, the upper common carotid (the
 atlas stops it 6 cm short of the bifurcation), the gluteal, pudendal, obturator and iliolumbar
-arteries, the deep femoral and fibular arteries, the superficial palmar arch; the jugular, facial and
+arteries, the deep femoral and fibular arteries; the jugular, facial and
 retromandibular veins and the dural venous sinuses...
 
 Each curve is carried into this body by the warp the nerves use (zanatomy.anchor_warp: the bones
@@ -43,7 +43,7 @@ VESSELS = [
     ("Superficial external pudendal artery", 0.0007), ("Deep external pudendal artery", 0.0007),
     ("Deep femoral artery", 0.0030), ("Medial circumflex femoral artery", 0.0017),
     ("Fibular artery", 0.0017), ("Calcaneal branches of fibular artery", 0.0005),
-    ("Superficial palmar arch", 0.0011), ("Posterior interosseous artery", 0.0010),
+    ("Posterior interosseous artery", 0.0010),   # (the superficial palmar arch: the atlas has it)
     ("Palmar carpal branch of radial artery", 0.0005),
 ]
 # veins (Z-Anatomy name, radius m), joined onto veins
@@ -51,9 +51,9 @@ VEINS = [
     # dural venous sinuses, then the internal jugular up to the sigmoid sinus, then its tributaries
     ("Sigmoid sinus", 0.0040), ("Transverse sinus", 0.0040), ("Superior sagittal sinus", 0.0035),
     ("Straight sinus", 0.0025), ("Inferior sagittal sinus", 0.0012), ("Occipital sinus", 0.0012),
-    ("Superior petrosal sinus", 0.0010), ("Inferior petrosal sinus", 0.0012),
+    ("Superior petrosal sinus", 0.0010),
     ("Anterior intercavernous sinus", 0.0010), ("Posterior intercavernous sinus", 0.0010),
-    ("Internal jugular vein", 0.0045),
+    ("Internal jugular vein", 0.0045), ("Inferior petrosal sinus", 0.0012),
     ("External jugular vein", 0.0022), ("Anterior jugular vein", 0.0013),
     ("Retromandibular vein", 0.0019), ("Anterior division of retromandibular vein", 0.0012),
     ("Posterior division of retromandibular vein", 0.0012), ("Common facial vein", 0.0019), ("Facial vein", 0.0014),
@@ -67,6 +67,23 @@ BRIDGES = {
     "Common carotid artery": ("{side} common carotid artery", "{side} internal carotid artery"),
     "Internal jugular vein": ("{side} internal jugular vein", "{side} sigmoid sinus"),
 }
+
+
+# where an added vessel joins, when the nearest vessel is not its parent (the iliolumbar passes
+# the external iliac on its way to the internal iliac); names without side, '|' = either
+PARENT = {
+    "Iliolumbar artery": "internal iliac artery", "Superior gluteal artery": "internal iliac artery",
+    "Inferior gluteal artery": "internal iliac artery", "Internal pudendal artery": "internal iliac artery",
+    "Obturator artery": "internal iliac artery", "Deep femoral artery": "femoral artery",
+    "Fibular artery": "posterior tibial artery|popliteal artery", "Median sacral artery": "abdominal aorta|descending aorta",
+    "Posterior interosseous artery": "common interosseous artery",
+    "External carotid artery": "common carotid artery", "Vertebral vein": "brachiocephalic vein|subclavian vein",
+    "External jugular vein": "subclavian vein", "Anterior jugular vein": "external jugular vein|subclavian vein",
+    "Superior thyroid vein": "internal jugular vein", "Inferior petrosal sinus": "internal jugular vein|sigmoid sinus",
+    "Common facial vein": "internal jugular vein", "Lingual vein": "internal jugular vein|common facial vein",
+}
+# a vein lying on its artery in the source (the facial vein runs behind the facial artery)
+OFFSET = {"Facial vein": np.array([0.0, 0.0, -0.012])}
 
 
 def _chains_end(line: np.ndarray, edges: np.ndarray) -> np.ndarray:
@@ -125,13 +142,25 @@ def add_vessels(parts: list[Part], sex: str = "male") -> list[Part]:
     z = np.load(NPZ)
     have = {p.name.lower() for p in parts}
     by_name = {p.name.lower(): p for p in parts}
-    # joints for the proximal ends: the atlas's vessel walls, then each vessel added
-    def walls(system):
-        return [np.vstack([p.positions[:: max(1, len(p.positions) // 400)] for p in parts if p.system == system]).astype(np.float64)]
-    targets_of = {"arterial": walls("arterial"), "venous": walls("venous")}
+    # joints for the proximal ends: the vessel walls already there (atlas, then each vessel added),
+    # points a little inside them so the new tube's end is sunk in its parent
+    def inner(q: Part) -> np.ndarray:
+        n = q.normals if q.normals is not None and len(q.normals) == len(q.positions) else np.zeros_like(q.positions)
+        return (q.positions - 0.0012 * n).astype(np.float64)
+    walls: dict[str, list[tuple[str, np.ndarray]]] = {"arterial": [], "venous": []}
+    for q in parts:
+        if q.system in walls:
+            walls[q.system].append((q.name.lower(), inner(q)))
     out = []
+    placed = False
     for base, radius, system in [(b, r, "arterial") for b, r in VESSELS] + [(b, r, "venous") for b, r in VEINS]:
-        targets = targets_of[system]
+        targets = walls[system]
+        if base == "Internal jugular vein" and not placed:
+            placed = True
+            _place_sinuses(out, parts)            # all sinuses made: placed before anything joins them
+            for q in out:
+                if "sinus" in q.name.lower():
+                    targets[:] = [(nm, x) for nm, x in targets if nm != q.name.lower()] + [(q.name.lower(), q.positions.astype(np.float64))]
         low = base[:1].lower() + base[1:]
         for side, suf in (("Left", ".l"), ("Right", ".r"), (None, "")):
             # "Facial artery.l", or "Left common carotid artery"
@@ -157,28 +186,108 @@ def add_vessels(parts: list[Part], sex: str = "male") -> list[Part]:
                 if r is None:
                     continue
                 line, edges = r
-            else:
-                if name.lower() in have:
-                    continue
-                # proximal end: the end nearest an artery already there
-                ends = _chains_end(line, edges)
-                if len(ends):
-                    T = np.vstack(targets)
-                    tt = cKDTree(T)
-                    d, j = tt.query(line[ends])
-                    k = int(np.argmin(d))
-                    if d[k] < 0.02:
-                        line = _pull(line, int(ends[k]), T[j[k]], min(0.05, 0.6 * _length(line, edges)))
+            elif name.lower() in have:
+                continue
+            if base in OFFSET:
+                line = line + OFFSET[base]
             line = zanatomy._line_out_of_bone(line, edges, radius + 0.0008, btree, bx, bn)
+            if base not in BRIDGES:
+                # proximal end: the end nearest its parent (named, else any vessel of its kind)
+                ends = _chains_end(line, edges)
+                want = [f"{side} {x}".lower() if side else x for x in PARENT.get(base, "").split("|") if x]
+                cand = [x for nm, x in targets if any(nm == w or nm == w.replace("left ", "").replace("right ", "") for w in want)] if want else []
+                reach = 0.04 if cand else 0.02
+                if len(ends) and (cand or targets):
+                    T = np.vstack(cand or [x for _, x in targets])
+                    d, j = cKDTree(T).query(line[ends])
+                    k = int(np.argmin(d))
+                    if d[k] < reach:
+                        line = _pull(line, int(ends[k]), T[j[k]], min(0.06, max(2.5 * d[k], 0.6 * _length(line, edges))))
             v, tri = zanatomy._tubes(line, edges, radius)
             if len(tri) == 0:
                 continue
             pos = v.astype(np.float32)
             have.add(name.lower())
-            targets.append(line.astype(np.float64))
             out.append(Part(id="ZAV_" + re.sub(r"\W+", "_", n), name=name, system=system, positions=pos,
                             normals=vertex_normals(pos, tri.ravel()), indices=tri.ravel().astype(np.uint32),
                             info={"concepts": ["artery" if system == "arterial" else "vein"], "src": "zanat_vessels"}))
+            if base == "Internal jugular vein":
+                _jugular_lateral(out, parts)      # before its tributaries join it
+                pos = out[-1].positions
+            targets.append((name.lower(), pos.astype(np.float64)))
+    for p in out:
+        p.normals = vertex_normals(p.positions, p.indices)
     na = sum(p.system == "arterial" for p in out)
     print(f"  Z-Anatomy vessels: {na} arteries, {len(out) - na} veins added")
     return out
+
+
+def _ends_along(x: np.ndarray, axis: np.ndarray) -> np.ndarray:
+    """0..1 position of each point along an axis direction, from the part's one end to the other."""
+    t = x @ axis
+    return (t - t.min()) / max(float(t.max() - t.min()), 1e-6)
+
+
+def _place_sinuses(out: list[Part], parts: list[Part]) -> None:
+    """The warp (fitted on bones and muscles) leaves Z-Anatomy's midline sinuses 4-5 cm forward:
+    the straight sinus reached the sella. It runs from behind the splenium of the corpus callosum
+    (where the great cerebral vein and the inferior sagittal sinus join it) back to the confluence
+    of the sinuses; the occipital sinus runs down from the confluence. Each is moved end by end
+    onto those points; the inferior sagittal sinus follows its junction."""
+    by = {p.name.lower(): p for p in out}
+    sss, tr = by.get("superior sagittal sinus"), by.get("left transverse sinus")
+    cc = next((p for p in parts if p.name.lower() == "corpus callosum"), None)
+    st = by.get("straight sinus")
+    if sss is None or tr is None or cc is None or st is None:
+        return
+    d, j = cKDTree(tr.positions).query(sss.positions)
+    k = int(np.argmin(d))
+    conf = (sss.positions[k] + tr.positions[j[k]]) / 2
+    c = cc.positions
+    back = c[c[:, 2] < c[:, 2].min() + 0.008]
+    spl = np.array([0.0, float(back[:, 1].mean()) - 0.004, float(c[:, 2].min()) - 0.006])   # behind and below the splenium
+    zax = np.array([0.0, 0.0, 1.0])
+    x = st.positions.astype(np.float64)
+    t = _ends_along(x, zax)                      # 0 = back end, 1 = front end
+    b0, f0 = x[t < 0.03].mean(0), x[t > 0.97].mean(0)
+    st.positions = (x + (1 - t)[:, None] * (conf - b0) + t[:, None] * (spl - f0)).astype(np.float32)
+    iss = by.get("inferior sagittal sinus")
+    if iss is not None:
+        y = iss.positions.astype(np.float64)
+        end = y[y[:, 2] < y[:, 2].min() + 0.003].mean(0)                    # its back end joins the straight sinus
+        dist = np.linalg.norm(y - end, axis=1) / max(0.6 * float(np.ptp(y[:, 2])), 1e-6)
+        w = 1 - np.clip(dist, 0, 1) ** 2 * (3 - 2 * np.clip(dist, 0, 1))
+        iss.positions = (y + w[:, None] * (spl - end)).astype(np.float32)
+    occ = by.get("occipital sinus")
+    if occ is not None:
+        y = occ.positions.astype(np.float64)
+        top = y[y[:, 1] > y[:, 1].max() - 0.002].mean(0)
+        occ.positions = (y + (conf - top)).astype(np.float32)
+    print(f"  dural sinuses: straight sinus {np.linalg.norm(conf - b0)*1000:.0f} mm back onto the confluence")
+
+
+def _jugular_lateral(out: list[Part], parts: list[Part]) -> None:
+    """The internal jugular vein lies lateral to the carotid arteries all the way up: where the
+    added stretch passes behind or medial to them, it is moved out."""
+    for side, sgn in (("left", 1.0), ("right", -1.0)):
+        v = next((p for p in out if p.name.lower() == f"{side} internal jugular vein"), None)
+        arts = [p.positions for p in parts + out if p.system == "arterial" and p.name.lower() in
+                (f"{side} common carotid artery", f"{side} internal carotid artery", f"{side} external carotid artery")]
+        if v is None or not arts:
+            continue
+        a = np.vstack(arts).astype(np.float64)
+        x = v.positions.astype(np.float64)
+        ys = np.arange(x[:, 1].min(), x[:, 1].max() + 0.002, 0.002)
+        push = np.zeros(len(ys))
+        for i, yy in enumerate(ys):
+            vb = x[np.abs(x[:, 1] - yy) < 0.002]
+            ab = a[np.abs(a[:, 1] - yy) < 0.002]
+            if len(vb) and len(ab):
+                push[i] = max(0.0, float(np.abs(ab[:, 0]).mean()) + 0.010 - float(np.abs(vb[:, 0]).mean()))
+        if push.max() <= 0:
+            continue
+        k = np.exp(-0.5 * (np.arange(-6, 7) / 3.0) ** 2)
+        push = np.maximum(push, np.convolve(push, k / k.sum(), "same"))
+        x[:, 0] += sgn * np.interp(x[:, 1], ys, push)
+        v.positions = x.astype(np.float32)
+        print(f"  {side} internal jugular vein moved up to {push.max()*1000:.0f} mm lateral to the carotid")
