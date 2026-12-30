@@ -174,10 +174,15 @@ export class AnatomyModel {
     this.onDownload();
   }
 
-  static async load(baseUrl: string, onDownload?: (m: AnatomyModel) => void): Promise<AnatomyModel> {
+  /** lite: start with these systems only (a phone cannot draw all 3.7 M triangles smoothly); the
+   * others load when they are first shown */
+  static async load(baseUrl: string, onDownload?: (m: AnatomyModel) => void, lite?: Set<string>): Promise<AnatomyModel> {
     const res = await fetch(`${baseUrl}/manifest.json`);
     if (!res.ok) throw new Error(`Cannot load ${baseUrl}/manifest.json (${res.status})`);
-    const model = new AnatomyModel(await res.json(), baseUrl);
+    const manifest: Manifest = await res.json();
+    if (lite && manifest.systems.some((s) => s.visible && lite.has(s.id)))
+      for (const s of manifest.systems) if (!lite.has(s.id)) s.visible = false;
+    const model = new AnatomyModel(manifest, baseUrl);
     if (onDownload) model.onDownload = () => onDownload(model);
     await Promise.all([model.loadCorrectives(), model.loadCollider()]);
     return model;

@@ -7,6 +7,11 @@ import { h } from './ui/dom';
 import { icon } from './ui/icons';
 import { wikiSummary } from './ui/wiki';
 import { checkGraphics } from './ui/problems';
+
+/** a phone (touch, small screen): its graphics chip cannot draw the whole human body smoothly, so it
+ * starts with the muscles and the skeleton; the other systems load when shown from the Layers list */
+const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+const PHONE_LAYERS = new Set(['muscular', 'skeletal']);
 import { Quiz } from './quiz/Quiz';
 import { assignZones, ZONE_LABEL, type Zone } from './quiz/zones';
 import { MUSCLES, type Fact, type MuscleFacts } from './quiz/muscleData';
@@ -381,7 +386,8 @@ export class App {
       this.setProgress(all ? got / all : 0);
       this.el.loading.firstChild!.textContent = `Loading the model… ${(got / 1e6).toFixed(1)} / ${(all / 1e6).toFixed(0)} MB`;
     };
-    const model = await AnatomyModel.load(`${BASE}/models/${id}`, onDownload);
+    const heavy = (this.models.find((m) => m.id === id)?.triangles ?? 0) > 1.5e6;   // the human bodies, not the animals
+    const model = await AnatomyModel.load(`${BASE}/models/${id}`, onDownload, PHONE && heavy ? PHONE_LAYERS : undefined);
     if (token !== this.loadToken) return model.dispose();
     assignZones(model.manifest);
     this.model = model;
