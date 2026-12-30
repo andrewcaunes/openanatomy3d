@@ -39,7 +39,7 @@ export class Viewer {
 
   constructor(readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-    this.renderer.setPixelRatio(this.fullRatio);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(0x000000, 0);
     container.appendChild(this.renderer.domElement);
     watchRenderer(this.renderer);
@@ -112,45 +112,8 @@ export class Viewer {
     this.camera.updateProjectionMatrix();
   }
 
-  // ---- lighter frames while moving, on devices too slow for the full pipeline ----
-  /** pixel ratio of a still picture */
-  private fullRatio = Math.min(window.devicePixelRatio, 2);
-  /** 0: every frame full quality; 1: no outline/shading pass while moving; 2: also fewer pixels */
-  private light = 0;
-  private lastDrawAt = 0;
-  private gaps: number[] = [];
-  /** the last frame was a light one: draw a full one once the motion stops */
-  private settle = false;
-  private lowNow = false;
-
-  /** frames drawn back to back are motion; their rate tells whether the device keeps up */
-  private measure(now: number): boolean {
-    const gap = now - this.lastDrawAt;
-    this.lastDrawAt = now;
-    const moving = gap < 120;
-    if (!moving || this.light >= 2) return moving;
-    this.gaps.push(gap);
-    if (this.gaps.length >= 12) {
-      const avg = this.gaps.reduce((a, b) => a + b, 0) / this.gaps.length;
-      // below ~35 fps: lighten (straight to the lightest below ~22 fps)
-      if (avg > 45) this.light = 2;
-      else if (avg > 28) this.light++;
-      this.gaps = [];
-    }
-    return moving;
-  }
-
-  private setLow(low: boolean) {
-    if (low === this.lowNow) return;
-    this.lowNow = low;
-    const r = low && this.light >= 2 ? Math.max(0.75, this.fullRatio / 2) : this.fullRatio;
-    if (r !== this.renderer.getPixelRatio()) this.renderer.setPixelRatio(r);
-  }
-
   private frame(t: number) {
     const now = performance.now();
-    // the motion stopped after light frames: one full-quality picture
-    if (this.settle && now - this.lastDrawAt > 150) this.dirty = true;
     if (this.tween) {
       const k = Math.min(1, (now - this.tween.t0) / this.tween.dur);
       const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -166,9 +129,6 @@ export class Viewer {
     u.uTime.value = t / 1000;
     u.uLightDir.value.copy(this.lightLocal).applyQuaternion(this.camera.quaternion);
     u.uFillDir.value.copy(this.fillLocal).applyQuaternion(this.camera.quaternion);
-    const low = this.measure(now) && this.light > 0;
-    this.setLow(low);
-    this.settle = low;
     const t0 = performance.now();
     this.draw();
     this.stats.frames++;
@@ -330,14 +290,13 @@ export class Viewer {
 
   /** draw the main scene to the screen (through the post pass when enabled) */
   private draw() {
-    if (this._postFX && !this.post.failed && !this.lowNow) {
+    if (this._postFX && !this.post.failed) {
       this.post.render(this.renderer, this.scene, this.camera);
       if (this.post.failed) this.requestRender();   // outlines unavailable here: draw plainly next frame
     } else this.renderer.render(this.scene, this.camera);
   }
 
   screenshot(): string {
-    this.setLow(false);
     this.draw();
     return this.renderer.domElement.toDataURL('image/png');
   }
