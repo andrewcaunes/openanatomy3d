@@ -368,7 +368,19 @@ export class App {
     this.el.loading.firstChild!.textContent = 'Loading…';
     this.setProgress(0);
     this.el.info.style.display = 'none';
-    const model = await AnatomyModel.load(`${BASE}/models/${id}`);
+    // the bar follows the bytes: a phone can take a minute for the ~40 MB of the human body
+    const onDownload = (m: AnatomyModel) => {
+      if (token !== this.loadToken) return;
+      let got = 0;
+      let all = 0;
+      for (const [g, size] of m.downloads.values()) {
+        got += Math.min(g, size);
+        all += size;
+      }
+      this.setProgress(all ? got / all : 0);
+      this.el.loading.firstChild!.textContent = `Loading the model… ${(got / 1e6).toFixed(1)} / ${(all / 1e6).toFixed(0)} MB`;
+    };
+    const model = await AnatomyModel.load(`${BASE}/models/${id}`, onDownload);
     if (token !== this.loadToken) return model.dispose();
     assignZones(model.manifest);
     this.model = model;
@@ -391,7 +403,6 @@ export class App {
     model.onSystemLoaded = (s) => {
       if (token !== this.loadToken) return;
       if (s.entry.visible) done += s.entry.gzipBytes;
-      this.setProgress(done / total);
       if (done >= total * 0.5) this.el.loading.style.display = 'none';
       this.renderLayers();
     };

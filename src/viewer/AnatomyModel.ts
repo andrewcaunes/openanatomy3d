@@ -7,20 +7,29 @@ import { BoneCollider, type Conflict } from './collide';
 
 // ---------------------------------------------------------------------------------------------
 // Worker pool shared by all models.
+interface Job {
+  url: string;
+  system: SystemEntry;
+  resolve: (d: DecodedSystem) => void;
+  reject: (e: Error) => void;
+  /** bytes downloaded so far (unzipped bytes if the server sent it gzip-encoded) */
+  progress?: (bytes: number, encoded: boolean) => void;
+}
 class DecodePool {
   private workers: Worker[] = [];
   private idle: Worker[] = [];
-  private queue: { url: string; system: SystemEntry; resolve: (d: DecodedSystem) => void; reject: (e: Error) => void }[] = [];
-  private pending = new Map<number, { resolve: (d: DecodedSystem) => void; reject: (e: Error) => void; worker: Worker }>();
+  private queue: Job[] = [];
+  private pending = new Map<number, Job & { worker: Worker }>();
   private nextId = 1;
 
   constructor(size = Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1))) {
     for (let i = 0; i < size; i++) {
       const w = new DecodeWorker();
       w.onmessage = (ev) => {
-        const { jobId, ok, data, error } = ev.data;
+        const { jobId, ok, data, error, progress, encoded } = ev.data;
         const job = this.pending.get(jobId);
         if (!job) return;
+        if (progress !== undefined) return job.progress?.(progress, encoded);
         this.pending.delete(jobId);
         this.idle.push(job.worker);
         if (ok) job.resolve(data);
@@ -32,9 +41,9 @@ class DecodePool {
     }
   }
 
-  decode(url: string, system: SystemEntry, priority = false): Promise<DecodedSystem> {
+  decode(url: string, system: SystemEntry, priority = false, progress?: (bytes: number, encoded: boolean) => void): Promise<DecodedSystem> {
     return new Promise((resolve, reject) => {
-      const job = { url, system, resolve, reject };
+      const job = { url, system, resolve, reject, progress };
       if (priority) this.queue.unshift(job);
       else this.queue.push(job);
       this.pump();
@@ -46,7 +55,7 @@ class DecodePool {
       const w = this.idle.pop()!;
       const job = this.queue.shift()!;
       const jobId = this.nextId++;
-      this.pending.set(jobId, { resolve: job.resolve, reject: job.reject, worker: w });
+      this.pending.set(jobId, { ...job, worker: w });
       w.postMessage({ jobId, url: job.url, system: job.system });
     }
   }
@@ -58,6 +67,8 @@ let pool: DecodePool | null = null;
 export interface SystemRuntime {
   entry: SystemEntry;
   state: 'idle' | 'loading' | 'ready' | 'error';
+  /** bytes downloaded so far */
+  loaded?: number;
   opaque?: THREE.Mesh;
   ghost?: THREE.Mesh;
   pick?: THREE.Mesh;
@@ -145,22 +156,58 @@ export class AnatomyModel {
       uCorrW: { value: 1 },
       uDofs: { value: Array.from({ length: MAX_DOFS }, () => new THREE.Vector4()) },
     };
-    for (const s of manifest.systems) this.systems.set(s.id, { entry: s, state: 'idle', ghostCount: 0 });
+    for (const s of manifest.systems) {
+      this.systems.set(s.id, { entry: s, state: 'idle', ghostCount: 0 });
+      if (s.visible) this.downloads.set(s.file, [0, s.gzipBytes]);
+    }
     this.flush();
   }
 
-  static async load(baseUrl: string): Promise<AnatomyModel> {
+  /** Download progress by file: [bytes received, expected bytes]; the systems shown at start are
+   * listed from the beginning, the other files once their download starts. */
+  readonly downloads = new Map<string, [number, number]>();
+  /** called as downloads progress (for a progress bar) */
+  onDownload: () => void = () => {};
+  private track(file: string, got: number, size: number) {
+    this.downloads.set(file, [got, size || this.downloads.get(file)?.[1] || got]);
+    this.onDownload();
+  }
+
+  static async load(baseUrl: string, onDownload?: (m: AnatomyModel) => void): Promise<AnatomyModel> {
     const res = await fetch(`${baseUrl}/manifest.json`);
     if (!res.ok) throw new Error(`Cannot load ${baseUrl}/manifest.json (${res.status})`);
     const model = new AnatomyModel(await res.json(), baseUrl);
+    if (onDownload) model.onDownload = () => onDownload(model);
     await Promise.all([model.loadCorrectives(), model.loadCollider()]);
     return model;
   }
 
-  private async fetchGz(file: string): Promise<Uint8Array | null> {
+  /** a file of the model, gunzipped, its download progress tracked (rawSize: its unzipped size,
+   * to follow a download the server sends gzip-encoded, which arrives unzipped) */
+  private async fetchGz(file: string, rawSize = 0): Promise<Uint8Array | null> {
     const r = await fetch(`${this.baseUrl}/${file}`);
-    if (!r.ok) return null;
-    const raw = new Uint8Array(await r.arrayBuffer());
+    if (!r.ok || !r.body) return null;
+    const encoded = !!r.headers.get('content-encoding');
+    const size = Number(r.headers.get('content-length')) || rawSize;
+    const share = (got: number) => Math.min(1, encoded ? (rawSize ? got / rawSize : 0.5) : size ? got / size : 0) * size;
+    const reader = r.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let got = 0;
+    this.track(file, 0, size);
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      this.track(file, share(got), size);
+    }
+    this.track(file, size || got, size || got);
+    const raw = new Uint8Array(got);
+    let at = 0;
+    for (const c of chunks) {
+      raw.set(c, at);
+      at += c.length;
+    }
     return raw[0] === 0x1f && raw[1] === 0x8b
       ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
       : raw;
@@ -189,13 +236,8 @@ export class AnatomyModel {
   private async loadCorrectives() {
     const c = this.manifest.rig?.corr;
     if (!c) return;
-    const r = await fetch(`${this.baseUrl}/${c.file}`);
-    if (!r.ok) return;
-    const raw = new Uint8Array(await r.arrayBuffer());
-    const bytes =
-      raw[0] === 0x1f && raw[1] === 0x8b
-        ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-        : raw;
+    const bytes = await this.fetchGz(c.file, c.width * c.height * 8);
+    if (!bytes) return;
     const tex = new THREE.DataTexture(new Uint16Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 2), c.width, c.height, THREE.RGBAFormat, THREE.HalfFloatType);
     tex.needsUpdate = true;
     this.shared.uCorr.value = tex;
@@ -216,7 +258,13 @@ export class AnatomyModel {
     if (s.load) return s.load;
     s.state = 'loading';
     const tex = s.entry.texture ? this.loadTexture(`${this.baseUrl}/${s.entry.texture}`) : Promise.resolve(null);
-    s.load = Promise.all([pool!.decode(new URL(`${this.baseUrl}/${s.entry.file}`, location.href).href, s.entry, priority), tex])
+    s.load = Promise.all([pool!.decode(new URL(`${this.baseUrl}/${s.entry.file}`, location.href).href, s.entry, priority, (b, encoded) => {
+      // as a share of the file: its unzipped size is where its last stream ends
+      const raw = Math.max(...Object.values(s.entry.streams).map((v) => (v ? v[0] + v[1] : 0)));
+      const f = Math.min(1, b / (encoded ? raw : s.entry.gzipBytes));
+      s.loaded = f * s.entry.gzipBytes;
+      this.track(s.entry.file, s.loaded, s.entry.gzipBytes);
+    }), tex])
       .then(([data, texture]) => {
         if (this.disposed) {
           texture?.dispose();

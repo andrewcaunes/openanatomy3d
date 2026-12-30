@@ -16,8 +16,32 @@ self.onmessage = async (ev: MessageEvent<Job>) => {
     await MeshoptDecoder.ready;
     const res = await fetch(url);
     if (!res.ok || !res.body) throw new Error(`HTTP ${res.status} for ${url}`);
+    // read it in chunks, telling the page how far the download is (a phone can take a while)
+    // a server may send the file gzip-encoded: the browser then unzips it and we count unzipped bytes
+    const encoded = !!res.headers.get('content-encoding');
+    const reader = res.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let loaded = 0;
+    let last = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      loaded += value.length;
+      const now = performance.now();
+      if (now - last > 100) {
+        last = now;
+        (self as unknown as Worker).postMessage({ jobId, progress: loaded, encoded });
+      }
+    }
+    (self as unknown as Worker).postMessage({ jobId, progress: loaded, encoded });
+    const raw = new Uint8Array(loaded);
+    let at = 0;
+    for (const c of chunks) {
+      raw.set(c, at);
+      at += c.length;
+    }
     // Some servers transparently decompress; detect by gzip magic bytes.
-    const raw = new Uint8Array(await res.arrayBuffer());
     const bytes =
       raw[0] === 0x1f && raw[1] === 0x8b
         ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
