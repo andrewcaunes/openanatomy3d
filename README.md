@@ -119,9 +119,11 @@ can wrap the same site as a Trusted Web Activity (e.g. with Bubblewrap) with no 
   [Human Atlas](https://github.com/ingibanezcarrasco/human-atlas) (CC BY 4.0 data). The female model (`united-female`) combines
   BodyParts3D with the [Human Reference Atlas](https://humanatlas.io/) (HuBMAP/NIH, CC BY 4.0).
 - **Skin**: [MakeHuman](http://www.makehumancommunity.org/) base mesh, shape targets, skeleton and skin textures (CC0 1.0).
-- **Head and neck muscles**: [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) by Gauthier Kervyn and
-  Marcin Zielinski (CC BY-SA 4.0). **Note:** share-alike applies to the model data derived from it (the human
-  `muscular` and `connective` system files that contain these muscles).
+- **Head and neck muscles, peripheral and cranial nerves, part of the vessels (external carotid tree, pelvic and limb
+  arteries, head and neck veins, dural sinuses), lungs and thyroid gland**:
+  [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) by Gauthier Kervyn and Marcin Zielinski
+  (CC BY-SA 4.0). **Note:** share-alike applies to the model data derived from it: the human `muscular`, `connective`,
+  `nervous`, `arterial`, `venous`, `respiratory` and `endocrine` system files.
 - **Animal models & texts**: assembled by [Vet Atlas](https://github.com/ketbome/vet-atlas). Source models are mostly CC BY 4.0
   (sculpts by *westerly*, *Lova Dahn*, RISD Nature Lab, Cornell and others); the per-model list is in the app's **?** dialog and in
   each `public/models/<model>/manifest.json`. Texts are CC BY-SA 4.0. **Note:** some dog parts come from
