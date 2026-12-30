@@ -93,6 +93,8 @@ export class Viewer {
 
   private shift = 0;
   private shiftY = 0;
+  /** stage pixels covered by panels at the top and bottom (phones): the standard views fit between */
+  fitInsets = { top: 0, bottom: 0 };
   /** Move the picture right by px and down by py (a panel covers part of the stage); 0 = centred. */
   setShift(px: number, py = 0) {
     this.shift = px;
@@ -178,17 +180,36 @@ export class Viewer {
     }[name];
     if (name === 'front' && animal) dir.y += 0.15;
     const [lo, hi] = m.manifest.bounds;
-    const sphere = new THREE.Box3(new THREE.Vector3(...lo), new THREE.Vector3(...hi)).getBoundingSphere(new THREE.Sphere());
-    this.flyTo(sphere.center, sphere.radius * 1.12, dir.normalize(), animate);
+    const box = new THREE.Box3(new THREE.Vector3(...lo), new THREE.Vector3(...hi));
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const center = box.getCenter(new THREE.Vector3());
+    dir.normalize();
+    // fit the box as seen from there (a tall body fills a phone held upright; a sphere would not)
+    let dist: number | undefined;
+    if (Math.abs(dir.y) < 0.9) {
+      const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+      const vr = new THREE.Vector3().crossVectors(up, dir).normalize();
+      const vu = new THREE.Vector3().crossVectors(dir, vr);
+      const ext = (a: THREE.Vector3) => Math.abs(half.x * a.x) + Math.abs(half.y * a.y) + Math.abs(half.z * a.z);
+      const t = Math.tan((this.camera.fov * Math.PI) / 360);
+      const H = Math.max(this.container.clientHeight, 1);
+      const { top, bottom } = this.fitInsets;
+      const free = Math.max(0.4, 1 - (top + bottom) / H);
+      const fit = Math.max(ext(vu) / (t * free), ext(vr) / (t * this.camera.aspect)) * 1.08;
+      dist = ext(dir) + fit;
+      // centre the body in the strip between the panels (moving the target up moves the picture down)
+      center.addScaledVector(vu, ((top - bottom) / 2) * ((2 * dist * t) / H));
+    }
+    this.flyTo(center, sphere.radius * 1.12, dir, animate, dist);
   }
 
   /** Frame a sphere, keeping the current view direction unless one is given. */
-  flyTo(center: THREE.Vector3, radius: number, dir?: THREE.Vector3, animate = true) {
-    const d = dir ?? this.camera.position.clone().sub(this.controls.target).normalize();
+  flyTo(center: THREE.Vector3, radius: number, dir?: THREE.Vector3, animate = true, fitDist?: number) {
+    const d = (dir ?? this.camera.position.clone().sub(this.controls.target)).clone().normalize();
     const fov = (this.camera.fov * Math.PI) / 180;
     const fitH = radius / Math.sin(fov / 2);
     const fitW = radius / Math.sin(Math.atan(Math.tan(fov / 2) * this.camera.aspect));
-    const dist = Math.max(fitH, fitW) * 1.05;
+    const dist = fitDist ?? Math.max(fitH, fitW) * 1.05;
     const toPos = center.clone().add(d.multiplyScalar(dist));
     if (!animate) {
       this.camera.position.copy(toPos);

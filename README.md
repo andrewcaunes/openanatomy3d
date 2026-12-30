@@ -101,6 +101,17 @@ hosted for free on GitHub Pages, Netlify, Cloudflare Pages, Vercel, etc. A ready
 Actions workflow is in `.github/workflows/deploy.yml`, and [docs/DEPLOY.md](docs/DEPLOY.md)
 explains it step by step.
 
+### Phones and tablets
+
+The same site works on phones: below 760 px wide (or a phone held sideways) the layers become a
+drawer, the body card folds to its title bar, the info panel becomes a bottom sheet, and touch
+works as expected (tap to select, double-tap to focus, one finger to rotate, two to zoom and pan).
+It is also an installable web app (PWA: `public/manifest.webmanifest` + `public/sw.js`): from the
+browser menu, "Install app" / "Add to Home Screen" gives it its own icon and full-screen window,
+and every model opened once keeps working offline. The service worker runs in production builds
+only (`npm run build`, then `npm run preview` to try it). A Play Store listing, if wanted later,
+can wrap the same site as a Trusted Web Activity (e.g. with Bubblewrap) with no code changes.
+
 ## Credits & licences
 
 - Code: MIT (see `LICENSE`). The model data in `public/models/` keeps the licences of its sources:
