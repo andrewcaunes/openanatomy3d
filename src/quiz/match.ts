@@ -1,6 +1,6 @@
 /** Answer checking for the quizzes: forgiving name matching and fact (keyword) matching. */
 
-const DROP = new Set(['left', 'right', 'the', 'a', 'an', 'muscle', 'muscles', 'm', 'mm', 'set', 'bone']);
+const DROP = new Set(['left', 'right', 'the', 'a', 'an', 'of', 'muscle', 'muscles', 'm', 'mm', 'set', 'bone']);
 const SYNONYMS: [RegExp, string][] = [
   [/\bperoneus\b/g, 'fibularis'],
   [/\bperoneal\b/g, 'fibular'],
@@ -20,11 +20,43 @@ const SYNONYMS: [RegExp, string][] = [
   [/\bdisc\b/g, 'disk'],
   [/\bmetacarpals?\b/g, 'metacarpal'],
   [/\bmetatarsals?\b/g, 'metatarsal'],
-  [/\b1st\b/g, 'first'],
-  [/\b2nd\b/g, 'second'],
-  [/\b3rd\b/g, 'third'],
-  [/\b(\d)th\b/g, '$1'],
+  [/\b(\d{1,2})(st|nd|rd|th)\b/g, '$1'],
+  // T12, C7, L5
+  [/\bt(\d{1,2})\b/g, 'thoracic vertebra $1'],
+  [/\bc(\d)\b/g, 'cervical vertebra $1'],
+  [/\bl(\d)\b/g, 'lumbar vertebra $1'],
 ];
+/** Words that change which structure is meant: like numbers, they are never typos of each other. */
+const CONTRASTS: string[][] = [
+  ['superior', 'inferior'], ['anterior', 'posterior'], ['internal', 'external'], ['medial', 'lateral', 'intermediate'],
+  ['major', 'minor'], ['maximus', 'medius', 'minimus'], ['longus', 'brevis', 'magnus'], ['long', 'short'],
+  ['biceps', 'triceps', 'quadriceps'], ['abductor', 'adductor'], ['flexor', 'extensor'], ['pollicis', 'hallucis'],
+  ['metacarpal', 'metatarsal'], ['index', 'middle', 'ring', 'little'], ['condyle', 'epicondyle'], ['ilium', 'ileum'],
+  ['radial', 'ulnar'], ['deep', 'superficial'], ['proximal', 'distal'], ['greater', 'lesser'], ['upper', 'lower'],
+  ['ascending', 'descending', 'transverse', 'sigmoid'], ['carpi', 'digitorum', 'digiti'], ['oblique', 'transverse'],
+  ['common', 'internal', 'external'], ['vein', 'artery', 'nerve'], ['hand', 'foot'], ['palmar', 'plantar', 'dorsal'],
+  ['tibial', 'fibular'], ['ulna', 'radius'], ['tibia', 'fibula'], ['humerus', 'femur'], ['scapula', 'clavicle'],
+  ['medialis', 'lateralis', 'intermedius'], ['radialis', 'ulnaris'], ['superioris', 'inferioris'], ['capitis', 'cervicis', 'thoracis', 'lumborum'],
+  ['profundus', 'superficialis'], ['anterius', 'posterius'], ['oculi', 'oris'], ['femoris', 'brachii'], ['ventricle', 'atrium'],
+];
+const CONTRAST_OF = new Map<string, string[][]>();
+for (const g of CONTRASTS) for (const w of g) CONTRAST_OF.set(w, [...(CONTRAST_OF.get(w) ?? []), g]);
+const ALL_CONTRAST = [...CONTRAST_OF.keys()];
+/** the contrast word a typed word stands for: itself, or the one it is a one-letter slip of (closer than to any rival) */
+function contrastWord(w: string): string | null {
+  if (CONTRAST_OF.has(w)) return w;
+  if (w.length < 4) return null;
+  let best: string | null = null;
+  let bd = 2;
+  let tie = false;
+  for (const c of ALL_CONTRAST) {
+    if (c[0] !== w[0] || Math.abs(c.length - w.length) > 1) continue;
+    const d = levenshtein(w, c);
+    if (d < bd) [best, bd, tie] = [c, d, false];
+    else if (d === bd) tie = true;
+  }
+  return bd <= 1 && !tie ? best : null;
+}
 const ORDINAL = ['zero', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 
 /** lower case, no accents, no punctuation, synonyms unified, filler words (left, muscle...) dropped */
@@ -95,26 +127,38 @@ export interface NameVerdict {
  * Typed name against the expected names (first = the structure's own name, then accepted
  * alternatives). Small typos pass; naming the whole muscle for one of its parts gets half.
  */
-export function checkName(answer: string, names: string[]): NameVerdict {
+export function checkName(answer: string, names: string[], rivals: string[] = []): NameVerdict {
   const a = normalize(answer);
+  // a misspelling counts only if no other structure is as close to it (axillary vs maxillary, molar vs premolar)
+  const own = new Set(names.flatMap(nameVariants).map(normalize));
+  const rivalNear = (d: number) => rivals.some((r) => {
+    const rn = normalize(r);
+    return !own.has(rn) && Math.abs(rn.length - a.length) <= d * Math.max(rn.length, 1) + 1 && distance(a, rn) <= d + 1e-9;
+  });
   if (!a) return { score: 0, typo: false, close: false };
   const ok = (d: number, len: number) => d * len <= Math.max(1, Math.floor(len * 0.15));
-  // numbers (segment II, third rib) are not typos: they must match exactly
+  // numbers (segment II, third rib) and contrast words (major / minor) are not typos: they must match
   const ordinals = new Set(Object.values(ORDINAL));
-  const nums = (x: string) => x.split(' ').filter((w) => /^\d+$/.test(w) || ordinals.has(w)).sort().join(' ');
-  const an = nums(a);
+  const sig = (x: string) =>
+    x.split(' ').map((w) => (/^\d+$/.test(w) || ordinals.has(w) ? w : contrastWord(w))).filter(Boolean).sort().join(' ');
+  const as = sig(a);
+  // "common carotid" for the common carotid artery: the kind of structure may be left out
+  const KIND = /\b(artery|arteries|vein|veins|nerve|nerves|sinus|ligament|tendon|gland|cartilage|bone)\b/;
+  const bare = (x: string) => x.replace(new RegExp(KIND, 'g'), '').replace(/\s+/g, ' ').trim();
   let best = 1;
   for (const n of names.flatMap(nameVariants)) {
-    const nn = normalize(n);
-    const d = distance(a, nn);
-    best = Math.min(best, d);
-    if (ok(d, nn.length) && nums(nn) === an) return { score: 1, typo: d > 0, close: false };
+    const full = normalize(n);
+    for (const nn of KIND.test(a) || !KIND.test(full) ? [full] : [full, bare(full)]) {
+      const d = distance(a, nn);
+      best = Math.min(best, d);
+      if (ok(d, nn.length) && sig(nn) === as && (d === 0 || !rivalNear(d))) return { score: 1, typo: d > 0, close: false };
+    }
   }
   const parent = parentName(names[0]);
   if (parent) {
     const pn = normalize(parent);
     const d = distance(a, pn);
-    if (ok(d, pn.length)) return { score: 0.5, typo: d > 0, close: false };
+    if (ok(d, pn.length) && sig(pn) === as && (d === 0 || !rivalNear(d))) return { score: 0.5, typo: d > 0, close: false };
   }
   return { score: 0, typo: false, close: best < 0.34 };
 }
@@ -125,17 +169,39 @@ export interface KeyedFact {
   keys: string[][];
 }
 
-/** Clauses of a free-text answer: split on commas, semicolons, "and", "+", new lines. */
+const ACTION = /\b(flex|exten|abduct|adduct|rotat|elevat|depress|pronat|supinat|invert|evert|inver|ever|protract|retract|dorsiflex|plantarflex|deviat|oppos)\w*/g;
+const JOINT = /\b(hip|knee|ankle|shoulder|elbow|wrist|arm|thigh|leg|foot|feet|hand|fingers?|thumb|toes?|digits?|trunk|spine|spinal|vertebral|neck|head|scapula|mandible|jaw|eye|eyeball|forearm|hallux|metacarpophalangeal|interphalangeal|mcp|pip|dip)\b/g;
+const ORD_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+
+/** Clauses of a free-text answer: split on commas, semicolons, "+", new lines; and on "and" when
+ * both sides are movements ("hip flexion and knee extension"), a side lacking the joint or the
+ * movement borrowing it from its neighbour ("flexion and adduction of the shoulder"). */
 export function clauses(answer: string): string[] {
-  return answer
+  const out: string[] = [];
+  const text = answer
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/peroneal/g, 'fibular')
-    // commas, not "and": "flexion and adduction of the shoulder" is one clause about the shoulder
-    .split(/[,;\n+]/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+    // cranial nerve numbers: "cn 7", "7th cranial nerve", "seventh cranial nerve" -> roman
+    .replace(/\bcn\s*(\d{1,2})\b/g, (_, d) => `cn ${ROMAN[Number(d) - 1] ?? d}`)
+    .replace(/\b(\d{1,2})(st|nd|rd|th)?(?= cranial)/g, (_, d) => ROMAN[Number(d) - 1] ?? d)
+    .replace(new RegExp(`\\b(${ORD_WORDS.join('|')})(?= cranial)`, 'g'), (w) => ROMAN[ORD_WORDS.indexOf(w)]);
+  for (const c of text.split(/[,;\n+]/).map((s) => s.trim()).filter(Boolean)) {
+    const pieces = c.split(/\band\b|&/).map((s) => s.trim()).filter(Boolean);
+    const acts = pieces.map((p) => p.match(ACTION) ?? []);
+    const joints = pieces.map((p) => p.match(JOINT) ?? []);
+    if (pieces.length < 2 || pieces.some((_, k) => !acts[k].length && !joints[k].length)) {
+      out.push(c);
+      continue;
+    }
+    const near = (k: number, of: string[][]) => {
+      for (let d = 1; d < pieces.length; d++) for (const j of [k + d, k - d]) if (of[j]?.length) return of[j];
+      return [];
+    };
+    pieces.forEach((p, k) => out.push([p, ...(acts[k].length ? [] : near(k, acts)), ...(joints[k].length ? [] : near(k, joints))].join(' ')));
+  }
+  return out;
 }
 
 function stemIn(stem: string, words: string[]): boolean {
@@ -144,7 +210,13 @@ function stemIn(stem: string, words: string[]): boolean {
   if (/^[ivxl]+$/.test(s) || s.length <= 2) return words.includes(s);
   // a stem matches the start of a word (or the whole of a short one), or anywhere in a long word
   // with a one-letter slip allowed for stems of 6+ letters
-  return words.some((w) => w.startsWith(s) || (s.length >= 4 && w.includes(s)) || (s.length >= 6 && w.length >= s.length - 1 && levenshtein(w.slice(0, s.length), s) <= 1));
+  // (the slip keeps the first three letters and the last: adduct is not a slip of abduct, nor medial of median)
+  return words.some(
+    (w) =>
+      w.startsWith(s) ||
+      (s.length >= 4 && w.includes(s)) ||
+      (s.length >= 6 && w.length >= s.length - 1 && w.slice(0, 3) === s.slice(0, 3) && w[s.length - 1] === s[s.length - 1] && levenshtein(w.slice(0, s.length), s) <= 1),
+  );
 }
 
 /** Which facts the answer names (each clause may name several facts). */

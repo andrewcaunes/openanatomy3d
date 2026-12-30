@@ -6,6 +6,7 @@ import { h } from '../ui/dom';
 import { wikiSummary } from '../ui/wiki';
 import { checkFacts, checkName, normalize } from './match';
 import { MUSCLES, type Fact, type MuscleFacts } from './muscleData';
+import { CORE, CORE_SYSTEMS } from './core';
 import { GROUPS, type StructureGroup } from './groups';
 
 /**
@@ -204,6 +205,11 @@ export class Quiz {
       Object.assign(this.cfg, JSON.parse(localStorage.getItem(CFG_STORE) ?? '{}'));
       if (!this.cfg.len) this.cfg.len = Infinity;
     } catch {}
+    // a config saved by an older version: unknown values fall back to the defaults
+    if (!MODES.some((md) => md.id === this.cfg.mode)) this.cfg.mode = 'type';
+    if (!Array.isArray(this.cfg.cats)) this.cfg.cats = ['muscles'];
+    if (!Array.isArray(this.cfg.regions)) this.cfg.regions = [];
+    if (!DIFFS[this.cfg.diff]) this.cfg.diff = 0;
     window.addEventListener('keydown', this.onKey, true);
   }
 
@@ -376,6 +382,8 @@ export class Quiz {
           0.25 * Math.min(1, (words - 1) / 6) +
           0.15 * Math.min(1, ofs / 2) +
           (/branch|tributar|segment|ramus|twig|plexus|proper|part of .+ (artery|vein|nerve)/i.test(it.name) ? 0.45 : 0);
+        // vessels and nerves: the well-known ones are Easy, the rest at least Medium
+        if (CORE_SYSTEMS.has(it.sys) && m.manifest.kind === 'human') it.diff = CORE.has(it.name.toLowerCase()) ? Math.min(it.diff, 0.2) : Math.max(it.diff, 0.31);
       });
     }
     this.items = [...map.values()];
@@ -444,11 +452,16 @@ export class Quiz {
     return pool;
   }
 
+  /** stats key: the fact games keep their own record of a muscle (a missed nerve is not a missed name) */
+  private statKey(it: Item): string {
+    return FACT_MODES.includes(this.cfg.mode) ? `${this.cfg.mode}|${it.key}` : it.key;
+  }
+
   /** Weighted shuffle: structures missed before come back sooner. */
   private order(pool: Item[]): Item[] {
     return pool
       .map((it) => {
-        const s = this.stats.items[it.key];
+        const s = this.stats.items[this.statKey(it)];
         const miss = s ? 1 - s[1] / Math.max(1, s[0]) : 0.4;
         const w = 0.4 + 2 * miss;
         return { it, k: Math.pow(Math.random(), 1 / w) };
@@ -469,6 +482,7 @@ export class Quiz {
     } catch {}
     const pool = items ?? this.pool();
     if (!pool.length) return;
+    this.custom = !!items;
     this.seq = items ? shuffle([...items]) : this.order(pool);
     if (Number.isFinite(this.cfg.len) && !items) this.seq = this.seq.slice(0, this.cfg.len);
     this.pos = 0;
@@ -485,7 +499,7 @@ export class Quiz {
     this.clearTimers();
     const m = this.host.model()!;
     if (this.pos >= this.seq.length) {
-      if (!Number.isFinite(this.cfg.len)) {
+      if (!Number.isFinite(this.cfg.len) && !this.custom) {
         this.seq = this.order(this.pool());
         this.pos = 0;
       } else return this.finish();
@@ -520,7 +534,7 @@ export class Quiz {
     this.streak = q.score >= 1 ? this.streak + 1 : 0;
     this.best = Math.max(this.best, this.streak);
     this.log.push(q);
-    const s = (this.stats.items[q.item.key] ??= [0, 0]);
+    const s = (this.stats.items[this.statKey(q.item)] ??= [0, 0]);
     s[0]++;
     s[1] += q.score >= 1 ? 1 : 0;
     this.stats.answered++;
@@ -559,6 +573,7 @@ export class Quiz {
 
   private finish() {
     this.clearTimers();
+    if (Object.keys(this.host.pose()).length) this.host.setPose({}, false);   // a ▶ cut short
     this.state = 'end';
     this.q = null;
     this.stageToken++;
@@ -579,7 +594,7 @@ export class Quiz {
   private submitTyped(text: string) {
     const q = this.q!;
     if (!text.trim()) return;
-    const v = checkName(text, q.lm ? landmarkNames(q.lm.name) : [q.item.name, q.label]);
+    const v = checkName(text, q.lm ? landmarkNames(q.lm.name) : [q.item.name, q.label], this.rivalNames(q));
     const capMax = 1 - 0.25 * q.hints;
     this.verdictNote =
       v.score >= 1 && v.typo ? 'Watch the spelling.' : v.score === 0.5 ? 'Half a point: that names the whole structure, this is one of its parts.' : v.close ? 'Close, but not quite.' : '';
@@ -637,7 +652,8 @@ export class Quiz {
     const m = this.host.model()!;
     const sd = m.parts[q.ids[0]].side === 'right' ? 'R' : 'L';
     this.host.setPose({ [`${f.move.joint}.${sd}/${f.move.dof}`]: f.move.angle }, true);
-    this.later(() => this.q === q && this.host.setPose({}, true), 1700);
+    const token = ++this.playToken;
+    this.later(() => this.q === q && token === this.playToken && this.host.setPose({}, true), 1700);
   }
 
   /** groups game: a click (de)selects that structure (all its parts on the side shown) */
@@ -684,12 +700,22 @@ export class Quiz {
       m.tint(ids, hit[k] ? ANSWER : '#ffd23f');
     });
     for (const n of opt) if (sel.has(n)) m.tint(ofGroup(n), ANSWER);
-    for (const k of fp) m.tint(ofGroup(k), '#ff6b5e');
+    const ofAny = (k: string) => m.parts.map((x, i) => (x.group.toLowerCase() === k && (!x.side || !side || x.side === side) ? i : -1)).filter((i) => i >= 0);
+    for (const k of fp) m.tint(ofAny(k), '#ff6b5e');
     m.flush();
     this.setMark(null);
     this.render();
   }
   private wrongPicks: string[] = [];
+  /** a set list (my mistakes, retry the missed): it ends when done, whatever the length setting */
+  private custom = false;
+  private playToken = 0;
+
+  /** the other structures a misspelt answer might be meant for */
+  private rivalNames(q: Question): string[] {
+    if (q.lm) return this.lmItems.filter((it) => it.name !== q.lm!.name).map((it) => it.name);
+    return this.items.filter((it) => it !== q.item && it.sys === q.item.sys).map((it) => it.name);
+  }
 
   /** name it: stuck? four choices instead, for half a point */
   private showChoices() {
@@ -922,7 +948,7 @@ export class Quiz {
       // find it: the layers over the structure are dissected away (not ghosted: that would point at it)
       if (find && p.sys !== 'skeletal' && (p.d ?? 0) < dt - 2) return;
       // a vessel or nerve among its look-alike neighbours: they stay, see-through
-      m.alpha[i] = tree && p.sys === p0.sys && !group ? 110 : m.defaultAlpha(i);   // (groups: they must stay clickable)
+      m.alpha[i] = tree && p.sys === p0.sys && !group && !find ? 110 : m.defaultAlpha(i);   // (find it, groups: they must stay clickable and not give it away)
     });
     for (const i of ids) m.alpha[i] = OPAQUE;
     if (!find && !group) m.tint(ids, TARGET);
@@ -934,7 +960,7 @@ export class Quiz {
     if (token !== this.stageToken) return;
     const gv = this.q?.item.grp?.view;
     const dir = group && gv ? new THREE.Vector3(p0.side === 'right' ? -gv[0] : gv[0], gv[1], gv[2]).normalize() : this.viewDir(m, ids, tc, tr);
-    const radius = Math.max(tr * (group ? 1.25 : find ? 3.2 : 1.9), find ? 0.09 : 0.045);
+    const radius = Math.max(tr * (group ? 1.25 : find ? 2.2 : 1.9), find ? 0.09 : 0.045);
     let center = tc;
     if (find && !group) {
       // not centred on the answer
@@ -970,7 +996,8 @@ export class Quiz {
       let n = 0;
       for (const [id, c] of count)
         if (c >= 2 || mask.length < 50) {
-          m.alpha[id] = m.ghostAlpha;
+          // the outer layer a ghost, for context; the ones under it gone (stacked ghosts veil the target)
+          m.alpha[id] = it === 0 ? m.ghostAlpha : 0;
           n++;
         }
       if (!n) break;
@@ -998,7 +1025,7 @@ export class Quiz {
       return this.choose(Number(k) - 1);
     }
     // explorer shortcuts that would hide the structure asked about or name it
-    if (['h', 'i', 'g', 'delete', 'backspace', 'escape', '/', 'a'].includes(k)) e.stopPropagation();
+    if (['h', 'i', 'g', 'p', 'x', 'delete', 'backspace', 'escape', '/', 'a'].includes(k) || ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'y'))) e.stopPropagation();
   };
 
   private renderedQ: Question | null = null;
@@ -1024,7 +1051,7 @@ export class Quiz {
     // structures of this selection answered wrong more often than right: a session of just those
     const missed = () =>
       this.pool().filter((it) => {
-        const st = this.stats.items[it.key];
+        const st = this.stats.items[this.statKey(it)];
         return st && st[1] < st[0] * 0.5;
       });
     const mistakesBtn = h('button', { title: 'Only the structures you got wrong more often than right' }) as HTMLButtonElement;
@@ -1129,10 +1156,10 @@ export class Quiz {
     return h(
       'div.progress',
       {},
-      h('span', {}, n ? `${Math.min(this.pos, n)} / ${n}` : `#${this.pos}`),
+      h('span', {}, n ? `${Math.min(this.pos, n)} / ${n}` : `#${done + (this.state === 'question' ? 1 : 0)}`),
       h('span', {}, `Score ${fmt(this.total)}${done ? ` / ${done}` : ''}`),
       this.streak >= 2 ? h('span.streak', {}, `🔥 ${this.streak}`) : h('span'),
-      n ? h('div.bar', {}, h('div', { style: { width: `${(100 * done) / n}%` } })) : null,
+      n ? h('div.bar', {}, h('div', { style: { width: `${(100 * done) / n}%` } })) : done ? h('button.mini.endless-end', { onclick: () => this.finish(), title: 'End the session and see the results' }, 'End') : null,
     );
   }
 
@@ -1224,7 +1251,7 @@ export class Quiz {
         ),
         h('div.legend', {}, h('i', { style: { background: ANSWER } }), 'found ', h('i', { style: { background: '#ffd23f' } }), 'missed ', h('i', { style: { background: '#ff6b5e' } }), 'wrong'),
       );
-      const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && Number.isFinite(this.cfg.len) ? 'Results ⏎' : 'Next ⏎');
+      const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && (Number.isFinite(this.cfg.len) || this.custom) ? 'Results ⏎' : 'Next ⏎');
       out.push(h('div.qbtns', {}, h('span.tip', {}, 'Hover the model to name them'), nextBtn));
       setTimeout(() => nextBtn.focus(), 0);
       return out;
@@ -1249,7 +1276,7 @@ export class Quiz {
       if (this.cfg.mode === 'attach') out.push(list('Origin', mf.origin, q.hits?.origin, ORIGIN), list('Insertion', mf.insertion, q.hits?.insertion, INSERTION));
       if (this.cfg.mode === 'action') out.push(list('Actions', mf.actions, q.hits?.actions));
       if (this.cfg.mode === 'nerve') out.push(list('Nerve', mf.nerve, q.hits?.nerve));
-      const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && Number.isFinite(this.cfg.len) ? 'Results ⏎' : 'Next ⏎');
+      const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && (Number.isFinite(this.cfg.len) || this.custom) ? 'Results ⏎' : 'Next ⏎');
       out.push(h('div.qbtns', {}, nextBtn));
       setTimeout(() => nextBtn.focus(), 0);
       return out;
@@ -1262,7 +1289,7 @@ export class Quiz {
       const short = w.extract.split(/(?<=\.)\s+/).slice(0, 2).join(' ');
       desc.replaceChildren(h('p', {}, short), h('a', { href: w.url, target: '_blank', rel: 'noopener' }, 'Wikipedia ↗'));
     });
-    const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && Number.isFinite(this.cfg.len) ? 'Results ⏎' : 'Next ⏎');
+    const nextBtn = h('button.primary', { onclick: () => this.next() }, this.pos >= this.seq.length && (Number.isFinite(this.cfg.len) || this.custom) ? 'Results ⏎' : 'Next ⏎');
     out.push(h('div.qbtns', {}, h('span.tip', {}, 'Hover the model to name the neighbours'), nextBtn));
     setTimeout(() => nextBtn.focus(), 0);
     return out;

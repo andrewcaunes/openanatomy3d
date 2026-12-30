@@ -177,6 +177,7 @@ export class App {
       lock: (on, hideNames) => {
         if (on) {
           this.endBoneShow();
+          if (this.peel) this.el.peelBtn.click();   // peel would swallow the quiz's clicks
           this.cancelPoseAnim();
           if (this.playBefore && this.model) this.model.setPose(this.playBefore);   // a ▶ still playing
           this.playBefore = null;
@@ -224,6 +225,8 @@ export class App {
         this.endBoneShow();
       } else {
         await m.ensureSystem('skeletal', true);
+        // clicked again, another model, the quiz opened, or already shown while loading
+        if (!shown || m !== this.model || this.quiz.active || this.boneShow) return;
         this.boneShow = m.snapshot();
         const keep = new Set([...m.selected, ...o, ...ins]);
         m.parts.forEach((x, i) => {
@@ -245,7 +248,7 @@ export class App {
     };
     const play = (f: Fact) => {
       if (!f.move) return;
-      const before = { ...(m.pose ?? {}) };
+      const before = this.playBefore ?? { ...(m.pose ?? {}) };   // (a ▶ still playing: back to the pose before it)
       const sd = side === 'right' ? 'R' : 'L';
       this.animatePose({ ...before, [`${f.move.joint}.${sd}/${f.move.dof}`]: f.move.angle });
       clearTimeout(this.playTimer);
