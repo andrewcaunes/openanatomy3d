@@ -1,0 +1,1316 @@
+{
+ "region": {
+  "id": "pelvic",
+  "en": "Pelvic floor",
+  "fr": "Périnée",
+  "domain": "other",
+  "bones": "faint"
+ },
+ "conditions": [
+  {
+   "id": "stress-incontinence",
+   "level": 1,
+   "affected": [
+    "Pubococcygeus",
+    "Puborectalis"
+   ],
+   "involved": [
+    "Urinary bladder",
+    "Iliococcygeus",
+    "Tendinous arch of levator ani"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "radius": 0.17,
+   "refs": [
+    "Dumoulin C, Cacciari LP, Hay-Smith EJC. Pelvic floor muscle training versus no treatment, or inactive control treatments, for urinary incontinence in women. Cochrane Database Syst Rev 2018;10:CD005654",
+    "NICE guideline NG123. Urinary incontinence and pelvic organ prolapse in women: management. National Institute for Health and Care Excellence, 2019",
+    "Bump RC, Hurt WG, Fantl JA, Wyman JF. Assessment of Kegel pelvic muscle exercise performance after brief verbal instruction. Am J Obstet Gynecol 1991;165:322-329",
+    "Bø K, Talseth T, Holme I. Single blind, randomised controlled trial of pelvic floor exercises, electrical stimulation, vaginal cones, and no treatment in management of genuine stress incontinence in women. BMJ 1999;318:487-493",
+    "Fritel X, Fauconnier A, Bader G et al. Diagnosis and management of adult female stress urinary incontinence: guidelines for clinical practice from the French College of Gynaecologists and Obstetricians. Eur J Obstet Gynecol Reprod Biol 2010;151:14-19",
+    "Herderschee R et al. Feedback or biofeedback to augment pelvic floor muscle training for urinary incontinence in women. Cochrane Database Syst Rev 2011;CD009252"
+   ],
+   "en": {
+    "name": "Stress urinary incontinence",
+    "aka": "SUI, effort incontinence",
+    "summary": "Leakage of urine on effort: coughing, sneezing, laughing, jumping, lifting. When the pressure in the abdomen rises, the urethra no longer stays closed, because its support (the levator ani and the connective tissue 'hammock' under it) is weak or its sphincter is weak. It affects about a quarter to a third of adult women, after childbirth, at menopause and in high-impact sports. Supervised pelvic floor muscle training is the first treatment and cures or improves most women. The urethra and its sphincter exist only in the female model: here the levator ani (pubococcygeus, puborectalis) and the bladder light up.",
+    "sections": {
+     "causes": [
+      "Vaginal births (forceps, large baby, long second stage), pregnancy itself",
+      "Menopause and ageing",
+      "Obesity, chronic cough (smoking, COPD), constipation with straining, heavy lifting",
+      "High-impact sport (trampoline, running, jumping), even in young women who never gave birth",
+      "Pelvic surgery or radiotherapy"
+     ],
+     "symptoms": [
+      "Small leaks when coughing, sneezing, laughing, jumping, running or lifting",
+      "No sudden urge before the leak (with urgency too: mixed incontinence)",
+      "Dry at night",
+      "Wears pads, gives up sport, feels embarrassed"
+     ],
+     "exam": [
+      "History, questionnaire (ICIQ-SF) and a 3-day bladder diary",
+      "Vaginal examination with consent: pelvic floor testing (Oxford scale, PERFECT), contraction quality and relaxation; about half of women do not contract correctly after verbal instruction alone",
+      "Cough with a full bladder (cough stress test); does she contract before coughing?",
+      "Look for a prolapse; urine dipstick to exclude infection"
+     ],
+     "imaging": [
+      "None for the diagnosis",
+      "Post-void residual (bladder scan) if emptying is poor",
+      "Urodynamics only before surgery or if the picture is unclear"
+     ],
+     "differential": [
+      "Urge incontinence or overactive bladder, mixed incontinence",
+      "Overflow incontinence (retention)",
+      "Urinary tract infection",
+      "Fistula (constant leak)",
+      "Pelvic organ prolapse",
+      "Neurogenic bladder"
+     ],
+     "treatment": [
+      "Supervised pelvic floor muscle training for at least 3 months (NICE: at least 8 contractions 3 times a day), first checked by vaginal palpation",
+      "Progression: maximal strength, endurance, fast contractions, then function: contract just before and during a cough or a lift (the knack), lying, then sitting, standing and in impact",
+      "Biofeedback (pressure or EMG) helps awareness and motivation; electrical stimulation only for women who cannot contract at all",
+      "Lifestyle: weight loss, treat cough and constipation, less caffeine; gradual return to impact sport",
+      "Devices: vaginal pessary or continence device during sport",
+      "If training fails: surgery (mid-urethral sling, now tightly regulated after mesh complications, colposuspension, autologous sling, bulking agents)"
+     ],
+     "redflags": [
+      "Blood in the urine",
+      "Recurrent urinary infections",
+      "Constant leak (fistula)",
+      "Difficulty emptying, retention",
+      "Saddle numbness or leg weakness (cauda equina)",
+      "Pelvic mass or pain"
+     ],
+     "prognosis": "With supervised training, women with stress incontinence are about 8 times more likely to report cure than without it, and most improve. The benefit lasts if the exercises continue; adherence is the main problem."
+    },
+    "case": "A 38-year-old woman with two vaginal births, the second by forceps, leaks a few drops when she coughs, sneezes or jumps on the trampoline with her children, and has stopped running. She has no sudden urges and is dry at night. On vaginal examination her contraction is weak and she pushes down when asked to squeeze."
+   },
+   "fr": {
+    "name": "Incontinence urinaire d'effort",
+    "aka": "IUE",
+    "summary": "Des fuites d'urine à l'effort : toux, éternuement, rire, saut, port de charge. Quand la pression abdominale monte, l'urètre ne reste plus fermé, parce que son soutien (le muscle élévateur de l'anus et le « hamac » conjonctif sous-urétral) ou son sphincter est déficient. Elle touche environ un quart à un tiers des femmes adultes, après l'accouchement, à la ménopause et dans les sports à impact. La rééducation périnéale supervisée est le premier traitement et guérit ou améliore la plupart des femmes. L'urètre et son sphincter n'existent que dans le modèle féminin : ici s'allument l'élévateur de l'anus (pubo-coccygien, pubo-rectal) et la vessie.",
+    "sections": {
+     "causes": [
+      "Accouchements par voie basse (forceps, gros bébé, expulsion longue), la grossesse elle-même",
+      "Ménopause et vieillissement",
+      "Obésité, toux chronique (tabac, BPCO), constipation avec poussées, port de charges lourdes",
+      "Sport à impact (trampoline, course, sauts), même chez des jeunes femmes nullipares",
+      "Chirurgie ou radiothérapie pelvienne"
+     ],
+     "symptoms": [
+      "Petites fuites à la toux, à l'éternuement, au rire, au saut, à la course ou au port de charge",
+      "Pas d'envie pressante avant la fuite (avec des urgenturies : incontinence mixte)",
+      "Pas de fuite la nuit",
+      "Port de protections, arrêt du sport, gêne sociale"
+     ],
+     "exam": [
+      "Interrogatoire, questionnaire (ICIQ-SF, USP) et calendrier mictionnel sur 3 jours",
+      "Examen vaginal avec consentement : testing périnéal (échelle d'Oxford, PERFECT), qualité de la contraction et du relâchement ; environ la moitié des femmes ne contractent pas correctement après une simple consigne verbale",
+      "Test à la toux vessie pleine ; contracte-t-elle avant de tousser ?",
+      "Rechercher un prolapsus ; bandelette urinaire pour éliminer une infection"
+     ],
+     "imaging": [
+      "Aucune pour le diagnostic",
+      "Résidu post-mictionnel (échographie, bladder scan) si la vidange est mauvaise",
+      "Bilan urodynamique seulement avant une chirurgie ou si le tableau n'est pas clair"
+     ],
+     "differential": [
+      "Incontinence par urgenturie ou hyperactivité vésicale, incontinence mixte",
+      "Incontinence par regorgement (rétention)",
+      "Infection urinaire",
+      "Fistule (fuite permanente)",
+      "Prolapsus génito-urinaire",
+      "Vessie neurologique"
+     ],
+     "treatment": [
+      "Rééducation périnéale supervisée pendant au moins 3 mois (NICE : au moins 8 contractions 3 fois par jour), contraction d'abord vérifiée par le toucher vaginal",
+      "Progression : force maximale, endurance, contractions rapides, puis fonction : verrouiller juste avant et pendant la toux ou le port de charge, couchée, puis assise, debout et à l'impact",
+      "Le biofeedback (manométrique ou EMG) aide la prise de conscience et la motivation ; l'électrostimulation seulement pour les femmes qui ne savent pas du tout contracter",
+      "Hygiène de vie : perte de poids, traiter la toux et la constipation, moins de caféine ; reprise progressive du sport à impact",
+      "Dispositifs : pessaire ou dispositif intravaginal pendant le sport",
+      "En cas d'échec : chirurgie (bandelette sous-urétrale, aujourd'hui très encadrée après les complications des prothèses, colposuspension, bandelette autologue, agents de comblement)"
+     ],
+     "redflags": [
+      "Sang dans les urines",
+      "Infections urinaires à répétition",
+      "Fuite permanente (fistule)",
+      "Difficulté à vider la vessie, rétention",
+      "Anesthésie en selle ou faiblesse des jambes (queue de cheval)",
+      "Masse ou douleur pelvienne"
+     ],
+     "prognosis": "Avec une rééducation supervisée, les femmes ayant une IUE ont environ 8 fois plus de chances de se dire guéries que sans, et la plupart s'améliorent. Le bénéfice dure si les exercices continuent ; l'observance est le principal problème."
+    },
+    "case": "Une femme de 38 ans, deux accouchements par voie basse dont le second aux forceps, perd quelques gouttes quand elle tousse, éternue ou saute sur le trampoline avec ses enfants, et a arrêté la course. Elle n'a pas d'envies pressantes et ne fuit pas la nuit. Au toucher vaginal, la contraction est faible et elle pousse vers le bas quand on lui demande de serrer."
+   },
+   "tests": [
+    "perfect-oxford",
+    "pad-test",
+    "bladder-diary"
+   ]
+  },
+  {
+   "id": "urge-incontinence",
+   "level": 2,
+   "affected": [
+    "Urinary bladder"
+   ],
+   "involved": [
+    "Pubococcygeus",
+    "Puborectalis",
+    "Pudendal nerve"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "radius": 0.17,
+   "refs": [
+    "Abrams P et al. The standardisation of terminology of lower urinary tract function: report from the standardisation sub-committee of the International Continence Society. Neurourol Urodyn 2002;21:167-178",
+    "Burgio KL et al. Behavioral vs drug treatment for urge urinary incontinence in older women: a randomized controlled trial. JAMA 1998;280:1995-2000",
+    "Lightner DJ et al. Diagnosis and treatment of overactive bladder (non-neurogenic) in adults: AUA/SUFU guideline amendment 2019. J Urol 2019;202:558-563",
+    "Peters KM et al. Randomized trial of percutaneous tibial nerve stimulation versus sham efficacy in the treatment of overactive bladder syndrome: results from the SUmiT trial. J Urol 2010;183:1438-1443",
+    "NICE guideline NG123. Urinary incontinence and pelvic organ prolapse in women: management. National Institute for Health and Care Excellence, 2019"
+   ],
+   "en": {
+    "name": "Overactive bladder and urge incontinence",
+    "aka": "OAB, urgency urinary incontinence, detrusor overactivity",
+    "summary": "Overactive bladder is urgency (a sudden compelling desire to pass urine that is hard to defer), usually with frequency and night-time voiding, with or without leaks, when infection and other causes have been excluded. The bladder muscle (detrusor) contracts when it should not. It becomes more common with age, in both sexes, and disturbs sleep and raises the risk of falls in older people. Bladder training and pelvic floor training come first, then drugs, then botulinum toxin or nerve stimulation. The detrusor is not a separate part of the model: the whole bladder lights up.",
+    "sections": {
+     "causes": [
+      "Mostly idiopathic; ageing, menopause (genitourinary syndrome)",
+      "Neurological diseases: stroke, Parkinson, multiple sclerosis, spinal cord injury (neurogenic detrusor overactivity)",
+      "Bladder outlet obstruction (enlarged prostate in men)",
+      "Caffeine, alcohol, constipation, obesity; habits such as voiding just in case"
+     ],
+     "symptoms": [
+      "A sudden strong urge that is hard to hold back",
+      "Frequency (more than 8 voids a day) and night-time voiding, small volumes",
+      "Leaks on the way to the toilet; triggers such as the key in the door or running water"
+     ],
+     "exam": [
+      "Bladder diary for 3 days (frequency, volumes, drinks)",
+      "Urine dipstick, post-void residual",
+      "Pelvic examination (atrophy, prolapse) and pelvic floor testing; neurological screening",
+      "Review of drugs (diuretics); in older people: mobility, cognition, access to the toilet"
+     ],
+     "imaging": [
+      "Urine test and culture; bladder ultrasound for the residual volume",
+      "Urodynamics only if treatment fails or before invasive treatment",
+      "Cystoscopy if there is blood in the urine"
+     ],
+     "differential": [
+      "Urinary tract infection",
+      "Bladder cancer or stone (haematuria)",
+      "Bladder pain syndrome (interstitial cystitis)",
+      "Polyuria (diabetes, drinking a lot) or nocturnal polyuria (heart failure)",
+      "Overflow incontinence",
+      "Stress or mixed incontinence"
+     ],
+     "treatment": [
+      "Bladder training for at least 6 weeks: scheduled voiding with gradually longer intervals",
+      "Urge suppression: stop, stand still, a few quick strong pelvic floor contractions (they inhibit the detrusor reflexly), distraction, then walk calmly to the toilet",
+      "Pelvic floor training including fast contractions; biofeedback",
+      "Lifestyle: less caffeine and alcohol, regular drinks of about 1.5 L a day, treat constipation, weight loss",
+      "Tibial nerve stimulation, percutaneous or transcutaneous (often done by physiotherapists in France)",
+      "Drugs: antimuscarinics (beware of the anticholinergic burden on memory in older people), mirabegron, vaginal oestrogen; then botulinum toxin injections into the bladder or sacral neuromodulation"
+     ],
+     "redflags": [
+      "Blood in the urine",
+      "Recurrent infections, pain",
+      "Retention or a large residual volume",
+      "New neurological signs (cauda equina, spinal cord, multiple sclerosis)",
+      "Sudden onset with confusion in an older adult (infection, delirium)"
+     ],
+     "prognosis": "Chronic and fluctuating, but behavioural treatment improves most people: in older women it cut leaks by about 80%, better than a drug. Many stop their drugs within a year because of side effects."
+    },
+    "case": "A 67-year-old woman feels sudden urges to pass urine that she cannot hold, and leaks on her way to the toilet, especially when she puts her key in the door. She goes 12 times a day and 3 times at night, passing small amounts. She does not leak when she coughs, and her urine dipstick is normal."
+   },
+   "fr": {
+    "name": "Hyperactivité vésicale et incontinence par urgenturie",
+    "aka": "HAV, incontinence urinaire par impériosité, hyperactivité détrusorienne",
+    "summary": "L'hyperactivité vésicale associe des urgenturies (un besoin soudain et impérieux d'uriner, difficile à différer), en général avec une pollakiurie et une nycturie, avec ou sans fuites, une fois éliminées l'infection et les autres causes. Le muscle de la vessie (détrusor) se contracte quand il ne le devrait pas. Elle augmente avec l'âge, dans les deux sexes, perturbe le sommeil et augmente le risque de chute chez la personne âgée. La rééducation vésicale et périnéale vient d'abord, puis les médicaments, puis la toxine botulique ou la neuromodulation. Le détrusor n'est pas une partie à part du modèle : toute la vessie s'allume.",
+    "sections": {
+     "causes": [
+      "Le plus souvent idiopathique ; vieillissement, ménopause (syndrome génito-urinaire)",
+      "Maladies neurologiques : AVC, Parkinson, sclérose en plaques, blessé médullaire (hyperactivité détrusorienne neurologique)",
+      "Obstacle sous-vésical (hypertrophie de la prostate chez l'homme)",
+      "Caféine, alcool, constipation, obésité ; habitudes comme uriner « par précaution »"
+     ],
+     "symptoms": [
+      "Un besoin soudain et fort, difficile à retenir",
+      "Pollakiurie (plus de 8 mictions par jour) et nycturie, petits volumes",
+      "Fuites sur le chemin des toilettes ; déclencheurs comme la clé dans la serrure ou l'eau qui coule"
+     ],
+     "exam": [
+      "Calendrier mictionnel sur 3 jours (fréquence, volumes, boissons)",
+      "Bandelette urinaire, résidu post-mictionnel",
+      "Examen pelvien (atrophie, prolapsus) et testing périnéal ; dépistage neurologique",
+      "Revue des traitements (diurétiques) ; chez la personne âgée : mobilité, cognition, accès aux toilettes"
+     ],
+     "imaging": [
+      "ECBU ; échographie vésicale pour le résidu",
+      "Bilan urodynamique seulement en cas d'échec ou avant un traitement invasif",
+      "Cystoscopie en cas d'hématurie"
+     ],
+     "differential": [
+      "Infection urinaire",
+      "Tumeur ou calcul de vessie (hématurie)",
+      "Syndrome douloureux vésical (cystite interstitielle)",
+      "Polyurie (diabète, potomanie) ou polyurie nocturne (insuffisance cardiaque)",
+      "Incontinence par regorgement",
+      "Incontinence d'effort ou mixte"
+     ],
+     "treatment": [
+      "Rééducation vésicale (bladder training) pendant au moins 6 semaines : mictions programmées à intervalles progressivement allongés",
+      "Inhibition de l'urgence : s'arrêter, rester immobile, quelques contractions périnéales rapides et fortes (elles inhibent le détrusor par réflexe périnéo-détrusorien), se distraire, puis marcher calmement jusqu'aux toilettes",
+      "Rééducation périnéale avec contractions rapides ; biofeedback",
+      "Hygiène de vie : moins de caféine et d'alcool, boissons régulières d'environ 1,5 L par jour, traiter la constipation, perte de poids",
+      "Neuromodulation du nerf tibial, percutanée ou transcutanée (souvent réalisée par le kinésithérapeute en France)",
+      "Médicaments : anticholinergiques (attention à la charge anticholinergique sur la mémoire chez la personne âgée), mirabégron, œstrogènes locaux ; puis injections de toxine botulique dans la vessie ou neuromodulation sacrée"
+     ],
+     "redflags": [
+      "Hématurie",
+      "Infections à répétition, douleur",
+      "Rétention ou résidu important",
+      "Nouveaux signes neurologiques (queue de cheval, moelle, sclérose en plaques)",
+      "Début brutal avec confusion chez une personne âgée (infection, confusion aiguë)"
+     ],
+     "prognosis": "Chronique et fluctuante, mais le traitement comportemental améliore la plupart des patients : chez des femmes âgées, il a réduit les fuites d'environ 80 %, mieux qu'un médicament. Beaucoup arrêtent leurs médicaments dans l'année à cause des effets secondaires."
+    },
+    "case": "Une femme de 67 ans a des envies soudaines d'uriner qu'elle ne peut pas retenir et fuit sur le chemin des toilettes, surtout en mettant la clé dans la serrure. Elle urine 12 fois par jour et 3 fois la nuit, de petites quantités. Elle ne fuit pas à la toux et sa bandelette urinaire est normale."
+   },
+   "tests": [
+    "perfect-oxford",
+    "bladder-diary"
+   ]
+  },
+  {
+   "id": "prolapse",
+   "level": 2,
+   "affected": [
+    "Iliococcygeus",
+    "Pubococcygeus"
+   ],
+   "involved": [
+    "Urinary bladder",
+    "Rectum",
+    "Tendinous arch of levator ani",
+    "Coccygeus"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)",
+    "Ischial spine"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "radius": 0.17,
+   "refs": [
+    "Hagen S et al. Individualised pelvic floor muscle training in women with pelvic organ prolapse (POPPY): a multicentre randomised controlled trial. Lancet 2014;383:796-806",
+    "Bump RC et al. The standardization of terminology of female pelvic organ prolapse and pelvic floor dysfunction. Am J Obstet Gynecol 1996;175:10-17",
+    "Barber MD, Maher C. Epidemiology and outcome assessment of pelvic organ prolapse. Int Urogynecol J 2013;24:1783-1790",
+    "Hagen S, Stark D. Conservative prevention and management of pelvic organ prolapse in women. Cochrane Database Syst Rev 2011;CD003882",
+    "NICE guideline NG123. Urinary incontinence and pelvic organ prolapse in women: management. National Institute for Health and Care Excellence, 2019"
+   ],
+   "en": {
+    "name": "Pelvic organ prolapse",
+    "aka": "Cystocele, uterine prolapse, rectocele",
+    "summary": "The descent of one or more walls of the vagina with the organ behind it: the anterior wall with the bladder (cystocele), the top with the uterus or the vaginal vault, the posterior wall with the rectum (rectocele). It comes from damage to the levator ani (sometimes torn off the pubis during birth) and to the ligaments and fascia that hold the organs. Up to half of women who gave birth have some descent on examination, but only a few percent have symptoms. Staged with the POP-Q. Pelvic floor training improves symptoms; pessaries and surgery are the other options. The uterus and vagina are only in the female model: here the levator ani lights up with the bladder and rectum that bulge into the vagina.",
+    "sections": {
+     "causes": [
+      "Vaginal births (forceps, levator ani avulsion)",
+      "Ageing, menopause",
+      "Obesity, chronic cough, constipation and straining, heavy lifting at work",
+      "Joint hypermobility or connective tissue disorders; previous hysterectomy (vault prolapse)"
+     ],
+     "symptoms": [
+      "A feeling or sight of a bulge in the vagina, a dragging heaviness worse at the end of the day and after standing, better lying down",
+      "Urinary: slow or incomplete emptying, frequency; a prolapse can hide stress incontinence",
+      "Bowel: straining, incomplete emptying, pressing on the vagina or perineum to empty",
+      "Discomfort during intercourse; low back ache"
+     ],
+     "exam": [
+      "Vaginal examination with a speculum at rest and on straining, standing if needed",
+      "POP-Q staging (Baden-Walker still used in France)",
+      "Pelvic floor testing; palpation for a levator ani avulsion",
+      "Post-void residual"
+     ],
+     "imaging": [
+      "Usually none",
+      "Perineal (translabial) ultrasound for a levator avulsion",
+      "Dynamic MRI or defecography for complex posterior prolapse"
+     ],
+     "differential": [
+      "Vaginal cyst, elongated cervix",
+      "Rectal prolapse",
+      "Urethral diverticulum",
+      "Tumour"
+     ],
+     "treatment": [
+      "Mild prolapse without symptoms: explanation and watchful waiting",
+      "Individualised pelvic floor training for about 16 weeks: it improves symptoms (POPPY trial); contract before lifting and coughing",
+      "Lifestyle: weight loss, avoid straining (stool under the feet, fibre), lifting technique, adapt high-impact sport",
+      "Vaginal pessary (ring, cube), with pelvic floor training; vaginal oestrogen for atrophy",
+      "Surgery: native tissue repair, sacrospinous fixation, laparoscopic sacrocolpopexy (promontofixation); vaginal mesh has been largely withdrawn",
+      "After surgery: avoid heavy lifting for about 6 weeks, then gradual return; constipation care"
+     ],
+     "redflags": [
+      "Ulceration or bleeding of the prolapse",
+      "Urinary retention, swollen kidneys (complete prolapse)",
+      "Prolapse that cannot be pushed back",
+      "Bleeding after menopause"
+     ],
+     "prognosis": "Prolapse may stay stable, progress slowly or even improve. Training eases symptoms but rarely makes a marked prolapse disappear. After surgery it comes back in a substantial minority, up to about a third depending on the definition."
+    },
+    "case": "A 58-year-old care worker with three vaginal births has felt heaviness and 'something coming down' in her vagina at the end of each day for a year, better when she lies down. She must lean forward to empty her bladder completely. On straining, the anterior vaginal wall bulges down to the hymen."
+   },
+   "fr": {
+    "name": "Prolapsus génito-urinaire",
+    "aka": "Prolapsus des organes pelviens : cystocèle, hystéroptose, rectocèle",
+    "summary": "La descente d'une ou plusieurs parois du vagin avec l'organe situé derrière : la paroi antérieure avec la vessie (cystocèle), le fond avec l'utérus ou le fond vaginal (hystéroptose, prolapsus du dôme), la paroi postérieure avec le rectum (rectocèle). Il vient d'une lésion de l'élévateur de l'anus (parfois désinséré du pubis à l'accouchement) et des ligaments et fascias qui suspendent les organes. Jusqu'à la moitié des femmes ayant accouché ont une descente à l'examen, mais seulement quelques pour cent ont des symptômes. Classé par le POP-Q. La rééducation périnéale améliore les symptômes ; pessaire et chirurgie sont les autres options. L'utérus et le vagin n'existent que dans le modèle féminin : ici s'allument l'élévateur de l'anus, la vessie et le rectum qui bombent dans le vagin.",
+    "sections": {
+     "causes": [
+      "Accouchements par voie basse (forceps, avulsion de l'élévateur de l'anus)",
+      "Vieillissement, ménopause",
+      "Obésité, toux chronique, constipation et poussées, port de charges au travail",
+      "Hyperlaxité ou maladies du tissu conjonctif ; hystérectomie antérieure (prolapsus du dôme)"
+     ],
+     "symptoms": [
+      "Sensation ou vue d'une « boule » dans le vagin, pesanteur pelvienne qui augmente en fin de journée et en station debout, soulagée en position couchée",
+      "Urinaires : dysurie, vidange incomplète, pollakiurie ; un prolapsus peut masquer une incontinence d'effort",
+      "Digestifs : poussées, vidange incomplète, manœuvres digitales pour évacuer",
+      "Gêne pendant les rapports ; lombalgies"
+     ],
+     "exam": [
+      "Examen au spéculum au repos et à la poussée, debout si besoin",
+      "Classification POP-Q (Baden-Walker encore utilisée en France)",
+      "Testing périnéal ; palpation d'une avulsion de l'élévateur de l'anus",
+      "Résidu post-mictionnel"
+     ],
+     "imaging": [
+      "En général aucune",
+      "Échographie périnéale pour une avulsion des releveurs",
+      "IRM dynamique ou défécographie pour les prolapsus postérieurs complexes"
+     ],
+     "differential": [
+      "Kyste vaginal, allongement du col",
+      "Prolapsus rectal",
+      "Diverticule de l'urètre",
+      "Tumeur"
+     ],
+     "treatment": [
+      "Prolapsus modéré sans symptômes : explications et surveillance",
+      "Rééducation périnéale individualisée pendant environ 16 semaines : elle améliore les symptômes (essai POPPY) ; verrouiller avant de porter et de tousser",
+      "Hygiène de vie : perte de poids, éviter les poussées (marchepied sous les pieds, fibres), technique de port de charge, adapter le sport à impact",
+      "Pessaire (anneau, cube), associé à la rééducation ; œstrogènes locaux en cas d'atrophie",
+      "Chirurgie : cure par voie vaginale sans prothèse, fixation sacro-spinale, promontofixation cœlioscopique ; les prothèses vaginales ont été en grande partie abandonnées",
+      "Après la chirurgie : pas de port de charges lourdes pendant environ 6 semaines, puis reprise progressive ; prévenir la constipation"
+     ],
+     "redflags": [
+      "Ulcération ou saignement du prolapsus",
+      "Rétention urinaire, dilatation des reins (prolapsus total)",
+      "Prolapsus irréductible",
+      "Saignement après la ménopause"
+     ],
+     "prognosis": "Le prolapsus peut rester stable, progresser lentement ou même s'améliorer. La rééducation soulage les symptômes mais fait rarement disparaître un prolapsus marqué. Après chirurgie, il récidive chez une minorité importante, jusqu'à un tiers environ selon la définition."
+    },
+    "case": "Une aide-soignante de 58 ans, trois accouchements par voie basse, ressent depuis un an une pesanteur et « quelque chose qui descend » dans le vagin en fin de journée, mieux en position couchée. Elle doit se pencher en avant pour vider complètement sa vessie. À la poussée, la paroi vaginale antérieure descend jusqu'à l'hymen."
+   },
+   "tests": [
+    "perfect-oxford",
+    "pop-q"
+   ]
+  },
+  {
+   "id": "postpartum",
+   "level": 1,
+   "affected": [
+    "Pubococcygeus",
+    "Puborectalis"
+   ],
+   "involved": [
+    "External anal sphincter",
+    "Iliococcygeus",
+    "Coccygeus",
+    "Pudendal nerve"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "radius": 0.17,
+   "refs": [
+    "Sénat MV, Sentilhes L, Battut A et al. Postpartum practice: guidelines for clinical practice from the French College of Gynaecologists and Obstetricians (CNGOF). Eur J Obstet Gynecol Reprod Biol 2016;202:1-8",
+    "ANAES. Rééducation dans le cadre du post-partum. Recommandations pour la pratique clinique. Agence nationale d'accréditation et d'évaluation en santé (HAS), 2002",
+    "Woodley SJ et al. Pelvic floor muscle training for preventing and treating urinary and faecal incontinence in antenatal and postnatal women. Cochrane Database Syst Rev 2020;5:CD007471",
+    "MacArthur C et al. Urinary incontinence persisting after childbirth: extent, delivery history, and effects in a 12-year longitudinal cohort study. BJOG 2016;123:1022-1029",
+    "Goom T, Donnelly G, Brockwell E. Returning to running postnatal: guidelines for medical, health and fitness professionals managing this population. 2019"
+   ],
+   "en": {
+    "name": "Postpartum pelvic floor",
+    "aka": "Postnatal pelvic floor dysfunction, perineal trauma, obstetric anal sphincter injury (OASIS)",
+    "summary": "Pregnancy and vaginal birth stretch the pelvic floor a great deal; birth can also tear the perineum or the anal sphincter (third- and fourth-degree tears) or detach the levator ani from the pubis (levator avulsion, much more frequent after forceps). In the first months a third of women leak urine, and some have anal incontinence, perineal pain or painful intercourse. French guidance (ANAES 2002, CNGOF 2015): pelvic floor rehabilitation is not recommended for women without symptoms, but it is for urinary incontinence that persists at the postnatal visit (around 6 to 8 weeks, treatment at 3 months); abdominal training should not come before a good pelvic floor contraction. Antenatal pelvic floor training prevents incontinence.",
+    "sections": {
+     "causes": [
+      "First vaginal birth, forceps (the main risk for levator avulsion and sphincter tears), vacuum, long second stage",
+      "Baby over 4 kg, occipito-posterior position, routine episiotomy (now restricted)",
+      "Older maternal age, high body mass index",
+      "Incontinence during pregnancy (strong predictor)"
+     ],
+     "symptoms": [
+      "Urinary leaks on effort or with urgency",
+      "Leaks of wind or stool, bowel urgency",
+      "Perineal pain, painful scar, painful intercourse",
+      "Heaviness or a feeling of vaginal laxity; back and pelvic girdle pain; abdominal separation (diastasis)"
+     ],
+     "exam": [
+      "At the postnatal visit (6 to 8 weeks), ask about leaks: women rarely mention them",
+      "Check the perineal healing and the scar",
+      "Once healed: pelvic floor testing (Oxford, PERFECT) on both sides, relaxation and contraction on cough; anal sphincter tone",
+      "Look for a diastasis; screen mood (postnatal depression)"
+     ],
+     "imaging": [
+      "Usually none",
+      "Endoanal ultrasound after a sphincter tear or with anal incontinence",
+      "Perineal ultrasound for a levator avulsion"
+     ],
+     "differential": [
+      "Persistent stress, urge or mixed incontinence",
+      "Missed anal sphincter tear; rectovaginal fistula",
+      "Prolapse",
+      "Painful scar, neuroma, pudendal neuralgia",
+      "Postnatal depression"
+     ],
+     "treatment": [
+      "Antenatal pelvic floor training for all pregnant women (it prevents incontinence late in pregnancy and after birth)",
+      "After birth: gentle early pelvic floor contractions, perineal care, avoid straining and constipation",
+      "Rééducation périnéale when symptoms persist (prescribed sessions with a physiotherapist or midwife): awareness, manual techniques, training for strength, endurance and speed, the reflex lock before effort (the knack), biofeedback; electrical stimulation only if the contraction is absent or very weak",
+      "Abdominal work once the pelvic floor contracts well: transversus first, then progressive loading; hypopressive gymnastics is popular in France but there is no proof it beats or adds to pelvic floor training",
+      "Return to exercise: low impact early, running not before about 12 weeks, after a pelvic floor check and load tests",
+      "After a sphincter tear: specialist follow-up, sphincter training and biofeedback; for painful intercourse: scar massage, lubricant, relaxation, gradual desensitisation"
+     ],
+     "redflags": [
+      "Fever, foul-smelling discharge, wound breakdown",
+      "Heavy bleeding",
+      "Faecal incontinence after a sphincter tear: specialist referral",
+      "Swollen calf or breathlessness (venous thrombosis, pulmonary embolism)",
+      "Retention after an epidural",
+      "Low mood, thoughts of self-harm"
+     ],
+     "prognosis": "Many symptoms improve in the first months, but incontinence still present 3 months after birth tends to last: three quarters of these women were still incontinent 12 years later. Pelvic floor training works and should be offered early."
+    },
+    "case": "A 31-year-old woman is 10 weeks after her first baby, born by forceps after a 3-hour second stage with an episiotomy. She leaks urine when she lifts the pushchair or sneezes and cannot hold back wind. On testing, her pelvic floor contraction is barely felt on the left side."
+   },
+   "fr": {
+    "name": "Périnée du post-partum",
+    "aka": "Rééducation périnéale du post-partum, lésions périnéales obstétricales, lésion obstétricale du sphincter anal (LOSA)",
+    "summary": "La grossesse et l'accouchement par voie basse étirent énormément le plancher pelvien ; l'accouchement peut aussi déchirer le périnée ou le sphincter anal (déchirures du 3e et 4e degré, LOSA) ou désinsérer l'élévateur de l'anus du pubis (avulsion des releveurs, bien plus fréquente après forceps). Dans les premiers mois, un tiers des femmes ont des fuites urinaires, et certaines une incontinence anale, des douleurs périnéales ou des dyspareunies. Recommandations françaises (ANAES 2002, CNGOF 2015) : la rééducation périnéale n'est pas recommandée chez les femmes sans symptôme, mais elle l'est pour une incontinence urinaire qui persiste à la visite postnatale (vers 6 à 8 semaines, traitement à 3 mois) ; la rééducation abdominale ne doit pas précéder l'obtention d'une bonne contraction périnéale. Le renforcement périnéal pendant la grossesse prévient l'incontinence.",
+    "sections": {
+     "causes": [
+      "Premier accouchement par voie basse, forceps (principal risque d'avulsion des releveurs et de LOSA), ventouse, expulsion longue",
+      "Bébé de plus de 4 kg, variété postérieure, épisiotomie systématique (aujourd'hui restreinte)",
+      "Âge maternel plus élevé, IMC élevé",
+      "Incontinence pendant la grossesse (fort facteur prédictif)"
+     ],
+     "symptoms": [
+      "Fuites urinaires à l'effort ou par urgenturie",
+      "Fuites de gaz ou de selles, urgences fécales",
+      "Douleurs périnéales, cicatrice douloureuse, dyspareunie",
+      "Pesanteur ou sensation de béance vaginale ; douleurs lombaires et de la ceinture pelvienne ; diastasis des grands droits"
+     ],
+     "exam": [
+      "À la visite postnatale (6 à 8 semaines), interroger sur les fuites : les femmes en parlent rarement d'elles-mêmes",
+      "Vérifier la cicatrisation périnéale et la cicatrice",
+      "Une fois cicatrisé : testing périnéal (Oxford, PERFECT) des deux côtés, relâchement et contraction à la toux ; tonus du sphincter anal",
+      "Rechercher un diastasis ; dépister la dépression du post-partum"
+     ],
+     "imaging": [
+      "En général aucune",
+      "Échographie endo-anale après une LOSA ou en cas d'incontinence anale",
+      "Échographie périnéale pour une avulsion des releveurs"
+     ],
+     "differential": [
+      "Incontinence d'effort, par urgenturie ou mixte persistante",
+      "LOSA méconnue ; fistule recto-vaginale",
+      "Prolapsus",
+      "Cicatrice douloureuse, névrome, névralgie pudendale",
+      "Dépression du post-partum"
+     ],
+     "treatment": [
+      "Renforcement périnéal prénatal pour toutes les femmes enceintes (il prévient l'incontinence en fin de grossesse et après l'accouchement)",
+      "Après l'accouchement : contractions périnéales douces précoces, soins du périnée, éviter les poussées et la constipation",
+      "Rééducation périnéale si les symptômes persistent (séances prescrites, chez un kinésithérapeute ou une sage-femme) : prise de conscience, techniques manuelles, travail de force, d'endurance et de vitesse, verrouillage périnéal avant l'effort, biofeedback ; électrostimulation seulement si la contraction est absente ou très faible",
+      "Travail abdominal une fois que le périnée se contracte bien : transverse d'abord, puis mise en charge progressive ; la gymnastique abdominale hypopressive est populaire en France, mais rien ne prouve qu'elle fasse mieux que la rééducation périnéale ou s'y ajoute",
+      "Reprise du sport : faible impact tôt, course pas avant 12 semaines environ, après un bilan périnéal et des tests de mise en charge",
+      "Après une LOSA : suivi spécialisé, rééducation sphinctérienne et biofeedback ; pour les dyspareunies : massage de la cicatrice, lubrifiant, relaxation, désensibilisation progressive"
+     ],
+     "redflags": [
+      "Fièvre, lochies malodorantes, désunion de la cicatrice",
+      "Hémorragie",
+      "Incontinence fécale après LOSA : avis spécialisé",
+      "Mollet gonflé ou essoufflement (thrombose veineuse, embolie pulmonaire)",
+      "Rétention après une péridurale",
+      "Humeur dépressive, idées suicidaires"
+     ],
+     "prognosis": "Beaucoup de symptômes s'améliorent dans les premiers mois, mais une incontinence encore présente 3 mois après l'accouchement tend à durer : trois quarts de ces femmes étaient encore incontinentes 12 ans plus tard. La rééducation périnéale est efficace et doit être proposée tôt."
+    },
+    "case": "Une femme de 31 ans est à 10 semaines de son premier accouchement, aux forceps après 3 heures d'expulsion, avec une épisiotomie. Elle fuit quand elle soulève la poussette ou éternue et ne retient pas les gaz. Au testing, la contraction périnéale est à peine perceptible du côté gauche."
+   },
+   "tests": [
+    "perfect-oxford",
+    "pad-test",
+    "ird-measure"
+   ]
+  },
+  {
+   "id": "diastasis-recti",
+   "level": 2,
+   "affected": [
+    "Linea alba"
+   ],
+   "involved": [
+    "Rectus abdominis@B",
+    "Transversus abdominis@B",
+    "Internal oblique",
+    "External oblique"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "radius": 0.3,
+   "refs": [
+    "Sperstad JB et al. Diastasis recti abdominis during pregnancy and 12 months after childbirth: prevalence, risk factors and report of lumbopelvic pain. Br J Sports Med 2016;50:1092-1096",
+    "Benjamin DR, van de Water ATM, Peiris CL. Effects of exercise on diastasis of the rectus abdominis muscle in the antenatal and postnatal periods: a systematic review. Physiotherapy 2014;100:1-8",
+    "Lee D, Hodges PW. Behavior of the linea alba during a curl-up task in diastasis rectus abdominis: an observational study. J Orthop Sports Phys Ther 2016;46:580-589"
+   ],
+   "en": {
+    "name": "Diastasis recti abdominis",
+    "aka": "DRA, abdominal separation, rectus diastasis",
+    "summary": "A widening of the linea alba between the two rectus abdominis muscles. It is normal in late pregnancy; about 60% of women still have one 6 weeks after birth and about a third at 12 months. It is defined by an inter-rectus distance of more than about 2 finger widths (2 cm), above, at or below the navel. It is not clearly linked to back pain or incontinence. How firm the linea alba is under tension seems to matter more than the width of the gap. Most improve with time and progressive exercise; surgery is for large, persistent cases.",
+    "sections": {
+     "causes": [
+      "Pregnancy: the stretch of the abdominal wall and the hormones",
+      "Twins, a large baby, several pregnancies",
+      "Also in newborns, and in men with central obesity or heavy weightlifting"
+     ],
+     "symptoms": [
+      "A ridge or doming down the middle of the belly when sitting up from lying",
+      "A soft midline, a feeling of weakness, concern about appearance",
+      "Sometimes back pain, but the link is weak"
+     ],
+     "exam": [
+      "Lying, knees bent, lift the head and shoulders (curl-up): count finger widths at the navel and about 4.5 cm above and below",
+      "Feel the depth and tension of the linea alba: do the fingers sink in?",
+      "Look for doming, and for an umbilical or epigastric hernia",
+      "Pelvic floor and back screening"
+     ],
+     "imaging": [
+      "Ultrasound measures the inter-rectus distance reliably",
+      "Ultrasound or CT if a hernia is suspected"
+     ],
+     "differential": [
+      "Umbilical or epigastric hernia",
+      "Incisional hernia (caesarean scar)",
+      "General laxity of the abdominal wall without separation",
+      "Lipoma"
+     ],
+     "treatment": [
+      "Explain and reassure: it usually narrows by itself in the first year, and normal activities are not forbidden",
+      "Progressive abdominal training: transversus activation, then curl-ups with the transversus pre-activated, oblique work and gradual loading, watching for doming",
+      "Combine with pelvic floor training and breathing; lifting technique",
+      "Binders, taping and hypopressive exercise: weak evidence",
+      "Surgery (plication of the linea alba, abdominoplasty) for a large, symptomatic diastasis after 12 months, especially with a hernia, once childbearing is complete"
+     ],
+     "redflags": [
+      "A painful lump that cannot be pushed back (strangulated hernia)",
+      "Vomiting, abdominal pain",
+      "Skin changes over a lump"
+     ],
+     "prognosis": "Most of the narrowing happens in the first 8 weeks after birth, then it levels off; about a third persist at 12 months, usually with little effect on function."
+    },
+    "case": "A 34-year-old woman 5 months after the birth of twins sees a ridge 'like a tent' down the middle of her belly each time she sits up from lying. With her head lifted there is a gap of three finger widths above the navel. She has no pain, no lump at the navel and no leaks."
+   },
+   "fr": {
+    "name": "Diastasis des grands droits",
+    "aka": "Diastasis des muscles droits de l'abdomen",
+    "summary": "Un écartement de la ligne blanche entre les deux muscles droits de l'abdomen. Il est normal en fin de grossesse ; environ 60 % des femmes en ont encore un 6 semaines après l'accouchement et environ un tiers à 12 mois. On le définit par une distance inter-recti de plus de 2 travers de doigt environ (2 cm), au-dessus, au niveau ou au-dessous de l'ombilic. Son lien avec les lombalgies ou l'incontinence n'est pas clair. La fermeté de la ligne blanche mise en tension semble compter plus que la largeur de l'écart. La plupart s'améliorent avec le temps et des exercices progressifs ; la chirurgie est réservée aux formes larges et persistantes.",
+    "sections": {
+     "causes": [
+      "Grossesse : l'étirement de la paroi abdominale et les hormones",
+      "Jumeaux, gros bébé, grossesses multiples",
+      "Aussi chez le nouveau-né, et chez l'homme en cas d'obésité abdominale ou de musculation lourde"
+     ],
+     "symptoms": [
+      "Une crête ou un bombement au milieu du ventre en se redressant de la position couchée",
+      "Une ligne médiane molle, une sensation de faiblesse, une gêne esthétique",
+      "Parfois des lombalgies, mais le lien est faible"
+     ],
+     "exam": [
+      "Sur le dos, genoux fléchis, décoller la tête et les épaules (enroulement) : compter les travers de doigt à l'ombilic et environ 4,5 cm au-dessus et au-dessous",
+      "Palper la profondeur et la tension de la ligne blanche : les doigts s'enfoncent-ils ?",
+      "Rechercher le bombement, une hernie ombilicale ou épigastrique",
+      "Dépistage périnéal et rachidien"
+     ],
+     "imaging": [
+      "L'échographie mesure de façon fiable la distance inter-recti",
+      "Échographie ou scanner si une hernie est suspectée"
+     ],
+     "differential": [
+      "Hernie ombilicale ou épigastrique",
+      "Éventration (cicatrice de césarienne)",
+      "Laxité globale de la paroi sans écartement",
+      "Lipome"
+     ],
+     "treatment": [
+      "Expliquer et rassurer : il se referme en général de lui-même la première année, et les activités habituelles ne sont pas interdites",
+      "Renforcement abdominal progressif : activation du transverse, puis enroulements avec pré-activation du transverse, travail des obliques et mise en charge progressive, en surveillant le bombement",
+      "Associer rééducation périnéale et ventilation ; technique de port de charge",
+      "Ceintures, taping et gymnastique hypopressive : preuves faibles",
+      "Chirurgie (plicature de la ligne blanche, abdominoplastie) pour un diastasis large et gênant après 12 mois, surtout avec hernie, une fois le projet de grossesse terminé"
+     ],
+     "redflags": [
+      "Masse douloureuse irréductible (hernie étranglée)",
+      "Vomissements, douleurs abdominales",
+      "Modifications de la peau en regard d'une masse"
+     ],
+     "prognosis": "L'essentiel de la fermeture se fait dans les 8 premières semaines après l'accouchement, puis plafonne ; environ un tiers persistent à 12 mois, en général avec peu de retentissement fonctionnel."
+    },
+    "case": "Une femme de 34 ans, 5 mois après la naissance de jumeaux, voit une crête « en toile de tente » au milieu du ventre chaque fois qu'elle se redresse de la position couchée. Tête décollée, l'écart fait trois travers de doigt au-dessus de l'ombilic. Elle n'a ni douleur, ni masse à l'ombilic, ni fuites."
+   },
+   "tests": [
+    "ird-measure"
+   ]
+  },
+  {
+   "id": "post-prostatectomy",
+   "level": 2,
+   "affected": [
+    "Puborectalis",
+    "Pubococcygeus"
+   ],
+   "involved": [
+    "Urinary bladder",
+    "External anal sphincter",
+    "Pudendal nerve"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "radius": 0.17,
+   "refs": [
+    "Anderson CA et al. Conservative management for postprostatectomy urinary incontinence. Cochrane Database Syst Rev 2015;1:CD001843",
+    "Glazener C et al. Urinary continence and pelvic floor muscle training for men after prostate surgery (MAPS): two parallel randomised controlled trials. Lancet 2011;378:328-337",
+    "Filocamo MT et al. Effectiveness of early pelvic floor rehabilitation treatment for post-prostatectomy incontinence. Eur Urol 2005;48:734-738",
+    "Sandhu JS et al. Incontinence after prostate treatment: AUA/SUFU guideline. J Urol 2019;202:369-378"
+   ],
+   "en": {
+    "name": "Incontinence after radical prostatectomy",
+    "aka": "Post-prostatectomy incontinence (PPI)",
+    "summary": "Removing the prostate for cancer also removes the bladder neck sphincter: continence then depends on the external urethral sphincter and the levator ani. Most men leak when the catheter comes out and recover over months; at one year most are dry or use one safety pad, but about 5 to 20% (depending on the definition) still have stress incontinence. Pelvic floor training before and after surgery may speed early recovery, although trials of formal training added to usual care show little difference at one year. The prostate, the male urethra and its sphincter are not in both models: the levator ani and the bladder light up here.",
+    "sections": {
+     "causes": [
+      "Radical prostatectomy (open, laparoscopic or robotic) for prostate cancer; less often after surgery for an enlarged prostate",
+      "Older age, obesity, a large prostate, poor continence before surgery, no nerve sparing, a short urethra on MRI, radiotherapy"
+     ],
+     "symptoms": [
+      "Leaks on standing up, coughing, walking or sport, worse at the end of the day as the muscles tire",
+      "Dry lying down at night at first",
+      "Sometimes urgency; leaks at orgasm; erectile dysfunction",
+      "Low mood, social withdrawal"
+     ],
+     "exam": [
+      "Pad count or 24-hour pad test, bladder diary, ICIQ-SF",
+      "Pelvic floor testing by anal palpation; cues that work for men: stop the flow of urine, draw the penis in, lift the testicles",
+      "Check urgency, the stream and the residual volume (stricture)"
+     ],
+     "imaging": [
+      "PSA follow-up by the urologist",
+      "Flow rate and post-void residual; cystoscopy if a stricture of the join between bladder and urethra is suspected",
+      "Urodynamics before surgery for persistent incontinence"
+     ],
+     "differential": [
+      "Stricture of the bladder-urethra join with overflow",
+      "Urge incontinence (overactive detrusor)",
+      "Urinary tract infection",
+      "Radiation cystitis"
+     ],
+     "treatment": [
+      "Before surgery: learn the pelvic floor contraction (prehabilitation, 2 to 4 weeks)",
+      "After the catheter is removed: pelvic floor training with anal palpation or biofeedback, lying, sitting then standing; endurance while walking",
+      "Functional lock: contract before standing up, coughing, lifting; then sport",
+      "Electrical stimulation by anal probe adds little; lifestyle: fluids, caffeine, weight, constipation",
+      "Pads, sheath or penile clamp in the short term",
+      "Persistent leakage at 6 to 12 months: male sling for moderate leaks, artificial urinary sphincter for severe ones; erectile rehabilitation in parallel"
+     ],
+     "redflags": [
+      "Blood in the urine",
+      "Weak stream or retention (stricture)",
+      "Fever, urinary infection",
+      "Bone pain or rising PSA (recurrence)",
+      "Swollen legs (lymphoedema after lymph node removal)"
+     ],
+     "prognosis": "Continence improves most in the first 3 to 6 months and keeps improving up to 1 to 2 years. Persistent severe leakage can be treated surgically with good results."
+    },
+    "case": "A 64-year-old man is 6 weeks after robotic surgery for prostate cancer; the catheter came out on day 8. He is dry lying down at night but leaks when he stands up from a chair, coughs or walks, and uses 4 pads a day. On rectal examination his pelvic floor contraction is weak and he holds it for only 3 seconds."
+   },
+   "fr": {
+    "name": "Incontinence après prostatectomie totale",
+    "aka": "Incontinence urinaire post-prostatectomie",
+    "summary": "Enlever la prostate pour un cancer enlève aussi le sphincter du col vésical : la continence dépend alors du sphincter strié de l'urètre et de l'élévateur de l'anus. La plupart des hommes fuient à l'ablation de la sonde et récupèrent en quelques mois ; à un an, la plupart sont secs ou portent une protection de sécurité, mais 5 à 20 % environ (selon la définition) gardent une incontinence d'effort. La rééducation périnéale avant et après la chirurgie peut accélérer la récupération précoce, même si les essais ajoutant une rééducation formelle aux soins habituels montrent peu de différence à un an. La prostate, l'urètre masculin et son sphincter ne sont pas dans les deux modèles : ici s'allument l'élévateur de l'anus et la vessie.",
+    "sections": {
+     "causes": [
+      "Prostatectomie totale (ouverte, cœlioscopique ou robot-assistée) pour cancer de la prostate ; plus rarement après chirurgie d'une hypertrophie bénigne",
+      "Âge élevé, obésité, prostate volumineuse, continence médiocre avant l'opération, pas de préservation nerveuse, urètre court à l'IRM, radiothérapie"
+     ],
+     "symptoms": [
+      "Fuites au lever d'une chaise, à la toux, à la marche ou au sport, pires en fin de journée quand les muscles fatiguent",
+      "Sec allongé la nuit au début",
+      "Parfois des urgenturies ; fuites à l'orgasme ; troubles de l'érection",
+      "Humeur dépressive, repli social"
+     ],
+     "exam": [
+      "Compte des protections ou pad test de 24 h, calendrier mictionnel, ICIQ-SF",
+      "Testing périnéal par toucher rectal ; consignes efficaces chez l'homme : arrêter le jet, rentrer la verge, remonter les testicules",
+      "Vérifier les urgenturies, le jet et le résidu (sténose)"
+     ],
+     "imaging": [
+      "Suivi du PSA par l'urologue",
+      "Débitmétrie et résidu post-mictionnel ; cystoscopie si une sténose de l'anastomose vésico-urétrale est suspectée",
+      "Bilan urodynamique avant une chirurgie de l'incontinence persistante"
+     ],
+     "differential": [
+      "Sténose de l'anastomose avec regorgement",
+      "Incontinence par urgenturie (hyperactivité détrusorienne)",
+      "Infection urinaire",
+      "Cystite radique"
+     ],
+     "treatment": [
+      "Avant l'opération : apprendre la contraction périnéale (préhabilitation, 2 à 4 semaines)",
+      "Après l'ablation de la sonde : rééducation périnéale avec toucher rectal ou biofeedback, couché, assis puis debout ; endurance pendant la marche",
+      "Verrouillage fonctionnel : contracter avant de se lever, de tousser, de porter ; puis le sport",
+      "L'électrostimulation endo-anale apporte peu ; hygiène de vie : boissons, caféine, poids, constipation",
+      "Protections, étui pénien ou pince pénienne à court terme",
+      "Fuites persistantes à 6-12 mois : bandelette sous-urétrale masculine pour les fuites modérées, sphincter urinaire artificiel pour les sévères ; rééducation de l'érection en parallèle"
+     ],
+     "redflags": [
+      "Sang dans les urines",
+      "Jet faible ou rétention (sténose)",
+      "Fièvre, infection urinaire",
+      "Douleurs osseuses ou PSA qui remonte (récidive)",
+      "Jambes gonflées (lymphœdème après curage ganglionnaire)"
+     ],
+     "prognosis": "La continence s'améliore surtout les 3 à 6 premiers mois et continue jusqu'à 1 à 2 ans. Une fuite sévère persistante se traite chirurgicalement avec de bons résultats."
+    },
+    "case": "Un homme de 64 ans est à 6 semaines d'une prostatectomie robot-assistée pour cancer ; la sonde a été retirée à J8. Il est sec allongé la nuit, mais fuit quand il se lève d'une chaise, tousse ou marche, et utilise 4 protections par jour. Au toucher rectal, la contraction périnéale est faible et il ne la tient que 3 secondes."
+   },
+   "tests": [
+    "perfect-oxford",
+    "pad-test",
+    "bladder-diary"
+   ]
+  },
+  {
+   "id": "pelvic-pain",
+   "level": 3,
+   "affected": [
+    "Puborectalis",
+    "Pubococcygeus",
+    "Iliococcygeus",
+    "Obturator internus"
+   ],
+   "involved": [
+    "Pudendal nerve",
+    "Coccygeus",
+    "Sacrospinous ligament",
+    "Sacrotuberous ligament",
+    "Sacrococcygeal symphysis"
+   ],
+   "marks": [
+    "Ischial spine",
+    "Ischial tuberosity"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "radius": 0.17,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 90,
+      "hip.L/flex": 90,
+      "knee.R/flex": 90,
+      "knee.L/flex": 90
+     },
+     {
+      "hip.R/flex": 90,
+      "hip.L/flex": 90,
+      "knee.R/flex": 90,
+      "knee.L/flex": 90
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Sitting presses on the perineum and the pudendal nerve: in pudendal neuralgia the pain is worse sitting and eased standing or sitting on a toilet seat.",
+    "fr": "La position assise appuie sur le périnée et le nerf pudendal : dans la névralgie pudendale, la douleur augmente assis et diminue debout ou assis sur un siège de toilettes."
+   },
+   "refs": [
+    "Engeler D et al. EAU Guidelines on Chronic Pelvic Pain. European Association of Urology, 2023",
+    "Labat JJ, Riant T, Robert R et al. Diagnostic criteria for pudendal neuralgia by pudendal nerve entrapment (Nantes criteria). Neurourol Urodyn 2008;27:306-310",
+    "FitzGerald MP et al. Randomized multicenter clinical trial of myofascial physical therapy in women with interstitial cystitis/painful bladder syndrome and pelvic floor tenderness. J Urol 2012;187:2113-2118",
+    "Morin M et al. Multimodal physical therapy versus topical lidocaine for provoked vestibulodynia: a multicenter, randomized trial. Am J Obstet Gynecol 2021;224:189.e1-189.e12"
+   ],
+   "en": {
+    "name": "Chronic pelvic pain and pelvic floor overactivity",
+    "aka": "Chronic pelvic pain syndrome, provoked vestibulodynia, vaginismus, chronic prostatitis/CPPS, pudendal neuralgia, coccydynia",
+    "summary": "Pain in the pelvis or perineum lasting more than 6 months. It gathers several syndromes: bladder pain syndrome, chronic prostatitis/chronic pelvic pain syndrome in men, provoked vestibulodynia and painful intercourse, coccydynia, and pudendal neuralgia (Nantes criteria: pain in the pudendal territory, worse sitting, not waking at night, no sensory loss, relieved by a nerve block). The pelvic floor muscles are often overactive (they do not relax) and tender. It is a biopsychosocial problem with central sensitisation. Physiotherapy helps: education, relaxation (down-training) and myofascial therapy; multimodal physiotherapy did better than a local anaesthetic cream for vestibulodynia. The model has no coccyx: the sacrococcygeal joint lights up instead.",
+    "sections": {
+     "causes": [
+      "Endometriosis, previous infections, interstitial cystitis",
+      "Childbirth trauma, pelvic surgery",
+      "Prolonged sitting, cycling (pudendal nerve); holding patterns, constipation",
+      "Anxiety, depression, a history of sexual trauma (ask sensitively)"
+     ],
+     "symptoms": [
+      "Burning or aching in the perineum, vulva, penis, testicles, rectum or above the pubis",
+      "Worse sitting (pudendal), during or after intercourse, voiding or opening the bowels",
+      "A feeling of a foreign body in the rectum or vagina",
+      "Other pain conditions (irritable bowel, fibromyalgia), fatigue, low mood"
+     ],
+     "exam": [
+      "A careful, sensitive history with consent; screen red flags",
+      "External examination: abdominal wall, adductors, obturator region, coccyx",
+      "Internal vaginal or rectal examination with consent: tone, tender points of the levator ani and obturator internus, ability to relax; pudendal tenderness near the ischial spine",
+      "Cotton swab test of the vestibule; questionnaires (pain, function, sexual function)"
+     ],
+     "imaging": [
+      "Guided by the cause: pelvic ultrasound or MRI (endometriosis, cysts), urine tests, cystoscopy",
+      "Neurophysiology and nerve imaging have limited value in pudendal neuralgia; a diagnostic block helps"
+     ],
+     "differential": [
+      "Endometriosis, adenomyosis",
+      "Infection (STI, urinary infection, prostatitis)",
+      "Inflammatory bowel disease; cancer of the bladder, rectum, prostate or genital organs",
+      "Hernia, hip pathology (impingement, labral tear)",
+      "Lumbar radiculopathy, cauda equina"
+     ],
+     "treatment": [
+      "Explain pain (pain neuroscience education), validate, plan care with a team (gynaecologist or urologist, pain physician, psychologist, sexologist)",
+      "Pelvic floor down-training: awareness of relaxation, diaphragmatic breathing, biofeedback for relaxation, reverse Kegel (lengthening)",
+      "Manual therapy: internal and external myofascial release of tender points (levator ani, obturator internus); gradual desensitisation with dilators for vaginismus and vestibulodynia",
+      "General exercise, sleep, graded activity; bladder and bowel habits; cut-out cushion and less cycling for pudendal pain",
+      "Medical: neuropathic pain drugs, nerve blocks, botulinum toxin into the pelvic floor, cognitive behavioural therapy; pudendal nerve decompression only when the Nantes criteria are strictly met"
+     ],
+     "redflags": [
+      "Weight loss, rectal bleeding, blood in the urine, bleeding after menopause, change in bowel habit (cancer)",
+      "Fever",
+      "Saddle numbness, loss of bladder or bowel control (cauda equina)",
+      "Pain that wakes at night (not pudendal neuralgia: look for another cause)"
+     ],
+     "prognosis": "Chronic and fluctuating; multimodal care improves pain and function in many patients, but slowly, and works best with a team."
+    },
+    "case": "A 29-year-old woman has had burning pain at the entrance of the vagina on penetration and when inserting a tampon for 18 months, and now avoids intercourse; long sitting at work also hurts. Urine tests and swabs are normal. A light touch with a cotton swab at the vestibule is very painful, and the pelvic floor muscles are tight, tender and slow to relax."
+   },
+   "fr": {
+    "name": "Douleurs pelvi-périnéales chroniques et hyperactivité du plancher pelvien",
+    "aka": "Syndrome douloureux pelvien chronique, vestibulodynie provoquée, vaginisme, prostatite chronique, névralgie pudendale, coccygodynie",
+    "summary": "Une douleur du pelvis ou du périnée qui dure plus de 6 mois. Elle regroupe plusieurs syndromes : syndrome douloureux vésical, prostatite chronique/syndrome douloureux pelvien chronique chez l'homme, vestibulodynie provoquée et dyspareunies, coccygodynie, et névralgie pudendale (critères de Nantes : douleur dans le territoire du nerf pudendal, aggravée en position assise, ne réveillant pas la nuit, sans déficit sensitif, soulagée par un bloc). Les muscles du plancher pelvien sont souvent hyperactifs (ils ne se relâchent pas) et douloureux. C'est un problème biopsychosocial, avec une sensibilisation centrale. La kinésithérapie aide : éducation, apprentissage du relâchement et thérapie myofasciale ; une kinésithérapie multimodale a fait mieux qu'une crème anesthésiante dans la vestibulodynie. Le modèle n'a pas de coccyx : l'articulation sacro-coccygienne s'allume à sa place.",
+    "sections": {
+     "causes": [
+      "Endométriose, infections antérieures, cystite interstitielle",
+      "Traumatisme obstétrical, chirurgie pelvienne",
+      "Station assise prolongée, vélo (nerf pudendal) ; habitude de « se retenir », constipation",
+      "Anxiété, dépression, antécédent de violences sexuelles (à aborder avec tact)"
+     ],
+     "symptoms": [
+      "Brûlure ou douleur du périnée, de la vulve, de la verge, des testicules, du rectum ou sus-pubienne",
+      "Aggravée assis (pudendal), pendant ou après les rapports, à la miction ou à la défécation",
+      "Sensation de corps étranger dans le rectum ou le vagin",
+      "Autres douleurs (côlon irritable, fibromyalgie), fatigue, humeur dépressive"
+     ],
+     "exam": [
+      "Interrogatoire attentif et délicat, avec consentement ; rechercher les drapeaux rouges",
+      "Examen externe : paroi abdominale, adducteurs, région obturatrice, coccyx",
+      "Toucher vaginal ou rectal avec consentement : tonus, points douloureux de l'élévateur de l'anus et de l'obturateur interne, capacité à relâcher ; douleur pudendale près de l'épine ischiatique",
+      "Test du coton-tige au vestibule ; questionnaires (douleur, fonction, sexualité)"
+     ],
+     "imaging": [
+      "Selon la cause : échographie ou IRM pelvienne (endométriose, kystes), analyses d'urine, cystoscopie",
+      "L'électrophysiologie et l'imagerie du nerf ont une valeur limitée dans la névralgie pudendale ; un bloc diagnostique aide"
+     ],
+     "differential": [
+      "Endométriose, adénomyose",
+      "Infection (IST, infection urinaire, prostatite)",
+      "Maladie inflammatoire de l'intestin ; cancer de la vessie, du rectum, de la prostate ou génital",
+      "Hernie, pathologie de hanche (conflit, lésion du labrum)",
+      "Radiculopathie lombaire, queue de cheval"
+     ],
+     "treatment": [
+      "Expliquer la douleur (éducation aux neurosciences de la douleur), reconnaître la plainte, organiser une prise en charge en équipe (gynécologue ou urologue, algologue, psychologue, sexologue)",
+      "Apprentissage du relâchement périnéal : prise de conscience, respiration diaphragmatique, biofeedback de relâchement, « Kegel inversé » (allongement)",
+      "Thérapie manuelle : relâchement myofascial interne et externe des points douloureux (élévateur de l'anus, obturateur interne) ; désensibilisation progressive avec dilatateurs pour le vaginisme et la vestibulodynie",
+      "Activité physique générale, sommeil, reprise graduée ; habitudes mictionnelles et défécatoires ; coussin évidé et moins de vélo pour la douleur pudendale",
+      "Médical : antalgiques des douleurs neuropathiques, blocs, toxine botulique dans le plancher pelvien, thérapie cognitivo-comportementale ; décompression du nerf pudendal seulement si les critères de Nantes sont strictement remplis"
+     ],
+     "redflags": [
+      "Amaigrissement, rectorragies, hématurie, saignement après la ménopause, changement du transit (cancer)",
+      "Fièvre",
+      "Anesthésie en selle, perte du contrôle vésical ou anal (queue de cheval)",
+      "Douleur qui réveille la nuit (pas une névralgie pudendale : chercher une autre cause)"
+     ],
+     "prognosis": "Chronique et fluctuante ; une prise en charge multimodale améliore la douleur et la fonction de beaucoup de patients, mais lentement, et marche mieux en équipe."
+    },
+    "case": "Une femme de 29 ans a depuis 18 mois une brûlure à l'entrée du vagin à la pénétration et à la mise d'un tampon, et évite maintenant les rapports ; rester longtemps assise au travail lui fait mal aussi. Les analyses d'urine et les prélèvements sont normaux. Un effleurement au coton-tige du vestibule est très douloureux, et les muscles du plancher pelvien sont tendus, sensibles et lents à se relâcher."
+   },
+   "tests": [
+    "perfect-oxford"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "perfect-oxford",
+   "level": 1,
+   "tested": [
+    "Pubococcygeus",
+    "Puborectalis"
+   ],
+   "involved": [
+    "Iliococcygeus",
+    "External anal sphincter"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "stress-incontinence",
+    "postpartum",
+    "post-prostatectomy",
+    "prolapse",
+    "urge-incontinence",
+    "pelvic-pain"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "refs": [
+    "Laycock J, Jerwood D. Pelvic floor muscle assessment: the PERFECT scheme. Physiotherapy 2001;87:631-642",
+    "Bø K, Sherburn M. Evaluation of female pelvic-floor muscle function and strength. Phys Ther 2005;85:269-282",
+    "Bump RC, Hurt WG, Fantl JA, Wyman JF. Assessment of Kegel pelvic muscle exercise performance after brief verbal instruction. Am J Obstet Gynecol 1991;165:322-329",
+    "Messelink B et al. Standardization of terminology of pelvic floor muscle function and dysfunction: report from the pelvic floor clinical assessment group of the International Continence Society. Neurourol Urodyn 2005;24:374-380"
+   ],
+   "en": {
+    "name": "Pelvic floor muscle testing (modified Oxford scale, PERFECT scheme)",
+    "aka": "Digital assessment of the pelvic floor",
+    "purpose": "Strength, endurance, speed and coordination of the pelvic floor muscles, and their ability to relax",
+    "how": [
+     "Explain, get consent; patient on her back, knees bent",
+     "Look at the perineum: on a contraction it should lift inward; on a cough it should not bulge down",
+     "One or two gloved fingers in the vagina (in the rectum for men): \"squeeze and lift, as if holding back urine and wind\"",
+     "P (power): modified Oxford 0 to 5 (0 none, 1 flicker, 2 weak, 3 moderate with lift, 4 good, 5 strong against resistance), each side",
+     "E (endurance): how many seconds the contraction is held, up to 10; R (repetitions) of these holds; F (fast): number of 1-second contractions, up to 10",
+     "Check relaxation after each contraction, and a reflex contraction on coughing"
+    ],
+    "positive": "A weak contraction (Oxford 2 or less), short endurance, pushing down instead of lifting, no contraction on coughing, or poor relaxation (overactive pelvic floor)",
+    "notes": [
+     "Moderate reliability, especially between examiners; palpation is not a precise measure of strength (manometry, dynamometry or ultrasound of the bladder base lift are alternatives)",
+     "About half of women do not contract correctly after verbal instruction alone: the test also teaches",
+     "The model cannot show a vaginal or rectal examination: it lights the levator ani (the urethral sphincter exists only in the female model)"
+    ]
+   },
+   "fr": {
+    "name": "Testing périnéal (échelle d'Oxford modifiée, schéma PERFECT)",
+    "aka": "Testing des releveurs, évaluation digitale du plancher pelvien",
+    "purpose": "Force, endurance, vitesse et coordination des muscles du plancher pelvien, et leur capacité à se relâcher",
+    "how": [
+     "Expliquer, recueillir le consentement ; patiente sur le dos, genoux fléchis",
+     "Observer le périnée : à la contraction il doit remonter vers l'intérieur ; à la toux il ne doit pas bomber",
+     "Un ou deux doigts gantés dans le vagin (dans le rectum chez l'homme) : « serrez et remontez, comme pour retenir les urines et les gaz »",
+     "P (puissance) : Oxford modifiée de 0 à 5 (0 rien, 1 frémissement, 2 faible, 3 moyenne avec ascension, 4 bonne, 5 forte contre résistance), de chaque côté",
+     "E (endurance) : nombre de secondes de maintien, jusqu'à 10 ; R (répétitions) de ces maintiens ; F (rapides) : nombre de contractions d'une seconde, jusqu'à 10",
+     "Vérifier le relâchement après chaque contraction et une contraction réflexe à la toux"
+    ],
+    "positive": "Contraction faible (Oxford 2 ou moins), endurance courte, poussée vers le bas au lieu d'une ascension, pas de contraction à la toux, ou mauvais relâchement (périnée hyperactif)",
+    "notes": [
+     "Fiabilité moyenne, surtout entre examinateurs ; la palpation ne mesure pas précisément la force (la manométrie, la dynamométrie ou l'échographie de l'ascension du col vésical sont des alternatives)",
+     "Environ la moitié des femmes ne contractent pas correctement après une simple consigne verbale : le testing est aussi un apprentissage",
+     "Le modèle ne peut pas montrer un toucher vaginal ou rectal : il allume l'élévateur de l'anus (le sphincter de l'urètre n'existe que dans le modèle féminin)"
+    ]
+   }
+  },
+  {
+   "id": "pad-test",
+   "level": 2,
+   "tested": [
+    "Urinary bladder"
+   ],
+   "involved": [
+    "Pubococcygeus",
+    "Puborectalis"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "stress-incontinence",
+    "post-prostatectomy",
+    "postpartum"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "refs": [
+    "Abrams P, Blaivas JG, Stanton SL, Andersen JT. The standardisation of terminology of lower urinary tract function. Scand J Urol Nephrol Suppl 1988;114:5-19",
+    "Krhut J et al. Pad weight testing in the evaluation of urinary incontinence. Neurourol Urodyn 2014;33:507-510",
+    "Sandhu JS et al. Incontinence after prostate treatment: AUA/SUFU guideline. J Urol 2019;202:369-378"
+   ],
+   "en": {
+    "name": "Pad test (1-hour or 24-hour)",
+    "aka": "Pad weighing test",
+    "purpose": "How much urine leaks: an objective measure of the severity of incontinence and of progress",
+    "how": [
+     "1-hour test: weigh a dry pad, put it on, drink 500 mL within 15 minutes",
+     "Walk and climb stairs for 30 minutes",
+     "Then: stand up from sitting 10 times, cough hard 10 times, run on the spot for 1 minute, bend to pick up an object 5 times, wash hands under running water for 1 minute",
+     "Weigh the pad again; 24-hour test: wear, keep and weigh all pads over a normal day at home"
+    ],
+    "positive": "A gain of more than 1 g in 1 hour (about 4 g in 24 hours) means incontinence; roughly 1 to 10 g in 1 hour is mild, 10 to 50 g moderate, more than 50 g severe",
+    "notes": [
+     "The 1-hour test depends on how full the bladder is and is only moderately reproducible; the 24-hour test reflects daily life better",
+     "It does not tell the type of incontinence; widely used to follow men after prostatectomy",
+     "Nothing to see on the model"
+    ]
+   },
+   "fr": {
+    "name": "Pad test (1 heure ou 24 heures)",
+    "aka": "Test de pesée des protections",
+    "purpose": "La quantité d'urine perdue : une mesure objective de la sévérité de l'incontinence et de son évolution",
+    "how": [
+     "Test d'1 heure : peser une protection sèche, la mettre, boire 500 mL en 15 minutes",
+     "Marcher et monter des escaliers pendant 30 minutes",
+     "Puis : se lever d'une chaise 10 fois, tousser fort 10 fois, courir sur place 1 minute, se pencher pour ramasser un objet 5 fois, se laver les mains à l'eau courante 1 minute",
+     "Repeser la protection ; test de 24 heures : porter, garder et peser toutes les protections d'une journée habituelle à domicile"
+    ],
+    "positive": "Une prise de plus de 1 g en 1 heure (environ 4 g sur 24 heures) signe une incontinence ; en gros 1 à 10 g en 1 heure : légère, 10 à 50 g : modérée, plus de 50 g : sévère",
+    "notes": [
+     "Le test d'1 heure dépend du remplissage vésical et n'est que moyennement reproductible ; le test de 24 heures reflète mieux la vie quotidienne",
+     "Il ne dit pas le type d'incontinence ; très utilisé pour suivre les hommes après prostatectomie",
+     "Rien à voir sur le modèle"
+    ]
+   }
+  },
+  {
+   "id": "bladder-diary",
+   "level": 2,
+   "tested": [
+    "Urinary bladder"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "urge-incontinence",
+    "stress-incontinence",
+    "post-prostatectomy"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "refs": [
+    "Bright E, Drake MJ, Abrams P. Urinary diaries: evidence for the development and validation of diary content, format, and duration. Neurourol Urodyn 2011;30:348-352",
+    "NICE guideline NG123. Urinary incontinence and pelvic organ prolapse in women: management. National Institute for Health and Care Excellence, 2019",
+    "Abrams P et al. The standardisation of terminology of lower urinary tract function: report from the standardisation sub-committee of the International Continence Society. Neurourol Urodyn 2002;21:167-178"
+   ],
+   "en": {
+    "name": "Bladder diary (frequency-volume chart)",
+    "aka": "Voiding diary",
+    "purpose": "How often and how much the patient passes urine, leaks and drinks: the basis of the assessment of overactive bladder and incontinence",
+    "how": [
+     "Over at least 3 days, including working and rest days",
+     "Note the time and volume of each void (measuring jug), the degree of urgency, each leak and what the patient was doing",
+     "Note the drinks (type and volume), pads used, and bedtime and getting-up times"
+    ],
+    "positive": "More than 8 voids a day, 2 or more at night, small volumes with urgency: overactive bladder; total output over about 2.5 to 3 L: polyuria; more than a third of the 24-hour output at night (older adults): nocturnal polyuria",
+    "notes": [
+     "Cheap and one of the most useful tools; normal is about 4 to 8 voids a day with a functional capacity of about 300 to 500 mL",
+     "It also treats: it is the backbone of bladder training",
+     "Nothing to see on the model"
+    ]
+   },
+   "fr": {
+    "name": "Calendrier mictionnel (catalogue mictionnel)",
+    "aka": "Catalogue mictionnel, journal des mictions",
+    "purpose": "La fréquence et le volume des mictions, des fuites et des boissons : la base du bilan de l'hyperactivité vésicale et de l'incontinence",
+    "how": [
+     "Sur au moins 3 jours, dont des jours de travail et de repos",
+     "Noter l'heure et le volume de chaque miction (verre doseur), l'intensité du besoin, chaque fuite et l'activité en cours",
+     "Noter les boissons (type et volume), les protections, les heures de coucher et de lever"
+    ],
+    "positive": "Plus de 8 mictions par jour, 2 ou plus la nuit, petits volumes avec urgenturies : hyperactivité vésicale ; diurèse totale au-delà de 2,5 à 3 L environ : polyurie ; plus d'un tiers de la diurèse des 24 heures la nuit (sujet âgé) : polyurie nocturne",
+    "notes": [
+     "Peu coûteux et parmi les outils les plus utiles ; la normale est d'environ 4 à 8 mictions par jour avec une capacité fonctionnelle de 300 à 500 mL",
+     "C'est aussi un traitement : la base de la rééducation vésicale",
+     "Rien à voir sur le modèle"
+    ]
+   }
+  },
+  {
+   "id": "ird-measure",
+   "level": 2,
+   "tested": [
+    "Linea alba"
+   ],
+   "involved": [
+    "Rectus abdominis@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "diastasis-recti",
+    "postpartum"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "refs": [
+    "Mota P, Pascoal AG, Sancho F, Bø K. Test-retest and intrarater reliability of 2-dimensional ultrasound measurements of distance between rectus abdominis in women. J Orthop Sports Phys Ther 2012;42:940-946",
+    "Sperstad JB et al. Diastasis recti abdominis during pregnancy and 12 months after childbirth: prevalence, risk factors and report of lumbopelvic pain. Br J Sports Med 2016;50:1092-1096",
+    "Lee D, Hodges PW. Behavior of the linea alba during a curl-up task in diastasis rectus abdominis: an observational study. J Orthop Sports Phys Ther 2016;46:580-589"
+   ],
+   "en": {
+    "name": "Inter-rectus distance (finger-width test)",
+    "aka": "Diastasis recti test",
+    "purpose": "The width of a diastasis recti and the tension of the linea alba",
+    "how": [
+     "Patient on her back, knees bent, arms by her sides",
+     "She lifts her head and shoulders until the shoulder blades leave the couch (curl-up)",
+     "Place the fingers across the linea alba at the navel, then about 4.5 cm above and below it, and count the finger widths (or use a caliper or ultrasound)",
+     "Feel whether the linea alba stays firm or the fingers sink in, and watch for doming"
+    ],
+    "positive": "A gap of more than about 2 finger widths (2 cm) at any point, or doming with a soft linea alba",
+    "notes": [
+     "Finger widths are reliable for the same examiner but not precise; ultrasound is the best measure; cut-offs vary between studies",
+     "The tension of the linea alba may matter more than the gap",
+     "The trunk cannot curl up on the model"
+    ]
+   },
+   "fr": {
+    "name": "Mesure de la distance inter-recti (test des travers de doigt)",
+    "aka": "Recherche du diastasis des grands droits",
+    "purpose": "La largeur d'un diastasis des grands droits et la tension de la ligne blanche",
+    "how": [
+     "Patiente sur le dos, genoux fléchis, bras le long du corps",
+     "Elle décolle la tête et les épaules jusqu'à ce que les omoplates quittent la table (enroulement)",
+     "Placer les doigts en travers de la ligne blanche à l'ombilic, puis environ 4,5 cm au-dessus et au-dessous, et compter les travers de doigt (ou utiliser un pied à coulisse ou l'échographie)",
+     "Sentir si la ligne blanche reste ferme ou si les doigts s'enfoncent, et observer le bombement"
+    ],
+    "positive": "Un écart de plus de 2 travers de doigt environ (2 cm) en un point, ou un bombement avec une ligne blanche molle",
+    "notes": [
+     "Les travers de doigt sont fiables pour un même examinateur mais peu précis ; l'échographie est la meilleure mesure ; les seuils varient selon les études",
+     "La tension de la ligne blanche compte peut-être plus que l'écart",
+     "Le tronc ne peut pas s'enrouler sur le modèle"
+    ]
+   }
+  },
+  {
+   "id": "pop-q",
+   "level": 3,
+   "tested": [
+    "Iliococcygeus",
+    "Pubococcygeus"
+   ],
+   "involved": [
+    "Urinary bladder",
+    "Rectum"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)"
+   ],
+   "frames": [],
+   "conditions": [
+    "prolapse"
+   ],
+   "view": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "refs": [
+    "Bump RC et al. The standardization of terminology of female pelvic organ prolapse and pelvic floor dysfunction. Am J Obstet Gynecol 1996;175:10-17",
+    "Haylen BT et al. An International Urogynecological Association (IUGA)/International Continence Society (ICS) joint report on the terminology for female pelvic floor dysfunction. Neurourol Urodyn 2010;29:4-20",
+    "Barber MD, Maher C. Epidemiology and outcome assessment of pelvic organ prolapse. Int Urogynecol J 2013;24:1783-1790"
+   ],
+   "en": {
+    "name": "POP-Q staging of prolapse",
+    "aka": "Pelvic Organ Prolapse Quantification; Baden-Walker grading",
+    "purpose": "How far each vaginal compartment descends: the international standard for staging prolapse",
+    "how": [
+     "Patient lying (standing if the prolapse is not seen), at maximal straining",
+     "Measure in centimetres, relative to the hymen (0; above negative, below positive), the anterior wall points Aa and Ba, the cervix or vault C, the posterior fornix D, the posterior wall points Ap and Bp",
+     "Also the genital hiatus, the perineal body and the total vaginal length",
+     "Stage 0 to IV from the most distal point"
+    ],
+    "positive": "Stage I: more than 1 cm above the hymen; II: within 1 cm of the hymen; III: more than 1 cm beyond it but not complete; IV: complete eversion",
+    "notes": [
+     "Reproducible, used in research and before surgery; the simpler Baden-Walker grading is still common in France",
+     "Bulge symptoms appear mostly when the prolapse reaches the hymen; stage and symptoms match poorly",
+     "Not shown on the model: there is no vagina or uterus in the male model; it lights the levator ani, the bladder and the rectum"
+    ]
+   },
+   "fr": {
+    "name": "Classification POP-Q du prolapsus",
+    "aka": "Pelvic Organ Prolapse Quantification ; classification de Baden-Walker",
+    "purpose": "La descente de chaque compartiment vaginal : la référence internationale pour classer un prolapsus",
+    "how": [
+     "Patiente couchée (debout si le prolapsus n'apparaît pas), en poussée maximale",
+     "Mesurer en centimètres, par rapport à l'hymen (0 ; au-dessus négatif, au-dessous positif), les points de la paroi antérieure Aa et Ba, le col ou le fond vaginal C, le cul-de-sac postérieur D, les points de la paroi postérieure Ap et Bp",
+     "Aussi le hiatus génital, le centre tendineux du périnée et la longueur vaginale totale",
+     "Stade 0 à IV selon le point le plus bas"
+    ],
+    "positive": "Stade I : plus de 1 cm au-dessus de l'hymen ; II : à moins de 1 cm de l'hymen ; III : plus de 1 cm au-delà mais incomplet ; IV : éversion complète",
+    "notes": [
+     "Reproductible, utilisée en recherche et avant chirurgie ; la classification de Baden-Walker, plus simple, reste courante en France",
+     "La sensation de boule apparaît surtout quand le prolapsus atteint l'hymen ; stade et symptômes concordent mal",
+     "Non montrée sur le modèle : pas de vagin ni d'utérus dans le modèle masculin ; elle allume l'élévateur de l'anus, la vessie et le rectum"
+    ]
+   }
+  }
+ ]
+}

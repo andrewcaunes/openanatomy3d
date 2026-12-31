@@ -1,0 +1,1985 @@
+{
+ "region": {
+  "id": "neck",
+  "en": "Neck & thoracic spine",
+  "fr": "Cou et rachis thoracique",
+  "domain": "msk",
+  "limb": {
+   "segs": [
+    "forearm.R",
+    "hand.R"
+   ],
+   "tip": 0.17,
+   "above": 1.0,
+   "bones": "vertebra|atlas|axis|occipital|first rib|clavicle|scapula|manubrium|humerus|radius|ulna|carpal|finger|thumb|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate"
+  }
+ },
+ "conditions": [
+  {
+   "id": "neck-pain",
+   "level": 1,
+   "affected": [],
+   "involved": [
+    "Descending part of trapezius",
+    "Levator scapulae",
+    "Semispinalis capitis",
+    "Splenius capitis",
+    "Intervertebral disc C5-C6",
+    "Nuchal ligament"
+   ],
+   "marks": [
+    "Vertebra prominens (spinous process of C7)",
+    "External occipital protuberance"
+   ],
+   "view": [
+    -0.5,
+    0.25,
+    -0.82
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Blanpied PR et al. Neck pain: revision 2017. Clinical practice guidelines linked to the International Classification of Functioning, Disability and Health from the Orthopaedic Section of the American Physical Therapy Association. J Orthop Sports Phys Ther 2017;47:A1-A83",
+    "Côté P et al. Management of neck pain and associated disorders: a clinical practice guideline from the Ontario Protocol for Traffic Injury Management (OPTIMa) Collaboration. Eur Spine J 2016;25:2000-2022",
+    "Cohen SP. Epidemiology, diagnosis, and treatment of neck pain. Mayo Clin Proc 2015;90:284-299",
+    "Gross A et al. Exercises for mechanical neck disorders. Cochrane Database Syst Rev 2015;1:CD004250",
+    "Guzman J et al. A new conceptual model of neck pain: linking onset, course, and care: the Bone and Joint Decade 2000-2010 Task Force on Neck Pain and Its Associated Disorders. Spine 2008;33:S14-S23"
+   ],
+   "en": {
+    "name": "Neck pain (non-specific)",
+    "aka": "Common neck pain, mechanical neck pain, neck pain with mobility deficits",
+    "summary": "Pain in the back of the neck, often spreading to the upper trapezius and shoulder blades or the back of the head, without a specific cause such as a fracture, an infection, a tumour, a myelopathy or a radiculopathy. It is the neck counterpart of common low back pain: very frequent (about half of adults in a given year), often recurrent, and linked to posture habits, stress, sleep and physical activity rather than to any damage seen on imaging. The Bone and Joint Decade Task Force grades it I to IV; grades I and II (no neurological signs) are managed with education, exercise and manual therapy.",
+    "sections": {
+     "causes": [
+      "Usually no single cause: sustained postures (screens, driving), unaccustomed effort, sleeping awkwardly, stress",
+      "Risk factors: previous neck pain, female sex, low mood and stress, poor sleep, low physical activity, high job demands with low control"
+     ],
+     "symptoms": [
+      "Pain in the back of the neck and upper shoulders, sometimes to the back of the head or between the shoulder blades",
+      "Stiffness, painful or reduced turning and bending; sometimes a sudden \"locked\" neck (acute torticollis)",
+      "No arm pain in a root pattern, no neurological symptoms"
+     ],
+     "exam": [
+      "Screen for red flags and for cervical arterial dysfunction before treatment (IFOMPT framework)",
+      "Range of motion, palpation, segmental mobility; the craniocervical flexion test and the strength and endurance of the neck and scapular muscles",
+      "Neurological screen of the arms; measure disability (Neck Disability Index) and fear-avoidance"
+     ],
+     "imaging": [
+      "No imaging without red flags: disc and facet degeneration is common without pain",
+      "X-rays or MRI only if a fracture, infection, tumour or myelopathy is suspected, or for a radiculopathy that does not settle"
+     ],
+     "differential": [
+      "Cervical radiculopathy",
+      "Cervical myelopathy",
+      "Shoulder pathology (subacromial pain)",
+      "Cervicogenic or tension-type headache",
+      "Cervical artery dissection (sudden unusual neck pain and headache)",
+      "Referred pain: heart (angina), lung apex tumour, inflammatory diseases (polymyalgia rheumatica)"
+     ],
+     "treatment": [
+      "Reassure and explain; stay active and keep working; avoid collars and rest",
+      "Exercise is the core: range of motion, deep neck flexor (craniocervical flexion) training, neck and scapular strengthening and endurance, progressed to the patient's tasks",
+      "Manual therapy (thoracic and cervical mobilisation or manipulation) combined with exercise for short-term relief",
+      "Ergonomic advice, stress and sleep management, physical activity; psychologically informed care if fear or distress is high",
+      "Medicines: short course of NSAIDs if needed"
+     ],
+     "redflags": [
+      "Major trauma, or minor trauma in osteoporosis or a fused spine",
+      "Fever, weight loss, history of cancer, night pain",
+      "Signs of myelopathy: clumsy hands, unsteady gait, brisk reflexes",
+      "Sudden severe headache and neck pain, dizziness, double vision, difficulty speaking or swallowing, drop attacks: cervical artery dissection"
+     ],
+     "prognosis": "Most acute episodes improve within weeks, but about half of patients still have some pain a year later and recurrences are common. Exercise reduces pain and disability in the short and medium term."
+    },
+    "case": "A 34-year-old accountant has had aching at the back of her neck and across the tops of both shoulders for 3 weeks, during the tax season, after long days on her laptop. Turning her head to check traffic is stiff and painful. She has no arm pain, tingling or headache, has had no injury, and the neurological examination is normal."
+   },
+   "fr": {
+    "name": "Cervicalgie commune",
+    "aka": "Cervicalgie non spécifique, cervicalgie mécanique",
+    "summary": "Une douleur de la face postérieure du cou, souvent étendue aux trapèzes supérieurs, aux omoplates ou à l'arrière du crâne, sans cause spécifique telle qu'une fracture, une infection, une tumeur, une myélopathie ou une radiculopathie. C'est l'équivalent cervical de la lombalgie commune : très fréquente (environ la moitié des adultes sur une année), souvent récidivante, et liée aux habitudes posturales, au stress, au sommeil et à l'activité physique plutôt qu'à une lésion visible en imagerie. La Bone and Joint Decade Task Force la classe de I à IV ; les grades I et II (sans signe neurologique) se traitent par l'éducation, l'exercice et la thérapie manuelle.",
+    "sections": {
+     "causes": [
+      "En général pas de cause unique : postures prolongées (écrans, conduite), effort inhabituel, mauvaise position de sommeil, stress",
+      "Facteurs de risque : antécédents de cervicalgie, sexe féminin, humeur dépressive et stress, mauvais sommeil, sédentarité, forte exigence au travail avec peu de latitude"
+     ],
+     "symptoms": [
+      "Douleur de la face postérieure du cou et du haut des épaules, parfois vers l'arrière du crâne ou entre les omoplates",
+      "Raideur, rotations et inclinaisons douloureuses ou limitées ; parfois un cou brutalement « bloqué » (torticolis aigu)",
+      "Pas de douleur de bras radiculaire, pas de symptôme neurologique"
+     ],
+     "exam": [
+      "Rechercher les drapeaux rouges et une atteinte artérielle cervicale avant tout traitement (cadre de l'IFOMPT)",
+      "Amplitudes, palpation, mobilité segmentaire ; test de flexion cranio-cervicale, force et endurance des muscles du cou et de la ceinture scapulaire",
+      "Dépistage neurologique des membres supérieurs ; mesurer l'incapacité (Neck Disability Index) et la peur-évitement"
+     ],
+     "imaging": [
+      "Pas d'imagerie sans drapeau rouge : l'arthrose discale et articulaire est fréquente sans douleur",
+      "Radiographies ou IRM seulement si une fracture, une infection, une tumeur ou une myélopathie est suspectée, ou pour une radiculopathie qui ne cède pas"
+     ],
+     "differential": [
+      "Névralgie cervico-brachiale",
+      "Myélopathie cervicale",
+      "Pathologie de l'épaule (conflit sous-acromial)",
+      "Céphalée cervicogénique ou de tension",
+      "Dissection artérielle cervicale (douleur cervicale et céphalée brutales et inhabituelles)",
+      "Douleurs projetées : cœur (angor), tumeur de l'apex pulmonaire, maladies inflammatoires (pseudo-polyarthrite rhizomélique)"
+     ],
+     "treatment": [
+      "Rassurer et expliquer ; rester actif et continuer à travailler ; éviter le collier et le repos",
+      "L'exercice est central : amplitudes, travail des fléchisseurs profonds (flexion cranio-cervicale), renforcement et endurance du cou et des scapulaires, progressés vers les tâches du patient",
+      "Thérapie manuelle (mobilisations ou manipulations thoraciques et cervicales) associée aux exercices pour un soulagement à court terme",
+      "Conseils ergonomiques, gestion du stress et du sommeil, activité physique ; approche cognitive et comportementale si la peur ou la détresse sont importantes",
+      "Médicaments : AINS sur une courte durée si besoin"
+     ],
+     "redflags": [
+      "Traumatisme violent, ou minime sur ostéoporose ou rachis ankylosé",
+      "Fièvre, amaigrissement, antécédent de cancer, douleur nocturne",
+      "Signes de myélopathie : maladresse des mains, marche instable, réflexes vifs",
+      "Céphalée et cervicalgie brutales et sévères, vertiges, diplopie, troubles de la parole ou de la déglutition, chutes brutales : dissection artérielle cervicale"
+     ],
+     "prognosis": "La plupart des épisodes aigus s'améliorent en quelques semaines, mais environ la moitié des patients ont encore des douleurs un an après et les récidives sont fréquentes. L'exercice réduit douleur et incapacité à court et moyen terme."
+    },
+    "case": "Une comptable de 34 ans a depuis 3 semaines, en pleine période fiscale, une douleur sourde à l'arrière du cou et sur le haut des deux épaules après de longues journées sur son ordinateur portable. Tourner la tête pour vérifier la circulation est raide et douloureux. Pas de douleur ni de fourmillement dans les bras, pas de céphalée, pas de traumatisme, et l'examen neurologique est normal."
+   }
+  },
+  {
+   "id": "whiplash",
+   "level": 1,
+   "affected": [],
+   "involved": [
+    "Sternocleidomastoid",
+    "Vertical intermediate part of longus colli",
+    "Semispinalis capitis",
+    "Descending part of trapezius",
+    "Intervertebral disc C5-C6",
+    "Anterior longitudinal ligament"
+   ],
+   "marks": [
+    "Vertebra prominens (spinous process of C7)",
+    "Mastoid process"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.2
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Spitzer WO et al. Scientific monograph of the Quebec Task Force on Whiplash-Associated Disorders: redefining \"whiplash\" and its management. Spine 1995;20(8 Suppl):1S-73S",
+    "Stiell IG et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA 2001;286:1841-1848",
+    "Lamb SE et al. Emergency department treatments and physiotherapy for acute whiplash: a pragmatic, two-step, randomised controlled trial. Lancet 2013;381:546-556",
+    "Sterling M et al. Physical and psychological factors predict outcome following whiplash injury. Pain 2005;114:141-148",
+    "Carroll LJ et al. Course and prognostic factors for neck pain in whiplash-associated disorders (WAD): results of the Bone and Joint Decade 2000-2010 Task Force on Neck Pain and Its Associated Disorders. Spine 2008;33:S83-S92"
+   ],
+   "en": {
+    "name": "Whiplash-associated disorders",
+    "aka": "Whiplash injury, WAD",
+    "summary": "Neck pain and related symptoms after an acceleration-deceleration injury, typically a rear-end car collision: the neck is thrown into an S-shaped curve, then extension and flexion. Facet joints, discs, ligaments and muscles may be strained, but in most cases (Quebec Task Force grades I and II) no lesion is seen and the cause is not one structure. The first step is to rule out a fracture (Canadian C-spine rule). Most recover within 3 months, but up to half keep some symptoms; high early pain and disability, widespread hypersensitivity and post-traumatic stress predict a poor course.",
+    "sections": {
+     "causes": [
+      "Rear-end (or side) car collision, contact sports, falls",
+      "Women and people with previous neck pain are more at risk of persistent symptoms"
+     ],
+     "symptoms": [
+      "Neck pain and stiffness, often starting hours after the accident or the next morning",
+      "Headache, shoulder and upper back pain, dizziness, poor concentration, poor sleep, anxiety about the accident",
+      "Grade I: pain only; II: with reduced movement and tenderness; III: with neurological signs; IV: fracture or dislocation"
+     ],
+     "exam": [
+      "Canadian C-spine rule at the first contact to decide on imaging",
+      "Range of motion, tenderness, neurological examination; dizziness and balance",
+      "Prognostic screening: pain intensity, Neck Disability Index, cold hyperalgesia, post-traumatic stress (IES-R)"
+     ],
+     "imaging": [
+      "Imaging only when the Canadian C-spine rule requires it (CT for a suspected fracture); MRI for neurological signs",
+      "Otherwise no imaging"
+     ],
+     "differential": [
+      "Cervical fracture or ligament instability (grade IV)",
+      "Cervical radiculopathy (grade III)",
+      "Concussion",
+      "Cervical artery dissection after trauma",
+      "Shoulder injury from the seat belt"
+     ],
+     "treatment": [
+      "Reassure and explain the good outlook; stay active and return to normal activity early; no soft collar",
+      "Physiotherapy: a few sessions of advice and graded exercise (range of motion, deep neck flexor and scapular training, endurance); in trials a short package of advice did about as well as longer physiotherapy for most",
+      "For patients at risk of a poor course: a more structured programme with psychological input (stress, sleep, fear of movement)",
+      "Painkillers in the first days"
+     ],
+     "redflags": [
+      "Dangerous mechanism, age 65 or over, tingling in the limbs, midline tenderness, unable to turn the head 45° each way: imaging (Canadian C-spine rule)",
+      "Neurological signs, severe headache, dizziness with double vision or speech trouble (dissection)",
+      "Signs of concussion"
+     ],
+     "prognosis": "About half are free of symptoms within 3 months, but up to half still report neck pain a year later. Poor outcome is predicted by high initial pain and disability, widespread sensory hypersensitivity and post-traumatic stress, not by the speed of the collision or by imaging."
+    },
+    "case": "A 29-year-old woman was stopped at a red light when her car was hit from behind 2 days ago. She walked around at the scene; the neck pain and stiffness began the next morning, with a headache at the back of the head and poor sleep. There is no midline tenderness, she can turn her head 45° to each side, and the neurological examination is normal."
+   },
+   "fr": {
+    "name": "Syndrome du coup du lapin",
+    "aka": "Entorse cervicale bénigne, syndrome du coup de fouet cervical (WAD)",
+    "summary": "Une cervicalgie et des symptômes associés après un mécanisme d'accélération-décélération, typiquement un choc arrière en voiture : le cou prend une courbe en S, puis part en extension et en flexion. Articulaires postérieures, disques, ligaments et muscles peuvent être sollicités, mais dans la plupart des cas (grades I et II de la Quebec Task Force) aucune lésion n'est retrouvée et la cause n'est pas une structure unique. La première étape est d'éliminer une fracture (règle canadienne du rachis cervical). La plupart guérissent en 3 mois, mais jusqu'à la moitié garde des symptômes ; une douleur et une incapacité initiales fortes, une hypersensibilité diffuse et un stress post-traumatique prédisent une évolution défavorable.",
+    "sections": {
+     "causes": [
+      "Choc arrière (ou latéral) en voiture, sports de contact, chutes",
+      "Les femmes et les personnes ayant des antécédents de cervicalgie sont plus à risque de symptômes persistants"
+     ],
+     "symptoms": [
+      "Cervicalgie et raideur, souvent quelques heures après l'accident ou le lendemain matin",
+      "Céphalées, douleurs des épaules et du haut du dos, vertiges, troubles de la concentration et du sommeil, anxiété liée à l'accident",
+      "Grade I : douleur seule ; II : avec raideur et douleur à la palpation ; III : avec signes neurologiques ; IV : fracture ou luxation"
+     ],
+     "exam": [
+      "Règle canadienne du rachis cervical au premier contact pour décider de l'imagerie",
+      "Amplitudes, palpation, examen neurologique ; vertiges et équilibre",
+      "Repérage pronostique : intensité de la douleur, Neck Disability Index, hyperalgésie au froid, stress post-traumatique (IES-R)"
+     ],
+     "imaging": [
+      "Imagerie seulement si la règle canadienne l'exige (scanner en cas de suspicion de fracture) ; IRM en cas de signes neurologiques",
+      "Sinon pas d'imagerie"
+     ],
+     "differential": [
+      "Fracture ou instabilité ligamentaire cervicale (grade IV)",
+      "Névralgie cervico-brachiale (grade III)",
+      "Commotion cérébrale",
+      "Dissection artérielle cervicale post-traumatique",
+      "Lésion de l'épaule par la ceinture de sécurité"
+     ],
+     "treatment": [
+      "Rassurer et expliquer le bon pronostic ; rester actif et reprendre tôt les activités normales ; pas de collier mousse",
+      "Kinésithérapie : quelques séances de conseils et d'exercices progressifs (amplitudes, fléchisseurs profonds et scapulaires, endurance) ; dans les essais, un court programme de conseils faisait à peu près aussi bien qu'une kinésithérapie plus longue pour la plupart des patients",
+      "Pour les patients à risque d'évolution défavorable : un programme plus structuré avec une dimension psychologique (stress, sommeil, peur du mouvement)",
+      "Antalgiques les premiers jours"
+     ],
+     "redflags": [
+      "Mécanisme dangereux, âge de 65 ans ou plus, paresthésies des membres, douleur à la palpation médiane, rotation impossible à 45° de chaque côté : imagerie (règle canadienne)",
+      "Signes neurologiques, céphalée sévère, vertiges avec diplopie ou troubles de la parole (dissection)",
+      "Signes de commotion cérébrale"
+     ],
+     "prognosis": "Environ la moitié des patients n'a plus de symptômes à 3 mois, mais jusqu'à la moitié signale encore une cervicalgie à un an. L'évolution défavorable est prédite par une douleur et une incapacité initiales fortes, une hypersensibilité sensorielle diffuse et un stress post-traumatique, pas par la vitesse du choc ni par l'imagerie."
+    },
+    "case": "Une femme de 29 ans était arrêtée à un feu rouge quand sa voiture a été percutée par l'arrière il y a 2 jours. Elle a marché sur les lieux de l'accident ; la douleur et la raideur du cou ont commencé le lendemain matin, avec une céphalée à l'arrière du crâne et un mauvais sommeil. Pas de douleur à la palpation médiane, elle tourne la tête à 45° de chaque côté et l'examen neurologique est normal."
+   }
+  },
+  {
+   "id": "cervical-radiculopathy",
+   "level": 1,
+   "affected": [
+    "Intervertebral disc C5-C6"
+   ],
+   "involved": [
+    "Roots of brachial plexus",
+    "Superior trunk of brachial plexus",
+    "Intervertebral disc C6-C7",
+    "Sixth cervical vertebra",
+    "Median nerve"
+   ],
+   "marks": [
+    "Vertebra prominens (spinous process of C7)"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.42,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/abd": 110,
+      "elbow.R/flex": 90
+     },
+     {
+      "shoulder.R/abd": 110,
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": 60
+     },
+     {
+      "shoulder.R/abd": 110,
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": 60,
+      "wrist.R/flex": -50
+     },
+     {
+      "shoulder.R/abd": 110,
+      "shoulder.R/rot": 60,
+      "wrist.R/flex": -50
+     }
+    ],
+    "hot": [
+     3,
+     4
+    ],
+    "en": "The upper limb tension test: shoulder abduction and external rotation, wrist extension, then elbow extension pull the median nerve and the C5 to C7 roots; in a radiculopathy this brings back the arm pain. The model cannot tilt the head away, which adds tension.",
+    "fr": "Le test de tension neurale du membre supérieur : abduction et rotation latérale de l'épaule, extension du poignet, puis extension du coude mettent en tension le nerf médian et les racines C5 à C7 ; dans une névralgie cervico-brachiale, la douleur de bras réapparaît. Le modèle ne peut pas incliner la tête du côté opposé, ce qui ajoute de la tension."
+   },
+   "refs": [
+    "Wainner RS et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine 2003;28:52-62",
+    "Thoomes EJ et al. Value of physical tests in diagnosing cervical radiculopathy: a systematic review. Spine J 2018;18:179-189",
+    "Radhakrishnan K et al. Epidemiology of cervical radiculopathy: a population-based study from Rochester, Minnesota, 1976 through 1990. Brain 1994;117:325-335",
+    "Kuijper B et al. Cervical collar or physiotherapy versus wait and see policy for recent onset cervical radiculopathy: randomised trial. BMJ 2009;339:b3883",
+    "Bono CM et al. An evidence-based clinical guideline for the diagnosis and treatment of cervical radiculopathy from degenerative disorders. Spine J 2011;11:64-72"
+   ],
+   "en": {
+    "name": "Cervical radiculopathy",
+    "aka": "Cervicobrachial neuralgia, pinched nerve in the neck",
+    "summary": "Arm pain along a cervical nerve root, most often C6 or C7 (C5-C6 and C6-C7 discs), from a narrowed foramen (disc and uncovertebral or facet osteophytes, in people in their 50s) or a soft disc herniation (younger people). The arm pain follows a dermatome, with pins and needles, numbness, weakness or a reduced reflex. The natural history is favourable: most improve over weeks to months with conservative care. The Wainner cluster (upper limb tension test, Spurling, distraction, rotation under 60°) helps the diagnosis.",
+    "sections": {
+     "causes": [
+      "Foraminal stenosis from degeneration (most common, age 50 to 60)",
+      "Soft disc herniation (younger, sometimes after an effort)",
+      "Rarely: tumour, infection, trauma"
+     ],
+     "symptoms": [
+      "Neck pain spreading to the shoulder blade and down the arm, often worse than the neck pain; eased by resting the hand on the head",
+      "C5: shoulder and outer arm; C6: outer forearm, thumb and index; C7: back of the arm, middle finger; C8: inner forearm, ring and little finger",
+      "Pins and needles, numbness, weakness (dropping objects)"
+     ],
+     "exam": [
+      "Wainner cluster: positive upper limb tension test A, Spurling, distraction test, cervical rotation under 60° on the affected side; 3 of 4 positive raise the probability strongly",
+      "Myotomes: C5 shoulder abduction, C6 elbow flexion and wrist extension, C7 elbow extension and wrist flexion, C8 finger flexion, T1 finger abduction",
+      "Reflexes: biceps (C5), brachioradialis (C6), triceps (C7); look for signs of myelopathy (Hoffmann, gait)"
+     ],
+     "imaging": [
+      "MRI if symptoms persist after 6 to 8 weeks of conservative care and an injection or surgery is considered, or sooner for a progressive deficit",
+      "Electromyography in doubtful cases (to separate from a peripheral nerve entrapment)"
+     ],
+     "differential": [
+      "Carpal tunnel syndrome, cubital tunnel syndrome",
+      "Shoulder pathology (rotator cuff)",
+      "Thoracic outlet syndrome",
+      "Brachial plexus neuritis (Parsonage-Turner: sudden severe pain then weakness)",
+      "Pancoast tumour (C8, T1, Horner syndrome)"
+     ],
+     "treatment": [
+      "Explain the favourable course; positions that ease the arm pain; painkillers",
+      "Physiotherapy: neural mobilisation (sliders), cervical and thoracic mobilisation, deep neck flexor and scapular exercises, then strengthening; mechanical or manual traction may help some, combined with exercise",
+      "A soft collar for a short time or physiotherapy both relieved pain faster than waiting in one trial; avoid long collar use",
+      "Medicines and image-guided foraminal steroid injection for severe pain",
+      "Surgery (anterior discectomy and fusion, or disc replacement) for a progressive or severe motor deficit, myelopathy, or disabling pain beyond 6 to 12 weeks with matching imaging"
+     ],
+     "redflags": [
+      "Signs of myelopathy (clumsy hands, unsteady gait, brisk reflexes, Hoffmann)",
+      "Progressive weakness",
+      "Fever, weight loss, history of cancer",
+      "Horner syndrome, smoker with C8/T1 pain: lung apex tumour"
+     ],
+     "prognosis": "About 80 to 90% improve without surgery within weeks to months, although symptoms can recur. Surgery gives faster relief of arm pain for selected patients, with similar results to conservative care in the long term for many."
+    },
+    "case": "A 52-year-old builder has had neck pain for a month, then a burning pain from the shoulder blade down the outer side of his right arm to the thumb and index finger, with pins and needles. His wrist extension is weak and the brachioradialis reflex is reduced. Turning his head to the right and tilting it back makes the arm pain shoot, and resting his hand on his head eases it."
+   },
+   "fr": {
+    "name": "Névralgie cervico-brachiale (NCB)",
+    "aka": "Radiculopathie cervicale",
+    "summary": "Une douleur du membre supérieur selon le trajet d'une racine cervicale, le plus souvent C6 ou C7 (disques C5-C6 et C6-C7), due à un foramen rétréci (disque et ostéophytes unco-vertébraux ou articulaires, vers 50 ans) ou à une hernie discale molle (sujet plus jeune). La douleur suit un dermatome, avec paresthésies, hypoesthésie, déficit moteur ou diminution d'un réflexe. L'évolution naturelle est favorable : la plupart s'améliorent en quelques semaines à quelques mois avec un traitement conservateur. Le groupe de Wainner (test de tension neurale, Spurling, distraction, rotation inférieure à 60°) aide au diagnostic.",
+    "sections": {
+     "causes": [
+      "Sténose foraminale dégénérative (la plus fréquente, 50 à 60 ans)",
+      "Hernie discale molle (sujet plus jeune, parfois après un effort)",
+      "Rarement : tumeur, infection, traumatisme"
+     ],
+     "symptoms": [
+      "Cervicalgie irradiant vers l'omoplate et le long du bras, souvent plus forte que la douleur cervicale ; soulagée en posant la main sur la tête",
+      "C5 : moignon de l'épaule et face latérale du bras ; C6 : bord latéral de l'avant-bras, pouce et index ; C7 : face postérieure du bras, majeur ; C8 : bord médial de l'avant-bras, annulaire et auriculaire",
+      "Paresthésies, hypoesthésie, déficit moteur (lâche les objets)"
+     ],
+     "exam": [
+      "Groupe de Wainner : ULTT A positif, Spurling, test de distraction, rotation cervicale inférieure à 60° du côté atteint ; 3 tests sur 4 positifs augmentent fortement la probabilité",
+      "Myotomes : C5 abduction d'épaule, C6 flexion du coude et extension du poignet, C7 extension du coude et flexion du poignet, C8 flexion des doigts, T1 écartement des doigts",
+      "Réflexes : bicipital (C5), stylo-radial (C6), tricipital (C7) ; rechercher des signes de myélopathie (Hoffmann, marche)"
+     ],
+     "imaging": [
+      "IRM si les symptômes persistent après 6 à 8 semaines de traitement conservateur et qu'une infiltration ou une chirurgie est envisagée, ou plus tôt en cas de déficit progressif",
+      "Électromyogramme dans les cas douteux (pour distinguer une compression tronculaire)"
+     ],
+     "differential": [
+      "Syndrome du canal carpien, syndrome du tunnel cubital",
+      "Pathologie de l'épaule (coiffe des rotateurs)",
+      "Syndrome du défilé thoraco-brachial",
+      "Névralgie amyotrophiante (Parsonage-Turner : douleur brutale intense puis déficit)",
+      "Tumeur de l'apex pulmonaire (Pancoast-Tobias : C8, T1, syndrome de Claude Bernard-Horner)"
+     ],
+     "treatment": [
+      "Expliquer l'évolution favorable ; positions antalgiques ; antalgiques",
+      "Kinésithérapie : mobilisation neurale (glissements), mobilisations cervicales et thoraciques, travail des fléchisseurs profonds et des scapulaires, puis renforcement ; la traction mécanique ou manuelle peut aider certains patients, associée aux exercices",
+      "Dans un essai, un collier souple de courte durée ou la kinésithérapie soulageaient plus vite que l'attente ; éviter le port prolongé du collier",
+      "Médicaments et infiltration foraminale radioguidée pour les douleurs sévères",
+      "Chirurgie (discectomie et arthrodèse par voie antérieure, ou prothèse discale) en cas de déficit moteur progressif ou sévère, de myélopathie, ou de douleur invalidante au-delà de 6 à 12 semaines avec une imagerie concordante"
+     ],
+     "redflags": [
+      "Signes de myélopathie (maladresse des mains, marche instable, réflexes vifs, Hoffmann)",
+      "Déficit moteur progressif",
+      "Fièvre, amaigrissement, antécédent de cancer",
+      "Syndrome de Claude Bernard-Horner, fumeur avec douleur C8/T1 : tumeur de l'apex"
+     ],
+     "prognosis": "Environ 80 à 90 % des patients s'améliorent sans chirurgie en quelques semaines à quelques mois, même si les symptômes peuvent récidiver. La chirurgie soulage plus vite la douleur de bras chez des patients choisis, avec des résultats à long terme souvent comparables au traitement conservateur."
+    },
+    "case": "Un maçon de 52 ans a mal au cou depuis un mois, puis une douleur brûlante est apparue de l'omoplate le long du bord latéral du bras droit jusqu'au pouce et à l'index, avec des fourmillements. L'extension du poignet est faible et le réflexe stylo-radial est diminué. Tourner la tête à droite en extension fait fuser la douleur dans le bras, et poser la main sur la tête la soulage."
+   }
+  },
+  {
+   "id": "cervical-myelopathy",
+   "level": 3,
+   "affected": [
+    "Intervertebral disc C4-C5",
+    "Intervertebral disc C5-C6"
+   ],
+   "involved": [
+    "Intervertebral disc C6-C7",
+    "Fifth cervical vertebra",
+    "Sixth cervical vertebra",
+    "Posterior longitudinal ligament",
+    "Flexor digitorum profundus"
+   ],
+   "marks": [
+    "Dens of axis",
+    "Vertebra prominens (spinous process of C7)"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.2
+   ],
+   "radius": 0.22,
+   "refs": [
+    "Davies BM et al. Degenerative cervical myelopathy. BMJ 2018;360:k186",
+    "Fehlings MG et al. A clinical practice guideline for the management of patients with degenerative cervical myelopathy: recommendations for patients with mild, moderate, and severe disease and nonmyelopathic patients with evidence of cord compression. Global Spine J 2017;7(3 Suppl):70S-83S",
+    "Cook C et al. Clustered clinical findings for diagnosis of cervical spine myelopathy. J Man Manip Ther 2010;18:175-180",
+    "Kalsi-Ryan S, Karadimas SK, Fehlings MG. Cervical spondylotic myelopathy: the clinical phenomenon and the current pathobiology of an increasingly prevalent and devastating disorder. Neuroscientist 2013;19:409-421"
+   ],
+   "en": {
+    "name": "Degenerative cervical myelopathy",
+    "aka": "Cervical spondylotic myelopathy, DCM",
+    "summary": "Compression of the spinal cord in the neck by degenerative changes: bulging discs and osteophytes in front, buckled ligamenta flava behind, sometimes an ossified posterior longitudinal ligament. It is the most common cause of spinal cord dysfunction in adults over 50, and it is often missed for years because the early signs (clumsy hands, unsteady walking) are put down to age or carpal tunnel. It usually progresses slowly in steps; surgery stops the progression but recovers lost function only partly, so early recognition matters. The model has no spinal cord: it lights the narrowed discs.",
+    "sections": {
+     "causes": [
+      "Cervical spondylosis (age over 50): disc bulges, osteophytes, ligamentum flavum hypertrophy, often at C5-C6 and C4-C5",
+      "Narrow canal from birth, ossification of the posterior longitudinal ligament, instability (rheumatoid arthritis, Down syndrome)"
+     ],
+     "symptoms": [
+      "Clumsy, numb hands: difficulty with buttons, handwriting, picking up coins; numbness not in one nerve territory",
+      "Unsteady, broad-based gait, falls; leg stiffness",
+      "Neck pain is often absent; electric shocks down the spine on bending the neck (Lhermitte sign); late bladder urgency"
+     ],
+     "exam": [
+      "Upper motor neurone signs: Hoffmann sign, brisk reflexes, inverted supinator reflex, Babinski sign, clonus",
+      "Gait (tandem walking), Romberg test, grip and release test (fewer than 20 in 10 seconds), finger escape sign",
+      "Cook cluster: gait deviation, positive Hoffmann, inverted supinator, Babinski, age over 45; 3 of 5 positive rule it in",
+      "Severity: modified Japanese Orthopaedic Association score (mJOA)"
+     ],
+     "imaging": [
+      "MRI of the cervical spine: cord compression and signal change",
+      "X-rays for alignment and instability; electrophysiology in doubtful cases"
+     ],
+     "differential": [
+      "Carpal tunnel syndrome (symptoms limited to the median territory, normal reflexes)",
+      "Multiple sclerosis, motor neurone disease (amyotrophic lateral sclerosis)",
+      "Vitamin B12 deficiency, peripheral neuropathy",
+      "Normal pressure hydrocephalus",
+      "Spinal cord tumour"
+     ],
+     "treatment": [
+      "Refer to a spinal surgeon: surgery (decompression with or without fusion) is advised for moderate and severe myelopathy, and offered for mild myelopathy",
+      "Mild myelopathy without surgery: a supervised trial of structured rehabilitation with close monitoring; surgery if it worsens",
+      "Physiotherapy: balance and gait training, fall prevention, hand dexterity, strengthening; after surgery, neurological rehabilitation",
+      "No cervical manipulation and avoid end-range neck extension"
+     ],
+     "redflags": [
+      "Rapidly worsening hand function or walking",
+      "New bladder dysfunction",
+      "Signs after minor trauma (central cord syndrome)",
+      "Fever, cancer history, weight loss"
+     ],
+     "prognosis": "The course is usually slow and stepwise, but 20 to 60% of untreated patients deteriorate over time. Surgery halts progression and improves function in most, but long-standing deficits recover only partly."
+    },
+    "case": "A 66-year-old retired teacher has found it hard for 6 months to do up her buttons and her handwriting has become messy. Her hands feel numb all over, and she walks with her feet apart, holding the banister. Her reflexes are brisk in the arms and legs, and flicking the tip of her middle finger makes the thumb flex."
+   },
+   "fr": {
+    "name": "Myélopathie cervicarthrosique",
+    "aka": "Myélopathie cervicale dégénérative (MCD)",
+    "summary": "Une compression de la moelle épinière cervicale par des lésions dégénératives : protrusions discales et ostéophytes en avant, ligaments jaunes plissés en arrière, parfois un ligament longitudinal postérieur ossifié. C'est la première cause d'atteinte médullaire de l'adulte de plus de 50 ans, et elle est souvent méconnue pendant des années car les premiers signes (mains maladroites, marche instable) sont attribués à l'âge ou à un canal carpien. Elle progresse en général lentement, par paliers ; la chirurgie stoppe la progression mais ne récupère qu'en partie la fonction perdue, d'où l'importance de la reconnaître tôt. Le modèle n'a pas de moelle épinière : il éclaire les disques rétrécis.",
+    "sections": {
+     "causes": [
+      "Cervicarthrose (après 50 ans) : protrusions discales, ostéophytes, hypertrophie des ligaments jaunes, souvent en C5-C6 et C4-C5",
+      "Canal cervical étroit constitutionnel, ossification du ligament longitudinal postérieur, instabilité (polyarthrite rhumatoïde, trisomie 21)"
+     ],
+     "symptoms": [
+      "Mains maladroites et engourdies : difficulté à boutonner, à écrire, à ramasser une pièce ; hypoesthésie hors d'un territoire tronculaire",
+      "Marche instable, élargie, chutes ; raideur des jambes",
+      "La cervicalgie manque souvent ; décharges électriques le long du dos en fléchissant la nuque (signe de Lhermitte) ; tardivement, urgences mictionnelles"
+     ],
+     "exam": [
+      "Signes pyramidaux : signe de Hoffmann, réflexes vifs, réflexe stylo-radial inversé, signe de Babinski, clonus",
+      "Marche (en tandem), signe de Romberg, test d'ouverture-fermeture des mains (moins de 20 en 10 secondes), signe de la fuite des doigts",
+      "Groupe de Cook : troubles de la marche, Hoffmann positif, réflexe stylo-radial inversé, Babinski, âge de plus de 45 ans ; 3 sur 5 positifs confirment",
+      "Sévérité : score mJOA (Japanese Orthopaedic Association modifié)"
+     ],
+     "imaging": [
+      "IRM cervicale : compression médullaire et hypersignal intramédullaire",
+      "Radiographies pour l'alignement et l'instabilité ; explorations électrophysiologiques dans les cas douteux"
+     ],
+     "differential": [
+      "Syndrome du canal carpien (symptômes limités au territoire du médian, réflexes normaux)",
+      "Sclérose en plaques, sclérose latérale amyotrophique",
+      "Carence en vitamine B12, neuropathie périphérique",
+      "Hydrocéphalie à pression normale",
+      "Tumeur médullaire"
+     ],
+     "treatment": [
+      "Adresser au chirurgien du rachis : la chirurgie (décompression avec ou sans arthrodèse) est conseillée pour les formes modérées et sévères, et proposée pour les formes légères",
+      "Forme légère non opérée : essai de rééducation structurée et supervisée avec une surveillance rapprochée ; chirurgie en cas d'aggravation",
+      "Kinésithérapie : équilibre et marche, prévention des chutes, dextérité manuelle, renforcement ; après chirurgie, rééducation neurologique",
+      "Pas de manipulation cervicale et éviter l'extension cervicale en fin d'amplitude"
+     ],
+     "redflags": [
+      "Aggravation rapide de la fonction des mains ou de la marche",
+      "Troubles urinaires récents",
+      "Signes après un traumatisme minime (syndrome centromédullaire)",
+      "Fièvre, antécédent de cancer, amaigrissement"
+     ],
+     "prognosis": "L'évolution est en général lente, par paliers, mais 20 à 60 % des patients non opérés s'aggravent avec le temps. La chirurgie stoppe la progression et améliore la fonction chez la plupart, mais les déficits anciens ne récupèrent qu'en partie."
+    },
+    "case": "Une institutrice retraitée de 66 ans a du mal depuis 6 mois à fermer ses boutons, et son écriture est devenue brouillonne. Ses mains sont engourdies en entier, et elle marche pieds écartés en se tenant à la rampe. Ses réflexes sont vifs aux bras et aux jambes, et une chiquenaude sur la pulpe du majeur fait fléchir le pouce."
+   }
+  },
+  {
+   "id": "idiopathic-scoliosis",
+   "level": 1,
+   "affected": [
+    "Seventh thoracic vertebra",
+    "Eighth thoracic vertebra",
+    "Ninth thoracic vertebra"
+   ],
+   "involved": [
+    "Seventh rib",
+    "Eighth rib",
+    "Multifidus thoracis",
+    "Longissimus thoracis"
+   ],
+   "marks": [
+    "Inferior angle of scapula",
+    "Vertebra prominens (spinous process of C7)"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "radius": 0.3,
+   "refs": [
+    "Weinstein SL et al. Adolescent idiopathic scoliosis. Lancet 2008;371:1527-1537",
+    "Negrini S et al. 2016 SOSORT guidelines: orthopaedic and rehabilitation treatment of idiopathic scoliosis during growth. Scoliosis Spinal Disord 2018;13:3",
+    "Weinstein SL et al. Effects of bracing in adolescents with idiopathic scoliosis. N Engl J Med 2013;369:1512-1521",
+    "Monticone M et al. Active self-correction and task-oriented exercises reduce spinal deformity and improve quality of life in subjects with mild adolescent idiopathic scoliosis. Results of a randomised controlled trial. Eur Spine J 2014;23:1204-1214"
+   ],
+   "en": {
+    "name": "Adolescent idiopathic scoliosis",
+    "aka": "AIS",
+    "summary": "A three-dimensional deformity of the spine with a side curve of at least 10° (Cobb angle) and rotation of the vertebrae, appearing around puberty in an otherwise healthy child, far more often in girls for curves that progress. The rotation pushes the ribs back on the convex side and makes a rib hump seen on bending forward (Adams test). The risk is progression during the growth spurt: it depends on the curve size and the remaining growth (Risser sign, menarche). Treatment follows the SOSORT guidelines: observation, scoliosis-specific exercises, bracing, and surgery for large curves.",
+    "sections": {
+     "causes": [
+      "Unknown cause (genetic and growth factors); a family history is common",
+      "Most often a right thoracic curve; girls have a much higher risk of progression"
+     ],
+     "symptoms": [
+      "Usually painless; noticed as uneven shoulders, a prominent shoulder blade, an uneven waist or a rib hump",
+      "Significant pain, a left thoracic curve or neurological symptoms are unusual and need investigation"
+     ],
+     "exam": [
+      "Adams forward bend test with a scoliometer (angle of trunk rotation): 5 to 7° or more leads to an X-ray",
+      "Shoulder and pelvic levels, waist asymmetry, plumb line from C7; leg length",
+      "Neurological examination (abdominal reflexes), skin (café-au-lait spots), joint laxity; growth stage (Tanner, menarche)"
+     ],
+     "imaging": [
+      "Standing full-spine X-ray (low dose, EOS): Cobb angle, curve type, Risser sign of skeletal maturity",
+      "MRI if atypical (pain, left thoracic curve, neurological signs, rapid progression, under 10 years)"
+     ],
+     "differential": [
+      "Postural asymmetry or a leg length difference (functional curve that disappears sitting or on bending)",
+      "Congenital scoliosis (vertebral malformation)",
+      "Neuromuscular scoliosis (cerebral palsy, myopathy)",
+      "Syndromic scoliosis (Marfan, neurofibromatosis)",
+      "Painful scoliosis: osteoid osteoma, tumour, syrinx"
+     ],
+     "treatment": [
+      "Observation with regular X-rays for small curves (10 to 20°) in a growing child",
+      "Physiotherapeutic scoliosis-specific exercises (Schroth, SEAS, Lyon method) to slow progression in mild curves and as a complement to bracing: active self-correction in 3D, stabilisation, integration into daily life",
+      "Bracing (Chêneau, Lyon or Boston brace, many hours a day) for curves of about 20/25° to 40/45° with growth remaining; it lowers the risk of reaching surgery",
+      "Surgery (posterior spinal fusion) for curves over about 45 to 50°; rehabilitation after surgery",
+      "Keep up sport and physical activity"
+     ],
+     "redflags": [
+      "Pain at night or significant pain",
+      "Left thoracic curve, rapid progression, onset before 10 years",
+      "Neurological signs, abnormal abdominal reflexes",
+      "Skin signs (café-au-lait spots, hairy patch over the spine)"
+     ],
+     "prognosis": "Curves under about 30° at the end of growth rarely progress in adulthood; curves over 50° tend to keep progressing by about 1° a year. In the BrAIST trial, bracing reduced progression to the surgical threshold, the more so the longer it was worn."
+    },
+    "case": "A 12-year-old girl is brought by her mother, who noticed that her right shoulder blade sticks out and her waist is uneven. She has no pain and has not yet had her first period. On bending forward, a hump appears on the right side of her upper back."
+   },
+   "fr": {
+    "name": "Scoliose idiopathique de l'adolescent",
+    "aka": "SIA",
+    "summary": "Une déformation tridimensionnelle du rachis avec une courbure frontale d'au moins 10° (angle de Cobb) et une rotation des vertèbres, apparaissant vers la puberté chez un enfant par ailleurs en bonne santé, beaucoup plus souvent chez la fille pour les courbures évolutives. La rotation repousse les côtes en arrière du côté convexe et forme une gibbosité visible à l'antéflexion (test d'Adams). Le risque est l'aggravation pendant le pic de croissance : il dépend de l'angle et de la croissance restante (test de Risser, premières règles). Le traitement suit les recommandations de la SOSORT : surveillance, rééducation spécifique, corset, et chirurgie pour les grandes courbures.",
+    "sections": {
+     "causes": [
+      "Cause inconnue (facteurs génétiques et de croissance) ; les antécédents familiaux sont fréquents",
+      "Le plus souvent une courbure thoracique droite ; les filles ont un risque d'aggravation bien plus élevé"
+     ],
+     "symptoms": [
+      "En général indolore ; découverte devant des épaules asymétriques, une omoplate saillante, une taille asymétrique ou une gibbosité",
+      "Une douleur importante, une courbure thoracique gauche ou des symptômes neurologiques sont inhabituels et doivent être explorés"
+     ],
+     "exam": [
+      "Test d'Adams en antéflexion avec un scoliomètre (angle de rotation du tronc) : 5 à 7° ou plus conduisent à une radiographie",
+      "Niveau des épaules et du bassin, plis de taille, fil à plomb depuis C7 ; longueur des membres inférieurs",
+      "Examen neurologique (réflexes cutanés abdominaux), peau (taches café au lait), hyperlaxité ; stade pubertaire (Tanner, premières règles)"
+     ],
+     "imaging": [
+      "Radiographie du rachis entier debout (basse dose, EOS) : angle de Cobb, type de courbure, test de Risser (maturité osseuse)",
+      "IRM si atypique (douleur, courbure thoracique gauche, signes neurologiques, aggravation rapide, avant 10 ans)"
+     ],
+     "differential": [
+      "Attitude scoliotique ou inégalité de longueur des membres inférieurs (courbure qui disparaît assis ou en antéflexion)",
+      "Scoliose congénitale (malformation vertébrale)",
+      "Scoliose neuromusculaire (paralysie cérébrale, myopathie)",
+      "Scoliose syndromique (Marfan, neurofibromatose)",
+      "Scoliose douloureuse : ostéome ostéoïde, tumeur, syringomyélie"
+     ],
+     "treatment": [
+      "Surveillance radiographique régulière des petites courbures (10 à 20°) pendant la croissance",
+      "Rééducation spécifique de la scoliose (Schroth, SEAS, méthode lyonnaise) pour freiner l'aggravation des formes légères et en complément du corset : autocorrection active en 3D, stabilisation, intégration dans la vie quotidienne",
+      "Corset (Chêneau, corset lyonnais ou de Boston, de nombreuses heures par jour) pour les courbures d'environ 20/25° à 40/45° chez l'enfant en croissance ; il diminue le risque d'atteindre le seuil chirurgical",
+      "Chirurgie (arthrodèse postérieure) au-delà de 45 à 50° environ ; rééducation postopératoire",
+      "Maintenir le sport et l'activité physique"
+     ],
+     "redflags": [
+      "Douleur nocturne ou importante",
+      "Courbure thoracique gauche, aggravation rapide, début avant 10 ans",
+      "Signes neurologiques, réflexes cutanés abdominaux anormaux",
+      "Signes cutanés (taches café au lait, touffe de poils sur le rachis)"
+     ],
+     "prognosis": "Les courbures inférieures à 30° environ en fin de croissance s'aggravent rarement à l'âge adulte ; au-delà de 50°, elles continuent de s'aggraver d'environ 1° par an. Dans l'essai BrAIST, le corset réduisait l'évolution jusqu'au seuil chirurgical, d'autant plus qu'il était porté longtemps."
+    },
+    "case": "Une fille de 12 ans est amenée par sa mère, qui a remarqué que son omoplate droite est saillante et que sa taille est asymétrique. Elle n'a aucune douleur et n'est pas encore réglée. En se penchant en avant, une bosse apparaît du côté droit du haut du dos."
+   }
+  },
+  {
+   "id": "scheuermann",
+   "level": 2,
+   "affected": [
+    "Seventh thoracic vertebra",
+    "Eighth thoracic vertebra",
+    "Ninth thoracic vertebra"
+   ],
+   "involved": [
+    "Intervertebral disc T7-T8",
+    "Intervertebral disc T8-T9",
+    "Anterior longitudinal ligament",
+    "Sternocostal part of pectoralis major"
+   ],
+   "marks": [
+    "Vertebra prominens (spinous process of C7)",
+    "Inferior angle of scapula"
+   ],
+   "view": [
+    -0.95,
+    0.2,
+    -0.2
+   ],
+   "radius": 0.3,
+   "refs": [
+    "Palazzo C, Sailhan F, Revel M. Scheuermann's disease: an update. Joint Bone Spine 2014;81:209-214",
+    "Lowe TG. Scheuermann's disease. Orthop Clin North Am 1999;30:475-487",
+    "Bezalel T et al. Scheuermann's disease: current diagnosis and treatment approach. J Back Musculoskelet Rehabil 2014;27:383-390"
+   ],
+   "en": {
+    "name": "Scheuermann disease",
+    "aka": "Scheuermann kyphosis, juvenile kyphosis, vertebral growth dystrophy",
+    "summary": "A growth disorder of the vertebral endplates in adolescence that makes several thoracic (or thoracolumbar) vertebrae wedge-shaped, giving a rigid, sharply angled round back. The radiological definition (Sørensen) is at least three adjacent vertebrae wedged by 5° or more, with irregular endplates and Schmorl nodes, and a thoracic kyphosis over about 45°. Unlike postural round back, the curve does not correct when the teenager arches. It is more common in boys, often with tight hamstrings and pectorals, and usually managed with exercise and observation.",
+    "sections": {
+     "causes": [
+      "Unknown cause; genetic factors, growth spurt, repeated loading in flexion (some sports, heavy work)",
+      "Teenage boys more than girls, age 12 to 15"
+     ],
+     "symptoms": [
+      "A round back noticed by the family; aching mid-back pain after effort or prolonged sitting, eased by rest",
+      "Thoracolumbar form: more pain, more often in athletes; the deformity is milder"
+     ],
+     "exam": [
+      "A sharply angled kyphosis on bending forward, seen from the side (Adams test), that does not straighten in prone extension",
+      "Compensatory lumbar and cervical hyperlordosis; tight hamstrings, pectorals and hip flexors",
+      "Neurological examination (rarely abnormal)"
+     ],
+     "imaging": [
+      "Standing lateral full-spine X-ray: kyphosis angle, vertebral wedging of 3 or more levels, endplate irregularity, Schmorl nodes",
+      "MRI only if neurological signs or atypical pain"
+     ],
+     "differential": [
+      "Postural round back (corrects actively)",
+      "Congenital kyphosis",
+      "Ankylosing spondylitis (older, inflammatory pain)",
+      "Infection (tuberculosis of the spine), vertebral fracture"
+     ],
+     "treatment": [
+      "Explain, reassure; keep up sport (avoid repeated loaded flexion during painful phases)",
+      "Physiotherapy: thoracic extension mobility, back extensor strengthening, stretching of the hamstrings, pectorals and hip flexors, postural awareness and core control",
+      "Bracing (extension brace) for marked curves in a teenager with growth remaining",
+      "Surgery (posterior fusion) rarely: very large curves (over about 75°), pain resistant to treatment or neurological signs"
+     ],
+     "redflags": [
+      "Neurological signs (rare cord compression)",
+      "Night pain, fever, weight loss",
+      "Rapid progression"
+     ],
+     "prognosis": "The deformity usually stops progressing at the end of growth. Adults may have more back pain and less extension than their peers, but function is usually good; large curves can be cosmetically troubling."
+    },
+    "case": "A 15-year-old boy has a round back that his parents say has got worse over the past year, and an ache between the shoulder blades after football. Seen from the side as he bends forward, his upper back makes a sharp angle, and it stays round when he lies on his front and arches. His hamstrings are very tight."
+   },
+   "fr": {
+    "name": "Maladie de Scheuermann",
+    "aka": "Dystrophie rachidienne de croissance, cyphose juvénile",
+    "summary": "Un trouble de croissance des plateaux vertébraux à l'adolescence qui rend plusieurs vertèbres thoraciques (ou thoracolombaires) cunéiformes, avec un dos rond rigide et angulaire. La définition radiologique (Sørensen) est d'au moins trois vertèbres adjacentes cunéiformisées de 5° ou plus, avec des plateaux irréguliers et des hernies intraspongieuses (nodules de Schmorl), et une cyphose thoracique au-delà de 45° environ. Contrairement à la cyphose posturale, la courbure ne se corrige pas quand l'adolescent se redresse. Elle est plus fréquente chez le garçon, souvent avec des ischio-jambiers et des pectoraux raides, et se traite en général par l'exercice et la surveillance.",
+    "sections": {
+     "causes": [
+      "Cause inconnue ; facteurs génétiques, pic de croissance, contraintes répétées en flexion (certains sports, travaux lourds)",
+      "Plus fréquente chez le garçon, entre 12 et 15 ans"
+     ],
+     "symptoms": [
+      "Un dos rond remarqué par la famille ; douleurs dorsales sourdes après l'effort ou en position assise prolongée, soulagées par le repos",
+      "Forme thoracolombaire : plus douloureuse, plus fréquente chez le sportif ; déformation plus discrète"
+     ],
+     "exam": [
+      "Une cyphose angulaire en antéflexion, vue de profil (test d'Adams), qui ne se corrige pas en extension à plat ventre",
+      "Hyperlordoses lombaire et cervicale compensatrices ; ischio-jambiers, pectoraux et fléchisseurs de hanche raides",
+      "Examen neurologique (rarement anormal)"
+     ],
+     "imaging": [
+      "Radiographie du rachis entier de profil debout : angle de cyphose, cunéiformisation de 3 vertèbres ou plus, irrégularités des plateaux, nodules de Schmorl",
+      "IRM seulement en cas de signes neurologiques ou de douleur atypique"
+     ],
+     "differential": [
+      "Cyphose posturale (se corrige activement)",
+      "Cyphose congénitale",
+      "Spondylarthrite ankylosante (plus âgé, douleur inflammatoire)",
+      "Infection (mal de Pott), fracture vertébrale"
+     ],
+     "treatment": [
+      "Expliquer, rassurer ; maintenir le sport (éviter la flexion chargée répétée en période douloureuse)",
+      "Kinésithérapie : mobilité thoracique en extension, renforcement des extenseurs du dos, étirement des ischio-jambiers, des pectoraux et des fléchisseurs de hanche, prise de conscience posturale et contrôle du tronc",
+      "Corset (en extension) pour les cyphoses marquées chez l'adolescent en croissance",
+      "Chirurgie (arthrodèse postérieure) rarement : cyphoses très importantes (au-delà de 75° environ), douleurs rebelles ou signes neurologiques"
+     ],
+     "redflags": [
+      "Signes neurologiques (compression médullaire rare)",
+      "Douleur nocturne, fièvre, amaigrissement",
+      "Aggravation rapide"
+     ],
+     "prognosis": "La déformation cesse en général d'évoluer en fin de croissance. À l'âge adulte, les patients ont parfois plus de dorsalgies et moins d'extension que les autres, mais la fonction est en général bonne ; les grandes cyphoses peuvent gêner sur le plan esthétique."
+    },
+    "case": "Un garçon de 15 ans a un dos rond qui, selon ses parents, s'est accentué depuis un an, et une douleur entre les omoplates après le football. Vu de profil en antéflexion, le haut de son dos dessine un angle marqué, qui reste rond quand il se cambre à plat ventre. Ses ischio-jambiers sont très raides."
+   }
+  },
+  {
+   "id": "thoracic-outlet",
+   "level": 3,
+   "affected": [
+    "Inferior trunk of brachial plexus"
+   ],
+   "involved": [
+    "Scalenus anterior",
+    "Scalenus medius",
+    "First rib",
+    "Subclavian artery",
+    "Subclavian vein",
+    "Pectoralis minor",
+    "Middle trunk of brachial plexus"
+   ],
+   "marks": [
+    "Coracoid process",
+    "Sternal end of clavicle"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.3,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/abd": 90,
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": 80
+     },
+     {
+      "shoulder.R/abd": 90,
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": 80
+     },
+     {
+      "shoulder.R/abd": 90,
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": 80
+     },
+     {}
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Arms up with the shoulder abducted and turned out (the Roos position, hairdressing, painting a ceiling) narrows the spaces between the scalenes, the clavicle and first rib, and under pectoralis minor, and brings on the tingling and heaviness.",
+    "fr": "Les bras levés, épaule en abduction et rotation latérale (la position de Roos, le coiffeur, peindre un plafond), rétrécissent les espaces entre les scalènes, la clavicule et la première côte, et sous le petit pectoral, et déclenchent fourmillements et lourdeur."
+   },
+   "refs": [
+    "Illig KA et al. Reporting standards of the Society for Vascular Surgery for thoracic outlet syndrome. J Vasc Surg 2016;64:e23-e35",
+    "Sanders RJ, Hammond SL, Rao NM. Diagnosis of thoracic outlet syndrome. J Vasc Surg 2007;46:601-604",
+    "Hooper TL et al. Thoracic outlet syndrome: a controversial clinical condition. Part 1: anatomy, and clinical examination/diagnosis. J Man Manip Ther 2010;18:74-83",
+    "Plewa MC, Delinger M. The false-positive rate of thoracic outlet syndrome shoulder maneuvers in healthy subjects. Acad Emerg Med 1998;5:337-342",
+    "Gillard J et al. Diagnosing thoracic outlet syndrome: contribution of provocative tests, ultrasonography, electrophysiology, and helical computed tomography in 48 patients. Joint Bone Spine 2001;68:416-424"
+   ],
+   "en": {
+    "name": "Thoracic outlet syndrome",
+    "aka": "TOS: neurogenic, venous or arterial",
+    "summary": "Compression of the brachial plexus (neurogenic TOS, over 90% of cases), the subclavian vein (venous TOS) or the subclavian artery (arterial TOS, rare) as they pass from the neck to the arm: between the anterior and middle scalenes, between the clavicle and the first rib, and under pectoralis minor. Neurogenic TOS mostly affects the lower plexus (C8, T1): pain, tingling and heaviness on the inner side of the arm and hand, worse with the arms raised. It is a controversial, often over-diagnosed condition: the provocation tests are positive in many healthy people, so the diagnosis rests on the whole picture and on excluding other causes.",
+    "sections": {
+     "causes": [
+      "Anatomy: cervical rib or fibrous band, scalene anomalies; a drooping shoulder girdle",
+      "Neck trauma (whiplash), repetitive overhead work or sport (swimming, throwing, volleyball)",
+      "Venous: effort thrombosis of the subclavian vein (Paget-Schroetter) in young athletes"
+     ],
+     "symptoms": [
+      "Neurogenic: pain in the neck, shoulder and inner arm, tingling in the ring and little fingers, heavy tired arm when the arms are raised or carrying bags; rarely wasting of the hand muscles",
+      "Venous: swollen, blue, heavy arm with visible veins",
+      "Arterial: cold, pale hand, pain on effort, emboli in the fingers"
+     ],
+     "exam": [
+      "Symptoms reproduced by the elevated arm stress test (Roos), upper limb tension test, Adson and Wright tests; pulse changes alone mean little",
+      "Tenderness over the scalenes and under the coracoid; posture of the shoulder girdle; neurological examination of the arm",
+      "Exclude cervical radiculopathy, carpal tunnel and cubital tunnel syndromes"
+     ],
+     "imaging": [
+      "Neck X-ray (cervical rib)",
+      "Duplex ultrasound with the arm in provocation positions for venous or arterial TOS; CT or MR angiography",
+      "Electromyography (often normal in neurogenic TOS)"
+     ],
+     "differential": [
+      "Cervical radiculopathy (C8)",
+      "Cubital tunnel syndrome, carpal tunnel syndrome",
+      "Shoulder pathology",
+      "Pancoast tumour",
+      "Complex regional pain syndrome"
+     ],
+     "treatment": [
+      "Neurogenic TOS: conservative care first, for at least 4 to 6 months",
+      "Physiotherapy: education and activity modification, scapular elevator and retractor strengthening, postural and breathing retraining (less upper chest breathing), scalene and pectoralis minor stretching, nerve gliding, graded return to overhead work or sport",
+      "Surgery (first rib resection, scalenectomy, removal of a cervical rib) if conservative care fails; urgent vascular surgery for venous thrombosis or arterial TOS, then rehabilitation",
+      "Botulinum toxin injection of the scalenes: evidence limited"
+     ],
+     "redflags": [
+      "Swollen, blue arm: subclavian vein thrombosis, emergency",
+      "Cold, pale hand or ischaemic fingers: arterial TOS",
+      "Wasting of the hand muscles",
+      "Smoker with C8/T1 pain and Horner syndrome: lung apex tumour"
+     ],
+     "prognosis": "Most patients with neurogenic TOS improve with a well-conducted conservative programme; surgery helps selected patients but carries risks (plexus injury). Venous and arterial forms do well when treated early."
+    },
+    "case": "A 27-year-old hairdresser has had tingling in the ring and little fingers of her right hand and a heavy, tired arm for 6 months, worse when she works with her arms raised and when she carries shopping bags. Neck movements are painless, there is no weakness, and holding both arms up and out while opening and closing the hands brings on the symptoms within a minute."
+   },
+   "fr": {
+    "name": "Syndrome du défilé thoraco-brachial",
+    "aka": "Syndrome de la traversée thoraco-brachiale (STTB) : neurogène, veineux ou artériel",
+    "summary": "Une compression du plexus brachial (forme neurogène, plus de 90 % des cas), de la veine subclavière (forme veineuse) ou de l'artère subclavière (forme artérielle, rare) lors de leur passage du cou vers le bras : entre les scalènes antérieur et moyen, entre la clavicule et la première côte, et sous le petit pectoral. La forme neurogène touche surtout le plexus inférieur (C8, T1) : douleurs, fourmillements et lourdeur du bord médial du bras et de la main, aggravés bras levés. C'est une pathologie controversée et souvent surdiagnostiquée : les tests de provocation sont positifs chez beaucoup de personnes saines, le diagnostic repose donc sur l'ensemble du tableau et l'exclusion des autres causes.",
+    "sections": {
+     "causes": [
+      "Anatomie : côte cervicale ou bande fibreuse, anomalies des scalènes ; épaules tombantes",
+      "Traumatisme cervical (coup du lapin), travail ou sport répétitif bras levés (natation, lancers, volley-ball)",
+      "Forme veineuse : thrombose d'effort de la veine subclavière (Paget-Schroetter) chez le jeune sportif"
+     ],
+     "symptoms": [
+      "Neurogène : douleurs du cou, de l'épaule et du bord médial du bras, fourmillements de l'annulaire et de l'auriculaire, bras lourd et fatigué bras levés ou en portant des sacs ; rarement une amyotrophie de la main",
+      "Veineuse : bras gonflé, bleuté, lourd, avec des veines visibles",
+      "Artérielle : main froide et pâle, douleur à l'effort, embolies digitales"
+     ],
+     "exam": [
+      "Symptômes reproduits par le test de Roos, le test de tension neurale, les manœuvres d'Adson et de Wright ; une modification du pouls seule a peu de valeur",
+      "Douleur à la palpation des scalènes et sous la coracoïde ; posture de la ceinture scapulaire ; examen neurologique du membre supérieur",
+      "Éliminer une névralgie cervico-brachiale, un canal carpien, un syndrome du tunnel cubital"
+     ],
+     "imaging": [
+      "Radiographie cervicale (côte cervicale)",
+      "Écho-Doppler bras en position de provocation pour les formes veineuse et artérielle ; angioscanner ou angio-IRM",
+      "Électromyogramme (souvent normal dans la forme neurogène)"
+     ],
+     "differential": [
+      "Névralgie cervico-brachiale (C8)",
+      "Syndrome du tunnel cubital, syndrome du canal carpien",
+      "Pathologie de l'épaule",
+      "Tumeur de l'apex pulmonaire (Pancoast-Tobias)",
+      "Syndrome douloureux régional complexe"
+     ],
+     "treatment": [
+      "Forme neurogène : traitement conservateur d'abord, pendant au moins 4 à 6 mois",
+      "Kinésithérapie : éducation et adaptation des activités, renforcement des élévateurs et rétracteurs de la scapula, rééducation posturale et ventilatoire (moins de respiration thoracique haute), étirement des scalènes et du petit pectoral, glissements neuraux, reprise progressive du travail ou du sport bras levés",
+      "Chirurgie (résection de la première côte, scalénotomie, ablation d'une côte cervicale) en cas d'échec ; chirurgie vasculaire urgente pour une thrombose veineuse ou une forme artérielle, puis rééducation",
+      "Injection de toxine botulique dans les scalènes : preuves limitées"
+     ],
+     "redflags": [
+      "Bras gonflé et bleuté : thrombose de la veine subclavière, urgence",
+      "Main froide et pâle ou doigts ischémiques : forme artérielle",
+      "Amyotrophie des muscles de la main",
+      "Fumeur avec douleur C8/T1 et syndrome de Claude Bernard-Horner : tumeur de l'apex"
+     ],
+     "prognosis": "La plupart des patients avec une forme neurogène s'améliorent avec un programme conservateur bien conduit ; la chirurgie aide des patients choisis mais comporte des risques (lésion du plexus). Les formes veineuses et artérielles évoluent bien si elles sont traitées tôt."
+    },
+    "case": "Une coiffeuse de 27 ans a depuis 6 mois des fourmillements de l'annulaire et de l'auriculaire droits et un bras lourd et fatigué, pires quand elle travaille bras levés et quand elle porte ses sacs de courses. Les mouvements du cou sont indolores, il n'y a pas de déficit, et garder les deux bras levés en ouvrant et fermant les mains déclenche les symptômes en moins d'une minute."
+   }
+  },
+  {
+   "id": "congenital-torticollis",
+   "level": 2,
+   "affected": [
+    "Sternocleidomastoid"
+   ],
+   "involved": [
+    "Descending part of trapezius",
+    "Scalenus anterior"
+   ],
+   "marks": [
+    "Mastoid process",
+    "Sternal end of clavicle"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.18,
+   "refs": [
+    "Kaplan SL, Coulter C, Sargent B. Physical therapy management of congenital muscular torticollis: a 2018 evidence-based clinical practice guideline from the APTA Academy of Pediatric Physical Therapy. Pediatr Phys Ther 2018;30:240-290",
+    "Cheng JC et al. Clinical determinants of the outcome of manual stretching in the treatment of congenital muscular torticollis in infants: a prospective study of eight hundred and twenty-one cases. J Bone Joint Surg Am 2001;83:679-687",
+    "Do TT. Congenital muscular torticollis: current concepts and review of treatment. Curr Opin Pediatr 2006;18:26-29"
+   ],
+   "en": {
+    "name": "Congenital muscular torticollis",
+    "aka": "Infant torticollis, sternocleidomastoid tumour of infancy",
+    "summary": "A shortened, sometimes thickened sternocleidomastoid muscle in a newborn, which tilts the head towards the affected side and turns the chin to the opposite side. A firm, painless lump (a fibrous 'tumour') in the muscle may appear in the first weeks. It is the third most common congenital musculoskeletal condition, linked to the position in the womb and difficult births, and often comes with a flattened head (positional plagiocephaly) and sometimes hip dysplasia. Physiotherapy started early is very effective.",
+    "sections": {
+     "causes": [
+      "Position in the womb (breech, first child, twins), difficult or assisted delivery",
+      "Fibrosis of the sternocleidomastoid; associated with hip dysplasia and foot deformities"
+     ],
+     "symptoms": [
+      "Head tilted to the side of the tight muscle and chin turned to the opposite side; prefers looking one way",
+      "A firm lump in the neck at 2 to 4 weeks in some babies",
+      "Flattening of one side of the back of the head and of the face"
+     ],
+     "exam": [
+      "Passive and active neck rotation and side bending compared with the other side (measured with an arthrodial protractor)",
+      "Palpate the muscle (lump, cord); look at the head shape and face",
+      "Screen the hips (Ortolani, Barlow) and the feet; check the eyes, development and the whole spine"
+     ],
+     "imaging": [
+      "Ultrasound of the muscle if the lump is in doubt",
+      "Hip ultrasound if there is any doubt about the hips",
+      "X-ray of the neck or other investigations if the torticollis is atypical (non-muscular)"
+     ],
+     "differential": [
+      "Postural torticollis (no muscle tightness)",
+      "Ocular torticollis (fourth nerve palsy, nystagmus)",
+      "Vertebral malformation (Klippel-Feil), atlanto-axial rotatory subluxation (older child)",
+      "Posterior fossa tumour, Sandifer syndrome (reflux)"
+     ],
+     "treatment": [
+      "Start physiotherapy as early as possible: gentle passive stretching (rotation and side bending), active rotation by play, tummy time, positioning and handling at home, carrying positions",
+      "Teach the parents a home programme; review regularly until full range and a symmetrical posture are reached",
+      "Helmet for severe persistent plagiocephaly in some cases",
+      "If tightness persists after 6 to 12 months of well-conducted therapy: botulinum toxin or surgical release of the muscle, then physiotherapy"
+     ],
+     "redflags": [
+      "Torticollis without a tight muscle, or with neurological signs, eye problems or vomiting: look for a non-muscular cause",
+      "Hip instability"
+     ],
+     "prognosis": "Over 90% resolve with physiotherapy, especially if started before 1 month of age; the later treatment starts and the more limited the rotation, the longer it takes. Surgery is needed in fewer than 10%."
+    },
+    "case": "A 6-week-old baby girl, born by breech delivery, keeps her head tilted to the right with her chin turned to the left. At 2 weeks her parents felt a firm, painless lump in the right side of her neck. The back of her head is flattening on one side, and turning her head to the right is limited."
+   },
+   "fr": {
+    "name": "Torticolis congénital musculaire",
+    "aka": "Torticolis du nourrisson, olive du sterno-cléido-mastoïdien",
+    "summary": "Un muscle sterno-cléido-mastoïdien raccourci, parfois épaissi, chez le nouveau-né, qui incline la tête du côté atteint et tourne le menton du côté opposé. Une masse ferme et indolore (l'« olive », fibreuse) peut apparaître dans le muscle les premières semaines. C'est la troisième affection musculosquelettique congénitale en fréquence, liée à la position in utero et aux accouchements difficiles, souvent associée à une plagiocéphalie positionnelle et parfois à une dysplasie de hanche. La kinésithérapie précoce est très efficace.",
+    "sections": {
+     "causes": [
+      "Position in utero (siège, premier enfant, jumeaux), accouchement difficile ou instrumental",
+      "Fibrose du sterno-cléido-mastoïdien ; associée à la dysplasie de hanche et aux déformations des pieds"
+     ],
+     "symptoms": [
+      "Tête inclinée du côté du muscle rétracté, menton tourné du côté opposé ; regarde préférentiellement d'un côté",
+      "Une masse ferme dans le cou vers 2 à 4 semaines chez certains bébés",
+      "Aplatissement d'un côté de l'arrière du crâne et asymétrie du visage"
+     ],
+     "exam": [
+      "Rotation et inclinaison passives et actives du cou comparées à l'autre côté (mesurées au goniomètre)",
+      "Palper le muscle (olive, corde) ; observer la forme du crâne et du visage",
+      "Dépister les hanches (Ortolani, Barlow) et les pieds ; vérifier les yeux, le développement et tout le rachis"
+     ],
+     "imaging": [
+      "Échographie du muscle en cas de doute sur la masse",
+      "Échographie des hanches au moindre doute",
+      "Radiographie du rachis cervical ou autres examens si le torticolis est atypique (non musculaire)"
+     ],
+     "differential": [
+      "Torticolis postural (sans rétraction musculaire)",
+      "Torticolis oculaire (paralysie du nerf trochléaire, nystagmus)",
+      "Malformation vertébrale (Klippel-Feil), subluxation rotatoire atloïdo-axoïdienne (enfant plus grand, syndrome de Grisel)",
+      "Tumeur de la fosse postérieure, syndrome de Sandifer (reflux)"
+     ],
+     "treatment": [
+      "Débuter la kinésithérapie le plus tôt possible : étirements passifs doux (rotation et inclinaison), rotation active par le jeu, temps sur le ventre, positionnement et portage à domicile",
+      "Apprendre aux parents un programme à domicile ; revoir régulièrement jusqu'à une amplitude complète et une posture symétrique",
+      "Casque pour une plagiocéphalie sévère persistante dans certains cas",
+      "Si la rétraction persiste après 6 à 12 mois de traitement bien conduit : toxine botulique ou ténotomie chirurgicale du muscle, puis kinésithérapie"
+     ],
+     "redflags": [
+      "Torticolis sans muscle rétracté, ou avec signes neurologiques, troubles oculaires ou vomissements : rechercher une cause non musculaire",
+      "Instabilité de hanche"
+     ],
+     "prognosis": "Plus de 90 % guérissent avec la kinésithérapie, surtout si elle débute avant l'âge d'un mois ; plus le traitement est tardif et la rotation limitée, plus la guérison est longue. La chirurgie est nécessaire dans moins de 10 % des cas."
+    },
+    "case": "Une petite fille de 6 semaines, née par le siège, garde la tête inclinée à droite, le menton tourné vers la gauche. À 2 semaines, ses parents ont senti une masse ferme et indolore sur le côté droit de son cou. L'arrière de son crâne s'aplatit d'un côté, et la rotation de la tête vers la droite est limitée."
+   }
+  },
+  {
+   "id": "cervicogenic-headache",
+   "level": 3,
+   "affected": [],
+   "involved": [
+    "Atlas",
+    "Axis",
+    "Intervertebral disc C2-C3",
+    "Rectus capitis posterior major",
+    "Obliquus capitis inferior",
+    "Semispinalis capitis"
+   ],
+   "marks": [
+    "Mastoid process",
+    "External occipital protuberance",
+    "Spinous process of axis"
+   ],
+   "view": [
+    -0.5,
+    0.25,
+    -0.82
+   ],
+   "radius": 0.18,
+   "refs": [
+    "Headache Classification Committee of the International Headache Society. The International Classification of Headache Disorders, 3rd edition. Cephalalgia 2018;38:1-211",
+    "Bogduk N, Govind J. Cervicogenic headache: an assessment of the evidence on clinical diagnosis, invasive tests, and treatment. Lancet Neurol 2009;8:959-968",
+    "Jull G et al. A randomized controlled trial of exercise and manipulative therapy for cervicogenic headache. Spine 2002;27:1835-1843",
+    "Ogince M et al. The diagnostic validity of the cervical flexion-rotation test in C1/2-related cervicogenic headache. Man Ther 2007;12:256-262"
+   ],
+   "en": {
+    "name": "Cervicogenic headache",
+    "aka": "Headache referred from the upper cervical spine",
+    "summary": "A headache referred from the upper neck: the C1 to C3 nerves share a nucleus with the trigeminal nerve, so pain from the upper cervical joints (C2-C3 facet, atlanto-axial joint), discs and muscles is felt in the back of the head, and can spread to the forehead and around the eye. It is one-sided, starts in the neck, and is brought on by neck movements or sustained postures, with reduced upper cervical mobility. It is a secondary headache in the ICHD-3 classification. Manual therapy combined with exercise reduces headache frequency.",
+    "sections": {
+     "causes": [
+      "Upper cervical joint dysfunction or arthritis (C2-C3, C1-C2), after whiplash, sustained postures",
+      "Middle age, women more than men"
+     ],
+     "symptoms": [
+      "One-sided headache that does not change sides, starting in the neck and spreading to the front of the head",
+      "Brought on by neck movements, sustained postures (desk, driving) or pressure on the upper neck",
+      "Reduced neck movement; ipsilateral neck, shoulder or arm discomfort; no or mild migraine features"
+     ],
+     "exam": [
+      "Upper cervical segmental examination; tender C1 to C3 joints reproducing the headache",
+      "Cervical flexion-rotation test (C1-C2 rotation)",
+      "Craniocervical flexion test (deep neck flexor control)",
+      "Screen for serious headache (SNOOP flags) and cervical arterial dysfunction before treatment"
+     ],
+     "imaging": [
+      "None routinely; imaging only to exclude other causes",
+      "Diagnostic anaesthetic blocks of the C2-C3 facet or the third occipital nerve (specialist)"
+     ],
+     "differential": [
+      "Migraine (attacks, nausea, light sensitivity, side may change)",
+      "Tension-type headache (bilateral, band-like)",
+      "Occipital neuralgia",
+      "Cervical artery dissection",
+      "Giant cell arteritis (over 50), intracranial causes"
+     ],
+     "treatment": [
+      "Explain the neck origin and triggers; headache diary",
+      "Physiotherapy: manual therapy of the upper cervical spine (mobilisation, sometimes manipulation after vascular screening), self-SNAG for C1-C2 rotation, deep neck flexor and scapular training, posture and workplace advice",
+      "Medicines for acute pain; avoid medication overuse",
+      "Specialist: anaesthetic blocks, radiofrequency neurotomy of the third occipital nerve"
+     ],
+     "redflags": [
+      "Sudden severe (thunderclap) headache",
+      "New headache after 50, jaw claudication, scalp tenderness (giant cell arteritis)",
+      "Fever, neck stiffness (meningitis)",
+      "Neurological signs, dizziness, double vision, speech trouble: dissection or stroke"
+     ],
+     "prognosis": "With manual therapy and exercise, headache frequency and intensity drop in most patients, and in the trial the benefit lasted at least a year."
+    },
+    "case": "A 45-year-old woman has had a right-sided headache several times a week for 4 months. It starts at the top of her neck behind the right ear and spreads to the forehead and around the eye, after long hours at the computer or when she turns her head. It never switches sides. With her neck fully bent forward, turning her head to the right is markedly limited."
+   },
+   "fr": {
+    "name": "Céphalée cervicogénique",
+    "aka": "Céphalée projetée depuis le rachis cervical haut",
+    "summary": "Une céphalée projetée depuis le haut du cou : les nerfs C1 à C3 partagent un noyau avec le nerf trijumeau, si bien qu'une douleur des articulations cervicales hautes (articulaire C2-C3, atloïdo-axoïdienne), des disques et des muscles est ressentie à l'arrière du crâne et peut s'étendre au front et autour de l'œil. Elle est unilatérale, part du cou et est déclenchée par les mouvements du cou ou les postures prolongées, avec une mobilité cervicale haute diminuée. C'est une céphalée secondaire de la classification ICHD-3. La thérapie manuelle associée aux exercices réduit la fréquence des céphalées.",
+    "sections": {
+     "causes": [
+      "Dysfonction ou arthrose des articulations cervicales hautes (C2-C3, C1-C2), après un coup du lapin, postures prolongées",
+      "Âge moyen, plus fréquente chez la femme"
+     ],
+     "symptoms": [
+      "Céphalée unilatérale qui ne change pas de côté, partant du cou et s'étendant vers l'avant de la tête",
+      "Déclenchée par les mouvements du cou, les postures prolongées (bureau, conduite) ou la pression du haut du cou",
+      "Mobilité cervicale diminuée ; gêne du cou, de l'épaule ou du bras du même côté ; peu ou pas de signes migraineux"
+     ],
+     "exam": [
+      "Examen segmentaire cervical haut ; douleur à la palpation de C1 à C3 qui reproduit la céphalée",
+      "Test de flexion-rotation cervicale (rotation C1-C2)",
+      "Test de flexion cranio-cervicale (contrôle des fléchisseurs profonds)",
+      "Rechercher une céphalée grave (drapeaux SNOOP) et une atteinte artérielle cervicale avant le traitement"
+     ],
+     "imaging": [
+      "Aucune en routine ; imagerie seulement pour éliminer une autre cause",
+      "Blocs anesthésiques diagnostiques de l'articulaire C2-C3 ou du troisième nerf occipital (spécialiste)"
+     ],
+     "differential": [
+      "Migraine (crises, nausées, photophobie, côté qui peut changer)",
+      "Céphalée de tension (bilatérale, en casque)",
+      "Névralgie d'Arnold (occipitale)",
+      "Dissection artérielle cervicale",
+      "Maladie de Horton (après 50 ans), causes intracrâniennes"
+     ],
+     "treatment": [
+      "Expliquer l'origine cervicale et les facteurs déclenchants ; agenda des céphalées",
+      "Kinésithérapie : thérapie manuelle du rachis cervical haut (mobilisations, parfois manipulations après dépistage vasculaire), auto-SNAG en rotation C1-C2, travail des fléchisseurs profonds et des scapulaires, conseils posturaux et ergonomiques",
+      "Médicaments de crise ; éviter l'abus médicamenteux",
+      "Spécialiste : blocs anesthésiques, thermocoagulation du troisième nerf occipital"
+     ],
+     "redflags": [
+      "Céphalée brutale et intense (en coup de tonnerre)",
+      "Céphalée récente après 50 ans, claudication de la mâchoire, douleur du cuir chevelu (maladie de Horton)",
+      "Fièvre, raideur de nuque (méningite)",
+      "Signes neurologiques, vertiges, diplopie, troubles de la parole : dissection ou AVC"
+     ],
+     "prognosis": "Avec la thérapie manuelle et les exercices, la fréquence et l'intensité des céphalées diminuent chez la plupart des patients, et dans l'essai le bénéfice persistait au moins un an."
+    },
+    "case": "Une femme de 45 ans a depuis 4 mois, plusieurs fois par semaine, une céphalée droite qui part du haut du cou derrière l'oreille droite et s'étend au front et autour de l'œil, après de longues heures sur l'ordinateur ou en tournant la tête. Elle ne change jamais de côté. Nuque fléchie au maximum, la rotation de la tête vers la droite est nettement limitée."
+   }
+  }
+ ],
+ "tests": [
+  {
+   "id": "spurling",
+   "level": 2,
+   "tested": [
+    "Roots of brachial plexus"
+   ],
+   "involved": [
+    "Intervertebral disc C5-C6",
+    "Intervertebral disc C6-C7",
+    "Sixth cervical vertebra"
+   ],
+   "marks": [
+    "Vertebra prominens (spinous process of C7)",
+    "Mastoid process"
+   ],
+   "frames": [],
+   "conditions": [
+    "cervical-radiculopathy"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Spurling RG, Scoville WB. Lateral rupture of the cervical intervertebral discs: a common cause of shoulder and arm pain. Surg Gynecol Obstet 1944;78:350-358",
+    "Tong HC, Haig AJ, Yamakawa K. The Spurling test and cervical radiculopathy. Spine 2002;27:156-159",
+    "Wainner RS et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine 2003;28:52-62",
+    "Thoomes EJ et al. Value of physical tests in diagnosing cervical radiculopathy: a systematic review. Spine J 2018;18:179-189"
+   ],
+   "en": {
+    "name": "Spurling test",
+    "aka": "Foraminal compression test",
+    "purpose": "Cervical nerve root compression in the foramen (radiculopathy)",
+    "how": [
+     "Patient sitting",
+     "The head is bent sideways, turned and slightly extended towards the painful side",
+     "The examiner presses gently down on the top of the head"
+    ],
+    "positive": "Reproduces the arm pain along the dermatome (neck pain alone does not count)",
+    "notes": [
+     "Specific (about 90%) but not very sensitive (30 to 50%): positive, it supports a radiculopathy; part of the Wainner cluster",
+     "Do not perform if a fracture, instability, myelopathy or arterial problem is suspected",
+     "The head and neck cannot move in the model: the roots and discs are lit"
+    ]
+   },
+   "fr": {
+    "name": "Test de Spurling",
+    "aka": "Test de compression foraminale",
+    "purpose": "Compression d'une racine cervicale dans le foramen (névralgie cervico-brachiale)",
+    "how": [
+     "Patient assis",
+     "La tête est inclinée, tournée et légèrement étendue du côté douloureux",
+     "L'examinateur appuie doucement vers le bas sur le sommet du crâne"
+    ],
+    "positive": "Reproduit la douleur de bras dans le dermatome (une cervicalgie seule ne compte pas)",
+    "notes": [
+     "Spécifique (environ 90 %) mais peu sensible (30 à 50 %) : positif, il conforte le diagnostic ; il fait partie du groupe de Wainner",
+     "À ne pas réaliser en cas de suspicion de fracture, d'instabilité, de myélopathie ou d'atteinte artérielle",
+     "La tête et le cou ne bougent pas dans le modèle : les racines et les disques sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "ultt",
+   "level": 2,
+   "tested": [
+    "Median nerve",
+    "Roots of brachial plexus"
+   ],
+   "involved": [
+    "Superior trunk of brachial plexus",
+    "Middle trunk of brachial plexus",
+    "Intervertebral disc C5-C6"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "shoulder.R/abd": 110,
+     "elbow.R/flex": 90
+    },
+    {
+     "shoulder.R/abd": 110,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 60
+    },
+    {
+     "shoulder.R/abd": 110,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 60,
+     "wrist.R/flex": -50
+    },
+    {
+     "shoulder.R/abd": 110,
+     "shoulder.R/rot": 60,
+     "wrist.R/flex": -50
+    }
+   ],
+   "conditions": [
+    "cervical-radiculopathy",
+    "thoracic-outlet"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Elvey RL. Physical evaluation of the peripheral nervous system in disorders of pain and dysfunction. J Hand Ther 1997;10:122-129",
+    "Wainner RS et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine 2003;28:52-62",
+    "Nee RJ et al. The validity of upper-limb neurodynamic tests for detecting peripheral neuropathic pain. J Orthop Sports Phys Ther 2012;42:413-424"
+   ],
+   "en": {
+    "name": "Upper limb tension test 1 (median nerve)",
+    "aka": "ULTT1, ULNT1, ULTT A, Elvey test",
+    "purpose": "Mechanosensitivity of the median nerve and the C5 to C7 roots (cervical radiculopathy, neural component of arm pain)",
+    "how": [
+     "Patient lying on the back; the examiner holds the shoulder girdle down",
+     "Shoulder abduction to about 110°, then wrist and finger extension and forearm supination, then shoulder external rotation",
+     "Then elbow extension; finally side bending of the neck away (sensitising) or towards (desensitising)"
+    ],
+    "positive": "Reproduces the patient's arm symptoms, with a difference from the other side, and the symptoms change with neck side bending (structural differentiation)",
+    "notes": [
+     "Very sensitive (about 97%) but not specific: a negative test helps rule out a cervical radiculopathy (Wainner)",
+     "The model shows the arm sequence: abduction, external rotation, wrist extension, elbow extension; it cannot depress the shoulder, supinate or bend the neck"
+    ]
+   },
+   "fr": {
+    "name": "Test de tension neurale du membre supérieur 1 (nerf médian)",
+    "aka": "ULTT1, ULNT1, ULTT A, test d'Elvey",
+    "purpose": "Mécanosensibilité du nerf médian et des racines C5 à C7 (névralgie cervico-brachiale, composante neurale d'une douleur de bras)",
+    "how": [
+     "Patient en décubitus dorsal ; l'examinateur maintient le moignon de l'épaule abaissé",
+     "Abduction d'épaule à 110° environ, puis extension du poignet et des doigts et supination, puis rotation latérale de l'épaule",
+     "Puis extension du coude ; enfin inclinaison du cou du côté opposé (sensibilisation) ou du même côté (désensibilisation)"
+    ],
+    "positive": "Reproduit les symptômes du bras, avec une différence par rapport à l'autre côté, et les symptômes varient avec l'inclinaison du cou (différenciation structurelle)",
+    "notes": [
+     "Très sensible (environ 97 %) mais peu spécifique : négatif, il aide à éliminer une névralgie cervico-brachiale (Wainner)",
+     "Le modèle montre la séquence du bras : abduction, rotation latérale, extension du poignet, extension du coude ; il ne peut ni abaisser l'épaule, ni supiner, ni incliner le cou"
+    ]
+   }
+  },
+  {
+   "id": "cervical-distraction",
+   "level": 2,
+   "tested": [
+    "Roots of brachial plexus"
+   ],
+   "involved": [
+    "Intervertebral disc C5-C6",
+    "Intervertebral disc C6-C7"
+   ],
+   "marks": [
+    "Vertebra prominens (spinous process of C7)",
+    "Mastoid process"
+   ],
+   "frames": [],
+   "conditions": [
+    "cervical-radiculopathy"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Viikari-Juntura E, Porras M, Laasonen EM. Validity of clinical tests in the diagnosis of root compression in cervical disc disease. Spine 1989;14:253-257",
+    "Wainner RS et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine 2003;28:52-62"
+   ],
+   "en": {
+    "name": "Cervical distraction test",
+    "aka": "Neck distraction test",
+    "purpose": "Cervical nerve root compression (relief test)",
+    "how": [
+     "Patient lying on the back (or sitting)",
+     "The examiner holds the head under the chin and the occiput",
+     "And gently lifts it, pulling the neck lengthwise (about 6 to 7 kg)"
+    ],
+    "positive": "The arm pain eases or disappears",
+    "notes": [
+     "Specific (about 90%), sensitivity about 40 to 45%; part of the Wainner cluster; a positive response suggests traction may help",
+     "The neck cannot be pulled in the model: the roots and discs are lit"
+    ]
+   },
+   "fr": {
+    "name": "Test de distraction cervicale",
+    "aka": "Test de traction cervicale",
+    "purpose": "Compression d'une racine cervicale (test de soulagement)",
+    "how": [
+     "Patient en décubitus dorsal (ou assis)",
+     "L'examinateur tient la tête sous le menton et l'occiput",
+     "Et la soulève doucement en tirant le cou dans son axe (environ 6 à 7 kg)"
+    ],
+    "positive": "La douleur de bras diminue ou disparaît",
+    "notes": [
+     "Spécifique (environ 90 %), sensibilité de 40 à 45 % environ ; il fait partie du groupe de Wainner ; une réponse positive suggère qu'une traction peut aider",
+     "Le cou ne peut pas être tiré dans le modèle : les racines et les disques sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "shoulder-abduction-relief",
+   "level": 3,
+   "tested": [
+    "Roots of brachial plexus"
+   ],
+   "involved": [
+    "Superior trunk of brachial plexus",
+    "Intervertebral disc C4-C5",
+    "Intervertebral disc C5-C6"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "shoulder.R/abd": 100,
+     "elbow.R/flex": 100
+    },
+    {
+     "shoulder.R/abd": 140,
+     "elbow.R/flex": 135,
+     "shoulder.R/rot": 20
+    }
+   ],
+   "conditions": [
+    "cervical-radiculopathy"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Davidson RI, Dunn EJ, Metzmaker JN. The shoulder abduction test in the diagnosis of radicular pain in cervical extradural compressive monoradiculopathies. Spine 1981;6:441-446",
+    "Viikari-Juntura E, Porras M, Laasonen EM. Validity of clinical tests in the diagnosis of root compression in cervical disc disease. Spine 1989;14:253-257"
+   ],
+   "en": {
+    "name": "Shoulder abduction relief sign",
+    "aka": "Bakody sign",
+    "purpose": "Cervical root compression (C4 to C6 especially)",
+    "how": [
+     "Patient sitting",
+     "Places the hand of the painful arm on top of the head",
+     "The examiner asks whether the arm pain changes"
+    ],
+    "positive": "The arm pain eases: lifting the arm slackens the root and the plexus",
+    "notes": [
+     "Specific (80 to 100%) but not sensitive (40 to 50%)",
+     "Patients often adopt this position on their own, to sleep or rest",
+     "The model raises the hand to the top of the head"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Bakody",
+    "aka": "Test de soulagement en abduction d'épaule",
+    "purpose": "Compression radiculaire cervicale (surtout C4 à C6)",
+    "how": [
+     "Patient assis",
+     "Il pose la main du bras douloureux sur le sommet de la tête",
+     "L'examinateur demande si la douleur de bras se modifie"
+    ],
+    "positive": "La douleur de bras diminue : lever le bras détend la racine et le plexus",
+    "notes": [
+     "Spécifique (80 à 100 %) mais peu sensible (40 à 50 %)",
+     "Les patients prennent souvent cette position d'eux-mêmes, pour dormir ou se reposer",
+     "Le modèle porte la main au sommet de la tête"
+    ]
+   }
+  },
+  {
+   "id": "hoffmann",
+   "level": 2,
+   "tested": [
+    "Intervertebral disc C4-C5",
+    "Intervertebral disc C5-C6"
+   ],
+   "involved": [
+    "Flexor digitorum profundus",
+    "Flexor pollicis longus",
+    "Posterior longitudinal ligament"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "cervical-myelopathy"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.42,
+   "refs": [
+    "Cook C et al. Clustered clinical findings for diagnosis of cervical spine myelopathy. J Man Manip Ther 2010;18:175-180",
+    "Glaser JA et al. Cervical spinal cord compression and the Hoffmann sign. Iowa Orthop J 2001;21:49-52",
+    "Sung RD, Wang JC. Correlation between a positive Hoffmann's reflex and cervical pathology in asymptomatic individuals. Spine 2001;26:67-70"
+   ],
+   "en": {
+    "name": "Hoffmann sign",
+    "aka": "",
+    "purpose": "Upper motor neurone lesion: cervical spinal cord compression (myelopathy)",
+    "how": [
+     "Patient's hand relaxed, wrist slightly extended, middle finger held by the examiner",
+     "The examiner flicks the nail of the middle finger downwards",
+     "And watches the thumb and index finger"
+    ],
+    "positive": "The thumb and index finger flex (pinch together)",
+    "notes": [
+     "Moderate sensitivity and specificity; it can be present in healthy people with brisk reflexes: combine with the other signs (Cook cluster: gait, inverted supinator, Babinski, age over 45)",
+     "Look also for Lhermitte sign, clonus and the grip and release test",
+     "The model cannot move the fingers, and has no spinal cord: the compressed discs and the finger flexors are lit"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Hoffmann",
+    "aka": "",
+    "purpose": "Atteinte du neurone moteur central : compression médullaire cervicale (myélopathie)",
+    "how": [
+     "Main du patient détendue, poignet légèrement en extension, majeur tenu par l'examinateur",
+     "L'examinateur donne une chiquenaude vers le bas sur l'ongle du majeur",
+     "Et observe le pouce et l'index"
+    ],
+    "positive": "Le pouce et l'index se fléchissent (pince)",
+    "notes": [
+     "Sensibilité et spécificité moyennes ; il peut exister chez des sujets sains aux réflexes vifs : l'associer aux autres signes (groupe de Cook : marche, réflexe stylo-radial inversé, Babinski, âge de plus de 45 ans)",
+     "Rechercher aussi le signe de Lhermitte, un clonus et le test d'ouverture-fermeture des mains",
+     "Le modèle ne peut pas bouger les doigts et n'a pas de moelle : les disques compressifs et les fléchisseurs des doigts sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "roos",
+   "level": 3,
+   "tested": [
+    "Inferior trunk of brachial plexus"
+   ],
+   "involved": [
+    "Scalenus anterior",
+    "Scalenus medius",
+    "First rib",
+    "Subclavian artery",
+    "Subclavian vein",
+    "Pectoralis minor"
+   ],
+   "marks": [
+    "Coracoid process"
+   ],
+   "frames": [
+    {},
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90
+    },
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 80
+    },
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 80
+    }
+   ],
+   "conditions": [
+    "thoracic-outlet"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Roos DB. Congenital anomalies associated with thoracic outlet syndrome: anatomy, symptoms, diagnosis, and treatment. Am J Surg 1976;132:771-778",
+    "Plewa MC, Delinger M. The false-positive rate of thoracic outlet syndrome shoulder maneuvers in healthy subjects. Acad Emerg Med 1998;5:337-342",
+    "Gillard J et al. Diagnosing thoracic outlet syndrome: contribution of provocative tests, ultrasonography, electrophysiology, and helical computed tomography in 48 patients. Joint Bone Spine 2001;68:416-424",
+    "Hooper TL et al. Thoracic outlet syndrome: a controversial clinical condition. Part 1: anatomy, and clinical examination/diagnosis. J Man Manip Ther 2010;18:74-83"
+   ],
+   "en": {
+    "name": "Roos test",
+    "aka": "Elevated arm stress test (EAST)",
+    "purpose": "Thoracic outlet syndrome (neurogenic or vascular)",
+    "how": [
+     "Patient sitting or standing, both arms in the \"hands up\" position: shoulders abducted to 90° and turned out, elbows bent at 90°",
+     "Slowly opens and closes the hands for up to 3 minutes",
+     "The examiner watches the hands and asks about symptoms"
+    ],
+    "positive": "Reproduction of the usual symptoms (heaviness, tingling, pain) or inability to continue for 3 minutes; pallor of the hand in vascular forms",
+    "notes": [
+     "Quite sensitive but poorly specific: many healthy people and patients with carpal tunnel syndrome also find it uncomfortable",
+     "The model holds the hands-up position; it cannot open and close the hands"
+    ]
+   },
+   "fr": {
+    "name": "Test de Roos",
+    "aka": "Elevated arm stress test (EAST), test du chandelier",
+    "purpose": "Syndrome du défilé thoraco-brachial (neurogène ou vasculaire)",
+    "how": [
+     "Patient assis ou debout, les deux bras en position « haut les mains » : épaules en abduction à 90° et rotation latérale, coudes fléchis à 90°",
+     "Il ouvre et ferme lentement les mains pendant 3 minutes au plus",
+     "L'examinateur observe les mains et interroge sur les symptômes"
+    ],
+    "positive": "Reproduction des symptômes habituels (lourdeur, fourmillements, douleur) ou impossibilité de tenir 3 minutes ; pâleur de la main dans les formes vasculaires",
+    "notes": [
+     "Assez sensible mais peu spécifique : beaucoup de sujets sains et de patients avec un canal carpien le trouvent aussi pénible",
+     "Le modèle tient la position du chandelier ; il ne peut pas ouvrir et fermer les mains"
+    ]
+   }
+  },
+  {
+   "id": "adson",
+   "level": 3,
+   "tested": [
+    "Subclavian artery",
+    "Scalenus anterior"
+   ],
+   "involved": [
+    "Inferior trunk of brachial plexus",
+    "First rib",
+    "Scalenus medius"
+   ],
+   "marks": [
+    "Sternal end of clavicle"
+   ],
+   "frames": [
+    {},
+    {
+     "shoulder.R/abd": 15,
+     "shoulder.R/flex": -15,
+     "shoulder.R/rot": 20
+    },
+    {
+     "shoulder.R/abd": 15,
+     "shoulder.R/flex": -15,
+     "shoulder.R/rot": 20
+    }
+   ],
+   "conditions": [
+    "thoracic-outlet"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Adson AW, Coffey JR. Cervical rib: a method of anterior approach for relief of symptoms by division of the scalenus anticus. Ann Surg 1927;85:839-857",
+    "Plewa MC, Delinger M. The false-positive rate of thoracic outlet syndrome shoulder maneuvers in healthy subjects. Acad Emerg Med 1998;5:337-342",
+    "Gillard J et al. Diagnosing thoracic outlet syndrome: contribution of provocative tests, ultrasonography, electrophysiology, and helical computed tomography in 48 patients. Joint Bone Spine 2001;68:416-424"
+   ],
+   "en": {
+    "name": "Adson test",
+    "aka": "Scalene manoeuvre",
+    "purpose": "Thoracic outlet syndrome: compression in the interscalene triangle (subclavian artery, lower plexus)",
+    "how": [
+     "Patient sitting; the examiner feels the radial pulse with the arm slightly abducted, extended and turned out",
+     "The patient extends the neck and turns the head towards the tested side",
+     "And takes a deep breath and holds it"
+    ],
+    "positive": "The radial pulse weakens or disappears, with reproduction of the symptoms",
+    "notes": [
+     "The pulse fades in a good share of healthy people: only the reproduction of the symptoms counts, and this test alone cannot make the diagnosis",
+     "The model shows the arm position; it cannot turn or extend the head"
+    ]
+   },
+   "fr": {
+    "name": "Manœuvre d'Adson",
+    "aka": "Manœuvre des scalènes",
+    "purpose": "Syndrome du défilé thoraco-brachial : compression dans le défilé interscalénique (artère subclavière, plexus inférieur)",
+    "how": [
+     "Patient assis ; l'examinateur prend le pouls radial, bras en légère abduction, extension et rotation latérale",
+     "Le patient étend le cou et tourne la tête du côté testé",
+     "Puis inspire profondément et bloque sa respiration"
+    ],
+    "positive": "Le pouls radial diminue ou disparaît, avec reproduction des symptômes",
+    "notes": [
+     "Le pouls s'efface chez une bonne partie des sujets sains : seule la reproduction des symptômes compte, et ce test seul ne fait pas le diagnostic",
+     "Le modèle montre la position du bras ; il ne peut pas tourner ni étendre la tête"
+    ]
+   }
+  },
+  {
+   "id": "wright",
+   "level": 3,
+   "tested": [
+    "Pectoralis minor",
+    "Axillary artery"
+   ],
+   "involved": [
+    "Subclavian artery",
+    "Inferior trunk of brachial plexus",
+    "Axillary vein"
+   ],
+   "marks": [
+    "Coracoid process"
+   ],
+   "frames": [
+    {},
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/rot": 60
+    },
+    {
+     "shoulder.R/abd": 170,
+     "shoulder.R/rot": 60
+    }
+   ],
+   "conditions": [
+    "thoracic-outlet"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Wright IS. The neurovascular syndrome produced by hyperabduction of the arms. Am Heart J 1945;29:1-19",
+    "Plewa MC, Delinger M. The false-positive rate of thoracic outlet syndrome shoulder maneuvers in healthy subjects. Acad Emerg Med 1998;5:337-342",
+    "Hooper TL et al. Thoracic outlet syndrome: a controversial clinical condition. Part 1: anatomy, and clinical examination/diagnosis. J Man Manip Ther 2010;18:74-83"
+   ],
+   "en": {
+    "name": "Wright test",
+    "aka": "Hyperabduction test",
+    "purpose": "Thoracic outlet syndrome: compression under pectoralis minor and the coracoid (and costoclavicular space)",
+    "how": [
+     "Patient sitting; the examiner feels the radial pulse",
+     "The arm is taken into abduction and external rotation, then up to full elevation (hyperabduction)",
+     "Held for about a minute"
+    ],
+    "positive": "Reproduction of the symptoms, with weakening of the pulse",
+    "notes": [
+     "Pulse loss in hyperabduction is common in healthy people; symptom reproduction is what matters",
+     "The model raises the arm into abduction with external rotation"
+    ]
+   },
+   "fr": {
+    "name": "Manœuvre de Wright",
+    "aka": "Test d'hyperabduction",
+    "purpose": "Syndrome du défilé thoraco-brachial : compression sous le petit pectoral et la coracoïde (et dans l'espace costo-claviculaire)",
+    "how": [
+     "Patient assis ; l'examinateur prend le pouls radial",
+     "Le bras est porté en abduction et rotation latérale, puis jusqu'à l'élévation complète (hyperabduction)",
+     "Position maintenue une minute environ"
+    ],
+    "positive": "Reproduction des symptômes, avec diminution du pouls",
+    "notes": [
+     "La disparition du pouls en hyperabduction est fréquente chez les sujets sains ; c'est la reproduction des symptômes qui compte",
+     "Le modèle lève le bras en abduction avec rotation latérale"
+    ]
+   }
+  },
+  {
+   "id": "adams",
+   "level": 1,
+   "tested": [
+    "Seventh thoracic vertebra",
+    "Eighth thoracic vertebra",
+    "Ninth thoracic vertebra"
+   ],
+   "involved": [
+    "Seventh rib",
+    "Eighth rib",
+    "Ninth rib"
+   ],
+   "marks": [
+    "Inferior angle of scapula",
+    "Vertebra prominens (spinous process of C7)"
+   ],
+   "frames": [],
+   "conditions": [
+    "idiopathic-scoliosis",
+    "scheuermann"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "radius": 0.3,
+   "refs": [
+    "Bunnell WP. An objective criterion for scoliosis screening. J Bone Joint Surg Am 1984;66:1381-1387",
+    "Côté P et al. A study of the diagnostic accuracy and reliability of the Scoliometer and Adam's forward bend test. Spine 1998;23:796-802",
+    "Negrini S et al. 2016 SOSORT guidelines: orthopaedic and rehabilitation treatment of idiopathic scoliosis during growth. Scoliosis Spinal Disord 2018;13:3"
+   ],
+   "en": {
+    "name": "Adams forward bend test",
+    "aka": "With a scoliometer: angle of trunk rotation",
+    "purpose": "Vertebral rotation of a structural scoliosis (rib or lumbar hump); also the shape of a kyphosis seen from the side",
+    "how": [
+     "Patient standing, feet together, knees straight, back bare",
+     "Bends forward slowly with the arms hanging and palms together",
+     "The examiner looks along the back from behind (and from the side), and measures the hump with a scoliometer"
+    ],
+    "positive": "A rib or lumbar hump on one side: structural scoliosis; an angle of trunk rotation of 5 to 7° or more calls for an X-ray. From the side, a sharp angle in the thoracic curve suggests Scheuermann disease",
+    "notes": [
+     "A postural curve disappears on bending forward; a curve from a short leg disappears sitting",
+     "The trunk cannot bend in the model: the apical vertebrae and ribs of a right thoracic curve are lit"
+    ]
+   },
+   "fr": {
+    "name": "Test d'Adams",
+    "aka": "Avec un scoliomètre : angle de rotation du tronc (ATR)",
+    "purpose": "Rotation vertébrale d'une scoliose structurale (gibbosité thoracique ou lombaire) ; aussi la forme d'une cyphose vue de profil",
+    "how": [
+     "Patient debout, pieds joints, genoux tendus, dos nu",
+     "Il se penche lentement en avant, bras pendants, paumes jointes",
+     "L'examinateur regarde le dos dans l'axe, par-derrière (et de profil), et mesure la gibbosité au scoliomètre"
+    ],
+    "positive": "Une gibbosité thoracique ou lombaire d'un côté : scoliose structurale ; un angle de rotation du tronc de 5 à 7° ou plus impose une radiographie. De profil, un angle marqué de la cyphose thoracique évoque une maladie de Scheuermann",
+    "notes": [
+     "Une attitude scoliotique disparaît en antéflexion ; une courbure due à une jambe courte disparaît en position assise",
+     "Le tronc ne peut pas se pencher dans le modèle : les vertèbres apicales et les côtes d'une courbure thoracique droite sont éclairées"
+    ]
+   }
+  },
+  {
+   "id": "canadian-c-spine",
+   "level": 2,
+   "tested": [],
+   "involved": [
+    "Axis",
+    "Fifth cervical vertebra",
+    "Sixth cervical vertebra",
+    "Seventh cervical vertebra"
+   ],
+   "marks": [
+    "Vertebra prominens (spinous process of C7)",
+    "Dens of axis"
+   ],
+   "frames": [],
+   "conditions": [
+    "whiplash"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.2
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Stiell IG et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA 2001;286:1841-1848",
+    "Stiell IG et al. The Canadian C-spine rule versus the NEXUS low-risk criteria in patients with trauma. N Engl J Med 2003;349:2510-2518"
+   ],
+   "en": {
+    "name": "Canadian C-spine rule",
+    "aka": "",
+    "purpose": "Who needs cervical spine imaging after neck trauma (alert, stable adult)",
+    "how": [
+     "1. Any high-risk factor? Age 65 or over, dangerous mechanism (fall from 1 m or 5 stairs, axial load to the head, high-speed or rollover crash, ejection, bicycle collision), or tingling in the limbs: imaging",
+     "2. Any low-risk factor that allows a safe range-of-motion assessment? Simple rear-end collision, sitting in the emergency department, walking at any time, delayed onset of neck pain, no midline tenderness. If none: imaging",
+     "3. Can the patient actively turn the head 45° to the left and right? If not: imaging"
+    ],
+    "positive": "Imaging is needed if a high-risk factor is present, if no low-risk factor is present, or if the patient cannot rotate 45° each way",
+    "notes": [
+     "Close to 100% sensitive for important cervical spine injuries, and better than the NEXUS criteria; it safely reduces imaging",
+     "Not validated in children, in unstable or confused patients, or with paralysis",
+     "A decision rule: nothing moves in the model"
+    ]
+   },
+   "fr": {
+    "name": "Règle canadienne du rachis cervical",
+    "aka": "Canadian C-spine rule",
+    "purpose": "Qui a besoin d'une imagerie du rachis cervical après un traumatisme du cou (adulte conscient et stable)",
+    "how": [
+     "1. Un facteur de haut risque ? Âge de 65 ans ou plus, mécanisme dangereux (chute de 1 m ou de 5 marches, choc axial sur la tête, accident à haute vitesse ou avec tonneau, éjection, accident de vélo), ou paresthésies des membres : imagerie",
+     "2. Un facteur de faible risque permettant d'évaluer la mobilité sans danger ? Simple choc arrière, assis aux urgences, a marché à un moment, cervicalgie d'apparition retardée, pas de douleur à la palpation médiane. Si aucun : imagerie",
+     "3. Le patient peut-il tourner activement la tête à 45° à gauche et à droite ? Sinon : imagerie"
+    ],
+    "positive": "Une imagerie est nécessaire en présence d'un facteur de haut risque, en l'absence de facteur de faible risque, ou si la rotation de 45° de chaque côté est impossible",
+    "notes": [
+     "Sensibilité proche de 100 % pour les lésions cervicales importantes, meilleure que les critères NEXUS ; elle réduit sans risque les imageries",
+     "Non validée chez l'enfant, le patient instable ou confus, ou en cas de paralysie",
+     "Une règle de décision : rien ne bouge dans le modèle"
+    ]
+   }
+  },
+  {
+   "id": "craniocervical-flexion",
+   "level": 3,
+   "tested": [
+    "Longus capitis",
+    "Vertical intermediate part of longus colli",
+    "Superior oblique part of longus colli",
+    "Inferior oblique part of longus colli"
+   ],
+   "involved": [
+    "Sternocleidomastoid",
+    "Scalenus anterior"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "neck-pain",
+    "cervicogenic-headache",
+    "whiplash"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.2
+   ],
+   "radius": 0.18,
+   "refs": [
+    "Jull GA, O'Leary SP, Falla DL. Clinical assessment of the deep cervical flexor muscles: the craniocervical flexion test. J Manipulative Physiol Ther 2008;31:525-533",
+    "Falla DL, Jull GA, Hodges PW. Patients with neck pain demonstrate reduced electromyographic activity of the deep cervical flexor muscles during performance of the craniocervical flexion test. Spine 2004;29:2108-2114"
+   ],
+   "en": {
+    "name": "Craniocervical flexion test",
+    "aka": "Deep neck flexor test (Jull)",
+    "purpose": "Activation and endurance of the deep neck flexors (longus colli and longus capitis)",
+    "how": [
+     "Patient lying on the back, knees bent, head in neutral; a pressure biofeedback cuff under the neck inflated to 20 mmHg",
+     "The patient nods gently (as if saying yes), without lifting the head, to reach 22 mmHg, then 24, 26, 28 and 30 mmHg, holding each stage 10 seconds",
+     "The examiner watches for superficial muscle overactivity (sternocleidomastoid, scalenes), jaw clenching or head retraction"
+    ],
+    "positive": "Unable to reach or hold the higher stages without substituting the superficial flexors; most people with neck pain stop below 26 mmHg",
+    "notes": [
+     "A test and a training exercise: the same task is progressed in treatment",
+     "The head cannot nod in the model: the deep neck flexors are lit, the superficial ones in amber"
+    ]
+   },
+   "fr": {
+    "name": "Test de flexion cranio-cervicale",
+    "aka": "Test des fléchisseurs profonds du cou (Jull)",
+    "purpose": "Activation et endurance des fléchisseurs profonds du cou (long du cou et long de la tête)",
+    "how": [
+     "Patient en décubitus dorsal, genoux fléchis, tête en position neutre ; un capteur de pression (Stabilizer) sous la nuque gonflé à 20 mmHg",
+     "Le patient fait un petit « oui » de la tête, sans la décoller, pour atteindre 22 mmHg, puis 24, 26, 28 et 30 mmHg, en tenant 10 secondes à chaque palier",
+     "L'examinateur surveille une suractivité des muscles superficiels (sterno-cléido-mastoïdien, scalènes), un serrement des mâchoires ou une rétraction de la tête"
+    ],
+    "positive": "Impossible d'atteindre ou de tenir les paliers supérieurs sans compensation par les fléchisseurs superficiels ; la plupart des cervicalgiques s'arrêtent sous 26 mmHg",
+    "notes": [
+     "C'est à la fois un test et un exercice : la même tâche est progressée en rééducation",
+     "La tête ne peut pas faire « oui » dans le modèle : les fléchisseurs profonds sont éclairés, les superficiels en orange"
+    ]
+   }
+  },
+  {
+   "id": "flexion-rotation",
+   "level": 3,
+   "tested": [
+    "Atlas",
+    "Axis"
+   ],
+   "involved": [
+    "Obliquus capitis inferior",
+    "Rectus capitis posterior major",
+    "Intervertebral disc C2-C3"
+   ],
+   "marks": [
+    "Dens of axis",
+    "Mastoid process",
+    "Spinous process of axis"
+   ],
+   "frames": [],
+   "conditions": [
+    "cervicogenic-headache"
+   ],
+   "view": [
+    -0.5,
+    0.25,
+    -0.82
+   ],
+   "radius": 0.16,
+   "refs": [
+    "Hall TM et al. Intertester reliability and diagnostic validity of the cervical flexion-rotation test. J Manipulative Physiol Ther 2008;31:293-300",
+    "Ogince M et al. The diagnostic validity of the cervical flexion-rotation test in C1/2-related cervicogenic headache. Man Ther 2007;12:256-262"
+   ],
+   "en": {
+    "name": "Cervical flexion-rotation test",
+    "aka": "FRT",
+    "purpose": "Rotation at C1-C2 (upper cervical dysfunction in cervicogenic headache)",
+    "how": [
+     "Patient lying on the back; the examiner fully flexes the neck to lock the lower cervical segments",
+     "Then turns the head to each side, to the end of range or to pain",
+     "Range is estimated or measured (normal about 44° each way)"
+    ],
+    "positive": "Rotation under about 32°, or more than 10° less than the other side, on the headache side",
+    "notes": [
+     "Good reliability and accuracy for C1-C2 related cervicogenic headache (sensitivity and specificity about 90% in specialist settings)",
+     "The head cannot turn in the model: the atlas, the axis and the suboccipital muscles are lit"
+    ]
+   },
+   "fr": {
+    "name": "Test de flexion-rotation cervicale",
+    "aka": "FRT",
+    "purpose": "Rotation en C1-C2 (dysfonction cervicale haute dans la céphalée cervicogénique)",
+    "how": [
+     "Patient en décubitus dorsal ; l'examinateur fléchit complètement le cou pour verrouiller les étages cervicaux inférieurs",
+     "Puis tourne la tête de chaque côté, jusqu'en fin d'amplitude ou jusqu'à la douleur",
+     "L'amplitude est estimée ou mesurée (normale environ 44° de chaque côté)"
+    ],
+    "positive": "Rotation inférieure à 32° environ, ou inférieure de plus de 10° à l'autre côté, du côté de la céphalée",
+    "notes": [
+     "Bonne fiabilité et bonne valeur diagnostique pour la céphalée cervicogénique d'origine C1-C2 (sensibilité et spécificité d'environ 90 % en milieu spécialisé)",
+     "La tête ne peut pas tourner dans le modèle : l'atlas, l'axis et les muscles sous-occipitaux sont éclairés"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1528 @@
+{
+ "region": {
+  "id": "heart",
+  "en": "Heart & vessels",
+  "fr": "Cœur et vaisseaux",
+  "domain": "cardioresp",
+  "bones": "faint"
+ },
+ "conditions": [
+  {
+   "id": "heart-failure",
+   "level": 1,
+   "affected": [
+    "Wall of ventricle"
+   ],
+   "involved": [
+    "Wall of atrium@B",
+    "Pulmonary trunk",
+    "Superior pulmonary vein@B",
+    "Inferior pulmonary vein@B",
+    "Inferior vena cava",
+    "Superior vena cava"
+   ],
+   "marks": [],
+   "view": [
+    0.15,
+    0.1,
+    1
+   ],
+   "radius": 0.27,
+   "bones": "faint",
+   "refs": [
+    "McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J 2021;42:3599-3726",
+    "O'Connor CM et al. Efficacy and safety of exercise training in patients with chronic heart failure: HF-ACTION randomized controlled trial. JAMA 2009;301:1439-1450",
+    "Long L et al. Exercise-based cardiac rehabilitation for adults with heart failure. Cochrane Database Syst Rev 2019;1:CD003331",
+    "Kitzman DW et al. Physical rehabilitation for older patients hospitalized for heart failure. N Engl J Med 2021;385:203-216"
+   ],
+   "en": {
+    "name": "Heart failure",
+    "aka": "Chronic heart failure, congestive heart failure",
+    "summary": "The heart cannot pump enough blood for the body's needs at normal filling pressures: breathlessness, fatigue and fluid retention (lung congestion, ankle oedema). It is classified by the left ventricular ejection fraction (reduced ≤ 40%, mildly reduced 41 to 49%, preserved ≥ 50%) and by symptoms (NYHA I to IV). Common in older people, it is a leading cause of hospital admission. Exercise-based cardiac rehabilitation is recommended for every stable patient: it improves exercise capacity and quality of life and reduces admissions.",
+    "sections": {
+     "causes": [
+      "Coronary disease and previous heart attack (the commonest cause of reduced ejection fraction)",
+      "High blood pressure, diabetes, obesity, ageing (preserved ejection fraction)",
+      "Valve disease, cardiomyopathies, atrial fibrillation, alcohol, chemotherapy",
+      "Triggers of decompensation: infection, fast atrial fibrillation, stopping treatment, salt, NSAIDs"
+     ],
+     "symptoms": [
+      "Breathlessness on exertion, then lying flat (orthopnoea) and waking breathless at night",
+      "Fatigue, reduced exercise tolerance",
+      "Ankle swelling, weight gain of several kilograms in days"
+     ],
+     "exam": [
+      "Pitting oedema of the ankles, raised jugular venous pressure, crackles at the lung bases, third heart sound",
+      "Weight, heart rate and rhythm, blood pressure, SpO2",
+      "NYHA class; 6-minute walk test or cardiopulmonary exercise test before training"
+     ],
+     "imaging": [
+      "Echocardiography: ejection fraction, valves, filling pressures",
+      "Natriuretic peptides (BNP, NT-proBNP), ECG",
+      "Chest X-ray: cardiomegaly, congestion, effusions"
+     ],
+     "differential": [
+      "COPD or other lung disease",
+      "Obesity and deconditioning",
+      "Anaemia, thyroid disease",
+      "Venous insufficiency or drugs (calcium blockers) for ankle swelling",
+      "Kidney or liver disease"
+     ],
+     "treatment": [
+      "Drugs for reduced ejection fraction: ACE inhibitor or sacubitril-valsartan, beta-blocker, mineralocorticoid antagonist and SGLT2 inhibitor; diuretics for congestion",
+      "Devices: implantable defibrillator, cardiac resynchronisation; LVAD or transplant in advanced disease",
+      "Cardiac rehabilitation once stable: aerobic endurance training 3 to 5 times a week (continuous at moderate intensity around the first ventilatory threshold, or interval training), Borg 11 to 14, progressed slowly; dynamic resistance training at low to moderate loads; inspiratory muscle training if the muscles are weak",
+      "In hospital and in frail older patients: early mobilisation, then balance, strength, mobility and endurance (REHAB-HF)",
+      "Education and self-care: daily weighing, salt and fluid advice, recognising decompensation, staying active"
+     ],
+     "redflags": [
+      "Weight gain of more than 2 kg in 3 days, increasing breathlessness or orthopnoea: decompensation, do not train, tell the doctor",
+      "Breathless at rest, pink frothy sputum: acute pulmonary oedema, emergency",
+      "Chest pain, syncope, palpitations, fall in blood pressure or new arrhythmia during exercise: stop"
+     ],
+     "prognosis": "A serious chronic disease: about half of patients are alive 5 years after diagnosis, though modern drugs and devices have improved this. Exercise training is safe in stable patients; it improves exercise capacity and quality of life and reduces hospital admissions, without a clear effect on mortality."
+    },
+    "case": "A 74-year-old man who had a heart attack 6 years ago has become breathless walking 50 metres, sleeps on three pillows and his ankles have swollen. He has put on 3 kg in a week. There are crackles at both lung bases, his neck veins are distended and pressing on his shins leaves a pit."
+   },
+   "fr": {
+    "name": "Insuffisance cardiaque",
+    "aka": "Insuffisance cardiaque chronique, insuffisance cardiaque congestive",
+    "summary": "Le cœur ne peut plus assurer un débit suffisant aux besoins de l'organisme avec des pressions de remplissage normales : dyspnée, fatigue et rétention hydrosodée (congestion pulmonaire, œdèmes des chevilles). On la classe selon la fraction d'éjection du ventricule gauche (réduite ≤ 40 %, modérément réduite 41 à 49 %, préservée ≥ 50 %) et selon les symptômes (NYHA I à IV). Fréquente chez le sujet âgé, c'est une cause majeure d'hospitalisation. La réadaptation cardiaque par l'exercice est recommandée chez tout patient stable : elle améliore la capacité d'effort et la qualité de vie et réduit les hospitalisations.",
+    "sections": {
+     "causes": [
+      "La maladie coronaire et un infarctus ancien (la cause la plus fréquente d'insuffisance cardiaque à fraction d'éjection réduite)",
+      "L'hypertension artérielle, le diabète, l'obésité, le vieillissement (fraction d'éjection préservée)",
+      "Valvulopathies, cardiomyopathies, fibrillation atriale, alcool, chimiothérapies",
+      "Facteurs de décompensation : infection, fibrillation atriale rapide, arrêt du traitement, écart de régime salé, AINS"
+     ],
+     "symptoms": [
+      "Dyspnée d'effort, puis en décubitus (orthopnée) et réveils nocturnes avec dyspnée",
+      "Fatigue, baisse de la tolérance à l'effort",
+      "Œdèmes des chevilles, prise de plusieurs kilos en quelques jours"
+     ],
+     "exam": [
+      "Œdèmes des chevilles prenant le godet, turgescence jugulaire, crépitants aux bases, troisième bruit (galop)",
+      "Poids, fréquence et rythme cardiaques, pression artérielle, SpO2",
+      "Classe NYHA ; test de marche de 6 minutes ou épreuve d'effort cardiorespiratoire avant le réentraînement"
+     ],
+     "imaging": [
+      "Échocardiographie : fraction d'éjection, valves, pressions de remplissage",
+      "Peptides natriurétiques (BNP, NT-proBNP), ECG",
+      "Radiographie thoracique : cardiomégalie, congestion, épanchements"
+     ],
+     "differential": [
+      "BPCO ou autre maladie respiratoire",
+      "Obésité et déconditionnement",
+      "Anémie, dysthyroïdie",
+      "Insuffisance veineuse ou médicaments (inhibiteurs calciques) pour les œdèmes",
+      "Maladie rénale ou hépatique"
+     ],
+     "treatment": [
+      "Traitement de la fraction d'éjection réduite : IEC ou sacubitril-valsartan, bêtabloquant, antagoniste des minéralocorticoïdes et inhibiteur de SGLT2 ; diurétiques contre la congestion",
+      "Dispositifs : défibrillateur implantable, resynchronisation ; assistance ventriculaire ou greffe aux stades avancés",
+      "Réadaptation cardiaque une fois stable : réentraînement aérobie en endurance 3 à 5 fois par semaine (continu à intensité modérée autour du premier seuil ventilatoire, ou en fractionné), Borg 11 à 14, progression lente ; renforcement musculaire dynamique à charges faibles à modérées ; entraînement des muscles inspiratoires s'ils sont faibles",
+      "À l'hôpital et chez le sujet âgé fragile : mobilisation précoce, puis équilibre, force, mobilité et endurance (REHAB-HF)",
+      "Éducation thérapeutique : pesée quotidienne, conseils sur le sel et les boissons, reconnaître une décompensation, rester actif"
+     ],
+     "redflags": [
+      "Prise de plus de 2 kg en 3 jours, aggravation de la dyspnée ou orthopnée : décompensation, pas de réentraînement, prévenir le médecin",
+      "Dyspnée de repos, expectoration rosée et mousseuse : œdème aigu du poumon, urgence",
+      "Douleur thoracique, syncope, palpitations, chute tensionnelle ou trouble du rythme à l'effort : arrêter"
+     ],
+     "prognosis": "Une maladie chronique grave : environ la moitié des patients sont en vie 5 ans après le diagnostic, même si les traitements et dispositifs modernes ont amélioré ce chiffre. Le réentraînement est sans danger chez le patient stable ; il améliore la capacité d'effort et la qualité de vie et réduit les hospitalisations, sans effet net sur la mortalité."
+    },
+    "case": "Un homme de 74 ans, qui a fait un infarctus il y a 6 ans, s'essouffle maintenant en marchant 50 mètres, dort avec trois oreillers et ses chevilles ont gonflé. Il a pris 3 kg en une semaine. On entend des crépitants aux deux bases, ses veines jugulaires sont turgescentes et la pression sur ses tibias laisse un godet."
+   }
+  },
+  {
+   "id": "coronary-disease",
+   "level": 1,
+   "affected": [
+    "Trunk of anterior interventricular branch of coronary artery@L",
+    "Circumflex branch of coronary artery@L",
+    "Trunk of coronary artery@L",
+    "Trunk of coronary artery"
+   ],
+   "involved": [
+    "Wall of ventricle",
+    "Ascending aorta"
+   ],
+   "marks": [],
+   "view": [
+    0.15,
+    0.1,
+    1
+   ],
+   "radius": 0.27,
+   "bones": "faint",
+   "refs": [
+    "Byrne RA et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J 2023;44:3720-3826",
+    "Dibben G et al. Exercise-based cardiac rehabilitation for coronary heart disease. Cochrane Database Syst Rev 2021;11:CD001800",
+    "Ambrosetti M et al. Secondary prevention through comprehensive cardiovascular rehabilitation: from knowledge to implementation. 2020 update. A position paper from the Secondary Prevention and Rehabilitation Section of the European Association of Preventive Cardiology. Eur J Prev Cardiol 2021;28:460-495",
+    "Pavy B et al. French Society of Cardiology guidelines for cardiac rehabilitation in adults. Arch Cardiovasc Dis 2012;105:309-328",
+    "Karvonen MJ, Kentala E, Mustala O. The effects of training on heart rate; a longitudinal study. Ann Med Exp Biol Fenn 1957;35:307-315"
+   ],
+   "en": {
+    "name": "Coronary heart disease and cardiac rehabilitation",
+    "aka": "Angina, myocardial infarction, acute coronary syndrome",
+    "summary": "Atherosclerosis narrows the coronary arteries: effort angina when supply cannot meet demand (chronic coronary syndrome), and a heart attack when a plaque ruptures and a clot blocks the artery (acute coronary syndrome, with or without ST elevation). It is treated by restoring flow (angioplasty with a stent, or bypass surgery) and by secondary prevention. Cardiac rehabilitation, in three phases, is a key part of that prevention: early mobilisation in hospital (phase I), a supervised programme of training and education (phase II, in a rehabilitation centre or as an outpatient), then lifelong activity (phase III).",
+    "sections": {
+     "causes": [
+      "Atherosclerosis: smoking, high blood pressure, high LDL cholesterol, diabetes, obesity, inactivity, family history, age, male sex",
+      "Plaque rupture with thrombosis: acute coronary syndrome",
+      "Rarer: coronary spasm, dissection (young women), embolism"
+     ],
+     "symptoms": [
+      "Effort angina: tight, heavy retrosternal pain spreading to the arm, jaw or back, brought on by effort, cold or emotion, eased within minutes by rest or nitroglycerin",
+      "Heart attack: the same pain at rest lasting more than 20 minutes, sweating, nausea, breathlessness; sometimes silent (diabetes, older people)",
+      "After the event: fatigue, anxiety, fear of effort"
+     ],
+     "exam": [
+      "Often normal between episodes",
+      "Risk factors: blood pressure, weight and waist, smoking",
+      "Exercise test before phase II: symptom-limited maximal heart rate, ischaemic threshold, blood pressure response; it sets the training intensity"
+     ],
+     "imaging": [
+      "ECG (ST changes, Q waves), troponin",
+      "Echocardiography: ejection fraction and wall motion",
+      "Coronary CT angiography, stress imaging, coronary angiography"
+     ],
+     "differential": [
+      "Gastro-oesophageal reflux, oesophageal spasm",
+      "Musculoskeletal chest pain (reproduced by pressing or moving)",
+      "Pulmonary embolism, aortic dissection, pericarditis",
+      "Anxiety and panic attacks"
+     ],
+     "treatment": [
+      "Revascularisation: primary angioplasty within hours for ST-elevation infarction, stent or coronary bypass; antiplatelet therapy, statin, beta-blocker, ACE inhibitor",
+      "Phase I (in hospital, first days): progressive mobilisation from sitting to walking and stairs, under monitoring",
+      "Phase II (supervised, about 20 sessions over 3 to 8 weeks): endurance training 3 to 5 times a week for 30 to 60 minutes, at the heart rate of the first ventilatory threshold or 60 to 80% of the heart rate reserve (Karvonen: target = rest HR + 0.6 to 0.8 × (max HR − rest HR), max HR from the exercise test), Borg 12 to 14; interval training if suitable; dynamic resistance training; education on risk factors, diet, drugs and warning signs; psychological support and stopping smoking",
+      "Phase III: lifelong regular activity (at least 150 minutes of moderate activity a week), maintenance groups (clubs Cœur et Santé)",
+      "Return to work, driving and sexual activity planned with the team"
+     ],
+     "redflags": [
+      "Chest pain at rest or lasting more than 20 minutes, or not eased by nitroglycerin: call the emergency services (15)",
+      "Angina at lower effort than before: unstable angina, stop training",
+      "During exercise: chest pain, fall in blood pressure, arrhythmia, ST depression, unusual breathlessness or dizziness: stop"
+     ],
+     "prognosis": "Cardiac rehabilitation reduces hospital admissions and heart attacks, probably reduces deaths, and improves quality of life, yet less than half of eligible patients take part. Long-term prognosis depends on the damage to the left ventricle and on lifelong control of risk factors."
+    },
+    "case": "A 56-year-old smoker had a stent placed in his left anterior descending artery 10 days ago after an anterior heart attack. His ejection fraction is 50%. On his exercise test, on a beta-blocker, he reached a maximal heart rate of 140 without pain or ST changes, and his resting heart rate is 60. He is anxious about exertion and wants to go back to work."
+   },
+   "fr": {
+    "name": "Maladie coronaire et réadaptation cardiaque",
+    "aka": "Angor, infarctus du myocarde, syndrome coronarien aigu",
+    "summary": "L'athérosclérose rétrécit les artères coronaires : angor d'effort quand l'apport ne couvre plus les besoins (syndrome coronarien chronique), et infarctus quand une plaque se rompt et qu'un caillot bouche l'artère (syndrome coronarien aigu, avec ou sans sus-décalage du segment ST). Le traitement rétablit le flux (angioplastie avec stent, ou pontage) et repose sur la prévention secondaire. La réadaptation cardiaque, en trois phases, en est un pilier : mobilisation précoce à l'hôpital (phase I), programme supervisé de réentraînement et d'éducation (phase II, en centre de SMR ou en ambulatoire), puis activité physique à vie (phase III).",
+    "sections": {
+     "causes": [
+      "Athérosclérose : tabac, hypertension artérielle, LDL-cholestérol élevé, diabète, obésité, sédentarité, antécédents familiaux, âge, sexe masculin",
+      "Rupture de plaque avec thrombose : syndrome coronarien aigu",
+      "Plus rares : spasme coronaire, dissection (femme jeune), embolie"
+     ],
+     "symptoms": [
+      "Angor d'effort : douleur rétrosternale constrictive, en étau, irradiant au bras, à la mâchoire ou au dos, déclenchée par l'effort, le froid ou l'émotion, calmée en quelques minutes par le repos ou la trinitrine",
+      "Infarctus : la même douleur au repos durant plus de 20 minutes, sueurs, nausées, dyspnée ; parfois silencieux (diabétique, sujet âgé)",
+      "Après l'accident : fatigue, anxiété, peur de l'effort"
+     ],
+     "exam": [
+      "Souvent normal entre les crises",
+      "Facteurs de risque : pression artérielle, poids et tour de taille, tabagisme",
+      "Épreuve d'effort avant la phase II : fréquence cardiaque maximale limitée par les symptômes, seuil ischémique, profil tensionnel ; elle fixe l'intensité du réentraînement"
+     ],
+     "imaging": [
+      "ECG (modifications du ST, ondes Q), troponine",
+      "Échocardiographie : fraction d'éjection et cinétique segmentaire",
+      "Coroscanner, imagerie de stress, coronarographie"
+     ],
+     "differential": [
+      "Reflux gastro-œsophagien, spasme œsophagien",
+      "Douleur pariétale (reproduite à la pression ou au mouvement)",
+      "Embolie pulmonaire, dissection aortique, péricardite",
+      "Anxiété et attaques de panique"
+     ],
+     "treatment": [
+      "Revascularisation : angioplastie primaire dans les heures qui suivent un infarctus avec sus-décalage du ST, stent ou pontage aorto-coronarien ; antiagrégants plaquettaires, statine, bêtabloquant, IEC",
+      "Phase I (à l'hôpital, premiers jours) : mobilisation progressive, du fauteuil à la marche et aux escaliers, sous surveillance",
+      "Phase II (supervisée, environ 20 séances sur 3 à 8 semaines) : réentraînement en endurance 3 à 5 fois par semaine pendant 30 à 60 minutes, à la fréquence cardiaque du premier seuil ventilatoire ou à 60 à 80 % de la réserve de fréquence cardiaque (Karvonen : FC cible = FC repos + 0,6 à 0,8 × (FC max − FC repos), FC max issue de l'épreuve d'effort), Borg 12 à 14 ; travail fractionné si adapté ; renforcement musculaire dynamique ; éducation thérapeutique sur les facteurs de risque, l'alimentation, les médicaments et les signes d'alerte ; soutien psychologique et sevrage tabagique",
+      "Phase III : activité physique régulière à vie (au moins 150 minutes d'activité modérée par semaine), clubs Cœur et Santé",
+      "Reprise du travail, de la conduite et de l'activité sexuelle préparée avec l'équipe"
+     ],
+     "redflags": [
+      "Douleur thoracique au repos, de plus de 20 minutes ou non calmée par la trinitrine : appeler le 15",
+      "Angor pour des efforts moindres qu'avant : angor instable, arrêter le réentraînement",
+      "À l'effort : douleur thoracique, chute tensionnelle, trouble du rythme, sous-décalage du ST, dyspnée inhabituelle ou malaise : arrêter"
+     ],
+     "prognosis": "La réadaptation cardiaque réduit les hospitalisations et les infarctus, réduit probablement la mortalité et améliore la qualité de vie, et pourtant moins de la moitié des patients éligibles en bénéficient. Le pronostic à long terme dépend de l'atteinte du ventricule gauche et du contrôle à vie des facteurs de risque."
+    },
+    "case": "Un fumeur de 56 ans a eu la pose d'un stent sur l'interventriculaire antérieure il y a 10 jours, après un infarctus antérieur. Sa fraction d'éjection est de 50 %. À l'épreuve d'effort, sous bêtabloquant, il a atteint une fréquence cardiaque maximale de 140 sans douleur ni modification du ST, et sa fréquence de repos est de 60. Il appréhende l'effort et veut reprendre son travail."
+   }
+  },
+  {
+   "id": "cardiac-surgery",
+   "level": 2,
+   "affected": [
+    "Body of sternum",
+    "Manubrium"
+   ],
+   "involved": [
+    "Ascending aorta",
+    "Trunk of anterior interventricular branch of coronary artery@L",
+    "Trunk of coronary artery",
+    "Anterior cusp of aortic valve",
+    "Sternocostal part of pectoralis major@B"
+   ],
+   "marks": [
+    "Jugular notch",
+    "Xiphoid process"
+   ],
+   "view": [
+    0.15,
+    0.1,
+    1
+   ],
+   "radius": 0.27,
+   "bones": "faint",
+   "refs": [
+    "Katijjahbe MA et al. Standard restrictive sternal precautions and modified sternal precautions had similar effects in people after cardiac surgery via median sternotomy (SMART Trial): a randomised trial. J Physiother 2018;64:97-106",
+    "Adams J et al. An alternative approach to prescribing sternal precautions after median sternotomy, \"Keep Your Move in the Tube\". Proc (Bayl Univ Med Cent) 2016;29:97-100",
+    "Cahalin LP, LaPier TK, Shaw DK. Sternal precautions: is it time for change? Precautions versus restrictions - a review of literature and recommendations for revision. Cardiopulm Phys Ther J 2011;22:5-15",
+    "Hulzebos EH et al. Preoperative intensive inspiratory muscle training to prevent postoperative pulmonary complications in high-risk patients undergoing CABG surgery: a randomized clinical trial. JAMA 2006;296:1851-1857",
+    "Pavy B et al. French Society of Cardiology guidelines for cardiac rehabilitation in adults. Arch Cardiovasc Dis 2012;105:309-328"
+   ],
+   "en": {
+    "name": "After cardiac surgery (median sternotomy)",
+    "aka": "Coronary bypass (CABG), valve replacement",
+    "summary": "Coronary artery bypass grafting and valve surgery are most often done through a median sternotomy: the sternum is split lengthways, then closed with steel wires; it takes about 6 to 8 weeks to unite and up to 3 months to regain its strength. After the operation the physiotherapist prevents pulmonary complications, gets the patient up early, protects the healing sternum and leads into phase II cardiac rehabilitation. Traditional strict sternal precautions (no use of the arms) are being replaced by individualised, less restrictive advice, which trials show is just as safe.",
+    "sections": {
+     "causes": [
+      "Coronary bypass for multivessel or left main disease (internal thoracic artery and saphenous vein or radial artery grafts)",
+      "Valve surgery: aortic stenosis (replacement), mitral regurgitation (repair); surgery of the aorta",
+      "Risk factors for sternal complications: obesity, diabetes, COPD and chronic cough, both internal thoracic arteries used, smoking, osteoporosis, large breasts"
+     ],
+     "symptoms": [
+      "Wound pain, worse on coughing and moving the arms",
+      "Breathlessness, weak cough, fatigue",
+      "Pain and swelling of the leg where the vein was taken"
+     ],
+     "exam": [
+      "Breathing rate, SpO2, auscultation, cough, chest drains and pacing wires",
+      "Sternal stability: click, movement or pain on coughing; wound redness or discharge",
+      "Heart rate and rhythm (atrial fibrillation in about a third), blood pressure on standing",
+      "Shoulder and thoracic mobility, posture, the vein-harvest leg"
+     ],
+     "imaging": [
+      "Chest X-ray: atelectasis, effusion, pneumothorax, sternal wires",
+      "Echocardiography: pericardial effusion, valve function",
+      "CT if sternal wound infection or instability is suspected"
+     ],
+     "differential": [
+      "Musculoskeletal chest wall and shoulder pain",
+      "Post-pericardiotomy syndrome (pericarditis)",
+      "Pulmonary embolism",
+      "Myocardial ischaemia"
+     ],
+     "treatment": [
+      "Before surgery: education, inspiratory muscle training in high-risk patients halves pulmonary complications",
+      "Day 1: sitting out and walking; breathing exercises, supported cough holding a pillow or crossing the arms over the chest, airway clearance if needed, incentive spirometry as an adjunct",
+      "Sternal protection: keep loaded arm movements close to the body (\"keep your move in the tube\"), avoid heavy pushing, pulling or lifting with both arms for 6 to 8 weeks, get up from bed by rolling to the side; progress with symptoms rather than fixed rules",
+      "Shoulder, thoracic and neck mobility exercises, posture; care of the vein-harvest leg",
+      "Phase II cardiac rehabilitation from about 1 to 3 weeks after surgery, resistance training of the arms progressively after 6 to 12 weeks; driving after about 4 to 6 weeks"
+     ],
+     "redflags": [
+      "Sternal clicking, movement or wound discharge, fever: sternal instability or mediastinitis, refer urgently",
+      "Hypotension, raised neck veins, breathlessness: pericardial tamponade",
+      "Palpitations, fast irregular pulse: atrial fibrillation",
+      "Calf pain and swelling: DVT"
+     ],
+     "prognosis": "Most patients are home within a week and back to normal activities in 2 to 3 months. Deep sternal wound infection is rare (about 1 to 2%) but serious. Cardiac rehabilitation after surgery improves exercise capacity and reduces readmissions."
+    },
+    "case": "A 68-year-old woman had a triple coronary bypass through a median sternotomy 3 days ago. She is walking on the ward but is afraid to cough and keeps her arms stiffly at her sides; she asks whether she can push herself up from the bed with her hands. The wound is dry and nothing clicks when she coughs."
+   },
+   "fr": {
+    "name": "Suites de chirurgie cardiaque (sternotomie médiane)",
+    "aka": "Pontage aorto-coronarien, remplacement valvulaire",
+    "summary": "Les pontages coronaires et la chirurgie valvulaire se font le plus souvent par sternotomie médiane : le sternum est ouvert dans sa longueur puis refermé par des fils d'acier ; il consolide en 6 à 8 semaines environ et retrouve sa solidité en 3 mois. Après l'intervention, le kinésithérapeute prévient les complications respiratoires, lève tôt le patient, protège le sternum en cours de consolidation et prépare la réadaptation cardiaque de phase II. Les précautions sternales strictes classiques (ne pas se servir des bras) laissent place à des consignes individualisées et moins restrictives, que les essais montrent tout aussi sûres.",
+    "sections": {
+     "causes": [
+      "Pontage pour atteinte pluritronculaire ou du tronc commun (greffons d'artère thoracique interne, de veine saphène ou d'artère radiale)",
+      "Chirurgie valvulaire : rétrécissement aortique (remplacement), insuffisance mitrale (plastie) ; chirurgie de l'aorte",
+      "Facteurs de risque de complication sternale : obésité, diabète, BPCO et toux chronique, utilisation des deux artères thoraciques internes, tabac, ostéoporose, poitrine volumineuse"
+     ],
+     "symptoms": [
+      "Douleur de la cicatrice, accrue par la toux et les mouvements des bras",
+      "Dyspnée, toux faible, fatigue",
+      "Douleur et œdème de la jambe de prélèvement de la veine"
+     ],
+     "exam": [
+      "Fréquence respiratoire, SpO2, auscultation, toux, drains thoraciques et électrodes de stimulation",
+      "Stabilité sternale : craquement, mobilité ou douleur à la toux ; rougeur ou écoulement de la cicatrice",
+      "Fréquence et rythme cardiaques (fibrillation atriale chez environ un tiers), pression artérielle au lever",
+      "Mobilité des épaules et du rachis thoracique, posture, jambe de prélèvement"
+     ],
+     "imaging": [
+      "Radiographie thoracique : atélectasie, épanchement, pneumothorax, fils sternaux",
+      "Échocardiographie : épanchement péricardique, fonction valvulaire",
+      "Scanner en cas de suspicion d'infection ou d'instabilité sternale"
+     ],
+     "differential": [
+      "Douleur pariétale thoracique et de l'épaule",
+      "Syndrome post-péricardiotomie (péricardite)",
+      "Embolie pulmonaire",
+      "Ischémie myocardique"
+     ],
+     "treatment": [
+      "Avant l'intervention : éducation, entraînement des muscles inspiratoires chez les patients à haut risque, qui divise par deux les complications respiratoires",
+      "J1 : lever au fauteuil et marche ; ventilation dirigée, toux en maintenant un oreiller ou en croisant les bras sur le sternum, désencombrement si besoin, spirométrie incitative en complément",
+      "Protection du sternum : garder les mouvements des bras en charge près du corps (« keep your move in the tube »), éviter de pousser, tirer ou soulever lourd avec les deux bras pendant 6 à 8 semaines, se lever du lit en passant par le côté ; progresser selon les symptômes plutôt que selon des règles fixes",
+      "Mobilité des épaules, du rachis thoracique et du cou, posture ; soins de la jambe de prélèvement",
+      "Réadaptation cardiaque de phase II dès 1 à 3 semaines après l'intervention, renforcement progressif des membres supérieurs après 6 à 12 semaines ; reprise de la conduite après 4 à 6 semaines environ"
+     ],
+     "redflags": [
+      "Craquement ou mobilité du sternum, écoulement de la cicatrice, fièvre : instabilité sternale ou médiastinite, avis urgent",
+      "Hypotension, turgescence jugulaire, dyspnée : tamponnade",
+      "Palpitations, pouls rapide et irrégulier : fibrillation atriale",
+      "Douleur et gonflement du mollet : TVP"
+     ],
+     "prognosis": "La plupart des patients rentrent chez eux en une semaine et reprennent leurs activités en 2 à 3 mois. L'infection profonde du sternum est rare (1 à 2 % environ) mais grave. La réadaptation cardiaque après chirurgie améliore la capacité d'effort et réduit les réhospitalisations."
+    },
+    "case": "Une femme de 68 ans a eu un triple pontage par sternotomie médiane il y a 3 jours. Elle marche dans le service mais a peur de tousser et garde les bras raides le long du corps ; elle demande si elle peut se redresser dans le lit en poussant sur ses mains. La cicatrice est sèche et rien ne craque quand elle tousse."
+   }
+  },
+  {
+   "id": "pad",
+   "level": 2,
+   "affected": [
+    "Femoral artery",
+    "Popliteal artery"
+   ],
+   "involved": [
+    "External iliac artery",
+    "Anterior tibial artery",
+    "Posterior tibial artery",
+    "Dorsalis pedis artery",
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius"
+   ],
+   "marks": [],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.5,
+   "refs": [
+    "Aboyans V et al. 2017 ESC Guidelines on the diagnosis and treatment of peripheral arterial diseases, in collaboration with the ESVS. Eur Heart J 2018;39:763-816",
+    "Gornik HL et al. 2024 ACC/AHA/AACVPR/APMA/ABC/SCAI/SVM/SVN/SVS/SIR/VESS guideline for the management of lower extremity peripheral artery disease. Circulation 2024;149:e1313-e1410",
+    "Lane R et al. Exercise for intermittent claudication. Cochrane Database Syst Rev 2017;12:CD000990",
+    "Hageman D et al. Supervised exercise therapy versus home-based exercise therapy versus walking advice for intermittent claudication. Cochrane Database Syst Rev 2018;4:CD005263",
+    "HAS. Prise en charge de l'artériopathie chronique oblitérante athéroscléreuse des membres inférieurs. Recommandations, 2006"
+   ],
+   "en": {
+    "name": "Peripheral arterial disease of the legs",
+    "aka": "Intermittent claudication, lower extremity arterial disease",
+    "summary": "Atherosclerosis narrows or blocks the arteries of the legs, most often the superficial femoral artery in the thigh. The classic symptom is intermittent claudication: a cramping calf pain brought on by walking and relieved within minutes by standing still; severe disease causes rest pain, ulcers and gangrene (Leriche-Fontaine stages I to IV). The diagnosis is confirmed by an ankle-brachial index of 0.90 or less. Supervised walking training is the first treatment for claudication, and these patients are at high risk of heart attack and stroke.",
+    "sections": {
+     "causes": [
+      "Smoking (the strongest risk factor) and diabetes; high blood pressure, high cholesterol, kidney disease, age",
+      "Site of the narrowing sets the site of the pain: aorto-iliac (buttock, thigh, erectile dysfunction: Leriche syndrome), femoro-popliteal (calf), below the knee (foot, diabetes)"
+     ],
+     "symptoms": [
+      "Calf pain, cramp or tiredness on walking, always at about the same distance, relieved by standing still for a few minutes (not needing to sit or bend)",
+      "Rest pain in the foot at night, eased by hanging the leg out of bed",
+      "Cold foot, slow-healing wounds, hair loss on the leg; many patients have no symptoms"
+     ],
+     "exam": [
+      "Weak or absent femoral, popliteal, posterior tibial and dorsalis pedis pulses; femoral bruit",
+      "Ankle-brachial index (ABI) ≤ 0.90; walking test on a treadmill or corridor for pain-free and maximal walking distance",
+      "Skin colour, temperature, capillary refill, Buerger test in severe disease; foot inspection"
+     ],
+     "imaging": [
+      "Duplex ultrasound: site and severity of the narrowing",
+      "CT or MR angiography before revascularisation"
+     ],
+     "differential": [
+      "Neurogenic claudication from lumbar spinal stenosis (eased by sitting or bending forward, pulses present)",
+      "Venous claudication (bursting pain, swollen leg)",
+      "Hip or knee osteoarthritis",
+      "Chronic exertional compartment syndrome, popliteal artery entrapment (young athletes)",
+      "Peripheral neuropathy"
+     ],
+     "treatment": [
+      "Supervised exercise therapy first (class I): walking at least 3 times a week for 30 to 60 minutes, for at least 12 weeks, walking until moderate to near-maximal claudication pain, resting until it settles, then walking again; it improves walking distance more than walking advice alone; structured home-based walking when supervision is not available",
+      "Stopping smoking, antiplatelet therapy and statin for everyone; control of blood pressure and diabetes",
+      "Foot care and education, especially in diabetes",
+      "Revascularisation (angioplasty with or without stent, bypass) for claudication that remains disabling after exercise therapy, and urgently for chronic limb-threatening ischaemia; exercise also after revascularisation",
+      "Amputation and prosthetic rehabilitation when the limb cannot be saved"
+     ],
+     "redflags": [
+      "Sudden pain, pallor, coldness, loss of pulses, numbness or weakness: acute limb ischaemia, emergency",
+      "Rest pain, ulcer or gangrene: chronic limb-threatening ischaemia, urgent vascular referral",
+      "Chest pain on exercise: these patients often have coronary disease too"
+     ],
+     "prognosis": "In most patients with claudication the leg remains stable for years: about 1 to 2% a year progress to critical ischaemia, more with smoking and diabetes. The main threat is cardiovascular: heart attacks and strokes. Supervised exercise roughly doubles the maximal walking distance."
+    },
+    "case": "A 66-year-old smoker with type 2 diabetes gets a cramp in his right calf after walking about 200 metres. If he stands still in front of a shop window for two minutes it goes, and he can walk the same distance again. He has no back pain, the right popliteal and foot pulses are not felt, and his ankle-brachial index is 0.65 on the right."
+   },
+   "fr": {
+    "name": "Artériopathie oblitérante des membres inférieurs (AOMI)",
+    "aka": "Claudication intermittente, AOMI",
+    "summary": "L'athérosclérose rétrécit ou bouche les artères des membres inférieurs, le plus souvent l'artère fémorale superficielle à la cuisse. Le symptôme classique est la claudication intermittente : une douleur à type de crampe du mollet déclenchée par la marche et calmée en quelques minutes par l'arrêt ; les formes graves donnent des douleurs de décubitus, des ulcères et une gangrène (stades I à IV de Leriche et Fontaine). Le diagnostic est confirmé par un index de pression systolique (IPS) inférieur ou égal à 0,90. La marche supervisée est le premier traitement de la claudication, et ces patients sont à haut risque d'infarctus et d'AVC.",
+    "sections": {
+     "causes": [
+      "Le tabac (le principal facteur de risque) et le diabète ; l'hypertension, l'hypercholestérolémie, l'insuffisance rénale, l'âge",
+      "Le siège de la sténose donne le siège de la douleur : aorto-iliaque (fesse, cuisse, dysfonction érectile : syndrome de Leriche), fémoro-poplité (mollet), jambier (pied, diabétique)"
+     ],
+     "symptoms": [
+      "Douleur, crampe ou fatigue du mollet à la marche, toujours à peu près à la même distance, calmée par quelques minutes d'arrêt debout (sans besoin de s'asseoir ni de se pencher)",
+      "Douleurs de décubitus du pied la nuit, soulagées en laissant pendre la jambe hors du lit",
+      "Pied froid, plaies qui cicatrisent mal, dépilation de la jambe ; beaucoup de patients sont asymptomatiques"
+     ],
+     "exam": [
+      "Pouls fémoral, poplité, tibial postérieur et pédieux faibles ou abolis ; souffle fémoral",
+      "Index de pression systolique (IPS) ≤ 0,90 ; test de marche sur tapis ou en couloir pour la distance sans douleur et la distance maximale",
+      "Coloration, chaleur, temps de recoloration capillaire, test de Buerger dans les formes sévères ; inspection des pieds"
+     ],
+     "imaging": [
+      "Écho-Doppler artériel : siège et sévérité de la sténose",
+      "Angioscanner ou angio-IRM avant une revascularisation"
+     ],
+     "differential": [
+      "Claudication neurogène du canal lombaire étroit (soulagée en s'asseyant ou en se penchant en avant, pouls présents)",
+      "Claudication veineuse (douleur en éclatement, jambe gonflée)",
+      "Coxarthrose ou gonarthrose",
+      "Syndrome des loges chronique d'effort, syndrome de l'artère poplitée piégée (jeune sportif)",
+      "Neuropathie périphérique"
+     ],
+     "treatment": [
+      "D'abord la réadaptation vasculaire par la marche supervisée (classe I) : au moins 3 fois par semaine pendant 30 à 60 minutes, pendant au moins 12 semaines, marcher jusqu'à une douleur de claudication modérée à presque maximale, s'arrêter jusqu'à disparition, puis repartir ; elle améliore davantage la distance de marche que le simple conseil de marcher ; programme structuré à domicile quand la supervision n'est pas possible",
+      "Arrêt du tabac, antiagrégant plaquettaire et statine pour tous ; contrôle de la tension et du diabète",
+      "Soins et éducation podologiques, surtout chez le diabétique",
+      "Revascularisation (angioplastie avec ou sans stent, pontage) si la claudication reste invalidante après la réadaptation, et en urgence en cas d'ischémie critique ; l'exercice reste utile après revascularisation",
+      "Amputation et rééducation de l'amputé appareillé quand le membre ne peut être sauvé"
+     ],
+     "redflags": [
+      "Douleur brutale, pâleur, froideur, abolition des pouls, engourdissement ou faiblesse : ischémie aiguë, urgence",
+      "Douleur de décubitus, ulcère ou gangrène : ischémie critique, avis vasculaire urgent",
+      "Douleur thoracique à l'effort : ces patients ont souvent aussi une maladie coronaire"
+     ],
+     "prognosis": "Chez la plupart des patients claudicants, la jambe reste stable pendant des années : environ 1 à 2 % par an évoluent vers l'ischémie critique, davantage avec le tabac et le diabète. La menace principale est cardiovasculaire : infarctus et AVC. La marche supervisée double environ la distance maximale de marche."
+    },
+    "case": "Un fumeur de 66 ans, diabétique de type 2, a une crampe du mollet droit après environ 200 mètres de marche. S'il s'arrête deux minutes devant une vitrine elle disparaît, et il peut refaire la même distance. Il n'a pas mal au dos, les pouls poplité et pédieux droits ne sont pas perçus et son IPS droit est à 0,65."
+   }
+  },
+  {
+   "id": "dvt",
+   "level": 2,
+   "affected": [
+    "Femoral vein",
+    "Popliteal vein",
+    "Posterior tibial vein",
+    "Fibular vein"
+   ],
+   "involved": [
+    "Soleus"
+   ],
+   "marks": [],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "radius": 0.45,
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": -35
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {
+      "ankle.R/flex": -35
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {}
+    ],
+    "hot": [],
+    "en": "Ankle pumping: the calf muscles squeeze the deep veins at each plantarflexion and empty them upward. Walking and ankle exercises prevent clots after surgery, and walking is encouraged as soon as anticoagulation has started.",
+    "fr": "Les mouvements de pompe de la cheville : les muscles du mollet compriment les veines profondes à chaque flexion plantaire et les vident vers le haut. La marche et les exercices de cheville préviennent les caillots après une opération, et la marche est encouragée dès que l'anticoagulation a commencé."
+   },
+   "refs": [
+    "Wells PS et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med 2003;349:1227-1235",
+    "Konstantinides SV et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society. Eur Heart J 2020;41:543-603",
+    "Kahn SR et al. Compression stockings to prevent post-thrombotic syndrome: a randomised placebo-controlled trial. Lancet 2014;383:880-888",
+    "Aissaoui N et al. A meta-analysis of bed rest versus early ambulation in the management of pulmonary embolism, deep vein thrombosis, or both. Int J Cardiol 2009;137:37-41",
+    "Hillegass E et al. Role of physical therapists in the management of individuals at risk for or diagnosed with venous thromboembolism: evidence-based clinical practice guideline 2022. Phys Ther 2022;102:pzac057"
+   ],
+   "en": {
+    "name": "Deep vein thrombosis and pulmonary embolism",
+    "aka": "DVT, venous thromboembolism (VTE), PE",
+    "summary": "A blood clot in a deep vein of the leg (calf veins, popliteal, femoral) or pelvis; a piece can break off and lodge in the lung arteries (pulmonary embolism, which the model shows only by the leg veins). Stasis, vessel wall injury and hypercoagulability (Virchow's triad) favour it: surgery, immobilisation and cancer above all. The physiotherapist meets it daily: preventing it, recognising it (the Wells score, not Homans' sign) and getting the patient walking again, since early mobilisation under anticoagulation is safe and does not raise the risk of embolism.",
+    "sections": {
+     "causes": [
+      "Major surgery (hip and knee replacement, hip fracture, cancer surgery), plaster or immobilisation of the leg, bed rest, long journeys",
+      "Active cancer, pregnancy and the post-partum, oestrogen pill, obesity, previous VTE, thrombophilia",
+      "Paralysis (stroke, spinal cord injury), heart failure, infection, older age"
+     ],
+     "symptoms": [
+      "Calf pain or tightness, swelling of one leg, warmth, redness; often few or no symptoms",
+      "Pulmonary embolism: sudden breathlessness, pleuritic chest pain, haemoptysis, tachycardia, fainting"
+     ],
+     "exam": [
+      "Calf circumference 10 cm below the tibial tuberosity: a difference of 3 cm or more; pitting oedema of one leg, dilated superficial veins, tenderness along the deep veins",
+      "Wells score to estimate the probability; Homans sign is unreliable",
+      "Heart rate, breathing rate, SpO2 (pulmonary embolism)"
+     ],
+     "imaging": [
+      "D-dimer when the probability is low (a normal value rules it out)",
+      "Compression ultrasound of the leg veins",
+      "CT pulmonary angiography or V/Q scan for pulmonary embolism"
+     ],
+     "differential": [
+      "Ruptured Baker cyst",
+      "Calf muscle tear (tennis leg)",
+      "Cellulitis",
+      "Superficial thrombophlebitis",
+      "Lymphoedema, venous insufficiency, heart failure (often both legs)"
+     ],
+     "treatment": [
+      "Anticoagulation for at least 3 months (direct oral anticoagulants or low molecular weight heparin)",
+      "Walking as soon as anticoagulation has started and symptoms allow: no bed rest (it does not prevent embolism and has its own harms); in stable pulmonary embolism also early mobilisation",
+      "Compression stockings to ease pain and swelling (they do not reliably prevent post-thrombotic syndrome)",
+      "Prevention by the physiotherapist after surgery: early getting up, walking, ankle pumps, hydration, mechanical prophylaxis (stockings, intermittent pneumatic compression) as prescribed",
+      "Later: exercise training for post-thrombotic syndrome and after pulmonary embolism (breathlessness)"
+     ],
+     "redflags": [
+      "Suspected DVT: stop the session and refer the same day, do not massage the calf",
+      "Sudden breathlessness, chest pain, haemoptysis, fainting: pulmonary embolism, call the emergency services",
+      "Bleeding on anticoagulation: black stools, blood in the urine, head injury"
+     ],
+     "prognosis": "Treated DVT usually settles over weeks. Up to a third or more develop a post-thrombotic syndrome (heaviness, swelling, skin changes, sometimes ulcers), and recurrence is common after unprovoked clots. Untreated pulmonary embolism can kill; a few survivors develop chronic thromboembolic pulmonary hypertension."
+    },
+    "case": "A 71-year-old woman had a total knee replacement 8 days ago and stopped her injections at discharge. Today her right calf is tight and painful and the leg is swollen to the knee: the calf measures 4 cm more than the left 10 cm below the tibial tuberosity, and pressing on the shin leaves a pit. She has no fever and is not breathless."
+   },
+   "fr": {
+    "name": "Thrombose veineuse profonde et embolie pulmonaire",
+    "aka": "TVP, phlébite, maladie thromboembolique veineuse (MTEV), EP",
+    "summary": "Un caillot dans une veine profonde du membre inférieur (veines du mollet, poplitée, fémorale) ou du bassin ; un fragment peut migrer et se bloquer dans les artères pulmonaires (embolie pulmonaire, que le modèle ne montre que par les veines de la jambe). La stase, la lésion de la paroi et l'hypercoagulabilité (triade de Virchow) la favorisent : surtout la chirurgie, l'immobilisation et le cancer. Le kinésithérapeute la rencontre chaque jour : la prévenir, la reconnaître (le score de Wells, pas le signe de Homans) et remettre le patient debout, car la mobilisation précoce sous anticoagulant est sans danger et n'augmente pas le risque d'embolie.",
+    "sections": {
+     "causes": [
+      "Chirurgie lourde (prothèse de hanche et de genou, fracture du col du fémur, chirurgie du cancer), plâtre ou immobilisation du membre, alitement, longs voyages",
+      "Cancer évolutif, grossesse et post-partum, pilule œstroprogestative, obésité, antécédent de MTEV, thrombophilie",
+      "Paralysie (AVC, lésion médullaire), insuffisance cardiaque, infection, âge"
+     ],
+     "symptoms": [
+      "Douleur ou tension du mollet, gonflement d'une jambe, chaleur, rougeur ; souvent peu ou pas de symptômes",
+      "Embolie pulmonaire : dyspnée brutale, douleur thoracique de type pleural, hémoptysie, tachycardie, malaise"
+     ],
+     "exam": [
+      "Périmètre du mollet 10 cm sous la tubérosité tibiale : une différence de 3 cm ou plus ; œdème prenant le godet d'un seul membre, circulation veineuse collatérale, douleur sur le trajet des veines profondes ; perte du ballant du mollet",
+      "Score de Wells pour estimer la probabilité ; le signe de Homans n'est pas fiable",
+      "Fréquence cardiaque, fréquence respiratoire, SpO2 (embolie pulmonaire)"
+     ],
+     "imaging": [
+      "D-dimères quand la probabilité est faible (un taux normal élimine le diagnostic)",
+      "Écho-Doppler veineux de compression",
+      "Angioscanner thoracique ou scintigraphie de ventilation-perfusion pour l'embolie pulmonaire"
+     ],
+     "differential": [
+      "Rupture de kyste poplité (kyste de Baker)",
+      "Déchirure du mollet (« coup de fouet »)",
+      "Érysipèle (dermohypodermite)",
+      "Thrombose veineuse superficielle",
+      "Lymphœdème, insuffisance veineuse, insuffisance cardiaque (souvent bilatéraux)"
+     ],
+     "treatment": [
+      "Anticoagulation pendant au moins 3 mois (anticoagulants oraux directs ou héparine de bas poids moléculaire)",
+      "Marche dès que l'anticoagulation a commencé et que les symptômes le permettent : pas d'alitement (il ne prévient pas l'embolie et a ses propres méfaits) ; dans l'embolie pulmonaire stable, mobilisation précoce aussi",
+      "Bas de compression pour soulager la douleur et l'œdème (ils ne préviennent pas de façon fiable le syndrome post-thrombotique)",
+      "Prévention par le kinésithérapeute après chirurgie : lever précoce, marche, mouvements de pompe de la cheville, hydratation, prophylaxie mécanique (bas, compression pneumatique intermittente) selon la prescription",
+      "À distance : réentraînement à l'effort pour le syndrome post-thrombotique et après une embolie pulmonaire (dyspnée)"
+     ],
+     "redflags": [
+      "Suspicion de TVP : arrêter la séance et adresser le jour même, ne pas masser le mollet",
+      "Dyspnée brutale, douleur thoracique, hémoptysie, malaise : embolie pulmonaire, appeler le 15",
+      "Saignement sous anticoagulant : selles noires, sang dans les urines, traumatisme crânien"
+     ],
+     "prognosis": "La TVP traitée s'améliore en quelques semaines. Jusqu'à un tiers ou plus des patients gardent un syndrome post-thrombotique (lourdeur, œdème, troubles trophiques, parfois ulcère), et les récidives sont fréquentes après une thrombose non provoquée. L'embolie pulmonaire non traitée peut tuer ; quelques survivants développent une hypertension pulmonaire thromboembolique chronique."
+    },
+    "case": "Une femme de 71 ans a eu une prothèse totale de genou il y a 8 jours et a arrêté ses injections à la sortie. Aujourd'hui son mollet droit est tendu et douloureux et la jambe a gonflé jusqu'au genou : le mollet mesure 4 cm de plus qu'à gauche 10 cm sous la tubérosité tibiale, et la pression sur le tibia laisse un godet. Elle n'a pas de fièvre et n'est pas essoufflée."
+   }
+  },
+  {
+   "id": "venous-insufficiency",
+   "level": 2,
+   "affected": [
+    "Great saphenous vein",
+    "Small saphenous vein"
+   ],
+   "involved": [
+    "Popliteal vein",
+    "Posterior tibial vein",
+    "Soleus",
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius"
+   ],
+   "marks": [
+    "Medial malleolus"
+   ],
+   "view": [
+    0.85,
+    0.25,
+    -0.45
+   ],
+   "radius": 0.45,
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": -35
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {
+      "ankle.R/flex": -35
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {}
+    ],
+    "hot": [],
+    "en": "The calf muscle pump: each plantarflexion squeezes the deep veins and pushes blood up; when valves leak, blood falls back and pools in the superficial veins. Ankle exercises, walking and compression support the pump. The circle marks where venous ulcers form, above the medial malleolus.",
+    "fr": "La pompe musculaire du mollet : chaque flexion plantaire comprime les veines profondes et chasse le sang vers le haut ; quand les valvules fuient, le sang reflue et stagne dans les veines superficielles. Les exercices de cheville, la marche et la compression soutiennent la pompe. Le cercle marque la zone des ulcères veineux, au-dessus de la malléole médiale."
+   },
+   "refs": [
+    "De Maeseneer MG et al. European Society for Vascular Surgery (ESVS) 2022 clinical practice guidelines on the management of chronic venous disease of the lower limbs. Eur J Vasc Endovasc Surg 2022;63:184-267",
+    "Lurie F et al. The 2020 update of the CEAP classification system and reporting standards. J Vasc Surg Venous Lymphat Disord 2020;8:342-352",
+    "O'Meara S et al. Compression for venous leg ulcers. Cochrane Database Syst Rev 2012;11:CD000265",
+    "Padberg FT Jr et al. Structured exercise improves calf muscle pump function in chronic venous insufficiency: a randomized trial. J Vasc Surg 2004;39:79-87",
+    "HAS. Dispositifs de compression médicale à usage individuel : utilisation en pathologies vasculaires. 2010"
+   ],
+   "en": {
+    "name": "Chronic venous insufficiency",
+    "aka": "Chronic venous disease, varicose veins",
+    "summary": "Leaking valves in the leg veins (superficial, perforating or deep), and a weak calf muscle pump, keep venous pressure high in the standing leg: varicose veins, oedema, skin changes and finally ulcers above the medial malleolus. It is graded by the CEAP classification (C0 to C6). Very common, especially in women and with age, it is treated with compression, activity that works the calf pump, and procedures on the refluxing veins.",
+    "sections": {
+     "causes": [
+      "Primary valve weakness, often familial; pregnancies, standing jobs, obesity, age",
+      "Post-thrombotic syndrome after a DVT (deep reflux or obstruction)",
+      "Poor calf pump: stiff ankle, inactivity, paralysis"
+     ],
+     "symptoms": [
+      "Heavy, aching, tired legs, worse at the end of the day, when standing and in the heat, relieved by elevation and walking",
+      "Swelling of the ankles in the evening, night cramps, itching",
+      "Visible varicose veins; brown skin, eczema, hardened skin, and ulcers"
+     ],
+     "exam": [
+      "Examination standing: varicose veins along the great (medial) and small (back of the calf) saphenous veins, corona phlebectatica at the ankle",
+      "CEAP: C1 telangiectasia, C2 varicose veins, C3 oedema, C4 skin changes (pigmentation, eczema, lipodermatosclerosis, white atrophy), C5 healed and C6 active ulcer",
+      "Ankle range of motion and calf strength (heel raises)",
+      "Pedal pulses and ankle-brachial index before compression"
+     ],
+     "imaging": [
+      "Duplex ultrasound standing: reflux longer than 0.5 s in superficial veins, 1 s in deep veins; sites of reflux and of obstruction"
+     ],
+     "differential": [
+      "Lymphoedema (Stemmer sign, foot involved)",
+      "Heart failure, kidney disease, drugs (both legs)",
+      "DVT (acute, one leg)",
+      "Arterial or mixed ulcer (low ABI)",
+      "Lipoedema (fat, spares the feet, women)"
+     ],
+     "treatment": [
+      "Medical compression stockings (French classes 2 to 3, about 15 to 36 mmHg) for symptoms and oedema; multilayer bandaging to heal ulcers; check the ABI first (strong compression contraindicated if very low)",
+      "Walking, ankle pumps and calf exercises, ankle mobility: a structured programme improves the calf pump",
+      "Leg elevation, weight loss, avoiding long standing still",
+      "Endovenous thermal ablation (laser, radiofrequency), foam sclerotherapy or surgery for symptomatic saphenous reflux; venoactive drugs have a small effect on symptoms",
+      "Manual lymphatic drainage and pressotherapy have little evidence here; physiotherapy focuses on the pump and compression"
+     ],
+     "redflags": [
+      "Sudden painful swelling of one leg: DVT",
+      "Red, hot, spreading area with fever: cellulitis (erysipelas)",
+      "Bleeding from a varicose vein: lie down, raise the leg, press",
+      "An ulcer that does not heal or looks unusual: biopsy, check arterial status"
+     ],
+     "prognosis": "A chronic, slowly progressive condition. Compression and treatment of reflux relieve symptoms and help ulcers heal, but ulcers recur in many patients without long-term compression. Varicose veins can come back after treatment."
+    },
+    "case": "A 62-year-old former cashier has heavy, aching legs at the end of the day and her ankles swell in the evening, better after a night's rest. Standing, tortuous veins run along the inner side of the right leg, and the skin above the medial malleolus is brown and hard. Her pedal pulses are normal and she has no history of a clot."
+   },
+   "fr": {
+    "name": "Insuffisance veineuse chronique",
+    "aka": "Maladie veineuse chronique, varices",
+    "summary": "Des valvules incontinentes des veines du membre inférieur (superficielles, perforantes ou profondes), et une pompe musculaire du mollet insuffisante, maintiennent une pression veineuse élevée en position debout : varices, œdème, troubles trophiques puis ulcères au-dessus de la malléole médiale. On la classe selon la classification CEAP (C0 à C6). Très fréquente, surtout chez la femme et avec l'âge, elle se traite par la compression, l'activité qui sollicite la pompe du mollet et les gestes sur les veines qui refluent.",
+    "sections": {
+     "causes": [
+      "Faiblesse valvulaire primitive, souvent familiale ; grossesses, station debout prolongée, obésité, âge",
+      "Syndrome post-thrombotique après une TVP (reflux ou obstruction profonds)",
+      "Pompe du mollet déficiente : cheville raide, sédentarité, paralysie"
+     ],
+     "symptoms": [
+      "Jambes lourdes, douloureuses, fatiguées, pires en fin de journée, debout et à la chaleur, soulagées par la surélévation et la marche",
+      "Œdème des chevilles le soir, crampes nocturnes, prurit",
+      "Varices visibles ; peau brune, eczéma, peau indurée et ulcères"
+     ],
+     "exam": [
+      "Examen debout : varices sur le trajet des veines grande saphène (face médiale) et petite saphène (arrière du mollet), corona phlebectatica à la cheville",
+      "CEAP : C1 télangiectasies, C2 varices, C3 œdème, C4 troubles trophiques (dermite ocre, eczéma, hypodermite scléreuse, atrophie blanche), C5 ulcère cicatrisé et C6 ulcère ouvert",
+      "Mobilité de la cheville et force du mollet (montées sur pointe)",
+      "Pouls distaux et IPS avant toute compression"
+     ],
+     "imaging": [
+      "Écho-Doppler veineux debout : reflux de plus de 0,5 s dans les veines superficielles, 1 s dans les veines profondes ; sièges du reflux et de l'obstruction"
+     ],
+     "differential": [
+      "Lymphœdème (signe de Stemmer, pied atteint)",
+      "Insuffisance cardiaque, maladie rénale, médicaments (bilatéral)",
+      "TVP (aiguë, un seul membre)",
+      "Ulcère artériel ou mixte (IPS bas)",
+      "Lipœdème (graisse, respecte les pieds, femmes)"
+     ],
+     "treatment": [
+      "Bas de compression médicale (classes françaises 2 à 3, environ 15 à 36 mmHg) contre les symptômes et l'œdème ; bandages multicouches pour cicatriser les ulcères ; vérifier l'IPS avant (compression forte contre-indiquée s'il est très bas)",
+      "Marche, mouvements de pompe et renforcement du mollet, mobilité de la cheville : un programme structuré améliore la pompe musculaire",
+      "Surélévation des jambes, perte de poids, éviter la station debout immobile",
+      "Ablation thermique endoveineuse (laser, radiofréquence), sclérothérapie à la mousse ou chirurgie en cas de reflux saphène symptomatique ; les veinotoniques ont un petit effet sur les symptômes",
+      "Le drainage lymphatique manuel et la pressothérapie ont peu de preuves ici ; la kinésithérapie vise la pompe et la compression"
+     ],
+     "redflags": [
+      "Gonflement brutal et douloureux d'une jambe : TVP",
+      "Placard rouge, chaud, extensif avec fièvre : érysipèle",
+      "Saignement d'une varice : allonger, surélever la jambe, comprimer",
+      "Ulcère qui ne cicatrise pas ou d'aspect inhabituel : biopsie, bilan artériel"
+     ],
+     "prognosis": "Une affection chronique, lentement évolutive. La compression et le traitement du reflux soulagent les symptômes et aident les ulcères à cicatriser, mais les ulcères récidivent souvent sans compression au long cours. Les varices peuvent réapparaître après traitement."
+    },
+    "case": "Une ancienne caissière de 62 ans a les jambes lourdes et douloureuses en fin de journée et ses chevilles gonflent le soir, mieux après une nuit de repos. Debout, des veines tortueuses courent sur la face médiale de la jambe droite, et la peau au-dessus de la malléole médiale est brune et indurée. Ses pouls distaux sont normaux et elle n'a jamais fait de phlébite."
+   }
+  },
+  {
+   "id": "lymphedema",
+   "level": 2,
+   "affected": [
+    "Basilic vein",
+    "Cephalic vein",
+    "Axillary vein"
+   ],
+   "involved": [
+    "Pectoralis minor",
+    "Sternocostal part of pectoralis major"
+   ],
+   "marks": [],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.4,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 160
+     },
+     {},
+     {
+      "shoulder.R/abd": 150
+     },
+     {}
+    ],
+    "hot": [
+     3
+    ],
+    "en": "Shoulder movement to regain after breast cancer surgery: flexion and abduction are often limited by pain, scar and a tight cord in the armpit (axillary web syndrome). Moving the arm and using it is part of lymphoedema care. The model has no lymph nodes or lymph vessels: the arm veins that run with them, and pectoralis minor, which defines the levels of the axillary nodes, are lit.",
+    "fr": "La mobilité d'épaule à retrouver après la chirurgie du cancer du sein : la flexion et l'abduction sont souvent limitées par la douleur, la cicatrice et une corde axillaire (syndrome des cordes, axillary web syndrome). Bouger et utiliser le bras fait partie du traitement du lymphœdème. Le modèle n'a ni ganglions ni vaisseaux lymphatiques : les veines du bras qui les accompagnent, et le petit pectoral, qui définit les niveaux ganglionnaires axillaires, sont éclairés."
+   },
+   "refs": [
+    "Executive Committee of the International Society of Lymphology. The diagnosis and treatment of peripheral lymphedema: 2020 consensus document of the International Society of Lymphology. Lymphology 2020;53:3-19",
+    "Dayes IS et al. Randomized trial of decongestive lymphatic therapy for the treatment of lymphedema in women with breast cancer. J Clin Oncol 2013;31:3758-3763",
+    "Schmitz KH et al. Weight lifting in women with breast-cancer-related lymphedema. N Engl J Med 2009;361:664-673",
+    "Ezzo J et al. Manual lymphatic drainage for lymphedema following breast cancer treatment. Cochrane Database Syst Rev 2015;(5):CD003475",
+    "Torres Lacomba M et al. Effectiveness of early physiotherapy to prevent lymphoedema after surgery for breast cancer: randomised, single blinded, clinical trial. BMJ 2010;340:b5396"
+   ],
+   "en": {
+    "name": "Lymphoedema (after breast cancer)",
+    "aka": "Secondary arm lymphoedema, breast cancer-related lymphoedema",
+    "summary": "Lymph fluid builds up in the tissues when lymph drainage fails: a chronic, protein-rich swelling that slowly hardens (fibrosis). In high-income countries the commonest cause is cancer treatment, above all axillary lymph node dissection and radiotherapy for breast cancer (about 1 in 5 after dissection, far fewer after sentinel node biopsy); primary forms come from abnormal lymphatics. The physiotherapist leads complete decongestive therapy: multilayer bandaging, manual lymphatic drainage, exercise and skin care, then a compression garment for life. The model has no lymphatic system: the arm veins that run with the lymph vessels are lit instead.",
+    "sections": {
+     "causes": [
+      "Axillary node dissection, radiotherapy of the axilla, number of nodes removed; obesity raises the risk",
+      "Infections of the arm, high body weight and inactivity trigger or worsen it",
+      "Primary lymphoedema (congenital, puberty or later onset), mostly in the legs; filariasis worldwide"
+     ],
+     "symptoms": [
+      "Heaviness, tightness, swelling of the arm or hand, rings and sleeves too tight",
+      "Aching, reduced shoulder movement, cords in the armpit after surgery",
+      "Repeated skin infections (erysipelas)"
+     ],
+     "exam": [
+      "Circumference measurements at fixed intervals or volume (perometer, water displacement): a difference of 2 cm or of 10% in volume against the other arm",
+      "Pitting early (stage I), then hard, non-pitting fibrosis (stage II), skin changes (stage III); Stemmer sign at the base of the fingers or toes",
+      "Skin condition, shoulder range of motion, neck and posture",
+      "Bioimpedance (L-Dex) for early detection"
+     ],
+     "imaging": [
+      "Lymphoscintigraphy or indocyanine green lymphography to confirm and map it",
+      "Ultrasound to rule out DVT, imaging if recurrence is suspected"
+     ],
+     "differential": [
+      "DVT of the arm (sudden, painful, after a catheter)",
+      "Recurrence of the cancer in the axilla (pain, brachial plexus signs)",
+      "Lipoedema",
+      "Venous insufficiency, heart or kidney failure (legs)"
+     ],
+     "treatment": [
+      "Complete decongestive therapy (physiothérapie décongestive complexe), phase 1 (reduction, 2 to 4 weeks): multilayer short-stretch bandaging day and night, manual lymphatic drainage (Vodder, Leduc), exercises with the bandages on, skin care",
+      "Phase 2 (maintenance, for life): made-to-measure compression sleeve by day, self-bandaging at night if needed, self-drainage, exercise, weight control",
+      "Compression and bandaging do most of the work; drainage adds little on its own",
+      "Progressive resistance exercise is safe and does not cause or worsen lymphoedema (PAL trial); aerobic activity and early shoulder mobility after surgery (axillary web syndrome: stretching, it settles in weeks)",
+      "Surgery in selected cases: lymphovenous anastomosis, vascularised lymph node transfer, liposuction for fatty fibrotic limbs"
+     ],
+     "redflags": [
+      "Red, hot, painful arm with fever: cellulitis, antibiotics, stop drainage and bandaging until treated",
+      "Sudden swelling with pain, weakness or numbness: recurrence of the cancer or DVT",
+      "A purple skin lesion on a long-standing lymphoedema: angiosarcoma (Stewart-Treves, rare)"
+     ],
+     "prognosis": "Lymphoedema does not go away, but it can be well controlled; early treatment at stage I gives the best results, and fibrosis makes later reduction harder. Adherence to compression and exercise largely decides the long-term result."
+    },
+    "case": "A 54-year-old woman had a right mastectomy with axillary node dissection and radiotherapy for breast cancer two years ago. For three months her ring has been tight and her right forearm feels heavy by evening. Her forearm measures 3 cm more than the left, the swelling still pits under the thumb, and she lifts the arm a little less than the other."
+   },
+   "fr": {
+    "name": "Lymphœdème (après cancer du sein)",
+    "aka": "Lymphœdème secondaire du membre supérieur, « gros bras »",
+    "summary": "La lymphe s'accumule dans les tissus quand le drainage lymphatique fait défaut : un œdème chronique, riche en protéines, qui se fibrose lentement. Dans les pays riches, la première cause est le traitement des cancers, surtout le curage axillaire et la radiothérapie du cancer du sein (environ 1 sur 5 après curage, beaucoup moins après ganglion sentinelle) ; les formes primaires viennent d'une anomalie des lymphatiques. Le kinésithérapeute conduit la physiothérapie décongestive complexe : bandages multicouches, drainage lymphatique manuel, exercices et soins de peau, puis une compression à vie. Le modèle n'a pas de système lymphatique : les veines du bras, qui accompagnent les vaisseaux lymphatiques, sont éclairées à la place.",
+    "sections": {
+     "causes": [
+      "Curage axillaire, radiothérapie de l'aisselle, nombre de ganglions retirés ; l'obésité augmente le risque",
+      "Les infections du bras, le surpoids et l'inactivité le déclenchent ou l'aggravent",
+      "Lymphœdème primaire (congénital, pubertaire ou tardif), surtout aux membres inférieurs ; filariose dans le monde"
+     ],
+     "symptoms": [
+      "Lourdeur, tension, gonflement du bras ou de la main, bagues et manches trop serrées",
+      "Douleurs, mobilité de l'épaule réduite, cordes dans l'aisselle après la chirurgie",
+      "Infections cutanées à répétition (érysipèle)"
+     ],
+     "exam": [
+      "Mesures périmétriques à intervalles fixes ou volume (périmètre optoélectronique, déplacement d'eau) : une différence de 2 cm ou de 10 % du volume par rapport à l'autre bras",
+      "Godet au début (stade I), puis fibrose dure ne prenant plus le godet (stade II), troubles cutanés (stade III) ; signe de Stemmer à la base des doigts ou des orteils",
+      "État cutané, mobilité de l'épaule, cou et posture",
+      "Bio-impédance (L-Dex) pour le dépistage précoce"
+     ],
+     "imaging": [
+      "Lymphoscintigraphie ou lymphographie au vert d'indocyanine pour confirmer et cartographier",
+      "Échographie pour éliminer une thrombose, imagerie si l'on suspecte une récidive"
+     ],
+     "differential": [
+      "Thrombose veineuse du membre supérieur (brutale, douloureuse, après un cathéter)",
+      "Récidive axillaire du cancer (douleur, signes du plexus brachial)",
+      "Lipœdème",
+      "Insuffisance veineuse, cardiaque ou rénale (membres inférieurs)"
+     ],
+     "treatment": [
+      "Physiothérapie décongestive complexe, phase 1 (réduction, 2 à 4 semaines) : bandages multicouches peu élastiques jour et nuit, drainage lymphatique manuel (Vodder, Leduc), exercices sous bandages, soins de peau",
+      "Phase 2 (entretien, à vie) : manchon de compression sur mesure le jour, autobandage la nuit si besoin, autodrainage, exercice, contrôle du poids",
+      "La compression et les bandages font l'essentiel ; le drainage seul apporte peu",
+      "Le renforcement musculaire progressif est sans danger et ne provoque ni n'aggrave le lymphœdème (essai PAL) ; activité aérobie et mobilisation précoce de l'épaule après la chirurgie (syndrome des cordes : étirements, il régresse en quelques semaines)",
+      "Chirurgie dans certains cas : anastomoses lymphoveineuses, transfert ganglionnaire vascularisé, liposuccion des membres graisseux et fibreux"
+     ],
+     "redflags": [
+      "Bras rouge, chaud, douloureux avec fièvre : érysipèle, antibiotiques, suspendre drainage et bandages jusqu'au traitement",
+      "Gonflement brutal avec douleur, faiblesse ou engourdissement : récidive du cancer ou thrombose",
+      "Lésion cutanée violacée sur un lymphœdème ancien : angiosarcome (Stewart-Treves, rare)"
+     ],
+     "prognosis": "Le lymphœdème ne disparaît pas, mais il peut être bien contrôlé ; un traitement précoce au stade I donne les meilleurs résultats, et la fibrose rend la réduction plus difficile ensuite. L'observance de la compression et de l'exercice décide largement du résultat à long terme."
+    },
+    "case": "Une femme de 54 ans a eu il y a deux ans une mastectomie droite avec curage axillaire et radiothérapie pour un cancer du sein. Depuis trois mois sa bague la serre et son avant-bras droit est lourd le soir. Son avant-bras mesure 3 cm de plus qu'à gauche, l'œdème prend encore le godet sous le pouce, et elle lève un peu moins ce bras que l'autre."
+   }
+  }
+ ],
+ "tests": [
+  {
+   "id": "borg-scale",
+   "level": 1,
+   "tested": [
+    "Wall of ventricle"
+   ],
+   "involved": [
+    "Superior lobe of lung@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "coronary-disease",
+    "heart-failure",
+    "cardiac-surgery",
+    "copd",
+    "pad"
+   ],
+   "view": [
+    0.15,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "Borg GA. Psychophysical bases of perceived exertion. Med Sci Sports Exerc 1982;14:377-381",
+    "Pavy B et al. French Society of Cardiology guidelines for cardiac rehabilitation in adults. Arch Cardiovasc Dis 2012;105:309-328",
+    "Spruit MA et al. An official American Thoracic Society/European Respiratory Society statement: key concepts and advances in pulmonary rehabilitation. Am J Respir Crit Care Med 2013;188:e13-e64"
+   ],
+   "en": {
+    "name": "Borg scales (perceived exertion and breathlessness)",
+    "aka": "RPE 6-20, CR10",
+    "purpose": "How hard an effort feels, to set and monitor training intensity",
+    "how": [
+     "RPE scale 6 to 20: from 6 (no exertion) to 20 (maximal); 12 to 13 \"somewhat hard\", 15 \"hard\"",
+     "CR10 scale 0 to 10 for breathlessness or leg fatigue: 0 nothing, 3 moderate, 5 severe, 10 maximal",
+     "Ask during the effort and at the end, the same way each time, after explaining the anchors"
+    ],
+    "positive": "Training zone in cardiac rehabilitation: RPE 12 to 14; in COPD: breathlessness or leg fatigue CR10 4 to 6; a rating out of proportion to the workload, or rising at the same load, is a warning",
+    "notes": [
+     "Essential when heart rate is not a reliable guide: beta-blockers, atrial fibrillation, pacemakers, heart transplant",
+     "Correlates with heart rate and the ventilatory thresholds; patients learn to use it for home exercise",
+     "A scale: nothing moves"
+    ]
+   },
+   "fr": {
+    "name": "Échelles de Borg (effort perçu et dyspnée)",
+    "aka": "RPE 6-20, CR10",
+    "purpose": "La pénibilité ressentie d'un effort, pour fixer et surveiller l'intensité du réentraînement",
+    "how": [
+     "Échelle RPE de 6 à 20 : de 6 (aucun effort) à 20 (maximal) ; 12 à 13 « un peu difficile », 15 « difficile »",
+     "Échelle CR10 de 0 à 10 pour la dyspnée ou la fatigue des jambes : 0 rien, 3 modérée, 5 sévère, 10 maximale",
+     "Interroger pendant l'effort et à la fin, toujours de la même façon, après avoir expliqué les repères"
+    ],
+    "positive": "Zone d'entraînement en réadaptation cardiaque : RPE 12 à 14 ; dans la BPCO : dyspnée ou fatigue des jambes CR10 de 4 à 6 ; une cotation disproportionnée par rapport à la charge, ou qui augmente à charge égale, est un signe d'alerte",
+    "notes": [
+     "Indispensable quand la fréquence cardiaque n'est pas un bon repère : bêtabloquants, fibrillation atriale, stimulateur cardiaque, transplantation",
+     "Bien corrélée à la fréquence cardiaque et aux seuils ventilatoires ; le patient apprend à l'utiliser pour l'exercice à domicile",
+     "Une échelle : rien ne bouge"
+    ]
+   }
+  },
+  {
+   "id": "exercise-test",
+   "level": 2,
+   "tested": [
+    "Trunk of anterior interventricular branch of coronary artery@L",
+    "Trunk of coronary artery",
+    "Wall of ventricle"
+   ],
+   "involved": [
+    "Superior lobe of lung@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "coronary-disease",
+    "heart-failure",
+    "cardiac-surgery",
+    "copd"
+   ],
+   "view": [
+    0.15,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "Fletcher GF et al. Exercise standards for testing and training: a scientific statement from the American Heart Association. Circulation 2013;128:873-934",
+    "Guazzi M et al. 2016 focused update: clinical recommendations for cardiopulmonary exercise testing data assessment in specific patient populations. Eur Heart J 2018;39:1144-1161",
+    "Karvonen MJ, Kentala E, Mustala O. The effects of training on heart rate; a longitudinal study. Ann Med Exp Biol Fenn 1957;35:307-315",
+    "Pavy B et al. French Society of Cardiology guidelines for cardiac rehabilitation in adults. Arch Cardiovasc Dis 2012;105:309-328"
+   ],
+   "en": {
+    "name": "Exercise test (cardiopulmonary exercise test)",
+    "aka": "Exercise ECG, CPET, VO2max test",
+    "purpose": "Ischaemia, exercise capacity and the heart rate to train at",
+    "how": [
+     "On a cycle ergometer or treadmill, in a cardiology unit, usually on the usual treatment (including beta-blockers)",
+     "The load rises in steps or a ramp until symptoms limit the patient",
+     "Continuous 12-lead ECG, blood pressure every 2 minutes, Borg ratings; with gas analysis (CPET): peak VO2 and the ventilatory thresholds",
+     "Training heart rate: the heart rate at the first ventilatory threshold, or Karvonen: rest HR + 60 to 80% of (peak HR − rest HR)"
+    ],
+    "positive": "Ischaemia: angina or horizontal or downsloping ST depression of 1 mm or more; arrhythmias, a fall in blood pressure; low peak VO2 (below about 14 mL/kg/min in heart failure: poor prognosis, transplant assessment)",
+    "notes": [
+     "Done before phase II cardiac rehabilitation to rule out residual ischaemia and set the training intensity; age-predicted maximal heart rate (220 − age) is wrong on beta-blockers",
+     "Contraindicated in unstable angina, uncontrolled arrhythmia, severe symptomatic aortic stenosis, decompensated heart failure, acute myocarditis or pulmonary embolism",
+     "The model cannot pedal: the coronary arteries and the heart are lit"
+    ]
+   },
+   "fr": {
+    "name": "Épreuve d'effort (épreuve d'effort cardiorespiratoire)",
+    "aka": "ECG d'effort, EFX, mesure de la VO2max",
+    "purpose": "Ischémie, capacité d'effort et fréquence cardiaque d'entraînement",
+    "how": [
+     "Sur cycloergomètre ou tapis roulant, en service de cardiologie, en général sous le traitement habituel (y compris bêtabloquant)",
+     "La charge augmente par paliers ou en rampe jusqu'à la limite des symptômes",
+     "ECG 12 dérivations en continu, pression artérielle toutes les 2 minutes, cotations de Borg ; avec analyse des gaz (EFX) : VO2 pic et seuils ventilatoires",
+     "Fréquence cardiaque d'entraînement : la fréquence du premier seuil ventilatoire, ou Karvonen : FC repos + 60 à 80 % de (FC max − FC repos)"
+    ],
+    "positive": "Ischémie : angor ou sous-décalage horizontal ou descendant du ST de 1 mm ou plus ; troubles du rythme, chute tensionnelle ; VO2 pic basse (sous environ 14 mL/kg/min dans l'insuffisance cardiaque : mauvais pronostic, bilan de greffe)",
+    "notes": [
+     "Réalisée avant la phase II de réadaptation cardiaque pour éliminer une ischémie résiduelle et fixer l'intensité ; la FC max théorique (220 − âge) est fausse sous bêtabloquant",
+     "Contre-indiquée dans l'angor instable, les troubles du rythme non contrôlés, le rétrécissement aortique serré symptomatique, l'insuffisance cardiaque décompensée, la myocardite ou l'embolie pulmonaire aiguës",
+     "Le modèle ne pédale pas : les coronaires et le cœur sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "wells-score",
+   "level": 2,
+   "tested": [
+    "Femoral vein",
+    "Popliteal vein",
+    "Posterior tibial vein",
+    "Fibular vein"
+   ],
+   "involved": [
+    "Soleus"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "dvt"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "refs": [
+    "Wells PS et al. Value of assessment of pretest probability of deep-vein thrombosis in clinical management. Lancet 1997;350:1795-1798",
+    "Wells PS et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med 2003;349:1227-1235",
+    "Wells PS et al. Derivation of a simple clinical model to categorize patients probability of pulmonary embolism: increasing the models utility with the SimpliRED D-dimer. Thromb Haemost 2000;83:416-420"
+   ],
+   "en": {
+    "name": "Wells score for DVT",
+    "aka": "Wells criteria",
+    "purpose": "Clinical probability of a deep vein thrombosis",
+    "how": [
+     "One point each: active cancer; paralysis or recent plaster of the leg; bedridden 3 days or more or major surgery within 12 weeks; tenderness along the deep veins",
+     "One point each: whole leg swollen; calf swelling 3 cm or more compared with the other side (10 cm below the tibial tuberosity); pitting oedema of the symptomatic leg; collateral superficial veins (not varicose); previous DVT",
+     "Minus two points if another diagnosis is at least as likely"
+    ],
+    "positive": "2 points or more: DVT likely, ultrasound; below 2: DVT unlikely, a normal D-dimer then rules it out",
+    "notes": [
+     "Validated with D-dimer and ultrasound: the score alone never rules a DVT in or out",
+     "A Wells score for pulmonary embolism also exists (signs of DVT, PE the most likely diagnosis, heart rate > 100, immobilisation, previous VTE, haemoptysis, cancer)",
+     "For the physiotherapist: a structured way to decide on urgent referral rather than Homans sign",
+     "A score: nothing moves"
+    ]
+   },
+   "fr": {
+    "name": "Score de Wells de la TVP",
+    "aka": "Critères de Wells",
+    "purpose": "Probabilité clinique d'une thrombose veineuse profonde",
+    "how": [
+     "Un point chacun : cancer évolutif ; paralysie ou plâtre récent du membre inférieur ; alitement de 3 jours ou plus ou chirurgie lourde dans les 12 semaines ; douleur sur le trajet des veines profondes",
+     "Un point chacun : jambe entière gonflée ; mollet plus gros de 3 cm ou plus que de l'autre côté (10 cm sous la tubérosité tibiale) ; œdème prenant le godet du côté symptomatique ; veines superficielles collatérales (non variqueuses) ; antécédent de TVP",
+     "Moins deux points si un autre diagnostic est au moins aussi probable"
+    ],
+    "positive": "2 points ou plus : TVP probable, écho-Doppler ; moins de 2 : TVP peu probable, des D-dimères normaux l'éliminent alors",
+    "notes": [
+     "Validé avec les D-dimères et l'échographie : le score seul n'affirme ni n'élimine jamais une TVP",
+     "Il existe aussi un score de Wells de l'embolie pulmonaire (signes de TVP, EP diagnostic le plus probable, fréquence cardiaque > 100, immobilisation, antécédent de MTEV, hémoptysie, cancer)",
+     "Pour le kinésithérapeute : une façon structurée de décider d'un avis urgent, plutôt que le signe de Homans",
+     "Un score : rien ne bouge"
+    ]
+   }
+  },
+  {
+   "id": "homans-sign",
+   "level": 2,
+   "tested": [
+    "Posterior tibial vein",
+    "Popliteal vein",
+    "Fibular vein"
+   ],
+   "involved": [
+    "Soleus",
+    "Medial head of gastrocnemius"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "ankle.R/flex": 20
+    },
+    {
+     "ankle.R/flex": 20
+    }
+   ],
+   "conditions": [
+    "dvt"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "refs": [
+    "Homans J. Thrombosis of the deep veins of the lower leg, causing pulmonary embolism. N Engl J Med 1934;211:993-997",
+    "Cranley JJ et al. The diagnosis of deep venous thrombosis: fallibility of clinical symptoms and signs. Arch Surg 1976;111:34-36",
+    "Wells PS et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med 2003;349:1227-1235"
+   ],
+   "en": {
+    "name": "Homans sign",
+    "aka": "",
+    "purpose": "Calf pain on stretching the deep calf veins (historical sign of DVT)",
+    "how": [
+     "Patient lying with the knee straight or slightly bent",
+     "The examiner briskly dorsiflexes the ankle",
+     "Asks whether it causes pain deep in the calf"
+    ],
+    "positive": "Pain in the calf or behind the knee on passive dorsiflexion",
+    "notes": [
+     "Unreliable: sensitivity and specificity around 50% or less; positive in many calf problems (muscle tear, Baker cyst, tendinopathy), negative in most DVTs",
+     "Never use it to rule a DVT in or out: use the Wells score, D-dimer and ultrasound",
+     "Kept here because French students still learn it, with loss of calf ballottement (perte du ballant du mollet), also of poor value"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Homans",
+    "aka": "",
+    "purpose": "Douleur du mollet à la mise en tension des veines profondes (signe historique de TVP)",
+    "how": [
+     "Patient allongé, genou tendu ou légèrement fléchi",
+     "L'examinateur fléchit brusquement la cheville en flexion dorsale",
+     "Il demande si cela réveille une douleur profonde dans le mollet"
+    ],
+    "positive": "Douleur du mollet ou du creux poplité à la flexion dorsale passive",
+    "notes": [
+     "Non fiable : sensibilité et spécificité autour de 50 % ou moins ; positif dans beaucoup d'atteintes du mollet (déchirure, kyste poplité, tendinopathie), négatif dans la plupart des TVP",
+     "Ne jamais s'en servir pour affirmer ou éliminer une TVP : utiliser le score de Wells, les D-dimères et l'écho-Doppler",
+     "Gardé ici parce que les étudiants français l'apprennent encore, avec la perte du ballant du mollet, elle aussi de faible valeur"
+    ]
+   }
+  },
+  {
+   "id": "abi",
+   "level": 2,
+   "tested": [
+    "Posterior tibial artery",
+    "Dorsalis pedis artery"
+   ],
+   "involved": [
+    "Anterior tibial artery",
+    "Fibular artery"
+   ],
+   "marks": [
+    "Medial malleolus"
+   ],
+   "frames": [],
+   "conditions": [
+    "pad",
+    "venous-insufficiency",
+    "lumbar-stenosis"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Aboyans V et al. Measurement and interpretation of the ankle-brachial index: a scientific statement from the American Heart Association. Circulation 2012;126:2890-2909",
+    "Aboyans V et al. 2017 ESC Guidelines on the diagnosis and treatment of peripheral arterial diseases, in collaboration with the ESVS. Eur Heart J 2018;39:763-816",
+    "HAS. Prise en charge de l'artériopathie chronique oblitérante athéroscléreuse des membres inférieurs. Recommandations, 2006"
+   ],
+   "en": {
+    "name": "Ankle-brachial index (ABI)",
+    "aka": "Ankle-brachial pressure index",
+    "purpose": "Diagnosis and severity of arterial disease of the legs",
+    "how": [
+     "Patient lying flat for 5 to 10 minutes",
+     "Systolic pressure in both arms (brachial artery) with a cuff and a hand-held Doppler",
+     "Cuff just above the ankle; systolic pressure at the posterior tibial artery (behind the medial malleolus) and the dorsalis pedis artery",
+     "ABI of each leg = the higher ankle pressure of that leg / the higher arm pressure"
+    ],
+    "positive": "0.90 or less: peripheral arterial disease (below 0.50 severe); 0.91 to 0.99 borderline; 1.00 to 1.40 normal; above 1.40: stiff, incompressible arteries (diabetes, kidney disease), use the toe pressure instead",
+    "notes": [
+     "Simple and specific (about 90%), sensitivity about 70 to 80%; a normal resting ABI with typical claudication: repeat after a treadmill walk (a fall of more than 20% is abnormal)",
+     "Required before compression for venous disease: strong compression is contraindicated when the ABI is very low",
+     "An ABI of 0.90 or less also marks a high cardiovascular risk",
+     "A measurement: nothing moves; the circle marks the posterior tibial pulse"
+    ]
+   },
+   "fr": {
+    "name": "Index de pression systolique (IPS)",
+    "aka": "Index cheville-bras",
+    "purpose": "Diagnostic et sévérité de l'artériopathie des membres inférieurs",
+    "how": [
+     "Patient allongé depuis 5 à 10 minutes",
+     "Pression systolique aux deux bras (artère brachiale) avec un brassard et un Doppler de poche",
+     "Brassard juste au-dessus de la cheville ; pression systolique à l'artère tibiale postérieure (derrière la malléole médiale) et à l'artère dorsale du pied (pédieuse)",
+     "IPS de chaque jambe = la plus haute pression de cheville de cette jambe / la plus haute pression humérale"
+    ],
+    "positive": "0,90 ou moins : artériopathie (sous 0,50 sévère) ; 0,91 à 0,99 limite ; 1,00 à 1,40 normal ; au-dessus de 1,40 : artères rigides, incompressibles (diabète, insuffisance rénale), utiliser la pression d'orteil",
+    "notes": [
+     "Simple et spécifique (environ 90 %), sensibilité d'environ 70 à 80 % ; IPS de repos normal avec une claudication typique : le refaire après une marche sur tapis (une baisse de plus de 20 % est anormale)",
+     "Obligatoire avant une compression dans la maladie veineuse : la compression forte est contre-indiquée quand l'IPS est très bas",
+     "Un IPS de 0,90 ou moins signe aussi un risque cardiovasculaire élevé",
+     "Une mesure : rien ne bouge ; le cercle marque le pouls tibial postérieur"
+    ]
+   }
+  },
+  {
+   "id": "buerger-test",
+   "level": 3,
+   "tested": [
+    "Femoral artery",
+    "Popliteal artery",
+    "Posterior tibial artery",
+    "Dorsalis pedis artery"
+   ],
+   "involved": [
+    "Anterior tibial artery"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 50
+    },
+    {
+     "hip.R/flex": 50,
+     "ankle.R/flex": -30
+    },
+    {
+     "hip.R/flex": 50,
+     "ankle.R/flex": 15
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "pad"
+   ],
+   "view": [
+    -0.75,
+    0.25,
+    0.6
+   ],
+   "refs": [
+    "Insall RL, Davies RJ, Prout WG. Significance of Buerger's test in the assessment of lower limb ischaemia. J R Soc Med 1989;82:729-731",
+    "Aboyans V et al. 2017 ESC Guidelines on the diagnosis and treatment of peripheral arterial diseases, in collaboration with the ESVS. Eur Heart J 2018;39:763-816"
+   ],
+   "en": {
+    "name": "Buerger test",
+    "aka": "Buerger's postural test, elevation pallor and dependent rubor",
+    "purpose": "Severity of arterial insufficiency of the leg",
+    "how": [
+     "Patient lying on the back; the examiner raises the straight leg to about 45 to 60° and holds it 1 to 2 minutes, the patient pumping the ankle to speed things up",
+     "Watch the sole: pallor appears in an ischaemic foot; note the angle at which it blanches (Buerger angle)",
+     "Then the patient sits up with the legs hanging over the edge of the bed: watch how fast the colour returns"
+    ],
+    "positive": "Pallor of the sole on elevation (at less than 20 to 30° in severe ischaemia), then slow refilling and a dusky red flush of the foot when it hangs down (dependent rubor)",
+    "notes": [
+     "A sign of severe disease (rest pain, chronic limb-threatening ischaemia); the ABI and toe pressures are more accurate",
+     "The same positions are used in the old Buerger-Allen exercises, of unproven benefit",
+     "The model shows the leg raised then hanging (seated); it cannot show the colour of the skin"
+    ]
+   },
+   "fr": {
+    "name": "Test de Buerger",
+    "aka": "Épreuve posturale de Buerger, pâleur à l'élévation et érythrose de déclivité",
+    "purpose": "Sévérité de l'insuffisance artérielle du membre inférieur",
+    "how": [
+     "Patient allongé sur le dos ; l'examinateur élève le membre tendu vers 45 à 60° et le maintient 1 à 2 minutes, le patient faisant des mouvements de pompe de la cheville pour accélérer l'épreuve",
+     "Observer la plante : elle pâlit si le pied est ischémique ; noter l'angle auquel elle blanchit (angle de Buerger)",
+     "Puis le patient s'assoit, jambes pendantes au bord du lit : observer la vitesse de recoloration"
+    ],
+    "positive": "Pâleur de la plante à l'élévation (dès 20 à 30° dans l'ischémie sévère), puis recoloration lente et rougeur sombre du pied en déclivité (érythrose de déclivité)",
+    "notes": [
+     "Un signe de maladie sévère (douleurs de décubitus, ischémie critique) ; l'IPS et la pression d'orteil sont plus précis",
+     "Les mêmes positions servent aux anciens exercices de Buerger-Allen, sans bénéfice démontré",
+     "Le modèle montre la jambe élevée puis pendante (assis) ; il ne peut pas montrer la couleur de la peau"
+    ]
+   }
+  },
+  {
+   "id": "stemmer-sign",
+   "level": 3,
+   "tested": [
+    "Proximal phalanx of second toe"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "lymphedema",
+    "venous-insufficiency"
+   ],
+   "view": [
+    -0.3,
+    0.6,
+    0.75
+   ],
+   "refs": [
+    "Stemmer R. Ein klinisches Zeichen zur Früh- und Differentialdiagnose des Lymphödems. Vasa 1976;5:261-262",
+    "Goss JA, Greene AK. Sensitivity and specificity of the Stemmer sign for lymphedema: a clinical lymphoscintigraphic study. Plast Reconstr Surg Glob Open 2019;7:e2295",
+    "Executive Committee of the International Society of Lymphology. The diagnosis and treatment of peripheral lymphedema: 2020 consensus document of the International Society of Lymphology. Lymphology 2020;53:3-19"
+   ],
+   "en": {
+    "name": "Stemmer sign",
+    "aka": "Kaposi-Stemmer sign",
+    "purpose": "Lymphoedema (thickened skin and subcutaneous tissue)",
+    "how": [
+     "The examiner tries to pinch and lift a fold of skin on the back of the base of the second toe (or of the middle finger for the arm)",
+     "Compare with the other side"
+    ],
+    "positive": "The skin cannot be pinched up, or only a thick, wide fold: lymphoedema",
+    "notes": [
+     "A positive sign strongly suggests lymphoedema (high specificity); a negative one does not rule it out, especially early or in arm lymphoedema where the hand may be spared",
+     "Helps tell lymphoedema from venous oedema and lipoedema (the feet are spared in lipoedema)",
+     "The model has no skin: the second toe is lit"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Stemmer",
+    "aka": "Signe de Kaposi-Stemmer",
+    "purpose": "Lymphœdème (épaississement de la peau et du tissu sous-cutané)",
+    "how": [
+     "L'examinateur essaie de pincer et soulever un pli de peau sur la face dorsale de la base du deuxième orteil (ou du majeur pour le membre supérieur)",
+     "Comparer avec l'autre côté"
+    ],
+    "positive": "La peau ne peut pas être pincée, ou seulement en un pli épais et large : lymphœdème",
+    "notes": [
+     "Un signe positif est très évocateur de lymphœdème (bonne spécificité) ; un signe négatif ne l'élimine pas, surtout au début ou au membre supérieur où la main peut être épargnée",
+     "Aide à distinguer le lymphœdème de l'œdème veineux et du lipœdème (les pieds sont épargnés dans le lipœdème)",
+     "Le modèle n'a pas de peau : le deuxième orteil est éclairé"
+    ]
+   }
+  },
+  {
+   "id": "pitting-oedema",
+   "level": 1,
+   "tested": [
+    "Great saphenous vein",
+    "Posterior tibial vein"
+   ],
+   "involved": [],
+   "marks": [
+    "Medial malleolus",
+    "Anterior border of tibia"
+   ],
+   "frames": [],
+   "conditions": [
+    "heart-failure",
+    "venous-insufficiency",
+    "dvt",
+    "lymphedema"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "refs": [
+    "Brodovicz KG et al. Reliability and feasibility of methods to quantitatively assess peripheral edema. Clin Med Res 2009;7:21-31",
+    "McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J 2021;42:3599-3726",
+    "Executive Committee of the International Society of Lymphology. The diagnosis and treatment of peripheral lymphedema: 2020 consensus document of the International Society of Lymphology. Lymphology 2020;53:3-19"
+   ],
+   "en": {
+    "name": "Pitting oedema test",
+    "aka": "Fovea sign",
+    "purpose": "Presence, extent and type of oedema",
+    "how": [
+     "Press firmly with the thumb for 5 to 10 seconds over a bony surface: behind the medial malleolus, on the front of the tibia, on the back of the foot (sacrum in a bedridden patient)",
+     "Release and look and feel for a pit; note how deep it is and how long it lasts",
+     "Move up the leg to find the upper limit; compare both sides; also weigh the patient and measure circumferences"
+    ],
+    "positive": "A pit that persists: fluid-rich oedema (heart failure, venous, kidney, early lymphoedema), graded from 1+ (2 mm, disappears at once) to 4+ (8 mm, lasts minutes); a firm swelling that does not pit suggests long-standing lymphoedema with fibrosis",
+    "notes": [
+     "Both legs: heart failure, kidney or liver disease, drugs; one leg: DVT, venous insufficiency, lymphoedema, local cause",
+     "Grading is subjective; circumferences or volume are better for follow-up",
+     "The model has no skin or fat: the veins of the leg are lit and the circles mark where to press"
+    ]
+   },
+   "fr": {
+    "name": "Signe du godet",
+    "aka": "",
+    "purpose": "Présence, étendue et nature d'un œdème",
+    "how": [
+     "Appuyer fermement avec le pouce 5 à 10 secondes sur un plan osseux : derrière la malléole médiale, sur la face antérieure du tibia, sur le dos du pied (sacrum chez le patient alité)",
+     "Relâcher, regarder et palper la dépression ; noter sa profondeur et sa durée",
+     "Remonter le long du membre pour trouver la limite supérieure ; comparer les deux côtés ; peser aussi le patient et mesurer les périmètres"
+    ],
+    "positive": "Une dépression qui persiste : œdème riche en eau (insuffisance cardiaque, veineux, rénal, lymphœdème débutant), gradé de 1+ (2 mm, disparaît aussitôt) à 4+ (8 mm, dure plusieurs minutes) ; un gonflement ferme qui ne prend pas le godet évoque un lymphœdème ancien fibrosé",
+    "notes": [
+     "Bilatéral : insuffisance cardiaque, maladie rénale ou hépatique, médicaments ; unilatéral : TVP, insuffisance veineuse, lymphœdème, cause locale",
+     "La cotation est subjective ; les périmètres ou le volume sont meilleurs pour le suivi",
+     "Le modèle n'a ni peau ni graisse : les veines de la jambe sont éclairées et les cercles montrent où appuyer"
+    ]
+   }
+  },
+  {
+   "id": "limb-circumference",
+   "level": 2,
+   "tested": [
+    "Basilic vein",
+    "Cephalic vein"
+   ],
+   "involved": [],
+   "marks": [
+    "Styloid process of ulna",
+    "Lateral epicondyle of humerus"
+   ],
+   "frames": [],
+   "conditions": [
+    "lymphedema",
+    "dvt"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Sander AP et al. Upper-extremity volume measurements in women with lymphedema: a comparison of measurements obtained via water displacement with geometrically determined volume. Phys Ther 2002;82:1201-1212",
+    "Executive Committee of the International Society of Lymphology. The diagnosis and treatment of peripheral lymphedema: 2020 consensus document of the International Society of Lymphology. Lymphology 2020;53:3-19",
+    "Wells PS et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med 2003;349:1227-1235"
+   ],
+   "en": {
+    "name": "Limb circumference and volume measurement",
+    "aka": "Circumferential measurements, perimetry",
+    "purpose": "Size of a swollen limb, to diagnose and follow oedema",
+    "how": [
+     "Same position each time, both limbs, a flexible tape without stretching the skin",
+     "Arm: mark points every 4 or 5 cm from the ulnar styloid up to the axilla (and the hand at the metacarpal heads)",
+     "Calculate the volume from the circumferences (truncated cone formula) or use a perometer or water displacement",
+     "For a suspected DVT: calf circumference 10 cm below the tibial tuberosity, both sides"
+    ],
+    "positive": "Lymphoedema: a difference of 2 cm or more at one point, or a volume 10% or more above the other side (or a 5 to 10% increase from the measurement before surgery); DVT: calf 3 cm or more bigger than the other side",
+    "notes": [
+     "Reliable when one examiner uses the same landmarks; the basis for following decongestive therapy and garment fitting",
+     "Limited when both limbs are affected; compare then with the patient's own previous values",
+     "The circles mark the starting landmarks at the wrist and elbow"
+    ]
+   },
+   "fr": {
+    "name": "Mesures périmétriques et volumétrie",
+    "aka": "Périmétrie",
+    "purpose": "Taille d'un membre gonflé, pour diagnostiquer et suivre un œdème",
+    "how": [
+     "Même position à chaque fois, les deux membres, un mètre ruban souple sans comprimer la peau",
+     "Membre supérieur : repères tous les 4 ou 5 cm depuis la styloïde ulnaire jusqu'à l'aisselle (et la main au niveau des têtes métacarpiennes)",
+     "Calculer le volume à partir des périmètres (formule du tronc de cône) ou utiliser un périmètre optoélectronique ou le déplacement d'eau",
+     "En cas de suspicion de TVP : périmètre du mollet 10 cm sous la tubérosité tibiale, des deux côtés"
+    ],
+    "positive": "Lymphœdème : une différence de 2 cm ou plus en un point, ou un volume supérieur de 10 % ou plus à l'autre côté (ou une augmentation de 5 à 10 % par rapport à la mesure préopératoire) ; TVP : mollet plus gros de 3 cm ou plus que de l'autre côté",
+    "notes": [
+     "Fiable quand un même examinateur utilise les mêmes repères ; la base du suivi de la physiothérapie décongestive et de la prise de mesure du manchon",
+     "Limité quand les deux membres sont atteints ; comparer alors aux valeurs antérieures du patient",
+     "Les cercles marquent les repères de départ au poignet et au coude"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1608 @@
+{
+ "region": {
+  "id": "general",
+  "en": "Rheumatology & ageing",
+  "fr": "Rhumatologie et gériatrie",
+  "domain": "other"
+ },
+ "conditions": [
+  {
+   "id": "fibromyalgia",
+   "level": 2,
+   "affected": [
+    "Descending part of trapezius@B",
+    "Gluteus medius@B"
+   ],
+   "involved": [
+    "Thalamus@B",
+    "Insula@B"
+   ],
+   "marks": [],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Wolfe F et al. 2016 Revisions to the 2010/2011 fibromyalgia diagnostic criteria. Semin Arthritis Rheum 2016;46:319-329",
+    "Macfarlane GJ et al. EULAR revised recommendations for the management of fibromyalgia. Ann Rheum Dis 2017;76:318-328",
+    "Bidonde J et al. Aerobic exercise training for adults with fibromyalgia. Cochrane Database Syst Rev 2017;6:CD012700",
+    "HAS. Prise en charge du syndrome fibromyalgique de l'adulte. Recommandation de bonne pratique. Haute Autorité de Santé, 2022",
+    "Perrot S et al. Development and validation of the Fibromyalgia Rapid Screening Tool (FiRST). Pain 2010;150:250-256"
+   ],
+   "en": {
+    "name": "Fibromyalgia",
+    "aka": "Fibromyalgia syndrome, chronic widespread pain",
+    "summary": "Chronic widespread pain for at least 3 months with fatigue, unrefreshing sleep and cognitive difficulties ('fibro fog'), without inflammation or tissue damage. It is understood as a disorder of pain processing (nociplastic pain, central sensitisation). It affects about 2% of adults, mostly women aged 30 to 60. The 2016 ACR criteria (Widespread Pain Index and Symptom Severity Scale) replaced the old tender point count. Education and exercise come first (the only strong recommendation of EULAR), then psychological therapies and, for some, drugs. The muscles are not damaged: the model lights the trapezius and gluteus medius where pain is often felt, and the thalamus and insula as a reminder that the problem lies in pain processing in the brain.",
+    "sections": {
+     "causes": [
+      "Unknown cause; women, family history",
+      "Other rheumatic diseases (rheumatoid arthritis, lupus, spondyloarthritis)",
+      "Stressful life events, childhood adversity, physical trauma",
+      "Depression, anxiety, sleep disorders; physical inactivity, obesity"
+     ],
+     "symptoms": [
+      "Widespread pain on both sides, above and below the waist and along the spine; stiffness",
+      "Fatigue, unrefreshing sleep, poor concentration and memory",
+      "Headache, irritable bowel, bladder pain, jaw pain, tingling",
+      "Sensitivity to touch, cold and noise; anxiety, low mood"
+     ],
+     "exam": [
+      "No joint swelling; widespread tenderness; neurological examination normal",
+      "ACR 2016 criteria (Widespread Pain Index, Symptom Severity Scale); FiRST screening questionnaire in France",
+      "Impact (FIQR), mood, sleep, fear of movement",
+      "Physical capacity: 6-minute walk, strength, flexibility"
+     ],
+     "imaging": [
+      "No imaging needed",
+      "Blood tests to exclude mimics: blood count, ESR and CRP, TSH, CK, calcium, vitamin D, liver tests",
+      "Avoid repeated investigations"
+     ],
+     "differential": [
+      "Hypothyroidism",
+      "Polymyalgia rheumatica (older, raised ESR and CRP)",
+      "Rheumatoid arthritis, lupus, spondyloarthritis",
+      "Myopathy (statins, inflammatory: real weakness, raised CK)",
+      "Vitamin D deficiency, osteomalacia; neuropathy",
+      "Depression, sleep apnoea, hypermobility disorders, cancer"
+     ],
+     "treatment": [
+      "Recognise the pain as real and explain it (pain neuroscience education); shared goals and self-management",
+      "Adapted physical activity: start low and go slow; aerobic exercise (walking, cycling, warm-water pool exercise) 2 to 3 times a week, then strength and flexibility; pacing to avoid boom and bust; keep it up long term",
+      "Mind-body exercise: tai chi, yoga, qigong; relaxation",
+      "Cognitive behavioural or acceptance-based therapy for mood, insomnia and coping; sleep hygiene",
+      "Passive treatments (massage, TENS, manual therapy) only as an adjunct to active care",
+      "Drugs for severe cases: low-dose amitriptyline at night, duloxetine, pregabalin; avoid opioids; multidisciplinary pain programme and work adaptations"
+     ],
+     "redflags": [
+      "Fever, weight loss, night sweats",
+      "Joint swelling, raised inflammatory markers",
+      "Real muscle weakness",
+      "Onset after 50 with shoulder and hip girdle stiffness (polymyalgia rheumatica)",
+      "Neurological deficit",
+      "Suicidal thoughts"
+     ],
+     "prognosis": "Chronic and fluctuating. Many improve with exercise and self-management, which give moderate gains in pain, function and quality of life, but full remission is uncommon."
+    },
+    "case": "A 44-year-old woman has had pain 'everywhere' for 2 years: neck, shoulders, lower back, arms and legs, on both sides. She is exhausted, wakes unrefreshed and struggles to concentrate at work. Her joints are not swollen, light pressure on many points hurts, and her blood tests, including ESR, CRP, TSH and CK, are normal."
+   },
+   "fr": {
+    "name": "Fibromyalgie",
+    "aka": "Syndrome fibromyalgique, syndrome douloureux chronique diffus",
+    "summary": "Une douleur chronique diffuse depuis au moins 3 mois avec fatigue, sommeil non réparateur et difficultés cognitives (« brouillard »), sans inflammation ni lésion des tissus. On la comprend comme un trouble du traitement de la douleur (douleur nociplastique, sensibilisation centrale). Elle touche environ 2 % des adultes, surtout des femmes de 30 à 60 ans. Les critères ACR 2016 (index de douleur diffuse et échelle de sévérité des symptômes) ont remplacé le compte des points douloureux. L'éducation et l'exercice viennent en premier (la seule recommandation forte de l'EULAR, et la priorité de la HAS en 2022), puis les thérapies psychologiques et, pour certains, les médicaments. Les muscles ne sont pas lésés : le modèle allume le trapèze et le moyen fessier, où la douleur est souvent ressentie, et le thalamus et l'insula pour rappeler que le problème siège dans le traitement de la douleur par le cerveau.",
+    "sections": {
+     "causes": [
+      "Cause inconnue ; sexe féminin, antécédents familiaux",
+      "Autres maladies rhumatismales (polyarthrite rhumatoïde, lupus, spondyloarthrite)",
+      "Événements de vie stressants, adversité dans l'enfance, traumatisme physique",
+      "Dépression, anxiété, troubles du sommeil ; sédentarité, obésité"
+     ],
+     "symptoms": [
+      "Douleurs diffuses des deux côtés, au-dessus et au-dessous de la taille et le long du rachis ; raideur",
+      "Fatigue, sommeil non réparateur, troubles de la concentration et de la mémoire",
+      "Céphalées, côlon irritable, douleurs vésicales, douleurs de la mâchoire, fourmillements",
+      "Sensibilité au toucher, au froid et au bruit ; anxiété, humeur dépressive"
+     ],
+     "exam": [
+      "Pas de synovite ; sensibilité diffuse ; examen neurologique normal",
+      "Critères ACR 2016 (index de douleur diffuse, échelle de sévérité des symptômes) ; questionnaire de dépistage FiRST en France",
+      "Retentissement (FIQR), humeur, sommeil, peur du mouvement",
+      "Capacités physiques : test de marche de 6 minutes, force, souplesse"
+     ],
+     "imaging": [
+      "Pas d'imagerie",
+      "Bilan sanguin pour éliminer les diagnostics différentiels : NFS, VS et CRP, TSH, CPK, calcémie, vitamine D, bilan hépatique",
+      "Éviter de multiplier les examens"
+     ],
+     "differential": [
+      "Hypothyroïdie",
+      "Pseudo-polyarthrite rhizomélique (sujet plus âgé, VS et CRP élevées)",
+      "Polyarthrite rhumatoïde, lupus, spondyloarthrite",
+      "Myopathie (statines, myosite : vraie faiblesse, CPK élevées)",
+      "Carence en vitamine D, ostéomalacie ; neuropathie",
+      "Dépression, apnées du sommeil, hyperlaxité, cancer"
+     ],
+     "treatment": [
+      "Reconnaître la réalité de la douleur et l'expliquer (éducation aux neurosciences de la douleur) ; objectifs partagés et autogestion",
+      "Activité physique adaptée : commencer doucement et progresser lentement ; exercice aérobie (marche, vélo, balnéothérapie en eau chaude) 2 à 3 fois par semaine, puis renforcement et souplesse ; gestion de l'effort pour éviter l'alternance excès-épuisement ; à poursuivre au long cours",
+      "Exercices corps-esprit : tai-chi, yoga, qi gong ; relaxation",
+      "Thérapie cognitivo-comportementale ou d'acceptation pour l'humeur, l'insomnie et l'adaptation ; hygiène du sommeil",
+      "Traitements passifs (massage, TENS, thérapie manuelle) seulement en complément d'une prise en charge active",
+      "Médicaments dans les formes sévères : amitriptyline à faible dose le soir, duloxétine, prégabaline ; éviter les opioïdes ; programme pluridisciplinaire de la douleur et aménagements du travail"
+     ],
+     "redflags": [
+      "Fièvre, amaigrissement, sueurs nocturnes",
+      "Synovites, syndrome inflammatoire biologique",
+      "Vraie faiblesse musculaire",
+      "Début après 50 ans avec raideur des ceintures (pseudo-polyarthrite rhizomélique)",
+      "Déficit neurologique",
+      "Idées suicidaires"
+     ],
+     "prognosis": "Chronique et fluctuante. Beaucoup s'améliorent avec l'exercice et l'autogestion, qui apportent des gains modérés sur la douleur, la fonction et la qualité de vie, mais la rémission complète est rare."
+    },
+    "case": "Une femme de 44 ans a mal « partout » depuis 2 ans : cou, épaules, bas du dos, bras et jambes, des deux côtés. Elle est épuisée, se réveille fatiguée et a du mal à se concentrer au travail. Ses articulations ne sont pas gonflées, une pression légère sur de nombreux points est douloureuse, et son bilan sanguin, y compris VS, CRP, TSH et CPK, est normal."
+   },
+   "tests": [
+    "acr-fibromyalgia"
+   ]
+  },
+  {
+   "id": "osteoporosis",
+   "level": 1,
+   "affected": [
+    "Twelfth thoracic vertebra",
+    "First lumbar vertebra",
+    "Femur",
+    "Radius"
+   ],
+   "involved": [
+    "Eleventh thoracic vertebra",
+    "Second lumbar vertebra",
+    "Hip bone"
+   ],
+   "marks": [
+    "Head of femur",
+    "Greater trochanter",
+    "Styloid process of radius",
+    "Neck of femur",
+    "Body of L1"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.6,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 80,
+      "wrist.R/flex": -60
+     },
+     {
+      "shoulder.R/flex": 80,
+      "wrist.R/flex": -60
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "A fall onto the outstretched hand, wrist bent back: the classic way to break the distal radius, often the first fragility fracture, a warning of the hip and spine fractures to come.",
+    "fr": "Une chute sur la main tendue, poignet en extension : la façon classique de se fracturer l'extrémité inférieure du radius (fracture de Pouteau-Colles), souvent la première fracture de fragilité, qui annonce celles de la hanche et du rachis."
+   },
+   "refs": [
+    "Kanis JA et al. European guidance for the diagnosis and management of osteoporosis in postmenopausal women. Osteoporos Int 2019;30:3-44",
+    "Briot K et al. 2018 update of French recommendations on the management of postmenopausal osteoporosis. Joint Bone Spine 2018;85:519-530",
+    "Giangregorio LM et al. Too Fit To Fracture: exercise recommendations for individuals with osteoporosis or osteoporotic vertebral fracture. Osteoporos Int 2014;25:821-832",
+    "Watson SL et al. High-intensity resistance and impact training improves bone mineral density and physical function in postmenopausal women with osteopenia and osteoporosis: the LIFTMOR randomized controlled trial. J Bone Miner Res 2018;33:211-220",
+    "Howe TE et al. Exercise for preventing and treating osteoporosis in postmenopausal women. Cochrane Database Syst Rev 2011;7:CD000333"
+   ],
+   "en": {
+    "name": "Osteoporosis and fragility fractures",
+    "aka": "Postmenopausal osteoporosis, osteoporotic fractures",
+    "summary": "Low bone mass and a deteriorated bone architecture, so bones break after minor trauma: vertebrae (most often at the thoracolumbar junction, often without any fall), the femoral neck, the distal radius (often the first fracture), the proximal humerus and the pelvis. Defined on DXA by a T-score of -2.5 or lower. About 1 woman in 3 and 1 man in 5 over 50 will have a fragility fracture. The physiotherapist's role: exercise (progressive resistance, impact and balance), fall prevention, posture and safe movement, and rehabilitation after fractures. Drugs reduce fracture risk. The model lights the vertebrae of the thoracolumbar junction, the femur and the radius, and circles the femoral head, the greater trochanter and the radial styloid (the femoral neck has no landmark of its own).",
+    "sections": {
+     "causes": [
+      "Age, menopause (loss of oestrogen), female sex, low body weight",
+      "A previous fragility fracture, a parent with a hip fracture",
+      "Glucocorticoids for 3 months or more, smoking, alcohol, physical inactivity, low calcium and vitamin D",
+      "Rheumatoid arthritis, early menopause, hormone treatments for breast or prostate cancer, hyperthyroidism, hyperparathyroidism, coeliac disease"
+     ],
+     "symptoms": [
+      "Silent until a fracture",
+      "Back pain after a minor strain or no trauma (vertebral fracture), sometimes painless",
+      "Height loss (over 3 to 4 cm), increasing thoracic kyphosis, protruding abdomen, ribs touching the pelvis",
+      "Wrist or hip fracture after a fall from standing height"
+     ],
+     "exam": [
+      "Measure height and ask about height loss; occiput-to-wall and rib-to-pelvis distances",
+      "Fall risk: TUG, gait speed, chair stands, one-leg stance",
+      "Strength, balance, posture; FRAX score (10-year fracture probability)"
+     ],
+     "imaging": [
+      "DXA (T-score at the lumbar spine and hip)",
+      "Lateral spine X-ray or vertebral fracture assessment by DXA if height loss or back pain",
+      "X-ray or MRI for an acute fracture; blood tests for secondary causes (calcium, vitamin D, PTH, TSH, creatinine, protein electrophoresis for myeloma)"
+     ],
+     "differential": [
+      "Osteomalacia",
+      "Multiple myeloma, bone metastases (vertebral fracture with red flags)",
+      "Hyperparathyroidism",
+      "Old kyphosis (Scheuermann)",
+      "Common mechanical back pain"
+     ],
+     "treatment": [
+      "Progressive resistance training at least twice a week (all major muscles, especially the back extensors), supervised at first; high-intensity training is safe in selected women (LIFTMOR)",
+      "Impact exercise if there is no vertebral fracture (heel drops, small jumps, as tolerated); balance training on most days; walking alone is not enough",
+      "Posture and back extensor exercises; safe movement: hip hinge, avoid repeated loaded spinal flexion and twisting (sit-ups, toe touches) after a vertebral fracture",
+      "Fall prevention: home hazards, footwear, vision, medication review; hip protectors in care homes",
+      "Nutrition: calcium from food, vitamin D, protein; stop smoking, limit alcohol",
+      "Drugs: bisphosphonates, denosumab (never stop it abruptly: rebound vertebral fractures), anabolic drugs (teriparatide, romosozumab) for severe cases; after a vertebral fracture: pain relief, early mobilisation, extensor strengthening, breathing exercises; fracture liaison service (filière fracture)"
+     ],
+     "redflags": [
+      "Vertebral fracture without trauma in a man or before 60, weight loss, night pain, cancer history (myeloma, metastasis)",
+      "Neurological signs (spinal cord compression)",
+      "Sudden severe back pain after a cough or bend in someone on long-term corticosteroids",
+      "High calcium"
+     ],
+     "prognosis": "One fragility fracture doubles the risk of the next, especially in the following 1 to 2 years (imminent risk). After a hip fracture about 1 in 5 die within a year and many lose their independence. Treatment cuts vertebral fractures by about half and exercise improves strength and balance."
+    },
+    "case": "A 68-year-old woman went through menopause at 44 and took corticosteroids for asthma for years. Last year she broke her wrist falling onto her outstretched hand. Now she has sudden mid-back pain after lifting a heavy casserole dish; she has lost 5 cm in height and her back has become rounded."
+   },
+   "fr": {
+    "name": "Ostéoporose et fractures de fragilité",
+    "aka": "Ostéoporose post-ménopausique, fractures ostéoporotiques",
+    "summary": "Une masse osseuse basse et une microarchitecture altérée : les os cassent après un traumatisme minime. Vertèbres (le plus souvent à la charnière thoraco-lombaire, souvent sans chute), col du fémur, extrémité inférieure du radius (souvent la première fracture, Pouteau-Colles), humérus proximal, bassin. Définie à l'ostéodensitométrie par un T-score inférieur ou égal à -2,5. Environ une femme sur 3 et un homme sur 5 de plus de 50 ans auront une fracture de fragilité. Le rôle du kinésithérapeute : exercice (renforcement progressif, impacts et équilibre), prévention des chutes, posture et gestes sûrs, rééducation après fracture. Les médicaments réduisent le risque de fracture. Le modèle allume les vertèbres de la charnière thoraco-lombaire, le fémur et le radius, et entoure la tête fémorale, le grand trochanter et le processus styloïde du radius (le col du fémur n'a pas de repère propre).",
+    "sections": {
+     "causes": [
+      "Âge, ménopause (perte des œstrogènes), sexe féminin, faible poids",
+      "Une fracture de fragilité antérieure, un parent avec une fracture de hanche",
+      "Corticoïdes pendant 3 mois ou plus, tabac, alcool, sédentarité, apports faibles en calcium et vitamine D",
+      "Polyarthrite rhumatoïde, ménopause précoce, hormonothérapie des cancers du sein ou de la prostate, hyperthyroïdie, hyperparathyroïdie, maladie cœliaque"
+     ],
+     "symptoms": [
+      "Silencieuse jusqu'à la fracture",
+      "Douleur dorsale après un effort minime ou sans traumatisme (fracture vertébrale), parfois indolore",
+      "Perte de taille (plus de 3 à 4 cm), cyphose thoracique croissante, ventre proéminent, côtes au contact du bassin",
+      "Fracture du poignet ou de la hanche après une chute de sa hauteur"
+     ],
+     "exam": [
+      "Mesurer la taille et demander la perte de taille ; distances occiput-mur et côtes-bassin",
+      "Risque de chute : TUG, vitesse de marche, levers de chaise, appui unipodal",
+      "Force, équilibre, posture ; score FRAX (probabilité de fracture à 10 ans)"
+     ],
+     "imaging": [
+      "Ostéodensitométrie (T-score au rachis lombaire et à la hanche)",
+      "Radiographie du rachis de profil ou VFA par ostéodensitométrie en cas de perte de taille ou de douleur dorsale",
+      "Radiographie ou IRM pour une fracture récente ; bilan des causes secondaires (calcémie, vitamine D, PTH, TSH, créatinine, électrophorèse des protéines pour le myélome)"
+     ],
+     "differential": [
+      "Ostéomalacie",
+      "Myélome multiple, métastases osseuses (fracture vertébrale avec drapeaux rouges)",
+      "Hyperparathyroïdie",
+      "Cyphose ancienne (Scheuermann)",
+      "Lombalgie ou dorsalgie commune"
+     ],
+     "treatment": [
+      "Renforcement musculaire progressif au moins deux fois par semaine (tous les grands groupes, surtout les extenseurs du dos), supervisé au début ; un entraînement intense est sûr chez des femmes sélectionnées (LIFTMOR)",
+      "Exercices d'impact en l'absence de fracture vertébrale (retombées sur les talons, petits sauts, selon tolérance) ; travail de l'équilibre presque tous les jours ; la marche seule ne suffit pas",
+      "Posture et renforcement des extenseurs du dos ; gestes sûrs : flexion de hanche dos droit, éviter les flexions et rotations du rachis répétées en charge (abdominaux en enroulement, toucher ses pieds) après une fracture vertébrale",
+      "Prévention des chutes : dangers du domicile, chaussage, vue, revue des médicaments ; protecteurs de hanche en EHPAD",
+      "Nutrition : calcium alimentaire, vitamine D, protéines ; arrêt du tabac, limiter l'alcool",
+      "Médicaments : bisphosphonates, dénosumab (ne jamais l'arrêter brutalement : fractures vertébrales de rebond), anabolisants (tériparatide, romosozumab) dans les formes sévères ; après une fracture vertébrale : antalgie, mobilisation précoce, renforcement des extenseurs, kinésithérapie respiratoire ; filière fracture"
+     ],
+     "redflags": [
+      "Fracture vertébrale sans traumatisme chez un homme ou avant 60 ans, amaigrissement, douleur nocturne, antécédent de cancer (myélome, métastase)",
+      "Signes neurologiques (compression médullaire)",
+      "Douleur dorsale brutale et intense après une toux ou une flexion sous corticoïdes au long cours",
+      "Hypercalcémie"
+     ],
+     "prognosis": "Une fracture de fragilité double le risque de la suivante, surtout dans les 1 à 2 années qui suivent (risque imminent). Après une fracture de hanche, environ une personne sur 5 meurt dans l'année et beaucoup perdent leur autonomie. Le traitement réduit les fractures vertébrales de moitié environ et l'exercice améliore la force et l'équilibre."
+    },
+    "case": "Une femme de 68 ans a été ménopausée à 44 ans et a pris des corticoïdes pour son asthme pendant des années. L'an dernier, elle s'est cassé le poignet en tombant sur la main tendue. Elle a maintenant une douleur dorsale brutale après avoir soulevé une lourde cocotte ; elle a perdu 5 cm de taille et son dos s'est arrondi."
+   },
+   "tests": [
+    "tug",
+    "one-leg-stance",
+    "five-sts"
+   ]
+  },
+  {
+   "id": "gout",
+   "level": 3,
+   "affected": [
+    "Articular capsules of metatarsophalangeal joints"
+   ],
+   "involved": [
+    "First metatarsal bone",
+    "Proximal phalanx of big toe",
+    "Sesamoid bone of foot",
+    "Collateral metatarsophalangeal ligaments"
+   ],
+   "marks": [
+    "Head of first metatarsal"
+   ],
+   "view": [
+    0.5,
+    0.45,
+    0.75
+   ],
+   "radius": 0.15,
+   "refs": [
+    "Richette P et al. 2016 updated EULAR evidence-based recommendations for the management of gout. Ann Rheum Dis 2017;76:29-42",
+    "FitzGerald JD et al. 2020 American College of Rheumatology guideline for the management of gout. Arthritis Care Res 2020;72:744-760",
+    "Dalbeth N, Gosling AL, Gaffo A, Abhishek A. Gout. Lancet 2021;397:1843-1855",
+    "Neogi T et al. 2015 gout classification criteria: an American College of Rheumatology/European League Against Rheumatism collaborative initiative. Arthritis Rheumatol 2015;67:2557-2568"
+   ],
+   "en": {
+    "name": "Gout",
+    "aka": "Podagra (gout of the big toe), urate crystal arthritis",
+    "summary": "An inflammatory arthritis caused by monosodium urate crystals that deposit in and around joints after the blood uric acid has been high for a long time. The classic attack hits the first metatarsophalangeal joint (podagra): sudden, at night, extremely painful, red, hot and swollen, peaking within 24 hours and settling in 1 to 2 weeks. It is the most common inflammatory arthritis in men. The diagnosis is made by finding crystals in joint fluid. Flares are treated with colchicine, anti-inflammatories or corticosteroids; long-term urate-lowering treatment to a target dissolves the crystals. The model lights the capsules of the metatarsophalangeal joints (there is no separate capsule or landmark for the big toe joint).",
+    "sections": {
+     "causes": [
+      "High uric acid from reduced excretion by the kidneys (chronic kidney disease, diuretics, low-dose aspirin, ciclosporin)",
+      "Diet: beer and spirits, red meat, offal, seafood, sugary drinks rich in fructose",
+      "Obesity and metabolic syndrome, genetics; men, women after menopause",
+      "Triggers: drinking binge, dehydration, surgery, trauma, starting urate-lowering treatment"
+     ],
+     "symptoms": [
+      "Sudden severe pain, often at night, in one joint: the big toe in half of first attacks; also midfoot, ankle, knee, wrist, olecranon bursa",
+      "Cannot bear even the bed sheet; red, shiny, hot, swollen skin",
+      "Sometimes fever",
+      "Later: more frequent attacks, several joints, tophi (ears, elbows, fingers)"
+     ],
+     "exam": [
+      "Inflamed, very tender joint, sometimes peeling skin afterwards",
+      "Look for tophi and other inflamed joints",
+      "Blood pressure, weight, signs of kidney disease",
+      "Rule out septic arthritis (fever, unwell)"
+     ],
+     "imaging": [
+      "Joint aspiration: needle-shaped, negatively birefringent crystals under polarised light (the gold standard)",
+      "Serum urate (can be normal during a flare: recheck 2 to 4 weeks later); kidney function, glucose, lipids",
+      "Ultrasound: double contour sign, tophi; dual-energy CT",
+      "X-ray in chronic gout: punched-out erosions with overhanging edges"
+     ],
+     "differential": [
+      "Septic arthritis (aspirate!)",
+      "Calcium pyrophosphate arthritis (pseudogout: knee, wrist, older adults)",
+      "Cellulitis",
+      "Inflamed bunion (hallux valgus), hallux rigidus",
+      "Fracture, trauma; reactive or psoriatic arthritis"
+     ],
+     "treatment": [
+      "Flare: treat early with low-dose colchicine, an anti-inflammatory or a corticosteroid (oral or injected); ice, rest, elevation, offloading",
+      "Education: gout is a chronic crystal disease that can be cured; weight loss, less alcohol (especially beer) and sugary drinks, moderate meat and seafood; review diuretics",
+      "Urate-lowering treatment (allopurinol, started low and increased; febuxostat) to a target urate below 360 µmol/L (300 with tophi), for life, with colchicine prophylaxis for the first months",
+      "Physiotherapy after the flare: restore big toe extension (needed for push-off), foot and calf strength, footwear with a wide toe box or a rocker sole, gradual return to walking and running",
+      "Regular exercise for cardiovascular and metabolic health"
+     ],
+     "redflags": [
+      "Fever, rigors, very high CRP, prosthetic joint, immunosuppression: septic arthritis until proven otherwise (urgent aspiration)",
+      "Several joints at once",
+      "Kidney stones, kidney failure"
+     ],
+     "prognosis": "Without urate-lowering treatment most people have another flare within 1 to 2 years, then more frequent attacks, tophi and joint damage. Treated to target, the crystals dissolve, flares stop and tophi shrink: one of the few curable arthritides. Gout is linked to cardiovascular and kidney disease."
+    },
+    "case": "A 52-year-old overweight man taking a thiazide diuretic for blood pressure woke at 3 a.m. after a wedding with excruciating pain in his right big toe. Within hours the joint was red, hot and swollen, and even the bed sheet touching it was unbearable. He had a milder episode a year ago that went away in a week."
+   },
+   "fr": {
+    "name": "Goutte",
+    "aka": "Podagre (goutte du gros orteil), arthrite microcristalline uratique",
+    "summary": "Une arthrite inflammatoire due à des cristaux d'urate de sodium qui se déposent dans et autour des articulations après une longue période d'hyperuricémie. La crise classique touche la première articulation métatarso-phalangienne (podagre) : brutale, nocturne, très douloureuse, rouge, chaude et gonflée, maximale en 24 heures et résolutive en 1 à 2 semaines. C'est l'arthrite inflammatoire la plus fréquente chez l'homme. Le diagnostic repose sur les cristaux dans le liquide articulaire. Les crises se traitent par colchicine, anti-inflammatoires ou corticoïdes ; un traitement hypo-uricémiant au long cours, avec une cible, dissout les cristaux. Le modèle allume les capsules des articulations métatarso-phalangiennes (il n'y a pas de capsule ni de repère propre à celle du gros orteil).",
+    "sections": {
+     "causes": [
+      "Hyperuricémie par défaut d'élimination rénale (insuffisance rénale chronique, diurétiques, aspirine à faible dose, ciclosporine)",
+      "Alimentation : bière et alcools forts, viande rouge, abats, fruits de mer, boissons sucrées riches en fructose",
+      "Obésité et syndrome métabolique, génétique ; homme, femme après la ménopause",
+      "Déclencheurs : excès d'alcool, déshydratation, chirurgie, traumatisme, début d'un traitement hypo-uricémiant"
+     ],
+     "symptoms": [
+      "Douleur brutale et intense, souvent nocturne, d'une articulation : le gros orteil dans la moitié des premières crises ; aussi médio-pied, cheville, genou, poignet, bourse olécrânienne",
+      "Ne supporte même pas le drap ; peau rouge, luisante, chaude, gonflée",
+      "Parfois fièvre",
+      "Plus tard : crises plus fréquentes, plusieurs articulations, tophus (oreilles, coudes, doigts)"
+     ],
+     "exam": [
+      "Articulation inflammatoire, très douloureuse, parfois desquamation ensuite",
+      "Rechercher des tophus et d'autres articulations atteintes",
+      "Tension artérielle, poids, signes d'insuffisance rénale",
+      "Éliminer une arthrite septique (fièvre, altération de l'état général)"
+     ],
+     "imaging": [
+      "Ponction articulaire : cristaux en aiguille, biréfringents négatifs en lumière polarisée (la référence)",
+      "Uricémie (peut être normale pendant la crise : la recontrôler 2 à 4 semaines plus tard) ; fonction rénale, glycémie, lipides",
+      "Échographie : signe du double contour, tophus ; scanner double énergie",
+      "Radiographie dans la goutte chronique : géodes et érosions à l'emporte-pièce avec éperons"
+     ],
+     "differential": [
+      "Arthrite septique (ponctionner !)",
+      "Chondrocalcinose (pseudo-goutte : genou, poignet, sujet âgé)",
+      "Érysipèle, cellulite",
+      "Hallux valgus inflammatoire, hallux rigidus",
+      "Fracture, traumatisme ; arthrite réactionnelle ou psoriasique"
+     ],
+     "treatment": [
+      "Crise : traiter tôt par colchicine à faible dose, anti-inflammatoire ou corticoïde (oral ou infiltration) ; glace, repos, surélévation, décharge",
+      "Éducation : la goutte est une maladie chronique des cristaux qui se guérit ; perte de poids, moins d'alcool (surtout la bière) et de boissons sucrées, modérer viande et fruits de mer ; revoir les diurétiques",
+      "Traitement hypo-uricémiant (allopurinol, débuté à faible dose et augmenté ; fébuxostat) avec une uricémie cible inférieure à 360 µmol/L (300 en cas de tophus), à vie, avec une prophylaxie par colchicine les premiers mois",
+      "Kinésithérapie après la crise : récupérer l'extension du gros orteil (nécessaire au pas postérieur), force du pied et du mollet, chaussures à avant-pied large ou semelle à bascule, reprise progressive de la marche et de la course",
+      "Activité physique régulière pour la santé cardiovasculaire et métabolique"
+     ],
+     "redflags": [
+      "Fièvre, frissons, CRP très élevée, prothèse articulaire, immunodépression : arthrite septique jusqu'à preuve du contraire (ponction urgente)",
+      "Plusieurs articulations à la fois",
+      "Lithiase urinaire, insuffisance rénale"
+     ],
+     "prognosis": "Sans traitement hypo-uricémiant, la plupart refont une crise dans les 1 à 2 ans, puis des crises plus fréquentes, des tophus et des destructions articulaires. Traitée jusqu'à la cible, les cristaux se dissolvent, les crises cessent et les tophus fondent : une des rares arthrites que l'on guérit. La goutte est liée aux maladies cardiovasculaires et rénales."
+    },
+    "case": "Un homme de 52 ans, en surpoids, sous diurétique thiazidique pour sa tension, s'est réveillé à 3 heures du matin après un mariage avec une douleur atroce du gros orteil droit. En quelques heures, l'articulation est devenue rouge, chaude et gonflée, et même le contact du drap était insupportable. Il avait eu un épisode plus léger il y a un an, passé en une semaine."
+   }
+  },
+  {
+   "id": "polymyalgia",
+   "level": 3,
+   "affected": [
+    "Subacromial bursa@B",
+    "Subdeltoid bursa@B",
+    "Articular capsule of hip joint@B"
+   ],
+   "involved": [
+    "Long head of biceps brachii@B",
+    "Articular capsule of glenohumeral joint@B",
+    "Trochanteric bursa of gluteus medius muscle@B",
+    "Superficial temporal artery"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.15,
+    1
+   ],
+   "radius": 0.6,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/abd": 100,
+      "shoulder.L/abd": 100
+     },
+     {
+      "shoulder.R/abd": 100,
+      "shoulder.L/abd": 100
+     },
+     {},
+     {
+      "hip.R/flex": 90,
+      "hip.L/flex": 90,
+      "knee.R/flex": 90,
+      "knee.L/flex": 90
+     },
+     {
+      "hip.R/flex": 90,
+      "hip.L/flex": 90,
+      "knee.R/flex": 90,
+      "knee.L/flex": 90
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "en": "Raising both arms to comb the hair and getting up from a chair: the two girdles are stiff and painful, worst in the morning.",
+    "fr": "Lever les deux bras pour se coiffer et se relever d'une chaise : les deux ceintures sont raides et douloureuses, surtout le matin."
+   },
+   "refs": [
+    "Dejaco C et al. 2015 recommendations for the management of polymyalgia rheumatica: a European League Against Rheumatism/American College of Rheumatology collaborative initiative. Ann Rheum Dis 2015;74:1799-1807",
+    "Dasgupta B et al. 2012 provisional classification criteria for polymyalgia rheumatica: a European League Against Rheumatism/American College of Rheumatology collaborative initiative. Ann Rheum Dis 2012;71:484-492",
+    "Salvarani C, Cantini F, Hunder GG. Polymyalgia rheumatica and giant-cell arteritis. Lancet 2008;372:234-245",
+    "Hellmich B et al. 2018 update of the EULAR recommendations for the management of large vessel vasculitis. Ann Rheum Dis 2020;79:19-30"
+   ],
+   "en": {
+    "name": "Polymyalgia rheumatica",
+    "aka": "PMR",
+    "summary": "An inflammatory disease of people over 50 (average age about 70), more often women: pain and long morning stiffness of both shoulder girdles, the neck and the hip girdles, with raised ESR and CRP. The pain comes from inflammation of the bursae and synovium (subacromial and subdeltoid bursitis, biceps tenosynovitis, hip synovitis, trochanteric bursitis), not from the muscles. It responds dramatically within days to low-dose corticosteroids. About 15 to 20% also have giant cell arteritis, which can cause blindness: an emergency. Physiotherapy keeps mobility and strength and counters the effects of steroids (muscle weakness, osteoporosis, falls). The superficial temporal artery lights up as a reminder.",
+    "sections": {
+     "causes": [
+      "Unknown cause; age over 50, women, people of northern European origin",
+      "Genetic background; possibly infections; also after cancer immunotherapy"
+     ],
+     "symptoms": [
+      "Onset over days to weeks: aching and stiffness of both shoulders, upper arms, neck, hips and thighs",
+      "Morning stiffness longer than 45 minutes: hard to get out of bed, turn over, raise the arms to comb the hair, rise from a chair",
+      "Fatigue, low-grade fever, weight loss, low mood",
+      "Strength is normal (pain limits effort); sometimes carpal tunnel or wrist and knee swelling"
+     ],
+     "exam": [
+      "Painful, limited active shoulder and hip movement on both sides, passive movement better",
+      "No real weakness when pain is controlled",
+      "Look for synovitis of the small joints of the hands (rheumatoid arthritis)",
+      "Look for giant cell arteritis: temporal headache, scalp tenderness, jaw pain on chewing, visual symptoms, a thick or tender temporal artery"
+     ],
+     "imaging": [
+      "Raised ESR and CRP (normal in a minority), anaemia; rheumatoid factor and anti-CCP negative, CK normal",
+      "Ultrasound: bilateral subdeltoid bursitis, biceps tenosynovitis, hip synovitis or trochanteric bursitis (2012 ACR/EULAR criteria)",
+      "PET-CT if a large-vessel vasculitis is suspected; look for cancer or infection if atypical"
+     ],
+     "differential": [
+      "Elderly-onset rheumatoid arthritis (small joints, anti-CCP)",
+      "Bilateral rotator cuff disease or frozen shoulder; shoulder or hip osteoarthritis",
+      "Calcium pyrophosphate disease",
+      "Myositis or statin myopathy (real weakness, raised CK); hypothyroidism",
+      "Fibromyalgia (younger, normal tests)",
+      "Cancer (myeloma), infection (endocarditis), Parkinson disease"
+     ],
+     "treatment": [
+      "Corticosteroids: prednisone 12.5 to 25 mg a day, then a slow taper over 1 to 2 years; methotrexate to spare steroids if relapses or high risk; tocilizumab or sarilumab in difficult cases",
+      "Prevent steroid side effects: bone protection (calcium, vitamin D, bisphosphonate), check glucose and blood pressure",
+      "Individualised exercise programme: maintain shoulder and hip mobility and muscle strength, counter steroid myopathy and deconditioning; balance and fall prevention",
+      "Functional retraining (rising from a chair, dressing); heat for stiffness",
+      "Education: report symptoms of giant cell arteritis at once; never stop steroids abruptly"
+     ],
+     "redflags": [
+      "Giant cell arteritis: new temporal headache, scalp tenderness, jaw claudication, visual loss or double vision: same-day high-dose corticosteroids to prevent blindness",
+      "Atypical features: age under 60, peripheral arthritis, marked weight loss, poor response to steroids (cancer, infection, rheumatoid arthritis)",
+      "Real muscle weakness"
+     ],
+     "prognosis": "The response to corticosteroids is quick, but relapses are common when the dose is lowered (about half). Most can stop treatment after 1 to 3 years, some need longer; the main harm comes from steroid side effects."
+    },
+    "case": "A 72-year-old woman has had pain and stiffness in both shoulders, upper arms and hips for 3 weeks. Every morning she needs an hour to get out of bed and she cannot lift her arms to do her hair. Strength is normal when tested despite the pain, she has no headache or visual problem, and her CRP is 45 mg/L with an ESR of 60 mm/h."
+   },
+   "fr": {
+    "name": "Pseudo-polyarthrite rhizomélique",
+    "aka": "PPR",
+    "summary": "Une maladie inflammatoire des plus de 50 ans (âge moyen environ 70 ans), plus fréquente chez la femme : douleurs et raideur matinale prolongée des deux ceintures scapulaires, du cou et des ceintures pelviennes, avec VS et CRP élevées. La douleur vient de l'inflammation des bourses et de la synoviale (bursite sous-acromiale et sous-deltoïdienne, ténosynovite du biceps, synovite de hanche, bursite trochantérienne), pas des muscles. Elle répond de façon spectaculaire en quelques jours aux corticoïdes à faible dose. Environ 15 à 20 % ont aussi une maladie de Horton (artérite à cellules géantes), qui peut rendre aveugle : une urgence. La kinésithérapie entretient la mobilité et la force et lutte contre les effets des corticoïdes (faiblesse musculaire, ostéoporose, chutes). L'artère temporale superficielle s'allume pour le rappeler.",
+    "sections": {
+     "causes": [
+      "Cause inconnue ; âge de plus de 50 ans, femme, origine nord-européenne",
+      "Terrain génétique ; peut-être des infections ; aussi après une immunothérapie anticancéreuse"
+     ],
+     "symptoms": [
+      "Début en quelques jours à semaines : douleurs et raideur des deux épaules, des bras, du cou, des hanches et des cuisses",
+      "Raideur matinale de plus de 45 minutes : difficulté à sortir du lit, à se retourner, à lever les bras pour se coiffer, à se lever d'une chaise",
+      "Fatigue, fébricule, amaigrissement, humeur dépressive",
+      "Force normale (la douleur limite l'effort) ; parfois canal carpien ou gonflement des poignets et des genoux"
+     ],
+     "exam": [
+      "Mobilité active des épaules et des hanches douloureuse et limitée des deux côtés, passive meilleure",
+      "Pas de vraie faiblesse quand la douleur est contrôlée",
+      "Rechercher des synovites des petites articulations des mains (polyarthrite rhumatoïde)",
+      "Rechercher une maladie de Horton : céphalée temporale, hyperesthésie du cuir chevelu, claudication de la mâchoire, troubles visuels, artère temporale indurée ou douloureuse"
+     ],
+     "imaging": [
+      "VS et CRP élevées (normales chez une minorité), anémie ; facteur rhumatoïde et anti-CCP négatifs, CPK normales",
+      "Échographie : bursite sous-deltoïdienne bilatérale, ténosynovite du biceps, synovite de hanche ou bursite trochantérienne (critères ACR/EULAR 2012)",
+      "TEP-scanner si une vascularite des gros vaisseaux est suspectée ; rechercher un cancer ou une infection si le tableau est atypique"
+     ],
+     "differential": [
+      "Polyarthrite rhumatoïde du sujet âgé (petites articulations, anti-CCP)",
+      "Tendinopathie bilatérale de la coiffe ou capsulite rétractile ; arthrose de l'épaule ou de la hanche",
+      "Chondrocalcinose",
+      "Myosite ou myopathie aux statines (vraie faiblesse, CPK élevées) ; hypothyroïdie",
+      "Fibromyalgie (plus jeune, bilan normal)",
+      "Cancer (myélome), infection (endocardite), maladie de Parkinson"
+     ],
+     "treatment": [
+      "Corticoïdes : prednisone 12,5 à 25 mg par jour, puis décroissance lente sur 1 à 2 ans ; méthotrexate en épargne cortisonique si rechutes ou risque élevé ; tocilizumab ou sarilumab dans les cas difficiles",
+      "Prévenir les effets des corticoïdes : protection osseuse (calcium, vitamine D, bisphosphonate), surveiller glycémie et tension",
+      "Programme d'exercices individualisé : entretenir la mobilité des épaules et des hanches et la force musculaire, lutter contre la myopathie cortisonique et le déconditionnement ; équilibre et prévention des chutes",
+      "Réentraînement fonctionnel (se lever d'une chaise, s'habiller) ; chaleur pour la raideur",
+      "Éducation : signaler tout de suite les signes de maladie de Horton ; ne jamais arrêter brutalement les corticoïdes"
+     ],
+     "redflags": [
+      "Maladie de Horton : céphalée temporale récente, hyperesthésie du cuir chevelu, claudication de la mâchoire, baisse de vision ou diplopie : corticoïdes à forte dose le jour même pour éviter la cécité",
+      "Signes atypiques : âge de moins de 60 ans, arthrites périphériques, amaigrissement marqué, mauvaise réponse aux corticoïdes (cancer, infection, polyarthrite rhumatoïde)",
+      "Vraie faiblesse musculaire"
+     ],
+     "prognosis": "La réponse aux corticoïdes est rapide, mais les rechutes sont fréquentes à la décroissance (environ la moitié). La plupart peuvent arrêter le traitement après 1 à 3 ans, certains plus tard ; le principal danger vient des effets secondaires des corticoïdes."
+    },
+    "case": "Une femme de 72 ans a depuis 3 semaines des douleurs et une raideur des deux épaules, des bras et des hanches. Chaque matin, il lui faut une heure pour sortir du lit et elle ne peut pas lever les bras pour se coiffer. La force est normale au testing malgré la douleur, elle n'a ni céphalée ni trouble visuel, et sa CRP est à 45 mg/L avec une VS à 60 mm à la première heure."
+   }
+  },
+  {
+   "id": "falls",
+   "level": 1,
+   "affected": [
+    "Gluteus medius@B",
+    "Tibialis anterior@B"
+   ],
+   "involved": [
+    "Vastus lateralis@B",
+    "Soleus@B",
+    "Medial head of gastrocnemius@B"
+   ],
+   "marks": [],
+   "view": [
+    -0.95,
+    0.15,
+    0.3
+   ],
+   "radius": 0.9,
+   "move": {
+    "frames": [
+     {},
+     {
+      "knee.R/flex": 20,
+      "knee.L/flex": 20,
+      "ankle.R/flex": 12,
+      "ankle.L/flex": 12,
+      "hip.R/abd": 8,
+      "hip.L/abd": 8,
+      "shoulder.R/abd": 25,
+      "shoulder.L/abd": 25,
+      "hip.R/flex": -5,
+      "hip.L/flex": -5
+     },
+     {
+      "knee.R/flex": 20,
+      "knee.L/flex": 20,
+      "ankle.R/flex": 12,
+      "ankle.L/flex": 12,
+      "hip.R/abd": 8,
+      "hip.L/abd": 8,
+      "shoulder.R/abd": 25,
+      "shoulder.L/abd": 25,
+      "hip.R/flex": -5,
+      "hip.L/flex": -5
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The posture of the post-fall syndrome (psychomotor disadaptation): knees bent, feet ahead of the body, wide base, arms out, the trunk held behind the vertical (backward lean). The model cannot tilt the trunk: here the hips are slightly extended and the ankles bent up instead.",
+    "fr": "La posture du syndrome post-chute (désadaptation psychomotrice) : genoux fléchis, pieds en avant du corps, base élargie, bras écartés, tronc en arrière de la verticale (rétropulsion). Le modèle ne peut pas incliner le tronc : les hanches sont ici légèrement en extension et les chevilles en flexion dorsale à la place."
+   },
+   "refs": [
+    "Montero-Odasso M et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing 2022;51:afac205",
+    "Sherrington C et al. Exercise for preventing falls in older people living in the community. Cochrane Database Syst Rev 2019;1:CD012424",
+    "HAS. Évaluation et prise en charge des personnes âgées faisant des chutes répétées. Recommandations de bonne pratique. Haute Autorité de Santé, 2009",
+    "Manckoundia P, Mourey F. Syndrome de désadaptation psychomotrice. Rev Med Liege 2020;75:180-184",
+    "Tinetti ME, Speechley M, Ginter SF. Risk factors for falls among elderly persons living in the community. N Engl J Med 1988;319:1701-1707"
+   ],
+   "en": {
+    "name": "Falls in older adults and post-fall syndrome",
+    "aka": "Recurrent falls; psychomotor disadaptation syndrome (French: syndrome de désadaptation psychomotrice); fear of falling",
+    "summary": "One in three people over 65 falls each year, and half of those over 80; falls are the leading cause of injury, injury death and loss of independence in older adults. The causes add up: balance, strength, gait, vision, cognition, drugs, low blood pressure on standing, and the home. After a fall, fear and loss of postural reflexes can set in: the post-fall syndrome and, at its extreme, the psychomotor disadaptation syndrome described in France (backward lean of the trunk, knees bent, small steps, falls back into the chair, fear of standing), linked to frontal-subcortical dysfunction. It is a geriatric emergency: mobilise early. Balance and strength exercise reduces falls by about a quarter. The model lights the gluteus medius and tibialis anterior, key muscles of the hip and ankle balance strategies.",
+    "sections": {
+     "causes": [
+      "Previous fall (the strongest predictor), age, muscle weakness (sarcopenia), balance and gait disorders",
+      "Parkinson disease, stroke, dementia, neuropathy, poor vision, foot problems",
+      "Orthostatic hypotension, urinary urgency and night-time voiding",
+      "Drugs: several drugs, sedatives (benzodiazepines), antidepressants, antihypertensives; alcohol",
+      "Home hazards: rugs, poor lighting, stairs, poor footwear, pets, getting up at night; acute illness (infection, dehydration, delirium)"
+     ],
+     "symptoms": [
+      "Repeated falls (2 or more in a year), near falls",
+      "Fear of falling and restricted activity",
+      "Long lie on the floor (over an hour): muscle breakdown, pressure sores, hypothermia, pneumonia",
+      "Post-fall syndrome: anxiety, refusal to walk, clinging to furniture, trunk leaning back, feet ahead of the body, small steps with knees bent, falling back into the chair when sitting down"
+     ],
+     "exam": [
+      "Ask about falls at every visit; fall circumstances and injuries",
+      "Gait speed, TUG, Berg, Tinetti, one-leg stance, five times sit-to-stand; fear of falling (FES-I)",
+      "Blood pressure lying and standing; vision, feet, cognition, mood, continence; medication review",
+      "Observe sit-to-stand, back-to-sit, turning, and getting up from the floor"
+     ],
+     "imaging": [
+      "Guided by the injury: X-ray of the hip or wrist; head CT on anticoagulants or after a head injury",
+      "ECG, Holter if syncope is suspected; bloods (sodium, glucose, CK after a long lie, vitamin D)",
+      "Brain MRI if the psychomotor disadaptation syndrome comes with frontal signs (vascular lesions, normal pressure hydrocephalus)"
+     ],
+     "differential": [
+      "Syncope (arrhythmia, aortic stenosis), seizure",
+      "Stroke or TIA; Parkinson disease",
+      "Orthostatic hypotension, low blood sugar, drug side effects",
+      "Normal pressure hydrocephalus (gait, urinary incontinence, memory)",
+      "Cervical myelopathy, peripheral neuropathy, vestibular disorders (BPPV)"
+     ],
+     "treatment": [
+      "Fall-prevention exercise: progressively challenging balance and functional exercise plus strength training, at least 3 hours a week, for at least 12 weeks and then continued (Otago, LiFE, tai chi); walking alone is not enough for those at high risk",
+      "After a fall or with a psychomotor disadaptation syndrome: early mobilisation, reassurance, rehabilitation by the physiotherapist: standing up with the trunk leaning forward, controlled back-to-sit, shifting the weight forward in standing, assisted gait, the right walking aid; graded exposure to the feared situations",
+      "Teach getting up from the floor (roll to the side, kneel, use a chair) and what to do if unable (personal alarm)",
+      "Multifactorial intervention: medication review and deprescribing, treatment of orthostatic hypotension, vision (cataract), footwear and podiatry, home safety (occupational therapist), continence, vitamin D if deficient, osteoporosis treatment",
+      "Hip protectors in nursing homes"
+     ],
+     "redflags": [
+      "Fall with a head injury while on anticoagulants",
+      "Loss of consciousness, syncope with chest pain or palpitations",
+      "New neurological signs",
+      "Long lie (muscle breakdown, kidney injury)",
+      "Unable to stand after a fall: hip fracture until proven otherwise",
+      "Acute confusion (delirium, infection); repeated falls with rapid decline"
+     ],
+     "prognosis": "A fall predicts further falls; fear and activity restriction drive the decline. Untreated, a psychomotor disadaptation syndrome can quickly lead to being bedbound. Exercise programmes reduce the rate of falls by about a quarter."
+    },
+    "case": "An 84-year-old woman fell at home 10 days ago and stayed on the floor for 2 hours; she had no fracture. Since then she is afraid to walk, holds her trunk leaning backward when standing, shuffles with small steps and bent knees, clings to the furniture, and drops back into the chair when she sits down."
+   },
+   "fr": {
+    "name": "Chutes de la personne âgée et syndrome post-chute",
+    "aka": "Chutes à répétition ; syndrome de désadaptation psychomotrice (SDPM) ; peur de tomber",
+    "summary": "Une personne de plus de 65 ans sur trois tombe chaque année, et la moitié des plus de 80 ans ; les chutes sont la première cause de traumatisme, de décès traumatique et de perte d'autonomie de la personne âgée. Les causes s'additionnent : équilibre, force, marche, vue, cognition, médicaments, hypotension orthostatique, domicile. Après une chute, la peur et la perte des réactions posturales peuvent s'installer : le syndrome post-chute et, à l'extrême, le syndrome de désadaptation psychomotrice décrit à Dijon (rétropulsion du tronc, genoux fléchis, petits pas, chute en arrière dans le fauteuil, peur de la verticalité), lié à une dysfonction sous-cortico-frontale. C'est une urgence gériatrique : il faut verticaliser et faire marcher tôt. L'exercice d'équilibre et de renforcement réduit les chutes d'environ un quart. Le modèle allume le moyen fessier et le tibial antérieur, muscles clés des stratégies d'équilibre de hanche et de cheville.",
+    "sections": {
+     "causes": [
+      "Chute antérieure (le principal facteur prédictif), âge, faiblesse musculaire (sarcopénie), troubles de l'équilibre et de la marche",
+      "Maladie de Parkinson, AVC, démence, neuropathie, baisse de la vue, problèmes de pieds",
+      "Hypotension orthostatique, urgenturies et levers nocturnes",
+      "Médicaments : polymédication, psychotropes (benzodiazépines), antidépresseurs, antihypertenseurs ; alcool",
+      "Dangers du domicile : tapis, mauvais éclairage, escaliers, chaussage inadapté, animaux, levers nocturnes ; maladie aiguë (infection, déshydratation, confusion)"
+     ],
+     "symptoms": [
+      "Chutes répétées (2 ou plus dans l'année), quasi-chutes",
+      "Peur de tomber et restriction des activités",
+      "Station au sol prolongée (plus d'une heure) : rhabdomyolyse, escarres, hypothermie, pneumopathie",
+      "Syndrome post-chute : anxiété, refus de marcher, agrippement aux meubles, tronc en arrière, pieds en avant du corps, petits pas genoux fléchis, se laisse tomber en arrière dans le fauteuil"
+     ],
+     "exam": [
+      "Interroger sur les chutes à chaque consultation ; circonstances et conséquences",
+      "Vitesse de marche, TUG, Berg, Tinetti, appui unipodal, test des 5 levers de chaise ; peur de tomber (FES-I)",
+      "Tension couché et debout ; vue, pieds, cognition, humeur, continence ; revue des médicaments",
+      "Observer le passage assis-debout, debout-assis, les demi-tours et le relever du sol"
+     ],
+     "imaging": [
+      "Selon les lésions : radiographie de hanche ou de poignet ; scanner cérébral sous anticoagulant ou après un traumatisme crânien",
+      "ECG, Holter si une syncope est suspectée ; bilan sanguin (natrémie, glycémie, CPK après une station au sol prolongée, vitamine D)",
+      "IRM cérébrale si le syndrome de désadaptation psychomotrice s'accompagne de signes frontaux (lésions vasculaires, hydrocéphalie à pression normale)"
+     ],
+     "differential": [
+      "Syncope (trouble du rythme, rétrécissement aortique), crise d'épilepsie",
+      "AVC ou AIT ; maladie de Parkinson",
+      "Hypotension orthostatique, hypoglycémie, effets indésirables médicamenteux",
+      "Hydrocéphalie à pression normale (marche, incontinence urinaire, troubles cognitifs)",
+      "Myélopathie cervicale, neuropathie périphérique, troubles vestibulaires (VPPB)"
+     ],
+     "treatment": [
+      "Exercice de prévention des chutes : équilibre et exercices fonctionnels de difficulté croissante, plus renforcement, au moins 3 heures par semaine, pendant au moins 12 semaines puis poursuivis (Otago, LiFE, tai-chi) ; la marche seule ne suffit pas chez les personnes à haut risque",
+      "Après une chute ou en cas de syndrome de désadaptation psychomotrice : verticalisation et marche précoces, réassurance, rééducation par le kinésithérapeute : lever avec antépulsion du tronc, contrôle du rasseoir, transfert du poids vers l'avant en station debout, marche accompagnée, aide technique adaptée ; exposition progressive aux situations redoutées",
+      "Apprendre le relever du sol (se tourner sur le côté, se mettre à genoux, s'aider d'une chaise) et quoi faire en cas d'échec (téléassistance)",
+      "Intervention multifactorielle : revue et déprescription des médicaments, traitement de l'hypotension orthostatique, vue (cataracte), chaussage et podologie, aménagement du domicile (ergothérapeute), continence, vitamine D si carence, traitement de l'ostéoporose",
+      "Protecteurs de hanche en EHPAD"
+     ],
+     "redflags": [
+      "Chute avec traumatisme crânien sous anticoagulant",
+      "Perte de connaissance, syncope avec douleur thoracique ou palpitations",
+      "Nouveaux signes neurologiques",
+      "Station au sol prolongée (rhabdomyolyse, insuffisance rénale)",
+      "Impossible de se relever après une chute : fracture de hanche jusqu'à preuve du contraire",
+      "Confusion aiguë (infection) ; chutes répétées avec déclin rapide"
+     ],
+     "prognosis": "Une chute prédit d'autres chutes ; la peur et la restriction d'activité entraînent le déclin. Non pris en charge, un syndrome de désadaptation psychomotrice peut vite conduire à la grabatisation. Les programmes d'exercice réduisent le taux de chutes d'environ un quart."
+    },
+    "case": "Une femme de 84 ans est tombée chez elle il y a 10 jours et est restée 2 heures au sol ; elle n'a pas de fracture. Depuis, elle a peur de marcher, garde le tronc penché en arrière debout, avance à petits pas genoux fléchis, s'agrippe aux meubles et se laisse tomber en arrière dans le fauteuil quand elle s'assoit."
+   },
+   "tests": [
+    "tug",
+    "berg",
+    "tinetti",
+    "one-leg-stance",
+    "five-sts",
+    "grip-strength",
+    "gait-speed"
+   ]
+  },
+  {
+   "id": "sarcopenia",
+   "level": 2,
+   "affected": [
+    "Rectus femoris@B",
+    "Vastus lateralis@B",
+    "Vastus medialis@B"
+   ],
+   "involved": [
+    "Vastus intermedius@B",
+    "Gluteus maximus@B",
+    "Flexor digitorum superficialis",
+    "Soleus@B"
+   ],
+   "marks": [],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "radius": 0.7,
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 90,
+      "hip.L/flex": 90,
+      "knee.R/flex": 90,
+      "knee.L/flex": 90
+     },
+     {
+      "hip.R/flex": 90,
+      "hip.L/flex": 90,
+      "knee.R/flex": 90,
+      "knee.L/flex": 90
+     },
+     {},
+     {
+      "hip.R/flex": 90,
+      "hip.L/flex": 90,
+      "knee.R/flex": 90,
+      "knee.L/flex": 90
+     }
+    ],
+    "hot": [
+     1
+    ],
+    "en": "Getting up from a chair is hard: with weak quadriceps and glutes the person needs to push on the armrests, and the five times sit-to-stand test takes more than 15 seconds.",
+    "fr": "Se lever d'une chaise est difficile : avec des quadriceps et des fessiers faibles, la personne doit pousser sur les accoudoirs, et le test des 5 levers de chaise dépasse 15 secondes."
+   },
+   "refs": [
+    "Cruz-Jentoft AJ et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). Age Ageing 2019;48:16-31",
+    "Cruz-Jentoft AJ, Sayer AA. Sarcopenia. Lancet 2019;393:2636-2646",
+    "Dent E et al. International Clinical Practice Guidelines for Sarcopenia (ICFSR): screening, diagnosis and management. J Nutr Health Aging 2018;22:1148-1161",
+    "Fiatarone MA et al. High-intensity strength training in nonagenarians: effects on skeletal muscle. JAMA 1990;263:3029-3034"
+   ],
+   "en": {
+    "name": "Sarcopenia",
+    "aka": "Age-related loss of muscle strength and mass",
+    "summary": "A progressive, generalised loss of muscle strength, mass and function with age. EWGSOP2 (2019) puts strength first: probable sarcopenia with low grip strength (under 27 kg in men, 16 kg in women) or a slow five times sit-to-stand (over 15 s); confirmed by low muscle mass (DXA, bioimpedance); severe when performance is also low (gait speed 0.8 m/s or less, TUG 20 s or more). It leads to falls, fractures, disability, hospital admission and death. Progressive resistance training is the main treatment, with enough protein; no drug is approved. The model lights the quadriceps, the muscles of rising from a chair.",
+    "sections": {
+     "causes": [
+      "Ageing itself",
+      "Inactivity and bed rest (a hospital stay can cost a lot of muscle in days)",
+      "Malnutrition, low protein intake",
+      "Chronic diseases: COPD, heart failure, kidney disease, cancer, diabetes, inflammation; low hormones and vitamin D; obesity (sarcopenic obesity)"
+     ],
+     "symptoms": [
+      "Weakness and slowness: hard to rise from a chair, climb stairs, carry shopping, open jars",
+      "Falls",
+      "Fatigue, weight loss (or not, in sarcopenic obesity)",
+      "Loss of independence"
+     ],
+     "exam": [
+      "SARC-F screening questionnaire (4 or more)",
+      "Grip strength (dynamometer), five times sit-to-stand",
+      "Calf circumference",
+      "Performance: gait speed, SPPB, TUG; nutrition (MNA, weight loss); frailty"
+     ],
+     "imaging": [
+      "DXA (appendicular lean mass) or bioimpedance; CT, MRI or ultrasound in research",
+      "Bloods: albumin, vitamin D, TSH, kidney function, testosterone if indicated"
+     ],
+     "differential": [
+      "Frailty (overlaps)",
+      "Cachexia (cancer, heart failure)",
+      "Myopathy (inflammatory, statin, corticosteroid), hypothyroidism",
+      "Neuromuscular disease",
+      "Depression, malnutrition",
+      "Polymyalgia rheumatica (pain limits effort)"
+     ],
+     "treatment": [
+      "Progressive resistance training 2 to 3 times a week, all major muscle groups, moderate to high intensity (about 60 to 80% of the one-repetition maximum, 8 to 12 repetitions), progressed over time",
+      "Power training (fast lifting) for function; multicomponent programme with balance, gait, functional tasks (sit-to-stand, stairs) and aerobic work, supervised at first",
+      "In hospital: get up and walk early, avoid bed rest",
+      "Nutrition: protein 1.0 to 1.2 g/kg/day (more when ill), spread over the meals; vitamin D if deficient; dietitian",
+      "Treat the underlying diseases and review drugs; no drug is approved for sarcopenia"
+     ],
+     "redflags": [
+      "Rapid unexplained weight loss (cancer)",
+      "Focal or rapidly progressive weakness, fasciculations, difficulty swallowing (motor neuron disease)",
+      "Raised CK, muscle pain (myositis)"
+     ],
+     "prognosis": "Muscle strength responds to training at any age, even in people in their nineties. Without action the decline speeds up, with a higher risk of falls, fractures, hospital admission and death."
+    },
+    "case": "A 78-year-old man was widowed last year, eats less and has lost 6 kg. He has to push with his arms to get out of a chair and takes 18 seconds for five sit-to-stands; his grip strength is 22 kg and he walks at 0.7 m/s. He has no pain and no neurological disease."
+   },
+   "fr": {
+    "name": "Sarcopénie",
+    "aka": "Perte de force et de masse musculaires liée à l'âge",
+    "summary": "Une perte progressive et généralisée de la force, de la masse et de la fonction musculaires avec l'âge. L'EWGSOP2 (2019) met la force en premier : sarcopénie probable si la force de préhension est basse (moins de 27 kg chez l'homme, 16 kg chez la femme) ou le test des 5 levers de chaise lent (plus de 15 s) ; confirmée par une masse musculaire basse (DXA, impédancemétrie) ; sévère si la performance est aussi basse (vitesse de marche de 0,8 m/s ou moins, TUG de 20 s ou plus). Elle mène aux chutes, aux fractures, à la dépendance, à l'hospitalisation et au décès. Le renforcement musculaire progressif est le traitement principal, avec assez de protéines ; aucun médicament n'est approuvé. Le modèle allume le quadriceps, le muscle du lever de chaise.",
+    "sections": {
+     "causes": [
+      "Le vieillissement lui-même",
+      "Sédentarité et alitement (une hospitalisation peut coûter beaucoup de muscle en quelques jours)",
+      "Dénutrition, apports protéiques faibles",
+      "Maladies chroniques : BPCO, insuffisance cardiaque, insuffisance rénale, cancer, diabète, inflammation ; baisse des hormones et de la vitamine D ; obésité (obésité sarcopénique)"
+     ],
+     "symptoms": [
+      "Faiblesse et lenteur : difficulté à se lever d'une chaise, monter les escaliers, porter les courses, ouvrir les bocaux",
+      "Chutes",
+      "Fatigue, amaigrissement (ou non, dans l'obésité sarcopénique)",
+      "Perte d'autonomie"
+     ],
+     "exam": [
+      "Questionnaire de dépistage SARC-F (4 ou plus)",
+      "Force de préhension (dynamomètre), test des 5 levers de chaise",
+      "Circonférence du mollet",
+      "Performance : vitesse de marche, SPPB, TUG ; nutrition (MNA, perte de poids) ; fragilité"
+     ],
+     "imaging": [
+      "DXA (masse maigre appendiculaire) ou impédancemétrie ; scanner, IRM ou échographie en recherche",
+      "Bilan sanguin : albumine, vitamine D, TSH, fonction rénale, testostérone si indiqué"
+     ],
+     "differential": [
+      "Fragilité (chevauchement)",
+      "Cachexie (cancer, insuffisance cardiaque)",
+      "Myopathie (inflammatoire, aux statines, cortisonique), hypothyroïdie",
+      "Maladie neuromusculaire",
+      "Dépression, dénutrition",
+      "Pseudo-polyarthrite rhizomélique (la douleur limite l'effort)"
+     ],
+     "treatment": [
+      "Renforcement musculaire progressif 2 à 3 fois par semaine, tous les grands groupes musculaires, intensité modérée à élevée (environ 60 à 80 % de la répétition maximale, 8 à 12 répétitions), augmentée au fil du temps",
+      "Travail en puissance (mouvements rapides) pour la fonction ; programme multicomposante avec équilibre, marche, tâches fonctionnelles (lever de chaise, escaliers) et aérobie, supervisé au début",
+      "À l'hôpital : se lever et marcher tôt, éviter l'alitement",
+      "Nutrition : protéines 1,0 à 1,2 g/kg/jour (plus en cas de maladie), réparties sur les repas ; vitamine D si carence ; diététicien",
+      "Traiter les maladies sous-jacentes et revoir les médicaments ; aucun médicament n'est approuvé pour la sarcopénie"
+     ],
+     "redflags": [
+      "Amaigrissement rapide inexpliqué (cancer)",
+      "Faiblesse focale ou d'aggravation rapide, fasciculations, troubles de la déglutition (maladie du motoneurone)",
+      "CPK élevées, douleurs musculaires (myosite)"
+     ],
+     "prognosis": "La force musculaire répond à l'entraînement à tout âge, même chez des nonagénaires. Sans action, le déclin s'accélère, avec un risque accru de chutes, de fractures, d'hospitalisation et de décès."
+    },
+    "case": "Un homme de 78 ans, veuf depuis un an, mange moins et a perdu 6 kg. Il doit pousser sur ses bras pour se lever d'une chaise et met 18 secondes pour 5 levers ; sa force de préhension est de 22 kg et il marche à 0,7 m/s. Il n'a pas de douleur ni de maladie neurologique."
+   },
+   "tests": [
+    "tug",
+    "berg",
+    "five-sts",
+    "grip-strength",
+    "gait-speed"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "tug",
+   "level": 1,
+   "tested": [
+    "Gluteus medius@B",
+    "Vastus lateralis@B"
+   ],
+   "involved": [
+    "Gluteus maximus@B",
+    "Tibialis anterior@B",
+    "Soleus@B"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.R/flex": 90,
+     "knee.L/flex": 90
+    },
+    {},
+    {
+     "hip.R/flex": 25,
+     "knee.R/flex": 15,
+     "hip.L/flex": -10,
+     "ankle.L/flex": -10
+    },
+    {
+     "hip.L/flex": 25,
+     "knee.L/flex": 15,
+     "hip.R/flex": -10,
+     "ankle.R/flex": -10
+    },
+    {
+     "hip.R/flex": 25,
+     "knee.R/flex": 15,
+     "hip.L/flex": -10,
+     "ankle.L/flex": -10
+    },
+    {},
+    {
+     "hip.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.R/flex": 90,
+     "knee.L/flex": 90
+    }
+   ],
+   "conditions": [
+    "falls",
+    "sarcopenia",
+    "osteoporosis",
+    "parkinson",
+    "stroke",
+    "multiple-sclerosis",
+    "hip-fracture",
+    "tha-rehab"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Podsiadlo D, Richardson S. The timed \"Up & Go\": a test of basic functional mobility for frail elderly persons. J Am Geriatr Soc 1991;39:142-148",
+    "Shumway-Cook A, Brauer S, Woollacott M. Predicting the probability for falls in community-dwelling older adults using the Timed Up & Go Test. Phys Ther 2000;80:896-903",
+    "Barry E et al. Is the Timed Up and Go test a useful predictor of risk of falls in community dwelling older adults: a systematic review and meta-analysis. BMC Geriatr 2014;14:14",
+    "Montero-Odasso M et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing 2022;51:afac205"
+   ],
+   "en": {
+    "name": "Timed Up and Go",
+    "aka": "TUG",
+    "purpose": "Functional mobility and fall risk in older adults (also used in Parkinson disease, stroke, after hip surgery)",
+    "how": [
+     "Standard chair with armrests (seat about 46 cm), usual shoes and usual walking aid",
+     "On \"go\", stand up, walk 3 m at a comfortable, safe pace to a line, turn, walk back and sit down",
+     "Time from the back leaving the chair to the back touching it again; one practice trial"
+    ],
+    "positive": "Above about 12 to 13.5 seconds in community-dwelling older adults: higher fall risk; 20 seconds or more: poor mobility (severe sarcopenia in EWGSOP2); also watch the quality of the sit-to-stand, the turn and the steps",
+    "notes": [
+     "Quick, reliable, needs no equipment; on its own it predicts falls only modestly and should not be used alone",
+     "Dual-task versions (counting backwards, carrying a cup of water) are more challenging",
+     "The model shows rising, a few steps and sitting back down; it cannot turn around"
+    ]
+   },
+   "fr": {
+    "name": "Timed Up and Go",
+    "aka": "TUG, test du lever de chaise chronométré",
+    "purpose": "Mobilité fonctionnelle et risque de chute de la personne âgée (aussi dans la maladie de Parkinson, après un AVC, après une chirurgie de hanche)",
+    "how": [
+     "Chaise standard avec accoudoirs (assise à 46 cm environ), chaussures et aide technique habituelles",
+     "Au « top », se lever, marcher 3 m à vitesse confortable et sûre jusqu'à une ligne, faire demi-tour, revenir et s'asseoir",
+     "Chronométrer du décollement du dos au retour du dos contre le dossier ; un essai d'entraînement"
+    ],
+    "positive": "Au-delà de 12 à 13,5 secondes environ chez la personne âgée vivant à domicile : risque de chute accru ; 20 secondes ou plus : mobilité médiocre (sarcopénie sévère selon l'EWGSOP2) ; observer aussi la qualité du lever, du demi-tour et des pas",
+    "notes": [
+     "Rapide, fiable, sans matériel ; seul, il ne prédit que modestement les chutes et ne doit pas être utilisé isolément",
+     "Les versions en double tâche (compter à rebours, porter un verre d'eau) sont plus exigeantes",
+     "Le modèle montre le lever, quelques pas et le rasseoir ; il ne peut pas faire demi-tour"
+    ]
+   }
+  },
+  {
+   "id": "berg",
+   "level": 1,
+   "tested": [
+    "Gluteus medius@B",
+    "Tibialis anterior@B"
+   ],
+   "involved": [
+    "Soleus@B",
+    "Medial head of gastrocnemius@B",
+    "Vastus lateralis@B"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.R/flex": 90,
+     "knee.L/flex": 90
+    },
+    {},
+    {
+     "shoulder.R/flex": 90
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 60
+    },
+    {
+     "hip.L/flex": 45,
+     "knee.L/flex": 60
+    },
+    {}
+   ],
+   "conditions": [
+    "falls",
+    "sarcopenia",
+    "stroke",
+    "parkinson",
+    "multiple-sclerosis",
+    "cerebellar-syndrome"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Berg KO, Wood-Dauphinee SL, Williams JI, Maki B. Measuring balance in the elderly: validation of an instrument. Can J Public Health 1992;83 Suppl 2:S7-S11",
+    "Lima CA et al. The Berg Balance Scale as a clinical screening tool to predict fall risk in older adults: a systematic review. Physiotherapy 2018;104:383-394",
+    "Montero-Odasso M et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing 2022;51:afac205"
+   ],
+   "en": {
+    "name": "Berg Balance Scale",
+    "aka": "BBS",
+    "purpose": "Static and dynamic balance in older adults and in neurological patients (stroke, Parkinson disease, vestibular disorders)",
+    "how": [
+     "14 tasks scored 0 to 4 (total out of 56), about 15 to 20 minutes, with two chairs, a ruler, a stopwatch and a step",
+     "Sit to stand, standing 2 minutes, sitting unsupported, stand to sit, transfers, standing with eyes closed, standing with feet together",
+     "Reaching forward with the arm out, picking an object off the floor, turning to look behind, turning a full circle",
+     "Placing each foot alternately on a step, standing with one foot in front of the other, standing on one leg"
+    ],
+    "positive": "Below 45 out of 56: increased fall risk (classic cut-off); 0 to 20 wheelchair level, 21 to 40 walks with help, 41 to 56 independent",
+    "notes": [
+     "Excellent reliability; ceiling effect in active older adults (no gait or perturbation items)",
+     "A moderate predictor of falls on its own; a change of about 5 to 7 points is needed to be beyond measurement error",
+     "The model shows a few items: sit to stand, reaching forward, a foot on the step"
+    ]
+   },
+   "fr": {
+    "name": "Échelle d'équilibre de Berg",
+    "aka": "Berg Balance Scale (BBS)",
+    "purpose": "Équilibre statique et dynamique de la personne âgée et des patients neurologiques (AVC, maladie de Parkinson, troubles vestibulaires)",
+    "how": [
+     "14 épreuves cotées de 0 à 4 (total sur 56), 15 à 20 minutes environ, avec deux chaises, une règle, un chronomètre et une marche",
+     "Passage assis-debout, station debout 2 minutes, station assise sans appui, passage debout-assis, transferts, station debout yeux fermés, pieds joints",
+     "Atteinte vers l'avant bras tendu, ramasser un objet au sol, se retourner pour regarder derrière soi, faire un tour complet",
+     "Poser alternativement chaque pied sur une marche, station pieds en tandem, appui unipodal"
+    ],
+    "positive": "Moins de 45 sur 56 : risque de chute accru (seuil classique) ; 0 à 20 niveau fauteuil roulant, 21 à 40 marche avec aide, 41 à 56 autonome",
+    "notes": [
+     "Excellente fiabilité ; effet plafond chez la personne âgée active (pas d'épreuve de marche ni de perturbation)",
+     "Seule, elle prédit modérément les chutes ; une variation d'environ 5 à 7 points est nécessaire pour dépasser l'erreur de mesure",
+     "Le modèle montre quelques épreuves : lever de chaise, atteinte vers l'avant, pied sur la marche"
+    ]
+   }
+  },
+  {
+   "id": "tinetti",
+   "level": 2,
+   "tested": [
+    "Gluteus medius@B",
+    "Tibialis anterior@B"
+   ],
+   "involved": [
+    "Soleus@B",
+    "Vastus lateralis@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "falls"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Tinetti ME. Performance-oriented assessment of mobility problems in elderly patients. J Am Geriatr Soc 1986;34:119-126",
+    "HAS. Évaluation et prise en charge des personnes âgées faisant des chutes répétées. Recommandations de bonne pratique. Haute Autorité de Santé, 2009"
+   ],
+   "en": {
+    "name": "Tinetti test (POMA)",
+    "aka": "Performance-Oriented Mobility Assessment",
+    "purpose": "Balance and gait in older adults: fall risk and the nature of the problem",
+    "how": [
+     "Balance part (out of 16): sitting balance, rising from a chair, immediate standing balance, standing balance, nudged three times on the sternum, eyes closed, turning 360°, sitting down",
+     "Gait part (out of 12): initiation, step length and height, symmetry, continuity, path, trunk sway, walking stance",
+     "Each item scored 0 to 1 or 0 to 2 by observation; total out of 28, about 10 minutes"
+    ],
+    "positive": "18 or less: high fall risk; 19 to 23: moderate risk; 24 or more: low risk",
+    "notes": [
+     "Widely used in France and in geriatrics; observational and quick",
+     "Several versions exist, so scores are not always comparable; moderate predictive value",
+     "Nothing specific shown on the model"
+    ]
+   },
+   "fr": {
+    "name": "Test de Tinetti (POMA)",
+    "aka": "Performance-Oriented Mobility Assessment",
+    "purpose": "Équilibre et marche de la personne âgée : risque de chute et nature du trouble",
+    "how": [
+     "Partie équilibre (sur 16) : équilibre assis, lever de chaise, équilibre debout immédiat, équilibre debout, poussées sternales (trois), yeux fermés, tour complet, s'asseoir",
+     "Partie marche (sur 12) : initiation, longueur et hauteur du pas, symétrie, continuité, trajectoire, balancement du tronc, écartement des pieds",
+     "Chaque item coté 0-1 ou 0-2 par observation ; total sur 28, environ 10 minutes"
+    ],
+    "positive": "18 ou moins : risque de chute élevé ; 19 à 23 : risque modéré ; 24 ou plus : risque faible",
+    "notes": [
+     "Très utilisé en France et en gériatrie ; observationnel et rapide",
+     "Plusieurs versions existent, les scores ne sont donc pas toujours comparables ; valeur prédictive modérée",
+     "Rien de spécifique n'est montré sur le modèle"
+    ]
+   }
+  },
+  {
+   "id": "one-leg-stance",
+   "level": 1,
+   "tested": [
+    "Gluteus medius",
+    "Tibialis anterior"
+   ],
+   "involved": [
+    "Soleus",
+    "Fibularis longus"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.L/flex": 30,
+     "knee.L/flex": 70
+    },
+    {
+     "hip.L/flex": 30,
+     "knee.L/flex": 70
+    }
+   ],
+   "conditions": [
+    "falls",
+    "osteoporosis"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Vellas BJ et al. One-leg balance is an important predictor of injurious falls in older persons. J Am Geriatr Soc 1997;45:735-738",
+    "HAS. Évaluation et prise en charge des personnes âgées faisant des chutes répétées. Recommandations de bonne pratique. Haute Autorité de Santé, 2009"
+   ],
+   "en": {
+    "name": "One-leg stance test",
+    "aka": "Unipedal stance test",
+    "purpose": "Static balance and fall risk in older adults",
+    "how": [
+     "Standing, arms crossed or hands on the hips, eyes open, looking ahead",
+     "Lift one foot without touching the other leg and hold as long as possible (up to 30 s; 5 s for screening)",
+     "Stop when the foot touches down, the standing foot moves or the arms leave their position; up to 3 trials per leg"
+    ],
+    "positive": "Less than 5 seconds: increased risk of injurious falls",
+    "notes": [
+     "A simple French classic of fall screening (Vellas, Toulouse); norms fall with age",
+     "Floor effect in frail people who cannot stand on one leg at all",
+     "Shown on the model standing on the right leg"
+    ]
+   },
+   "fr": {
+    "name": "Test d'appui unipodal",
+    "aka": "Station unipodale",
+    "purpose": "Équilibre statique et risque de chute de la personne âgée",
+    "how": [
+     "Debout, bras croisés ou mains sur les hanches, yeux ouverts, regard devant",
+     "Lever un pied sans toucher l'autre jambe et tenir le plus longtemps possible (jusqu'à 30 s ; 5 s en dépistage)",
+     "Arrêter quand le pied touche le sol, que le pied d'appui bouge ou que les bras quittent leur position ; jusqu'à 3 essais par jambe"
+    ],
+    "positive": "Moins de 5 secondes : risque accru de chute traumatique",
+    "notes": [
+     "Un classique français simple du dépistage des chutes (Vellas, Toulouse) ; les normes baissent avec l'âge",
+     "Effet plancher chez les personnes fragiles qui ne tiennent pas du tout sur une jambe",
+     "Montré sur le modèle en appui sur la jambe droite"
+    ]
+   }
+  },
+  {
+   "id": "five-sts",
+   "level": 2,
+   "tested": [
+    "Rectus femoris@B",
+    "Vastus lateralis@B",
+    "Vastus medialis@B"
+   ],
+   "involved": [
+    "Gluteus maximus@B",
+    "Vastus intermedius@B"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.R/flex": 90,
+     "knee.L/flex": 90,
+     "shoulder.R/flex": 25,
+     "shoulder.L/flex": 25,
+     "shoulder.R/rot": -60,
+     "shoulder.L/rot": -60,
+     "elbow.R/flex": 125,
+     "elbow.L/flex": 125
+    },
+    {
+     "shoulder.R/flex": 25,
+     "shoulder.L/flex": 25,
+     "shoulder.R/rot": -60,
+     "shoulder.L/rot": -60,
+     "elbow.R/flex": 125,
+     "elbow.L/flex": 125
+    },
+    {
+     "hip.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.R/flex": 90,
+     "knee.L/flex": 90,
+     "shoulder.R/flex": 25,
+     "shoulder.L/flex": 25,
+     "shoulder.R/rot": -60,
+     "shoulder.L/rot": -60,
+     "elbow.R/flex": 125,
+     "elbow.L/flex": 125
+    },
+    {
+     "shoulder.R/flex": 25,
+     "shoulder.L/flex": 25,
+     "shoulder.R/rot": -60,
+     "shoulder.L/rot": -60,
+     "elbow.R/flex": 125,
+     "elbow.L/flex": 125
+    },
+    {
+     "hip.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.R/flex": 90,
+     "knee.L/flex": 90,
+     "shoulder.R/flex": 25,
+     "shoulder.L/flex": 25,
+     "shoulder.R/rot": -60,
+     "shoulder.L/rot": -60,
+     "elbow.R/flex": 125,
+     "elbow.L/flex": 125
+    }
+   ],
+   "conditions": [
+    "sarcopenia",
+    "falls",
+    "osteoporosis"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Guralnik JM et al. A short physical performance battery assessing lower extremity function: association with self-reported disability and prediction of mortality and nursing home admission. J Gerontol 1994;49:M85-M94",
+    "Buatois S et al. Five times sit to stand test is a predictor of recurrent falls in healthy community-living subjects aged 65 and older. J Am Geriatr Soc 2008;56:1575-1577",
+    "Cruz-Jentoft AJ et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). Age Ageing 2019;48:16-31"
+   ],
+   "en": {
+    "name": "Five times sit-to-stand test",
+    "aka": "5xSTS, chair stand test; part of the SPPB",
+    "purpose": "Lower limb strength and power, and fall risk",
+    "how": [
+     "Standard chair without armrests (seat about 43 to 46 cm) against a wall",
+     "Arms crossed over the chest, feet flat",
+     "Stand up fully and sit down 5 times as fast as possible; time from \"go\" to sitting after the fifth stand"
+    ],
+    "positive": "More than 15 seconds: low strength (probable sarcopenia, EWGSOP2) and a higher risk of recurrent falls; unable without using the arms: very weak",
+    "notes": [
+     "Quick and reliable; part of the Short Physical Performance Battery with gait speed and balance",
+     "Affected by chair height, knee pain and balance, not only strength",
+     "Shown on the model: rising and sitting with the arms folded"
+    ]
+   },
+   "fr": {
+    "name": "Test des 5 levers de chaise",
+    "aka": "5 times sit-to-stand (5xSTS) ; fait partie du SPPB",
+    "purpose": "Force et puissance des membres inférieurs, et risque de chute",
+    "how": [
+     "Chaise standard sans accoudoirs (assise à 43-46 cm) contre un mur",
+     "Bras croisés sur la poitrine, pieds à plat",
+     "Se lever complètement et se rasseoir 5 fois le plus vite possible ; chronométrer du « top » au rasseoir après le cinquième lever"
+    ],
+    "positive": "Plus de 15 secondes : force basse (sarcopénie probable, EWGSOP2) et risque accru de chutes répétées ; impossible sans les bras : très faible",
+    "notes": [
+     "Rapide et fiable ; fait partie du Short Physical Performance Battery avec la vitesse de marche et l'équilibre",
+     "Influencé par la hauteur de la chaise, la douleur du genou et l'équilibre, pas seulement par la force",
+     "Montré sur le modèle : lever et rasseoir bras croisés"
+    ]
+   }
+  },
+  {
+   "id": "grip-strength",
+   "level": 2,
+   "tested": [
+    "Flexor digitorum superficialis",
+    "Flexor digitorum profundus"
+   ],
+   "involved": [
+    "Flexor pollicis longus",
+    "Opponens pollicis",
+    "Brachioradialis"
+   ],
+   "marks": [
+    "Styloid process of radius"
+   ],
+   "frames": [],
+   "conditions": [
+    "sarcopenia",
+    "falls"
+   ],
+   "view": [
+    -0.6,
+    0.2,
+    0.8
+   ],
+   "refs": [
+    "Roberts HC et al. A review of the measurement of grip strength in clinical and epidemiological studies: towards a standardised approach. Age Ageing 2011;40:423-429",
+    "Dodds RM et al. Grip strength across the life course: normative data from twelve British studies. PLoS One 2014;9:e113637",
+    "Leong DP et al. Prognostic value of grip strength: findings from the Prospective Urban Rural Epidemiology (PURE) study. Lancet 2015;386:266-273",
+    "Cruz-Jentoft AJ et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). Age Ageing 2019;48:16-31"
+   ],
+   "en": {
+    "name": "Grip strength (hand dynamometer)",
+    "aka": "Handgrip strength; Jamar dynamometer",
+    "purpose": "Overall muscle strength: the first step of the sarcopenia diagnosis, and a strong marker of health in older adults",
+    "how": [
+     "Southampton protocol: seated, forearms on the armrests, elbow bent at 90°, wrist neutral, thumb up",
+     "Dynamometer handle in the second position; squeeze as hard as possible for a few seconds with encouragement",
+     "Three trials with each hand, alternating; keep the best"
+    ],
+    "positive": "Under 27 kg in men or 16 kg in women: low strength (probable sarcopenia, EWGSOP2); compare with age and sex norms",
+    "notes": [
+     "Simple, cheap and reliable; it predicts disability, length of hospital stay and death (each 5 kg lower: about 16% higher mortality)",
+     "Hand arthritis or pain lowers it",
+     "The fingers cannot move on the model"
+    ]
+   },
+   "fr": {
+    "name": "Force de préhension (dynamomètre)",
+    "aka": "Handgrip ; dynamomètre de Jamar",
+    "purpose": "La force musculaire globale : la première étape du diagnostic de sarcopénie, et un marqueur fort de santé chez la personne âgée",
+    "how": [
+     "Protocole de Southampton : assis, avant-bras sur les accoudoirs, coude fléchi à 90°, poignet neutre, pouce vers le haut",
+     "Poignée du dynamomètre en deuxième position ; serrer le plus fort possible quelques secondes avec encouragements",
+     "Trois essais de chaque main en alternance ; garder le meilleur"
+    ],
+    "positive": "Moins de 27 kg chez l'homme ou 16 kg chez la femme : force basse (sarcopénie probable, EWGSOP2) ; comparer aux normes pour l'âge et le sexe",
+    "notes": [
+     "Simple, peu coûteux et fiable ; il prédit la dépendance, la durée d'hospitalisation et le décès (chaque baisse de 5 kg : mortalité augmentée d'environ 16 %)",
+     "L'arthrose ou la douleur de la main le diminuent",
+     "Les doigts ne bougent pas sur le modèle"
+    ]
+   }
+  },
+  {
+   "id": "gait-speed",
+   "level": 2,
+   "tested": [
+    "Gluteus medius@B",
+    "Tibialis anterior@B"
+   ],
+   "involved": [
+    "Soleus@B",
+    "Medial head of gastrocnemius@B",
+    "Rectus femoris@B"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 25,
+     "knee.R/flex": 15,
+     "hip.L/flex": -10,
+     "ankle.L/flex": -10
+    },
+    {
+     "hip.L/flex": 25,
+     "knee.L/flex": 15,
+     "hip.R/flex": -10,
+     "ankle.R/flex": -10
+    },
+    {
+     "hip.R/flex": 25,
+     "knee.R/flex": 15,
+     "hip.L/flex": -10,
+     "ankle.L/flex": -10
+    },
+    {
+     "hip.L/flex": 25,
+     "knee.L/flex": 15,
+     "hip.R/flex": -10,
+     "ankle.R/flex": -10
+    },
+    {}
+   ],
+   "conditions": [
+    "sarcopenia",
+    "falls"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.3
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Studenski S et al. Gait speed and survival in older adults. JAMA 2011;305:50-58",
+    "Fritz S, Lusardi M. White paper: \"walking speed: the sixth vital sign\". J Geriatr Phys Ther 2009;32:2-5",
+    "Cruz-Jentoft AJ et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). Age Ageing 2019;48:16-31",
+    "Montero-Odasso M et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing 2022;51:afac205"
+   ],
+   "en": {
+    "name": "Gait speed (4-metre or 10-metre walk test)",
+    "aka": "Usual walking speed; \"the sixth vital sign\"",
+    "purpose": "Physical performance, fall risk and overall health in older adults",
+    "how": [
+     "Mark out 4 m (or 10 m with 2 m to speed up before and 2 m to slow down after)",
+     "Walk at the usual pace, with the usual aid",
+     "Time the walk over the measured distance; two trials; result in m/s"
+    ],
+    "positive": "0.8 m/s or less: low physical performance (severe sarcopenia, EWGSOP2) and higher fall risk; under 0.6 m/s: high risk; 1.0 m/s or more: good",
+    "notes": [
+     "Quick, reliable and strongly linked to survival; a change of about 0.1 m/s is clinically meaningful",
+     "Part of the SPPB and of the World Falls Guidelines screening",
+     "The model shows walking steps"
+    ]
+   },
+   "fr": {
+    "name": "Vitesse de marche (test de marche sur 4 ou 10 mètres)",
+    "aka": "Vitesse de marche spontanée ; « le sixième signe vital »",
+    "purpose": "Performance physique, risque de chute et état de santé global de la personne âgée",
+    "how": [
+     "Tracer 4 m (ou 10 m, avec 2 m d'accélération avant et 2 m de décélération après)",
+     "Marcher à vitesse habituelle, avec l'aide technique habituelle",
+     "Chronométrer la marche sur la distance mesurée ; deux essais ; résultat en m/s"
+    ],
+    "positive": "0,8 m/s ou moins : performance physique basse (sarcopénie sévère, EWGSOP2) et risque de chute accru ; moins de 0,6 m/s : risque élevé ; 1,0 m/s ou plus : bonne",
+    "notes": [
+     "Rapide, fiable et fortement liée à la survie ; une variation d'environ 0,1 m/s est cliniquement significative",
+     "Fait partie du SPPB et du dépistage des recommandations mondiales sur les chutes",
+     "Le modèle montre des pas de marche"
+    ]
+   }
+  },
+  {
+   "id": "acr-fibromyalgia",
+   "level": 3,
+   "tested": [
+    "Descending part of trapezius@B",
+    "Gluteus medius@B"
+   ],
+   "involved": [
+    "Thalamus@B",
+    "Insula@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "fibromyalgia"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "radius": 0.9,
+   "refs": [
+    "Wolfe F et al. 2016 Revisions to the 2010/2011 fibromyalgia diagnostic criteria. Semin Arthritis Rheum 2016;46:319-329",
+    "Wolfe F et al. The American College of Rheumatology preliminary diagnostic criteria for fibromyalgia and measurement of symptom severity. Arthritis Care Res 2010;62:600-610",
+    "Perrot S et al. Development and validation of the Fibromyalgia Rapid Screening Tool (FiRST). Pain 2010;150:250-256"
+   ],
+   "en": {
+    "name": "ACR 2016 fibromyalgia criteria",
+    "aka": "Widespread Pain Index (WPI) and Symptom Severity Scale (SSS); FiRST questionnaire",
+    "purpose": "Diagnosis and severity of fibromyalgia",
+    "how": [
+     "Widespread Pain Index: number of painful areas in the past week out of 19 (0 to 19)",
+     "Symptom Severity Scale: fatigue, waking unrefreshed and cognitive symptoms each scored 0 to 3, plus headaches, lower abdominal pain or cramps and depression in the past 6 months (0 or 1 each): 0 to 12",
+     "Generalised pain: pain in at least 4 of 5 body regions; symptoms for at least 3 months"
+    ],
+    "positive": "WPI 7 or more with SSS 5 or more, or WPI 4 to 6 with SSS 9 or more, with generalised pain for 3 months or more; the diagnosis stands whatever other diagnoses the patient has",
+    "notes": [
+     "The old tender point examination (11 of 18 points, ACR 1990) is no longer used",
+     "In France, the 6-item FiRST questionnaire (5 or more yes answers) is a quick screen",
+     "Questionnaires: nothing to see on the model"
+    ]
+   },
+   "fr": {
+    "name": "Critères ACR 2016 de la fibromyalgie",
+    "aka": "Index de douleur diffuse (WPI) et échelle de sévérité des symptômes (SSS) ; questionnaire FiRST",
+    "purpose": "Diagnostic et sévérité de la fibromyalgie",
+    "how": [
+     "Index de douleur diffuse : nombre de zones douloureuses la semaine passée sur 19 (0 à 19)",
+     "Échelle de sévérité des symptômes : fatigue, réveil non reposé et troubles cognitifs cotés chacun de 0 à 3, plus céphalées, douleurs ou crampes abdominales basses et dépression dans les 6 derniers mois (0 ou 1 chacun) : 0 à 12",
+     "Douleur généralisée : douleur dans au moins 4 des 5 régions du corps ; symptômes depuis au moins 3 mois"
+    ],
+    "positive": "WPI de 7 ou plus avec SSS de 5 ou plus, ou WPI de 4 à 6 avec SSS de 9 ou plus, avec une douleur généralisée depuis 3 mois ou plus ; le diagnostic tient quels que soient les autres diagnostics du patient",
+    "notes": [
+     "L'ancien examen des points douloureux (11 sur 18, ACR 1990) n'est plus utilisé",
+     "En France, le questionnaire FiRST en 6 items (5 réponses « oui » ou plus) est un dépistage rapide",
+     "Questionnaires : rien à voir sur le modèle"
+    ]
+   }
+  }
+ ]
+}

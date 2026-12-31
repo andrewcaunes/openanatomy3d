@@ -1,0 +1,1769 @@
+{
+ "region": {
+  "id": "nerves",
+  "en": "Nerves & muscles",
+  "fr": "Nerfs et muscles",
+  "domain": "neuro"
+ },
+ "conditions": [
+  {
+   "id": "facial-palsy",
+   "level": 1,
+   "affected": [
+    "Facial nerve VII"
+   ],
+   "involved": [
+    "Frontalis",
+    "Orbital part of orbicularis oculi",
+    "Zygomaticus major",
+    "Orbicularis oris",
+    "Buccinator",
+    "Depressor anguli oris"
+   ],
+   "marks": [
+    "Mastoid process"
+   ],
+   "view": [
+    -0.55,
+    0.15,
+    0.82
+   ],
+   "radius": 0.16,
+   "bones": "faint",
+   "refs": [
+    "Baugh RF et al. Clinical practice guideline: Bell's palsy. Otolaryngol Head Neck Surg 2013;149(3 Suppl):S1-S27",
+    "Sullivan FM et al. Early treatment with prednisolone or acyclovir in Bell's palsy. N Engl J Med 2007;357:1598-1607",
+    "House JW, Brackmann DE. Facial nerve grading system. Otolaryngol Head Neck Surg 1985;93:146-147",
+    "Peitersen E. Bell's palsy: the spontaneous course of 2,500 peripheral facial nerve palsies of different etiologies. Acta Otolaryngol Suppl 2002;549:4-30",
+    "Teixeira LJ et al. Physical therapy for Bell's palsy (idiopathic facial paralysis). Cochrane Database Syst Rev 2011;(12):CD006283"
+   ],
+   "en": {
+    "name": "Facial palsy (Bell's palsy)",
+    "aka": "Peripheral facial nerve palsy, idiopathic facial paralysis",
+    "summary": "Sudden weakness of one whole side of the face from a lesion of the facial nerve (cranial nerve VII), most often idiopathic (Bell's palsy), probably a viral inflammation of the nerve in its bony canal before it leaves the skull near the mastoid. The forehead, eye closure and mouth are all weak, which separates it from a central (stroke) palsy that spares the forehead. Steroids within 72 hours improve recovery, and most people recover fully. Physiotherapy protects the eye and the face and retrains precise movements.",
+    "sections": {
+     "causes": [
+      "Idiopathic (Bell's palsy, about 70%), probably herpes simplex reactivation",
+      "Herpes zoster (Ramsay Hunt syndrome: vesicles in the ear, worse prognosis), Lyme disease, middle ear infection",
+      "Trauma (temporal bone fracture), parotid or ear surgery, tumour (parotid, acoustic neuroma); pregnancy and diabetes raise the risk"
+     ],
+     "symptoms": [
+      "Weakness of one side of the face over hours to 2 days: the forehead does not wrinkle, the eye does not close, the mouth droops",
+      "Pain behind the ear, change in taste, sensitivity to loud sounds, dry eye or watering",
+      "Later, during regrowth: synkinesis (the eye closes when smiling), tightness, crocodile tears"
+     ],
+     "exam": [
+      "All the face on that side is weak, forehead included (peripheral); the eyeball rolls up when trying to close the eye (Bell's sign)",
+      "Grade it: House-Brackmann (I to VI) or Sunnybrook scale",
+      "Check the ear (vesicles), the other cranial nerves, the limbs: any other sign means it is not Bell's palsy"
+     ],
+     "imaging": [
+      "Not needed in a typical Bell's palsy",
+      "MRI or CT if atypical (slow onset, no recovery at 3 months, other signs); electroneurography in complete palsies for prognosis"
+     ],
+     "differential": [
+      "Stroke (central palsy: forehead spared, arm often weak)",
+      "Ramsay Hunt syndrome",
+      "Tumour (slowly progressive, recurrent on the same side)",
+      "Guillain-Barré syndrome (palsy on both sides), Lyme disease, sarcoidosis"
+     ],
+     "treatment": [
+      "Oral corticosteroids within 72 hours (prednisolone); an antiviral may be added in severe palsies",
+      "Eye protection: artificial tears, ointment and taping the eye shut at night, sunglasses",
+      "Education and reassurance; facial exercises in front of a mirror: slow, precise, small and symmetrical movements, the healthy side kept quiet",
+      "Massage and stretching of the face; avoid strong mass movements (grimacing) and, in French practice, electrical stimulation, which may encourage synkinesis (weak evidence either way)",
+      "Neuromuscular retraining with mirror or EMG biofeedback for synkinesis; botulinum toxin for synkinesis and the healthy side",
+      "Surgery for lasting palsy: eyelid weight, nerve transfers, muscle transfers"
+     ],
+     "redflags": [
+      "Other cranial nerves or limbs involved: stroke, tumour, Guillain-Barré",
+      "Vesicles in the ear, severe pain: Ramsay Hunt (antivirals)",
+      "A red painful eye: corneal ulcer",
+      "No recovery at all after 3 to 4 months"
+     ],
+     "prognosis": "About 70% recover fully without treatment, and more with early steroids; recovery starts within 3 weeks in most. Complete palsies, older age, Ramsay Hunt syndrome and late recovery predict sequelae (weakness, synkinesis)."
+    },
+    "case": "A 35-year-old woman, 34 weeks pregnant, had pain behind her right ear yesterday and woke up this morning with the right side of her face drooping. She cannot wrinkle her right forehead or close her right eye, her eyeball rolls up when she tries, and food collects in her right cheek. Her arms and legs are normal."
+   },
+   "fr": {
+    "name": "Paralysie faciale périphérique",
+    "aka": "Paralysie faciale a frigore (de Bell), paralysie faciale idiopathique",
+    "summary": "Une paralysie brutale de toute une hémiface par atteinte du nerf facial (VII), le plus souvent idiopathique (paralysie de Bell, dite a frigore), probablement une inflammation virale du nerf dans son canal osseux avant sa sortie du crâne près de la mastoïde. Le front, l'occlusion de l'œil et la bouche sont touchés, ce qui la distingue de la paralysie faciale centrale (AVC) qui épargne le front. Les corticoïdes dans les 72 heures améliorent la récupération, le plus souvent complète. La kinésithérapie protège l'œil et la face et rééduque des mouvements précis.",
+    "sections": {
+     "causes": [
+      "Idiopathique (paralysie de Bell, environ 70 %), probablement une réactivation du virus herpès simplex",
+      "Zona (syndrome de Ramsay Hunt : vésicules dans l'oreille, pronostic moins bon), maladie de Lyme, otite",
+      "Traumatisme (fracture du rocher), chirurgie de la parotide ou de l'oreille, tumeur (parotide, neurinome de l'acoustique) ; la grossesse et le diabète augmentent le risque"
+     ],
+     "symptoms": [
+      "Paralysie d'une hémiface en quelques heures à 2 jours : le front ne se plisse plus, l'œil ne se ferme plus (lagophtalmie), la bouche tombe",
+      "Douleur rétro-auriculaire, troubles du goût, gêne aux bruits forts (hyperacousie), œil sec ou larmoiement",
+      "Plus tard, lors de la repousse : syncinésies (l'œil se ferme quand on sourit), contracture, larmes de crocodile"
+     ],
+     "exam": [
+      "Toute l'hémiface est paralysée, front compris (périphérique) ; le globe oculaire part en haut quand le patient essaie de fermer l'œil (signe de Charles Bell)",
+      "La coter : House-Brackmann (I à VI) ou échelle de Sunnybrook",
+      "Examiner l'oreille (vésicules), les autres nerfs crâniens, les membres : tout autre signe écarte une paralysie de Bell"
+     ],
+     "imaging": [
+      "Inutile dans une paralysie de Bell typique",
+      "IRM ou scanner si atypique (installation lente, aucune récupération à 3 mois, autres signes) ; électroneurographie dans les paralysies complètes pour le pronostic"
+     ],
+     "differential": [
+      "AVC (paralysie faciale centrale : front épargné, membre supérieur souvent déficitaire)",
+      "Syndrome de Ramsay Hunt",
+      "Tumeur (aggravation lente, récidives du même côté)",
+      "Syndrome de Guillain-Barré (diplégie faciale), maladie de Lyme, sarcoïdose"
+     ],
+     "treatment": [
+      "Corticoïdes oraux dans les 72 heures (prednisolone) ; un antiviral peut s'y ajouter dans les formes sévères",
+      "Protection oculaire : larmes artificielles, pommade et occlusion de l'œil la nuit, lunettes de soleil",
+      "Information et réassurance ; exercices devant le miroir : mouvements lents, précis, de petite amplitude et symétriques, en freinant le côté sain",
+      "Massages et étirements de la face ; éviter les mouvements globaux en force (grimaces) et, selon la tradition française, l'électrostimulation, suspectée de favoriser les syncinésies (preuves faibles dans les deux sens)",
+      "Rééducation neuromusculaire avec miroir ou biofeedback EMG contre les syncinésies ; toxine botulique pour les syncinésies et le côté sain",
+      "Chirurgie des paralysies séquellaires : poids palpébral, anastomoses nerveuses, transferts musculaires"
+     ],
+     "redflags": [
+      "Atteinte d'autres nerfs crâniens ou des membres : AVC, tumeur, Guillain-Barré",
+      "Vésicules dans l'oreille, douleur intense : Ramsay Hunt (antiviraux)",
+      "Œil rouge et douloureux : ulcère de cornée",
+      "Aucune récupération après 3 à 4 mois"
+     ],
+     "prognosis": "Environ 70 % récupèrent complètement sans traitement, davantage avec des corticoïdes précoces ; la récupération commence dans les 3 semaines chez la plupart. Une paralysie complète, l'âge, un syndrome de Ramsay Hunt et une récupération tardive annoncent des séquelles (déficit, syncinésies)."
+    },
+    "case": "Une femme de 35 ans, enceinte de 34 semaines, a eu hier une douleur derrière l'oreille droite et s'est réveillée ce matin avec le côté droit du visage qui tombe. Elle ne peut ni plisser le front à droite ni fermer l'œil droit, dont le globe part vers le haut quand elle essaie, et les aliments restent dans sa joue droite. Ses membres sont normaux."
+   },
+   "tests": [
+    "house-brackmann"
+   ]
+  },
+  {
+   "id": "brachial-plexus",
+   "level": 2,
+   "affected": [
+    "Superior trunk of brachial plexus",
+    "Roots of brachial plexus"
+   ],
+   "involved": [
+    "Suprascapular nerve",
+    "Axillary nerve",
+    "Musculocutaneous nerve",
+    "Supraspinatus",
+    "Infraspinatus muscle",
+    "Acromial part of deltoid",
+    "Long head of biceps brachii"
+   ],
+   "marks": [],
+   "view": [
+    -0.6,
+    0.3,
+    0.75
+   ],
+   "radius": 0.45,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/abd": -10,
+      "shoulder.R/rot": -60,
+      "elbow.R/flex": 0,
+      "wrist.R/flex": 40
+     },
+     {
+      "shoulder.R/abd": -10,
+      "shoulder.R/rot": -60,
+      "elbow.R/flex": 0,
+      "wrist.R/flex": 40
+     },
+     {
+      "shoulder.R/abd": -10,
+      "shoulder.R/rot": -60,
+      "elbow.R/flex": 0,
+      "wrist.R/flex": 40
+     }
+    ],
+    "hot": [],
+    "en": "Erb palsy (C5-C6): the arm hangs at the side turned in, the elbow straight, the forearm turned palm back and the wrist bent, the waiter's tip posture. Shoulder abductors and external rotators and elbow flexors are paralysed. The model cannot show the forearm pronation.",
+    "fr": "Paralysie d'Erb-Duchenne (C5-C6) : le bras pend le long du corps en rotation interne, coude tendu, avant-bras en pronation et poignet fléchi, l'attitude du « pourboire du serveur ». Abducteurs et rotateurs externes de l'épaule et fléchisseurs du coude sont paralysés. Le modèle ne peut pas montrer la pronation."
+   },
+   "refs": [
+    "Pondaag W et al. Natural history of obstetric brachial plexus palsy: a systematic review. Dev Med Child Neurol 2004;46:138-144",
+    "Chauhan SP et al. Neonatal brachial plexus palsy: incidence, prevalence, and temporal trends. Semin Perinatol 2014;38:210-218",
+    "Yang LJ. Neonatal brachial plexus palsy: management and prognostic factors. Semin Perinatol 2014;38:222-234",
+    "Noland SS et al. Adult traumatic brachial plexus injuries. J Am Acad Orthop Surg 2019;27:705-716"
+   ],
+   "en": {
+    "name": "Brachial plexus palsy (Erb palsy)",
+    "aka": "Obstetric (birth) brachial plexus palsy, adult traumatic plexus injury",
+    "summary": "A traction injury of the brachial plexus, the network of the C5 to T1 roots that supplies the arm. In the newborn it follows a difficult delivery (shoulder dystocia), and most often involves the upper roots C5-C6 (Erb palsy): the arm hangs turned in with the elbow straight. Lower injuries (C8-T1, Klumpke) affect the hand; total palsies the whole arm. In adults, high-energy accidents (motorbike) can tear the roots from the spinal cord. Physiotherapy keeps the joints supple, especially shoulder external rotation, while the nerves recover.",
+    "sections": {
+     "causes": [
+      "Newborn: shoulder dystocia, large baby, assisted delivery; also breech delivery and caesarean section",
+      "Adult: motorbike accidents (shoulder pulled down and head away), falls, gunshot or stab wounds, surgery",
+      "Stretch (neurapraxia), rupture or root avulsion from the cord (no spontaneous recovery)"
+     ],
+     "symptoms": [
+      "Erb (C5-C6): arm limp at the side, turned in, elbow straight, wrist bent; the hand moves",
+      "Extended Erb (C5-C7): wrist and fingers also bent; Klumpke (C8-T1): weak hand, sometimes a drooping eyelid and small pupil (Horner syndrome: avulsion of T1)",
+      "Total palsy: flail, numb arm; in adults severe burning pain of deafferentation"
+     ],
+     "exam": [
+      "Movement of each joint (Active Movement Scale or Mallet score in children; MRC in adults); return of elbow flexion is a key milestone",
+      "Passive range: shoulder external rotation (losing it warns of posterior subluxation), elbow, forearm",
+      "Horner sign, sensation; in the newborn look for a fractured clavicle or humerus and diaphragm palsy (phrenic nerve)"
+     ],
+     "imaging": [
+      "Electromyography and nerve conduction studies",
+      "MRI or CT myelography for root avulsions (pseudomeningoceles); ultrasound or MRI of the shoulder for posterior subluxation in children"
+     ],
+     "differential": [
+      "Fracture of the clavicle or humerus with pseudo-paralysis in a newborn",
+      "Septic arthritis of the shoulder, osteomyelitis",
+      "Neuralgic amyotrophy (Parsonage-Turner), cervical radiculopathy, thoracic outlet syndrome in adults"
+     ],
+     "treatment": [
+      "Newborn: gentle handling, positioning, daily passive range of motion by the physio and the parents (shoulder external rotation and abduction, elbow, forearm, wrist), stimulation of active movement through play",
+      "Monitor the shoulder: internal rotation contracture and posterior subluxation; botulinum toxin and splints, later tendon transfers or a derotation osteotomy",
+      "Nerve surgery (grafts, transfers) if elbow flexion has not returned by about 3 to 6 months",
+      "Adult: early surgical opinion (nerve repair or transfers within 3 to 6 months), splints, range of motion, pain management, retraining after nerve transfers, return to work",
+      "Throughout: strengthening as muscles recover, constraint and bimanual training in children, help with function and school"
+     ],
+     "redflags": [
+      "Breathing problems in a newborn: phrenic nerve palsy",
+      "Horner sign: root avulsion, poorer prognosis",
+      "Loss of external rotation in a child: posterior shoulder subluxation",
+      "Severe pain in an adult: deafferentation pain needing specialist care"
+     ],
+     "prognosis": "Most obstetric palsies (about 70 to 90%) recover well, usually those with elbow flexion back within 2 to 3 months; the others keep weakness and shoulder contracture. In adults root avulsions do not recover alone, and results after nerve surgery are better for the shoulder and elbow than for the hand."
+    },
+    "case": "A 3-week-old baby weighing 4.6 kg at birth was delivered after the shoulders got stuck. His right arm lies by his side, turned inwards with the elbow straight and the wrist bent, and he moves his right fingers but does not lift the arm or bend the elbow. The clavicle X-ray is normal."
+   },
+   "fr": {
+    "name": "Paralysie du plexus brachial (Erb-Duchenne)",
+    "aka": "Paralysie obstétricale du plexus brachial (POPB), lésion traumatique du plexus brachial de l'adulte",
+    "summary": "Une lésion par étirement du plexus brachial, réseau des racines C5 à T1 qui innerve le membre supérieur. Chez le nouveau-né, elle suit un accouchement difficile (dystocie des épaules) et touche le plus souvent les racines supérieures C5-C6 (paralysie d'Erb-Duchenne) : le bras pend en rotation interne, coude tendu. Les atteintes inférieures (C8-T1, Klumpke) touchent la main ; les paralysies totales tout le membre. Chez l'adulte, les accidents à haute énergie (moto) peuvent arracher les racines de la moelle. La kinésithérapie entretient les amplitudes, surtout la rotation externe de l'épaule, pendant la récupération nerveuse.",
+    "sections": {
+     "causes": [
+      "Nouveau-né : dystocie des épaules, macrosomie, extraction instrumentale ; aussi présentation du siège et césarienne",
+      "Adulte : accidents de moto (épaule abaissée et tête écartée), chutes, plaies par balle ou arme blanche, chirurgie",
+      "Élongation (neurapraxie), rupture, ou avulsion radiculaire de la moelle (pas de récupération spontanée)"
+     ],
+     "symptoms": [
+      "Erb (C5-C6) : bras inerte le long du corps, en rotation interne, coude tendu, poignet fléchi ; la main bouge",
+      "Erb étendue (C5-C7) : poignet et doigts aussi fléchis ; Klumpke (C8-T1) : main paralysée, parfois ptosis et myosis (syndrome de Claude Bernard-Horner : avulsion de T1)",
+      "Paralysie totale : membre ballant et insensible ; chez l'adulte, douleurs de désafférentation intenses à type de brûlure"
+     ],
+     "exam": [
+      "Mobilité active de chaque articulation (Active Movement Scale ou score de Mallet chez l'enfant ; testing MRC chez l'adulte) ; le retour de la flexion du coude est une étape clé",
+      "Amplitudes passives : rotation externe de l'épaule (sa perte annonce une subluxation postérieure), coude, avant-bras",
+      "Signe de Claude Bernard-Horner, sensibilité ; chez le nouveau-né, rechercher une fracture de la clavicule ou de l'humérus et une paralysie phrénique"
+     ],
+     "imaging": [
+      "Électromyogramme et vitesses de conduction",
+      "IRM ou myéloscanner pour les avulsions (pseudo-méningocèles) ; échographie ou IRM de l'épaule pour la subluxation postérieure chez l'enfant"
+     ],
+     "differential": [
+      "Fracture de la clavicule ou de l'humérus avec pseudo-paralysie du nouveau-né",
+      "Arthrite septique de l'épaule, ostéomyélite",
+      "Névralgie amyotrophiante (Parsonage-Turner), radiculopathie cervicale, syndrome du défilé thoraco-brachial chez l'adulte"
+     ],
+     "treatment": [
+      "Nouveau-né : manipulation douce, installation, mobilisations passives quotidiennes par le kiné et les parents (rotation externe et abduction de l'épaule, coude, avant-bras, poignet), stimulation de la motricité active par le jeu",
+      "Surveiller l'épaule : rétraction en rotation interne et subluxation postérieure ; toxine botulique et orthèses, plus tard transferts tendineux ou ostéotomie de dérotation",
+      "Chirurgie nerveuse (greffes, transferts) si la flexion du coude n'est pas revenue vers 3 à 6 mois",
+      "Adulte : avis chirurgical précoce (réparation ou transferts nerveux dans les 3 à 6 mois), orthèses, entretien articulaire, traitement de la douleur, rééducation après transfert nerveux, retour au travail",
+      "Tout au long : renforcement à mesure de la récupération, contrainte induite et entraînement bimanuel chez l'enfant, aide fonctionnelle et scolaire"
+     ],
+     "redflags": [
+      "Gêne respiratoire chez le nouveau-né : paralysie phrénique",
+      "Signe de Claude Bernard-Horner : avulsion radiculaire, pronostic moins bon",
+      "Perte de la rotation externe chez l'enfant : subluxation postérieure de l'épaule",
+      "Douleurs intenses chez l'adulte : douleurs de désafférentation relevant d'une prise en charge spécialisée"
+     ],
+     "prognosis": "La plupart des paralysies obstétricales (70 à 90 % environ) récupèrent bien, en général celles dont la flexion du coude revient en 2 à 3 mois ; les autres gardent un déficit et une rétraction de l'épaule. Chez l'adulte, les avulsions ne récupèrent pas seules, et les résultats de la chirurgie nerveuse sont meilleurs pour l'épaule et le coude que pour la main."
+    },
+    "case": "Un bébé de 3 semaines, pesant 4,6 kg à la naissance, est né après un blocage des épaules. Son bras droit repose le long du corps, en rotation interne, coude tendu et poignet fléchi ; il bouge les doigts mais ne soulève pas le bras et ne fléchit pas le coude. La radiographie de la clavicule est normale."
+   },
+   "tests": [
+    "mrc-testing"
+   ]
+  },
+  {
+   "id": "radial-palsy",
+   "level": 2,
+   "affected": [
+    "Radial nerve"
+   ],
+   "involved": [
+    "Extensor carpi radialis longus",
+    "Extensor carpi radialis brevis",
+    "Extensor digitorum",
+    "Extensor carpi ulnaris",
+    "Brachioradialis",
+    "Superficial branch of radial nerve"
+   ],
+   "marks": [
+    "Deltoid tuberosity",
+    "Lateral epicondyle of humerus"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "radius": 0.3,
+   "move": {
+    "frames": [
+     {
+      "elbow.R/flex": 90
+     },
+     {
+      "elbow.R/flex": 90,
+      "wrist.R/flex": 60
+     },
+     {
+      "elbow.R/flex": 90,
+      "wrist.R/flex": 60
+     },
+     {
+      "elbow.R/flex": 90,
+      "wrist.R/flex": 60
+     }
+    ],
+    "hot": [],
+    "en": "Wrist drop: with the forearm held out in front, the wrist and the fingers hang bent, because the wrist and finger extensors supplied by the radial nerve are paralysed. The model cannot turn the forearm palm down or move the fingers.",
+    "fr": "Main tombante (en « col de cygne ») : avant-bras tendu devant soi, le poignet et les doigts pendent en flexion, car les extenseurs du poignet et des doigts, innervés par le nerf radial, sont paralysés. Le modèle ne peut ni mettre l'avant-bras en pronation ni bouger les doigts."
+   },
+   "refs": [
+    "Shao YC et al. Radial nerve palsy associated with fractures of the shaft of the humerus: a systematic review. J Bone Joint Surg Br 2005;87:1647-1652",
+    "Ljungquist KL, Martineau P, Allan C. Radial nerve injuries. J Hand Surg Am 2015;40:166-172",
+    "Paternostro-Sluga T et al. Reliability and validity of the Medical Research Council (MRC) scale and a modified scale for testing muscle strength in patients with radial palsy. J Rehabil Med 2008;40:665-671",
+    "Seddon HJ. Three types of nerve injury. Brain 1943;66:237-288"
+   ],
+   "en": {
+    "name": "Radial nerve palsy",
+    "aka": "Wrist drop, Saturday night palsy",
+    "summary": "A lesion of the radial nerve, most often where it winds round the back of the humerus in the spiral groove: compression during deep sleep with the arm over a chair (Saturday night palsy) or a fracture of the humeral shaft. The wrist and finger extensors are paralysed, so the hand drops (wrist drop), with numbness on the back of the hand near the thumb. The triceps is usually spared because its branches leave higher up. Most cases recover over weeks to months, with a splint and physiotherapy in the meantime.",
+    "sections": {
+     "causes": [
+      "Fracture of the humeral shaft (in about 10%), at the injury or after reduction",
+      "Compression in the spiral groove: sleeping with the arm over a chair back, often after alcohol, or with a partner's head on the arm; tourniquet, crutches in the armpit (higher, with triceps weakness)",
+      "Posterior interosseous nerve at the elbow (supinator, radial tunnel): finger drop without sensory loss and without wrist drop"
+     ],
+     "symptoms": [
+      "The wrist and fingers cannot be lifted (wrist drop); a weak grip because the wrist cannot be held extended",
+      "Numbness on the back of the hand between the thumb and index finger",
+      "Little or no pain in compression palsies"
+     ],
+     "exam": [
+      "Weak wrist extension, finger extension at the knuckles, thumb extension and brachioradialis; triceps spared in spiral groove lesions",
+      "Grip improves when the examiner holds the wrist extended (the finger flexors are normal)",
+      "Sensory loss in the first web space; Tinel sign along the nerve as it regrows",
+      "MRC grading to follow recovery"
+     ],
+     "imaging": [
+      "X-ray of the humerus after trauma",
+      "Nerve conduction studies and EMG after 3 weeks (grade the injury and follow recovery); ultrasound shows the nerve and its continuity"
+     ],
+     "differential": [
+      "C7 radiculopathy (triceps and wrist flexors weak too, neck pain)",
+      "Posterior interosseous nerve syndrome (no sensory loss, wrist extends with radial deviation)",
+      "Stroke presenting with a weak hand (brisk reflexes, other signs)",
+      "Extensor tendon rupture (rheumatoid arthritis)"
+     ],
+     "treatment": [
+      "Splint: a wrist extension splint, or a dynamic splint lifting the wrist and fingers (also at night), so the hand can still grip",
+      "Passive range of motion of the wrist and fingers daily; avoid overstretching the paralysed extensors",
+      "Protect the numb skin; muscle stimulation is optional",
+      "Active and strengthening exercises as soon as the muscles start to recover (MRC 1 to 2: assisted, then against gravity)",
+      "Humeral fracture: most nerves recover, surgical exploration if no recovery by about 3 to 6 months (or at once for an open fracture)",
+      "Lasting palsy: tendon transfers (pronator teres to the wrist extensor, flexor carpi to the finger extensors, palmaris longus to the thumb extensor)"
+     ],
+     "redflags": [
+      "Wrist drop after an open fracture or surgery: early surgical opinion",
+      "Weakness in several nerves: polyneuropathy, mononeuritis multiplex (vasculitis), lead poisoning",
+      "Weakness with brisk reflexes: think of the brain"
+     ],
+     "prognosis": "Compression palsies (neurapraxia) usually recover completely within 6 to 12 weeks. After a humeral fracture about 70 to 90% recover spontaneously within months; the brachioradialis and the wrist extensors recover first, the finger and thumb extensors last."
+    },
+    "case": "A 32-year-old man woke up on Sunday on a friend's sofa after a party, with his arm hung over the armrest all night. He cannot lift his right wrist or straighten his fingers; his grip is weak but strengthens when his wrist is held up, he can straighten his elbow normally, and the back of his hand near the thumb is numb."
+   },
+   "fr": {
+    "name": "Paralysie radiale",
+    "aka": "Main tombante, paralysie « des amoureux » ou « du samedi soir »",
+    "summary": "Une atteinte du nerf radial, le plus souvent là où il contourne la face postérieure de l'humérus dans le sillon du nerf radial : compression pendant un sommeil profond, le bras sur un dossier (paralysie du samedi soir), ou fracture de la diaphyse humérale. Les extenseurs du poignet et des doigts sont paralysés et la main tombe (main en col de cygne), avec une hypoesthésie du dos de la main près du pouce. Le triceps est en général épargné car ses branches naissent plus haut. La plupart récupèrent en quelques semaines à quelques mois, avec une orthèse et de la kinésithérapie en attendant.",
+    "sections": {
+     "causes": [
+      "Fracture de la diaphyse humérale (environ 10 %), lors du traumatisme ou après réduction",
+      "Compression dans le sillon du nerf radial : sommeil avec le bras sur un dossier, souvent après de l'alcool, ou la tête d'un partenaire sur le bras ; garrot, béquilles axillaires (plus haut, avec atteinte du triceps)",
+      "Nerf interosseux postérieur au coude (supinateur, arcade de Fröhse) : doigts tombants sans trouble sensitif et sans chute du poignet"
+     ],
+     "symptoms": [
+      "Impossible de relever le poignet et les doigts (main tombante) ; préhension faible car le poignet ne tient pas en extension",
+      "Hypoesthésie du dos de la main entre le pouce et l'index",
+      "Peu ou pas de douleur dans les paralysies par compression"
+     ],
+     "exam": [
+      "Déficit d'extension du poignet, des métacarpo-phalangiennes, du pouce et du brachioradial ; triceps épargné dans les lésions du sillon",
+      "La force de préhension s'améliore quand l'examinateur maintient le poignet en extension (les fléchisseurs sont normaux)",
+      "Hypoesthésie de la première commissure ; signe de Tinel le long du nerf qui repousse",
+      "Testing MRC pour suivre la récupération"
+     ],
+     "imaging": [
+      "Radiographie de l'humérus après un traumatisme",
+      "Électromyogramme après 3 semaines (gravité, suivi de la récupération) ; l'échographie montre le nerf et sa continuité"
+     ],
+     "differential": [
+      "Radiculopathie C7 (triceps et fléchisseurs du poignet aussi faibles, cervicalgie)",
+      "Syndrome du nerf interosseux postérieur (pas de trouble sensitif, extension du poignet en inclinaison radiale)",
+      "AVC révélé par une main faible (réflexes vifs, autres signes)",
+      "Rupture des tendons extenseurs (polyarthrite rhumatoïde)"
+     ],
+     "treatment": [
+      "Orthèse : attelle d'extension du poignet, ou orthèse dynamique relevant le poignet et les doigts (aussi la nuit), pour garder une préhension utile",
+      "Mobilisations passives quotidiennes du poignet et des doigts ; éviter d'étirer à l'excès les extenseurs paralysés",
+      "Protéger la peau insensible ; électrostimulation facultative",
+      "Travail actif et renforcement dès les premiers signes de récupération (MRC 1 à 2 : aidé, puis contre la pesanteur)",
+      "Fracture humérale : la plupart des nerfs récupèrent, exploration chirurgicale en l'absence de récupération vers 3 à 6 mois (d'emblée si fracture ouverte)",
+      "Paralysie définitive : transferts tendineux (rond pronateur sur le court extenseur radial du carpe, fléchisseur du carpe sur l'extenseur des doigts, long palmaire sur le long extenseur du pouce)"
+     ],
+     "redflags": [
+      "Main tombante après une fracture ouverte ou une chirurgie : avis chirurgical précoce",
+      "Atteinte de plusieurs nerfs : polyneuropathie, multinévrite (vascularite), saturnisme",
+      "Déficit avec réflexes vifs : penser à une cause centrale"
+     ],
+     "prognosis": "Les paralysies par compression (neurapraxie) récupèrent en général complètement en 6 à 12 semaines. Après une fracture humérale, 70 à 90 % environ récupèrent spontanément en quelques mois ; le brachioradial et les extenseurs du poignet récupèrent en premier, les extenseurs des doigts et du pouce en dernier."
+    },
+    "case": "Un homme de 32 ans s'est réveillé dimanche sur le canapé d'un ami après une soirée, le bras pendu toute la nuit par-dessus l'accoudoir. Il ne peut ni relever le poignet droit ni tendre les doigts ; sa poigne est faible mais se renforce quand on lui maintient le poignet relevé, il tend normalement le coude, et le dos de sa main près du pouce est engourdi."
+   },
+   "tests": [
+    "mrc-testing"
+   ]
+  },
+  {
+   "id": "fibular-palsy",
+   "level": 1,
+   "affected": [
+    "Common fibular nerve",
+    "Deep fibular nerve"
+   ],
+   "involved": [
+    "Superficial fibular nerve",
+    "Tibialis anterior",
+    "Extensor digitorum longus",
+    "Extensor hallucis longus",
+    "Fibularis longus",
+    "Fibularis brevis"
+   ],
+   "marks": [
+    "Head of fibula",
+    "Neck of fibula"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "radius": 0.45,
+   "move": {
+    "frames": [
+     {
+      "ankle.R/flex": -30,
+      "ankle.R/inv": 15
+     },
+     {
+      "hip.R/flex": 50,
+      "knee.R/flex": 65,
+      "ankle.R/flex": -35,
+      "ankle.R/inv": 15
+     },
+     {
+      "ankle.R/flex": -30,
+      "ankle.R/inv": 15
+     },
+     {
+      "hip.R/flex": 50,
+      "knee.R/flex": 65,
+      "ankle.R/flex": -35,
+      "ankle.R/inv": 15
+     },
+     {
+      "ankle.R/flex": -30,
+      "ankle.R/inv": 15
+     }
+    ],
+    "hot": [],
+    "en": "Foot drop: the foot hangs pointed down and slightly turned in, because the dorsiflexors and evertors are paralysed. To clear the toes when walking, the hip and knee lift high and the foot slaps down (steppage gait).",
+    "fr": "Pied tombant : le pied pend en flexion plantaire et léger varus, car les releveurs et les éverseurs sont paralysés. Pour ne pas accrocher les orteils à la marche, la hanche et le genou se lèvent haut et le pied claque au sol (steppage)."
+   },
+   "refs": [
+    "Poage C et al. Peroneal nerve palsy: evaluation and management. J Am Acad Orthop Surg 2016;24:1-10",
+    "Masakado Y et al. Clinical neurophysiology in the diagnosis of peroneal nerve palsy. Keio J Med 2008;57:84-89",
+    "Seddon HJ. Three types of nerve injury. Brain 1943;66:237-288",
+    "Robinson LR. Traumatic injury to peripheral nerves. Muscle Nerve 2000;23:863-873"
+   ],
+   "en": {
+    "name": "Common fibular nerve palsy",
+    "aka": "Peroneal nerve palsy, foot drop",
+    "summary": "The common fibular (peroneal) nerve is the most often injured nerve of the lower limb, because it winds round the neck of the fibula just under the skin, on the outside of the knee. Compression or stretch there paralyses the muscles that lift the foot and the toes (deep fibular nerve) and turn the foot out (superficial fibular nerve), with numbness of the outer leg and the top of the foot. The result is a foot drop and a steppage gait. Inversion and plantarflexion stay normal, which separates it from an L5 radiculopathy.",
+    "sections": {
+     "causes": [
+      "Compression at the fibular neck: crossing the legs, prolonged squatting or kneeling, a tight cast or brace, lying still (anaesthesia, intensive care), rapid weight loss",
+      "Knee trauma: dislocation, fracture of the fibular head, ligament injuries (posterolateral corner), surgery (high tibial osteotomy, total knee replacement)",
+      "Ganglion cyst, tumour; diabetes and hereditary neuropathy with liability to pressure palsies make the nerve vulnerable"
+     ],
+     "symptoms": [
+      "The foot slaps or the toes catch when walking; tripping",
+      "Numbness or tingling on the outer side of the leg and the top of the foot (first web space for the deep branch)",
+      "Little pain in compression palsies"
+     ],
+     "exam": [
+      "Weak ankle dorsiflexion, big toe extension and eversion; inversion (tibialis posterior) and plantarflexion normal",
+      "Steppage gait, cannot walk on the heels",
+      "Tinel sign at the fibular neck; reflexes normal; check hip abductors (normal, unlike L5)",
+      "Strength graded on the MRC scale to follow recovery"
+     ],
+     "imaging": [
+      "Nerve conduction studies and EMG: locate the block at the fibular head and grade the damage",
+      "Ultrasound or MRI of the knee: cyst, tumour, nerve continuity after trauma; X-ray for fractures"
+     ],
+     "differential": [
+      "L5 radiculopathy (back pain, weak inversion and hip abduction, Lasègue positive)",
+      "Sciatic nerve lesion (hamstrings weak), lumbosacral plexus lesion",
+      "Polyneuropathy (both sides, stocking sensory loss), motor neuron disease",
+      "Stroke or other central cause (brisk reflexes)",
+      "Anterior compartment syndrome"
+     ],
+     "treatment": [
+      "Remove the cause: stop crossing the legs, pad or adjust the cast or brace, decompress a cyst",
+      "Ankle-foot orthosis (posterior leaf spring or dynamic dorsiflexion orthosis) for walking; functional electrical stimulation of the fibular nerve is an alternative",
+      "Daily calf stretching to prevent an equinus contracture; passive range of motion of the ankle",
+      "Strengthening as the muscles recover (assisted, then against gravity and resistance), balance and gait retraining",
+      "Surgery: neurolysis for entrapment, nerve repair, graft or transfer after trauma; tibialis posterior tendon transfer for a permanent foot drop"
+     ],
+     "redflags": [
+      "Foot drop after a knee dislocation: check the pulses (popliteal artery injury)",
+      "Severe pain and swelling of the leg: compartment syndrome, emergency",
+      "Both feet or progressive weakness: polyneuropathy, motor neuron disease",
+      "Back pain, bladder problems: cauda equina"
+     ],
+     "prognosis": "Compression palsies usually recover within 3 to 6 months once the pressure is removed. After a knee dislocation or a stretch injury the outlook is poorer, and many keep a foot drop needing an orthosis or a tendon transfer."
+    },
+    "case": "A 45-year-old woman has lost 20 kg in 6 months after bariatric surgery and often sits with her legs crossed at work. For 2 weeks her right foot has been slapping on the floor and her toes catch on the stairs. She cannot lift her foot or turn it out, but can turn it in and stand on her toes, and the top of the foot is numb. Her back does not hurt."
+   },
+   "fr": {
+    "name": "Paralysie du nerf fibulaire commun",
+    "aka": "Paralysie du SPE (sciatique poplité externe), pied tombant",
+    "summary": "Le nerf fibulaire commun (ancien sciatique poplité externe) est le nerf du membre inférieur le plus souvent lésé, car il contourne le col de la fibula juste sous la peau, à la face latérale du genou. Une compression ou un étirement à cet endroit paralyse les muscles qui relèvent le pied et les orteils (nerf fibulaire profond) et l'éversent (nerf fibulaire superficiel), avec une hypoesthésie de la face latérale de la jambe et du dos du pied. Il en résulte un pied tombant et un steppage. L'inversion et la flexion plantaire restent normales, ce qui la distingue d'une radiculopathie L5.",
+    "sections": {
+     "causes": [
+      "Compression au col de la fibula : jambes croisées, accroupissement ou agenouillement prolongé, plâtre ou attelle serrés, immobilité (anesthésie, réanimation), amaigrissement rapide",
+      "Traumatisme du genou : luxation, fracture de la tête de la fibula, lésions ligamentaires (point d'angle postéro-latéral), chirurgie (ostéotomie tibiale, prothèse totale de genou)",
+      "Kyste synovial, tumeur ; le diabète et la neuropathie héréditaire avec hypersensibilité à la pression fragilisent le nerf"
+     ],
+     "symptoms": [
+      "Le pied claque ou les orteils accrochent à la marche ; chutes",
+      "Engourdissement ou fourmillements de la face latérale de la jambe et du dos du pied (première commissure pour la branche profonde)",
+      "Peu de douleur dans les paralysies par compression"
+     ],
+     "exam": [
+      "Déficit de la flexion dorsale, de l'extension de l'hallux et de l'éversion ; inversion (tibial postérieur) et flexion plantaire normales",
+      "Steppage, marche sur les talons impossible",
+      "Signe de Tinel au col de la fibula ; réflexes normaux ; vérifier les abducteurs de hanche (normaux, contrairement à une L5)",
+      "Testing MRC pour suivre la récupération"
+     ],
+     "imaging": [
+      "Électromyogramme : localise le bloc à la tête de la fibula et évalue la gravité",
+      "Échographie ou IRM du genou : kyste, tumeur, continuité du nerf après traumatisme ; radiographie pour les fractures"
+     ],
+     "differential": [
+      "Radiculopathie L5 (lombalgie, inversion et abduction de hanche faibles, Lasègue positif)",
+      "Atteinte du nerf sciatique (ischio-jambiers faibles), du plexus lombo-sacré",
+      "Polyneuropathie (bilatérale, hypoesthésie en chaussettes), maladie du motoneurone",
+      "AVC ou autre cause centrale (réflexes vifs)",
+      "Syndrome des loges antérieur"
+     ],
+     "treatment": [
+      "Supprimer la cause : ne plus croiser les jambes, matelasser ou régler le plâtre ou l'attelle, traiter un kyste",
+      "Orthèse releveur (orthèse cheville-pied postérieure ou releveur dynamique) pour la marche ; l'électrostimulation fonctionnelle du nerf fibulaire est une alternative",
+      "Étirements quotidiens du triceps sural pour éviter un équin ; mobilisation passive de la cheville",
+      "Renforcement à mesure de la récupération (aidé, puis contre pesanteur et résistance), équilibre et rééducation de la marche",
+      "Chirurgie : neurolyse en cas de compression, suture, greffe ou transfert nerveux après traumatisme ; transfert du tibial postérieur pour un pied tombant définitif"
+     ],
+     "redflags": [
+      "Pied tombant après une luxation du genou : vérifier les pouls (lésion de l'artère poplitée)",
+      "Douleur et tension intenses de la jambe : syndrome des loges, urgence",
+      "Atteinte des deux pieds ou déficit progressif : polyneuropathie, maladie du motoneurone",
+      "Lombalgie, troubles urinaires : queue de cheval"
+     ],
+     "prognosis": "Les paralysies par compression récupèrent en général en 3 à 6 mois une fois la compression levée. Après une luxation du genou ou un étirement, le pronostic est moins bon et beaucoup gardent un pied tombant nécessitant une orthèse ou un transfert tendineux."
+    },
+    "case": "Une femme de 45 ans a perdu 20 kg en 6 mois après une chirurgie bariatrique et s'assied souvent jambes croisées au bureau. Depuis 2 semaines, son pied droit claque au sol et ses orteils accrochent dans l'escalier. Elle ne peut ni relever le pied ni le tourner en dehors, mais le tourne en dedans et monte sur la pointe, et le dos du pied est engourdi. Elle n'a pas mal au dos."
+   },
+   "tests": [
+    "tinel-fibular",
+    "mrc-testing"
+   ]
+  },
+  {
+   "id": "long-thoracic-palsy",
+   "level": 3,
+   "affected": [
+    "Long thoracic nerve"
+   ],
+   "involved": [
+    "Serratus anterior"
+   ],
+   "marks": [
+    "Medial border of scapula",
+    "Inferior angle of scapula"
+   ],
+   "view": [
+    -0.35,
+    0.35,
+    -0.87
+   ],
+   "radius": 0.3,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 90
+     },
+     {
+      "shoulder.R/flex": 130
+     },
+     {
+      "shoulder.R/flex": 90
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Raising the arm forward: without the serratus anterior the scapula cannot rotate upward or stay against the chest, so its inner border lifts off (medial winging) and the arm cannot rise much beyond shoulder height. The model moves the scapula only with the arm: it cannot show the winging.",
+    "fr": "Élévation antérieure du bras : sans le dentelé antérieur, la scapula ne peut ni sonner (rotation vers le haut) ni rester plaquée au thorax, son bord médial se décolle (décollement interne) et le bras monte mal au-delà de l'horizontale. Le modèle ne bouge la scapula qu'avec le bras : il ne peut pas montrer le décollement."
+   },
+   "refs": [
+    "Martin RM, Fish DE. Scapular winging: anatomical review, diagnosis, and treatments. Curr Rev Musculoskelet Med 2008;1:1-11",
+    "Srikumaran U et al. Scapular winging: a great masquerader of shoulder disorders: AAOS exhibit selection. J Bone Joint Surg Am 2014;96:e122",
+    "Kauppila LI, Vastamäki M. Iatrogenic serratus anterior paralysis: long-term outcome in 26 patients. Chest 1996;109:31-34",
+    "van Eijk JJ, Groothuis JT, van Alfen N. Neuralgic amyotrophy: an update on diagnosis, pathophysiology, and treatment. Muscle Nerve 2016;53:337-350"
+   ],
+   "en": {
+    "name": "Long thoracic nerve palsy",
+    "aka": "Serratus anterior palsy, medial scapular winging",
+    "summary": "The long thoracic nerve (C5 to C7) runs a long way down the side of the chest to the serratus anterior, the muscle that holds the scapula against the ribs and rotates it upward when the arm rises. When it fails, the inner border of the scapula lifts off the chest (medial winging), worse when pushing or raising the arm forward, and arm elevation is weak and tiring. Causes are traction, carrying heavy loads on the shoulder, surgery in the armpit, and neuralgic amyotrophy. Most recover slowly over months to 2 years.",
+    "sections": {
+     "causes": [
+      "Neuralgic amyotrophy (Parsonage-Turner): severe shoulder pain for days, then weakness",
+      "Surgery: axillary lymph node dissection, mastectomy, first rib resection, thoracic drains",
+      "Traction or compression: heavy backpack, carrying loads on the shoulder, repetitive overhead sport or work, a blow to the side of the chest"
+     ],
+     "symptoms": [
+      "The shoulder blade sticks out at the back, noticed by others or against the chair back",
+      "Difficulty raising the arm above the shoulder, pushing, combing the hair; fatigue and aching around the scapula",
+      "Pain at first in neuralgic amyotrophy"
+     ],
+     "exam": [
+      "Medial winging (inner border and lower angle lift away) at rest and on wall push-ups or forward flexion against resistance",
+      "Reduced active elevation, which improves when the examiner holds the scapula against the chest",
+      "Compare with lateral winging (trapezius, spinal accessory nerve: the scapula drops and moves outward, worse in abduction)",
+      "Check other muscles: a patchy pattern suggests neuralgic amyotrophy"
+     ],
+     "imaging": [
+      "Electromyography of the serratus anterior confirms the denervation and follows recovery",
+      "Chest and cervical imaging only if another cause is suspected"
+     ],
+     "differential": [
+      "Trapezius palsy (spinal accessory nerve, often after neck surgery)",
+      "Scapular dyskinesis from pain or poor control (no true palsy)",
+      "Rhomboid palsy (dorsal scapular nerve), muscular dystrophy (facioscapulohumeral)",
+      "Cervical radiculopathy C5 to C7"
+     ],
+     "treatment": [
+      "Avoid the cause (loads on the shoulder, provoking sports); explain the long recovery",
+      "Maintain shoulder range of motion and avoid overstretching the paralysed serratus (avoid prolonged arm elevation with winging)",
+      "Scapular brace or taping can help comfort, with modest evidence",
+      "As the nerve recovers: progressive serratus anterior training (wall slides, push-up plus, punch forward), then scapular control and strengthening of the whole shoulder girdle",
+      "Surgery after about 12 to 24 months without recovery: nerve decompression or transfer, transfer of the sternal head of pectoralis major to the lower angle of the scapula"
+     ],
+     "redflags": [
+      "Severe shoulder pain followed by weakness: neuralgic amyotrophy, check other nerves",
+      "Winging with weakness of several muscles: muscular dystrophy",
+      "Breathlessness: phrenic nerve involvement in neuralgic amyotrophy"
+     ],
+     "prognosis": "Most non-surgical palsies recover over 6 months to 2 years; recovery can be incomplete after neuralgic amyotrophy or surgical injury. Persisting winging with poor function may need tendon transfer, with good results in most."
+    },
+    "case": "A 26-year-old soldier carried a heavy pack for a week of training. Since then his right shoulder blade sticks out when he pushes open a door, and raising his arm overhead is weak and tiring. When he leans on a wall with straight arms, the inner border of the scapula lifts away from the ribs; holding the scapula against his chest lets him raise the arm higher."
+   },
+   "fr": {
+    "name": "Paralysie du nerf thoracique long",
+    "aka": "Paralysie du dentelé antérieur (grand dentelé), décollement scapulaire interne",
+    "summary": "Le nerf thoracique long (C5 à C7) descend loin sur la paroi latérale du thorax jusqu'au dentelé antérieur, le muscle qui plaque la scapula contre les côtes et la fait sonner quand le bras s'élève. Quand il est atteint, le bord médial de la scapula se décolle (scapula alata, décollement interne), davantage lors des poussées ou de l'élévation antérieure, et l'élévation du bras est faible et fatigante. Les causes sont la traction, le port de charges sur l'épaule, la chirurgie axillaire et la névralgie amyotrophiante. La plupart récupèrent lentement, en quelques mois à 2 ans.",
+    "sections": {
+     "causes": [
+      "Névralgie amyotrophiante (syndrome de Parsonage-Turner) : douleur d'épaule intense pendant quelques jours, puis déficit",
+      "Chirurgie : curage ganglionnaire axillaire, mastectomie, résection de la première côte, drains thoraciques",
+      "Traction ou compression : sac à dos lourd, port de charges sur l'épaule, sport ou travail répétitif bras en l'air, choc sur la paroi latérale du thorax"
+     ],
+     "symptoms": [
+      "L'omoplate fait saillie en arrière, remarquée par l'entourage ou contre le dossier",
+      "Difficulté à lever le bras au-dessus de l'épaule, à pousser, à se coiffer ; fatigue et douleurs autour de la scapula",
+      "Douleur au début dans la névralgie amyotrophiante"
+     ],
+     "exam": [
+      "Décollement interne (bord médial et angle inférieur qui se soulèvent) au repos et lors des pompes contre le mur ou de l'élévation antérieure contre résistance",
+      "Élévation active diminuée, qui s'améliore quand l'examinateur plaque la scapula contre le thorax",
+      "Distinguer du décollement externe (trapèze, nerf accessoire : la scapula descend et part en dehors, davantage en abduction)",
+      "Tester les autres muscles : une atteinte en mosaïque oriente vers une névralgie amyotrophiante"
+     ],
+     "imaging": [
+      "L'électromyogramme du dentelé antérieur confirme la dénervation et suit la récupération",
+      "Imagerie thoracique et cervicale seulement si une autre cause est suspectée"
+     ],
+     "differential": [
+      "Paralysie du trapèze (nerf accessoire, souvent après une chirurgie cervicale)",
+      "Dyskinésie scapulaire par douleur ou mauvais contrôle (sans vraie paralysie)",
+      "Paralysie des rhomboïdes (nerf dorsal de la scapula), myopathie facio-scapulo-humérale",
+      "Radiculopathie cervicale C5 à C7"
+     ],
+     "treatment": [
+      "Éviter la cause (charges sur l'épaule, sports déclenchants) ; expliquer la lenteur de la récupération",
+      "Entretenir les amplitudes de l'épaule sans étirer le dentelé paralysé (éviter l'élévation prolongée du bras avec décollement)",
+      "Orthèse scapulaire ou strapping pour le confort, preuves modestes",
+      "À la récupération : renforcement progressif du dentelé antérieur (glissements au mur, pompes avec protraction, coups de poing vers l'avant), puis contrôle scapulaire et renforcement de toute la ceinture scapulaire",
+      "Chirurgie après 12 à 24 mois sans récupération : décompression ou transfert nerveux, transfert du chef sternal du grand pectoral sur l'angle inférieur de la scapula"
+     ],
+     "redflags": [
+      "Douleur d'épaule intense suivie d'un déficit : névralgie amyotrophiante, examiner les autres nerfs",
+      "Décollement avec faiblesse de plusieurs muscles : myopathie",
+      "Essoufflement : atteinte phrénique dans la névralgie amyotrophiante"
+     ],
+     "prognosis": "La plupart des paralysies non chirurgicales récupèrent en 6 mois à 2 ans ; la récupération peut être incomplète après une névralgie amyotrophiante ou une lésion chirurgicale. Un décollement persistant et gênant peut justifier un transfert tendineux, avec de bons résultats dans la majorité des cas."
+    },
+    "case": "Un militaire de 26 ans a porté un sac très lourd pendant une semaine de manœuvres. Depuis, son omoplate droite fait saillie quand il pousse une porte, et lever le bras au-dessus de la tête est faible et fatigant. En appui sur un mur bras tendus, le bord médial de la scapula se soulève des côtes ; quand on plaque sa scapula contre le thorax, il lève le bras plus haut."
+   },
+   "tests": [
+    "wall-push-up"
+   ]
+  },
+  {
+   "id": "meralgia-paresthetica",
+   "level": 2,
+   "affected": [
+    "Lateral femoral cutaneous nerve"
+   ],
+   "involved": [
+    "Sartorius",
+    "Tensor fasciae latae",
+    "Iliacus"
+   ],
+   "marks": [
+    "Anterior superior iliac spine"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.3,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": -20
+     },
+     {
+      "hip.R/flex": -20,
+      "hip.R/abd": -10
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Extending and adducting the hip pulls on the lateral femoral cutaneous nerve where it passes under the inguinal ligament next to the anterior superior iliac spine, which can bring on the burning in the outer thigh. The model has no inguinal ligament.",
+    "fr": "L'extension et l'adduction de la hanche mettent en tension le nerf cutané latéral de la cuisse là où il passe sous le ligament inguinal, contre l'épine iliaque antéro-supérieure, ce qui peut réveiller la brûlure de la face latérale de la cuisse. Le modèle n'a pas de ligament inguinal."
+   },
+   "refs": [
+    "Harney D, Patijn J. Meralgia paresthetica: diagnosis and management strategies. Pain Med 2007;8:669-677",
+    "Parisi TJ et al. Meralgia paresthetica: relation to obesity, advanced age, and diabetes mellitus. Neurology 2011;77:1538-1542",
+    "Nouraei SAR et al. A novel approach to the diagnosis and management of meralgia paresthetica. Neurosurgery 2007;60:696-700",
+    "Khalil N, Nicotra A, Rakowicz W. Treatment for meralgia paraesthetica. Cochrane Database Syst Rev 2012;(12):CD004159"
+   ],
+   "en": {
+    "name": "Meralgia paresthetica",
+    "aka": "Lateral femoral cutaneous nerve entrapment, Bernhardt-Roth syndrome",
+    "summary": "Compression of the lateral femoral cutaneous nerve, a purely sensory nerve, where it leaves the pelvis under or through the inguinal ligament just inside the anterior superior iliac spine. It causes burning, tingling and numbness over the outer front of the thigh, with no weakness and normal reflexes. It is linked to obesity, pregnancy, diabetes, tight belts and trousers, and to surgery near the iliac crest. It usually settles once the compression is removed.",
+    "sections": {
+     "causes": [
+      "Pressure at the inguinal ligament: obesity, pregnancy, tight belts, trousers or tool belts, seat belts",
+      "Diabetes, age; leg length difference, long standing or walking",
+      "Surgery: iliac crest bone graft, hip replacement (anterior approach), prone positioning, laparoscopy"
+     ],
+     "symptoms": [
+      "Burning, tingling or numbness on the outer front of the thigh, often on one side",
+      "Worse when standing or walking for long and with hip extension; eased by sitting or bending the hip",
+      "No weakness, no back pain (or unrelated)"
+     ],
+     "exam": [
+      "Altered sensation in a patch on the anterolateral thigh, no motor deficit, normal knee reflex",
+      "Tenderness or Tinel sign just medial to and below the anterior superior iliac spine",
+      "Pelvic compression test (relief), hip extension may provoke",
+      "Examine the back and hip to exclude L2-L3 radiculopathy and hip disease"
+     ],
+     "imaging": [
+      "Often not needed; nerve conduction studies are difficult",
+      "Ultrasound shows the swollen nerve and guides a diagnostic block; pelvic imaging if a mass is suspected"
+     ],
+     "differential": [
+      "L2-L3 radiculopathy (weak hip flexion or knee extension, reflex change, back pain)",
+      "Femoral neuropathy (weak quadriceps, lost knee reflex)",
+      "Hip osteoarthritis, greater trochanteric pain syndrome",
+      "Pelvic or retroperitoneal tumour (red flag), diabetic amyotrophy"
+     ],
+     "treatment": [
+      "Explanation and reassurance; loosen belts and clothing; weight loss",
+      "Physiotherapy: advice, posture and activity changes, pelvic and hip mobility and strength if a mechanical factor is present; taping has weak evidence",
+      "Medication for neuropathic pain if needed (gabapentinoids, amitriptyline), local anaesthetic patches",
+      "Ultrasound-guided nerve block with corticosteroid; neurolysis or nerve section for resistant cases"
+     ],
+     "redflags": [
+      "Weakness of the quadriceps or hip flexors: not meralgia (lumbar root or femoral nerve)",
+      "Weight loss, abdominal or pelvic symptoms: tumour compressing the nerve",
+      "Bilateral or spreading symptoms"
+     ],
+     "prognosis": "Good: most improve within months with simple measures, and symptoms in pregnancy usually resolve after delivery. A few need an injection or surgery."
+    },
+    "case": "A 42-year-old security guard who has put on 15 kg and wears a heavy equipment belt has had burning and numbness over the outer front of his right thigh for 2 months, worse after long hours standing. His strength and knee reflexes are normal, his back is supple, and pressing just inside the right anterior superior iliac spine reproduces the tingling."
+   },
+   "fr": {
+    "name": "Méralgie paresthésique",
+    "aka": "Névralgie du nerf cutané latéral de la cuisse (fémoro-cutané), syndrome de Bernhardt-Roth",
+    "summary": "Une compression du nerf cutané latéral de la cuisse (ancien nerf fémoro-cutané), purement sensitif, à sa sortie du bassin sous ou à travers le ligament inguinal, juste en dedans de l'épine iliaque antéro-supérieure. Elle donne des brûlures, des fourmillements et une hypoesthésie de la face antéro-latérale de la cuisse, sans déficit moteur et avec des réflexes normaux. Elle est favorisée par l'obésité, la grossesse, le diabète, les ceintures et pantalons serrés, et la chirurgie près de la crête iliaque. Elle régresse en général une fois la compression levée.",
+    "sections": {
+     "causes": [
+      "Compression au ligament inguinal : obésité, grossesse, ceintures, pantalons ou ceinturons d'outils serrés, ceinture de sécurité",
+      "Diabète, âge ; inégalité de longueur des membres inférieurs, station debout ou marche prolongées",
+      "Chirurgie : prélèvement osseux à la crête iliaque, prothèse de hanche (voie antérieure), décubitus ventral, cœlioscopie"
+     ],
+     "symptoms": [
+      "Brûlures, fourmillements ou engourdissement de la face antéro-latérale de la cuisse, souvent d'un seul côté",
+      "Aggravés par la station debout ou la marche prolongée et l'extension de hanche ; soulagés en position assise ou hanche fléchie",
+      "Pas de déficit moteur, pas de lombalgie (ou sans rapport)"
+     ],
+     "exam": [
+      "Hypoesthésie en plaque de la face antéro-latérale de la cuisse, pas de déficit moteur, réflexe rotulien normal",
+      "Douleur ou signe de Tinel juste en dedans et en dessous de l'épine iliaque antéro-supérieure",
+      "Test de compression pelvienne (soulagement), l'extension de hanche peut déclencher",
+      "Examiner le rachis et la hanche pour écarter une radiculopathie L2-L3 et une pathologie de hanche"
+     ],
+     "imaging": [
+      "Souvent inutile ; l'électroneuromyogramme est difficile",
+      "L'échographie montre le nerf épaissi et guide un bloc diagnostique ; imagerie pelvienne si une masse est suspectée"
+     ],
+     "differential": [
+      "Radiculopathie L2-L3 (déficit des fléchisseurs de hanche ou du quadriceps, réflexe modifié, lombalgie)",
+      "Neuropathie fémorale (quadriceps faible, réflexe rotulien aboli)",
+      "Coxarthrose, syndrome douloureux du grand trochanter",
+      "Tumeur pelvienne ou rétropéritonéale (signal d'alerte), amyotrophie diabétique"
+     ],
+     "treatment": [
+      "Explications et réassurance ; desserrer ceintures et vêtements ; perte de poids",
+      "Kinésithérapie : conseils, adaptation des postures et des activités, mobilité et renforcement du bassin et de la hanche si un facteur mécanique existe ; le strapping a des preuves faibles",
+      "Traitement de la douleur neuropathique si besoin (gabapentinoïdes, amitriptyline), patchs d'anesthésique local",
+      "Infiltration échoguidée de corticoïde ; neurolyse ou section du nerf dans les formes rebelles"
+     ],
+     "redflags": [
+      "Faiblesse du quadriceps ou des fléchisseurs de hanche : ce n'est pas une méralgie (racine lombaire ou nerf fémoral)",
+      "Amaigrissement, signes abdominaux ou pelviens : tumeur comprimant le nerf",
+      "Symptômes bilatéraux ou qui s'étendent"
+     ],
+     "prognosis": "Bon : la plupart s'améliorent en quelques mois avec des mesures simples, et les symptômes de la grossesse disparaissent en général après l'accouchement. Une minorité nécessite une infiltration ou une chirurgie."
+    },
+    "case": "Un agent de sécurité de 42 ans, qui a pris 15 kg et porte un lourd ceinturon d'équipement, a depuis 2 mois des brûlures et un engourdissement de la face antéro-latérale de la cuisse droite, pires après de longues heures debout. Sa force et ses réflexes rotuliens sont normaux, son rachis est souple, et la pression juste en dedans de l'épine iliaque antéro-supérieure droite reproduit les fourmillements."
+   },
+   "tests": [
+    "pelvic-compression"
+   ]
+  },
+  {
+   "id": "guillain-barre",
+   "level": 2,
+   "affected": [
+    "Anterior root of spinal nerve@B",
+    "Posterior root of spinal nerve@B"
+   ],
+   "involved": [
+    "Facial nerve VII@B",
+    "Intercostal nerves@B",
+    "Diaphragm"
+   ],
+   "marks": [],
+   "view": [
+    -0.55,
+    0.25,
+    0.8
+   ],
+   "radius": 0.45,
+   "refs": [
+    "Willison HJ, Jacobs BC, van Doorn PA. Guillain-Barré syndrome. Lancet 2016;388:717-727",
+    "Leonhard SE et al. Diagnosis and management of Guillain-Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671-683",
+    "Hughes RAC et al. Immunotherapy for Guillain-Barré syndrome: a systematic review. Brain 2007;130:2245-2257",
+    "Walgaard C et al. Prediction of respiratory insufficiency in Guillain-Barré syndrome. Ann Neurol 2010;67:781-787",
+    "Khan F et al. Multidisciplinary care for Guillain-Barré syndrome. Cochrane Database Syst Rev 2010;(10):CD008505"
+   ],
+   "en": {
+    "name": "Guillain-Barré syndrome",
+    "aka": "Acute inflammatory demyelinating polyradiculoneuropathy (AIDP)",
+    "summary": "An acute immune attack on the spinal roots and peripheral nerves, usually a few weeks after an infection. Weakness rises from the legs over days to weeks, with tingling, loss of reflexes and often back pain; it can reach the face, swallowing and the breathing muscles, so a quarter of patients need ventilation. It reaches its worst within 4 weeks, then slowly recovers. Immunoglobulins or plasma exchange speed recovery, and physiotherapy carries the patient from intensive care to walking again.",
+    "sections": {
+     "causes": [
+      "An infection 1 to 4 weeks before in two thirds: Campylobacter jejuni (diarrhoea), cytomegalovirus, Epstein-Barr, Zika, influenza; rarely vaccination or surgery",
+      "Antibodies against the nerve's own gangliosides (molecular mimicry); demyelinating (AIDP) or axonal forms",
+      "Any age, slightly more men; about 1 to 2 per 100 000 per year"
+     ],
+     "symptoms": [
+      "Weakness starting in the legs and rising, usually symmetrical, over days to 4 weeks",
+      "Tingling of the hands and feet, back or leg pain",
+      "Facial weakness on both sides, swallowing problems, breathlessness",
+      "Autonomic problems: swings of blood pressure and heart rate, retention of urine"
+     ],
+     "exam": [
+      "Symmetrical flaccid weakness with reduced or absent reflexes; mild sensory signs",
+      "Breathing: vital capacity, single breath count, cough; vital capacity under 20 ml/kg warns of respiratory failure",
+      "MRC sum score and GBS disability score, repeated; heart rate and blood pressure",
+      "In recovery: strength, joint range, fatigue, walking, balance"
+     ],
+     "imaging": [
+      "Nerve conduction studies: slowing, conduction block or axonal loss",
+      "Cerebrospinal fluid: high protein with normal cell count (albuminocytological dissociation), may be normal in week one; MRI can show enhancing roots"
+     ],
+     "differential": [
+      "Spinal cord compression or transverse myelitis (sensory level, bladder problems early, brisk reflexes later)",
+      "Myasthenia gravis, botulism (eyes and swallowing first, reflexes kept)",
+      "Chronic inflammatory demyelinating polyneuropathy (CIDP: progression over more than 8 weeks)",
+      "Low potassium, critical illness neuropathy, tick paralysis"
+     ],
+     "treatment": [
+      "Intravenous immunoglobulin or plasma exchange within the first 2 weeks; monitoring in hospital, intensive care and ventilation when needed",
+      "Acute phase: respiratory physiotherapy (airway clearance, assisted cough), positioning and turning, passive range of motion, splints against contractures and foot drop, pressure care, pain management",
+      "Watch the heart rate and blood pressure when mobilising (dysautonomia); avoid overwork of weak, regrowing muscles",
+      "Recovery: progressive strengthening and endurance training at moderate intensity, balance and gait training, orthoses and aids, then reducing them",
+      "Fatigue management, long-term exercise programme, multidisciplinary rehabilitation and return to work"
+     ],
+     "redflags": [
+      "Breathlessness, weak cough, vital capacity under 20 ml/kg: intensive care",
+      "Swallowing problems: aspiration",
+      "Big swings of blood pressure or heart rhythm",
+      "Worsening after 8 weeks or relapses: CIDP"
+     ],
+     "prognosis": "The worst point is reached within 4 weeks. About 80% walk independently at 6 months, but recovery can take a year or more, and many keep fatigue or mild weakness; 3 to 7% die (respiratory and autonomic complications). Older age, diarrhoea before, and severe weakness early predict a poorer outcome."
+    },
+    "case": "A 38-year-old man had a bout of diarrhoea 3 weeks ago. Over 5 days his feet then hands started tingling, his legs became weak and he now cannot climb stairs or stand from a chair; both sides of his face are weak. His knee and ankle reflexes are absent, his back aches, and his vital capacity is falling."
+   },
+   "fr": {
+    "name": "Syndrome de Guillain-Barré",
+    "aka": "Polyradiculonévrite aiguë inflammatoire démyélinisante (PRNA)",
+    "summary": "Une atteinte immunitaire aiguë des racines rachidiennes et des nerfs périphériques, le plus souvent quelques semaines après une infection. Le déficit monte des membres inférieurs en quelques jours à quelques semaines, avec des paresthésies, une aréflexie et souvent des rachialgies ; il peut atteindre la face, la déglutition et les muscles respiratoires, et un quart des patients doivent être ventilés. Le maximum est atteint en moins de 4 semaines, puis la récupération est lente. Immunoglobulines ou échanges plasmatiques accélèrent la récupération, et la kinésithérapie accompagne le patient de la réanimation jusqu'à la reprise de la marche.",
+    "sections": {
+     "causes": [
+      "Une infection 1 à 4 semaines avant dans deux tiers des cas : Campylobacter jejuni (diarrhée), cytomégalovirus, Epstein-Barr, Zika, grippe ; rarement vaccination ou chirurgie",
+      "Anticorps dirigés contre les gangliosides du nerf (mimétisme moléculaire) ; formes démyélinisantes (PRNA) ou axonales",
+      "Tout âge, un peu plus d'hommes ; environ 1 à 2 cas pour 100 000 par an"
+     ],
+     "symptoms": [
+      "Faiblesse débutant aux membres inférieurs et ascendante, en général symétrique, en quelques jours à 4 semaines",
+      "Fourmillements des mains et des pieds, douleurs du dos ou des jambes",
+      "Diplégie faciale, troubles de la déglutition, essoufflement",
+      "Dysautonomie : variations de la tension et du rythme cardiaque, rétention urinaire"
+     ],
+     "exam": [
+      "Déficit flasque symétrique avec réflexes diminués ou abolis ; signes sensitifs discrets",
+      "Respiration : capacité vitale, comptage sur une expiration, toux ; une capacité vitale sous 20 ml/kg annonce l'insuffisance respiratoire",
+      "Score MRC global et score de handicap GBS, répétés ; fréquence cardiaque et tension",
+      "En récupération : force, amplitudes, fatigue, marche, équilibre"
+     ],
+     "imaging": [
+      "Électroneuromyogramme : ralentissement, blocs de conduction ou perte axonale",
+      "Ponction lombaire : protéines élevées avec cellules normales (dissociation albumino-cytologique), parfois normale la première semaine ; l'IRM peut montrer un rehaussement des racines"
+     ],
+     "differential": [
+      "Compression médullaire ou myélite transverse (niveau sensitif, troubles urinaires précoces, réflexes vifs secondairement)",
+      "Myasthénie, botulisme (yeux et déglutition d'abord, réflexes conservés)",
+      "Polyradiculonévrite inflammatoire démyélinisante chronique (PIDC : aggravation au-delà de 8 semaines)",
+      "Hypokaliémie, neuropathie de réanimation, paralysie à tiques"
+     ],
+     "treatment": [
+      "Immunoglobulines intraveineuses ou échanges plasmatiques dans les 2 premières semaines ; surveillance hospitalière, réanimation et ventilation si besoin",
+      "Phase aiguë : kinésithérapie respiratoire (désencombrement, toux assistée), installation et retournements, mobilisations passives, orthèses contre les rétractions et le pied tombant, prévention des escarres, traitement de la douleur",
+      "Surveiller fréquence cardiaque et tension lors des mobilisations (dysautonomie) ; éviter le surmenage de muscles faibles en cours de réinnervation",
+      "Récupération : renforcement progressif et réentraînement à l'effort d'intensité modérée, équilibre et marche, orthèses et aides techniques, puis sevrage",
+      "Gestion de la fatigue, programme d'activité physique au long cours, rééducation pluridisciplinaire et retour au travail"
+     ],
+     "redflags": [
+      "Essoufflement, toux faible, capacité vitale sous 20 ml/kg : réanimation",
+      "Troubles de la déglutition : inhalation",
+      "Grandes variations de tension ou troubles du rythme",
+      "Aggravation après 8 semaines ou rechutes : PIDC"
+     ],
+     "prognosis": "Le maximum est atteint en moins de 4 semaines. Environ 80 % marchent seuls à 6 mois, mais la récupération peut prendre un an ou plus, et beaucoup gardent une fatigue ou un déficit léger ; 3 à 7 % décèdent (complications respiratoires et dysautonomiques). L'âge, une diarrhée initiale et un déficit précoce sévère sont de moins bon pronostic."
+    },
+    "case": "Un homme de 38 ans a eu une diarrhée il y a 3 semaines. En 5 jours, ses pieds puis ses mains se sont mis à fourmiller, ses jambes se sont affaiblies et il ne peut plus monter l'escalier ni se lever d'une chaise ; les deux côtés de son visage sont faibles. Ses réflexes rotuliens et achilléens sont abolis, il a mal au dos, et sa capacité vitale diminue."
+   },
+   "tests": [
+    "mrc-testing"
+   ]
+  },
+  {
+   "id": "polyneuropathy",
+   "level": 1,
+   "affected": [
+    "Medial plantar nerve",
+    "Lateral plantar nerve",
+    "Sural nerve",
+    "Superficial fibular nerve"
+   ],
+   "involved": [
+    "Tibial nerve",
+    "Deep fibular nerve",
+    "Extensor digitorum brevis",
+    "Abductor hallucis"
+   ],
+   "marks": [
+    "Tuberosity of fifth metatarsal",
+    "Calcaneal tuberosity"
+   ],
+   "view": [
+    0.55,
+    -0.45,
+    0.2
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Pop-Busui R et al. Diabetic neuropathy: a position statement by the American Diabetes Association. Diabetes Care 2017;40:136-154",
+    "Schaper NC et al. Practical guidelines on the prevention and management of diabetes-related foot disease (IWGDF 2023 update). Diabetes Metab Res Rev 2024;40:e3657",
+    "Feng Y, Schlösser FJ, Sumpio BE. The Semmes Weinstein monofilament examination as a screening tool for diabetic peripheral neuropathy. J Vasc Surg 2009;50:675-682",
+    "Streckmann F et al. Exercise intervention studies in patients with peripheral neuropathy: a systematic review. Sports Med 2014;44:1289-1304",
+    "Kluding PM et al. The effect of exercise on neuropathic symptoms, nerve function, and cutaneous innervation in people with diabetic peripheral neuropathy. J Diabetes Complications 2012;26:424-429"
+   ],
+   "en": {
+    "name": "Diabetic polyneuropathy",
+    "aka": "Distal symmetrical polyneuropathy, peripheral neuropathy",
+    "summary": "The commonest neuropathy, affecting about half of people with long-standing diabetes. The longest nerve fibres fail first, so symptoms start in the toes and climb up both legs in a stocking pattern, later reaching the hands (gloves). Loss of protective sensation and of position sense leads to painless foot ulcers, falls and Charcot foot; some people have burning neuropathic pain. Screening the feet every year (monofilament) and foot education prevent amputations; exercise is safe with proper footwear and helps balance and pain.",
+    "sections": {
+     "causes": [
+      "Long-standing or poorly controlled diabetes (type 1 or 2), also prediabetes",
+      "Other causes of the same pattern: alcohol, vitamin B12 deficiency (metformin), chemotherapy, kidney failure, hypothyroidism, hereditary neuropathies",
+      "Height, smoking, high blood pressure and lipids add risk"
+     ],
+     "symptoms": [
+      "Numbness, tingling, pins and needles in both feet, rising up the legs (stocking distribution), later the hands",
+      "Burning, electric or stabbing pain, worse at night, sometimes pain from the touch of the sheets (allodynia)",
+      "Unsteadiness in the dark, falls; painless cuts or blisters on the feet",
+      "Autonomic: dry skin, dizziness on standing, digestive and erectile problems"
+     ],
+     "exam": [
+      "Symmetrical distal loss of touch (10 g monofilament), vibration (128 Hz tuning fork), pin prick and temperature; lost ankle reflexes",
+      "Weak toe extensors and foot intrinsics, claw toes, high-pressure areas and calluses",
+      "Balance (Romberg, single-leg stance), gait, footwear, foot pulses (arterial disease often coexists)",
+      "DN4 questionnaire for neuropathic pain"
+     ],
+     "imaging": [
+      "Clinical diagnosis in diabetes; nerve conduction studies if atypical (asymmetry, fast progression, mainly motor)",
+      "Blood tests to exclude other causes (B12, thyroid, kidney); X-rays for a hot swollen foot (Charcot)"
+     ],
+     "differential": [
+      "Vitamin B12 deficiency, alcohol, chemotherapy-induced neuropathy",
+      "Chronic inflammatory demyelinating polyneuropathy (proximal weakness too)",
+      "Lumbar spinal stenosis (walking-related, not stocking)",
+      "Tarsal tunnel syndrome, Morton neuroma (one foot)",
+      "Peripheral arterial disease (cold foot, claudication)"
+     ],
+     "treatment": [
+      "Good glucose control (slows progression, mainly in type 1), blood pressure and lipids, stop smoking",
+      "Foot protection: daily self-inspection, appropriate footwear and insoles, podiatry, never walk barefoot",
+      "Exercise: aerobic walking or cycling, strength and balance training reduce falls and may improve symptoms; weight-bearing exercise is safe without active ulcers",
+      "Balance and gait training, ankle and foot mobility, walking aids if needed; falls prevention",
+      "Neuropathic pain: duloxetine, pregabalin or gabapentin, amitriptyline; capsaicin patch; TENS as an adjunct",
+      "Offloading (total contact cast) for ulcers and Charcot foot, with the diabetic foot team"
+     ],
+     "redflags": [
+      "A hot, red, swollen foot without pain: Charcot foot, urgent offloading",
+      "A wound or ulcer, especially infected or with a cold foot: diabetic foot emergency",
+      "Rapid, asymmetrical or mainly motor weakness: another cause (CIDP, vasculitis)"
+     ],
+     "prognosis": "Usually slowly progressive and not reversible, but its complications are largely preventable. Loss of protective sensation multiplies the risk of ulcers and amputation; regular foot care and education reduce it."
+    },
+    "case": "A 64-year-old man with type 2 diabetes for 15 years feels as if he walks on cotton wool, with burning toes at night. He did not notice a blister on his right sole until he saw blood on his sock. He sways when he closes his eyes in the shower, both ankle reflexes are absent, and he cannot feel the monofilament on his toes or under his metatarsal heads."
+   },
+   "fr": {
+    "name": "Polyneuropathie diabétique",
+    "aka": "Polyneuropathie distale symétrique, neuropathie périphérique",
+    "summary": "La neuropathie la plus fréquente, touchant environ la moitié des diabétiques anciens. Les fibres nerveuses les plus longues sont atteintes en premier : les symptômes débutent aux orteils et remontent les deux membres inférieurs « en chaussettes », puis atteignent les mains (« en gants »). La perte de la sensibilité de protection et de la proprioception conduit aux plaies indolores (mal perforant plantaire), aux chutes et au pied de Charcot ; certains ont des douleurs neuropathiques à type de brûlure. Le dépistage annuel des pieds (monofilament) et l'éducation podologique évitent des amputations ; l'exercice est sans danger avec un chaussage adapté et améliore l'équilibre et la douleur.",
+    "sections": {
+     "causes": [
+      "Diabète ancien ou mal équilibré (type 1 ou 2), voire prédiabète",
+      "Autres causes du même tableau : alcool, carence en vitamine B12 (metformine), chimiothérapie, insuffisance rénale, hypothyroïdie, neuropathies héréditaires",
+      "Grande taille, tabac, hypertension et dyslipidémie aggravent le risque"
+     ],
+     "symptoms": [
+      "Engourdissement, fourmillements, picotements des deux pieds, remontant le long des jambes (en chaussettes), plus tard les mains",
+      "Brûlures, décharges électriques ou coups de poignard, pires la nuit, parfois douleur au contact des draps (allodynie)",
+      "Instabilité dans le noir, chutes ; coupures ou ampoules indolores des pieds",
+      "Dysautonomie : peau sèche, malaises au lever, troubles digestifs et érectiles"
+     ],
+     "exam": [
+      "Hypoesthésie distale symétrique au tact (monofilament de 10 g), à la vibration (diapason 128 Hz), à la piqûre et au chaud-froid ; réflexes achilléens abolis",
+      "Faiblesse des extenseurs des orteils et des muscles intrinsèques, orteils en griffe, zones d'hyperappui et hyperkératoses",
+      "Équilibre (Romberg, appui unipodal), marche, chaussage, pouls du pied (l'artériopathie est souvent associée)",
+      "Questionnaire DN4 pour les douleurs neuropathiques"
+     ],
+     "imaging": [
+      "Diagnostic clinique chez le diabétique ; électroneuromyogramme si atypique (asymétrie, aggravation rapide, prédominance motrice)",
+      "Bilan sanguin pour écarter d'autres causes (B12, thyroïde, rein) ; radiographies pour un pied chaud et gonflé (Charcot)"
+     ],
+     "differential": [
+      "Carence en vitamine B12, alcool, neuropathie induite par la chimiothérapie",
+      "Polyradiculonévrite inflammatoire démyélinisante chronique (faiblesse aussi proximale)",
+      "Canal lombaire étroit (lié à la marche, pas en chaussettes)",
+      "Syndrome du canal tarsien, névrome de Morton (un seul pied)",
+      "Artériopathie oblitérante des membres inférieurs (pied froid, claudication)"
+     ],
+     "treatment": [
+      "Bon équilibre glycémique (ralentit l'évolution, surtout dans le type 1), tension et lipides, arrêt du tabac",
+      "Protection des pieds : auto-examen quotidien, chaussures et semelles adaptées, soins de pédicurie-podologie, ne jamais marcher pieds nus",
+      "Exercice : marche ou vélo, renforcement et équilibre diminuent les chutes et pourraient améliorer les symptômes ; les exercices en charge sont sans danger en l'absence de plaie",
+      "Rééducation de l'équilibre et de la marche, mobilité de la cheville et du pied, aides techniques si besoin ; prévention des chutes",
+      "Douleurs neuropathiques : duloxétine, prégabaline ou gabapentine, amitriptyline ; patch de capsaïcine ; TENS en complément",
+      "Mise en décharge (botte plâtrée) des plaies et du pied de Charcot, avec l'équipe du pied diabétique"
+     ],
+     "redflags": [
+      "Pied chaud, rouge, gonflé et peu douloureux : pied de Charcot, mise en décharge urgente",
+      "Plaie, surtout infectée ou avec un pied froid : urgence du pied diabétique",
+      "Déficit rapide, asymétrique ou surtout moteur : autre cause (PIDC, vascularite)"
+     ],
+     "prognosis": "En général lentement progressive et non réversible, mais ses complications sont en grande partie évitables. La perte de la sensibilité de protection multiplie le risque d'ulcère et d'amputation ; les soins de pied réguliers et l'éducation le réduisent."
+    },
+    "case": "Un homme de 64 ans, diabétique de type 2 depuis 15 ans, a l'impression de marcher sur du coton, avec des brûlures des orteils la nuit. Il n'a remarqué une ampoule sous sa plante droite qu'en voyant du sang sur sa chaussette. Il oscille quand il ferme les yeux sous la douche, ses deux réflexes achilléens sont abolis, et il ne sent pas le monofilament sur ses orteils ni sous ses têtes métatarsiennes."
+   },
+   "tests": [
+    "monofilament",
+    "romberg"
+   ]
+  },
+  {
+   "id": "duchenne",
+   "level": 3,
+   "affected": [
+    "Gluteus maximus@B",
+    "Gluteus medius@B",
+    "Vastus lateralis@B"
+   ],
+   "involved": [
+    "Medial head of gastrocnemius@B",
+    "Lateral head of gastrocnemius@B",
+    "Rectus femoris@B"
+   ],
+   "marks": [],
+   "view": [
+    -0.6,
+    0.2,
+    0.78
+   ],
+   "radius": 0.6,
+   "move": {
+    "frames": [
+     {
+      "ankle.R/flex": -20,
+      "ankle.L/flex": -20
+     },
+     {
+      "ankle.R/flex": -20,
+      "ankle.L/flex": -20,
+      "hip.R/flex": 20,
+      "knee.R/flex": 15,
+      "hip.R/abd": 8
+     },
+     {
+      "ankle.R/flex": -20,
+      "ankle.L/flex": -20
+     },
+     {
+      "ankle.R/flex": -20,
+      "ankle.L/flex": -20,
+      "hip.L/flex": 20,
+      "knee.L/flex": 15,
+      "hip.L/abd": 8
+     },
+     {
+      "ankle.R/flex": -20,
+      "ankle.L/flex": -20
+     }
+    ],
+    "hot": [],
+    "en": "Toe walking and a waddling gait: tight calves keep the heels off the ground, and weak hip abductors make the pelvis dip and the trunk sway from side to side at each step (the model cannot sway the trunk or the pelvis).",
+    "fr": "Marche sur la pointe des pieds et dandinante : les mollets rétractés empêchent le talon de toucher le sol, et la faiblesse des abducteurs de hanche fait basculer le bassin et osciller le tronc d'un côté à l'autre à chaque pas (le modèle ne peut pas faire osciller le tronc ni le bassin)."
+   },
+   "refs": [
+    "Birnkrant DJ et al. Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management. Lancet Neurol 2018;17:251-267",
+    "Birnkrant DJ et al. Diagnosis and management of Duchenne muscular dystrophy, part 2: respiratory, cardiac, bone health, and orthopaedic management. Lancet Neurol 2018;17:347-361",
+    "Matthews E et al. Corticosteroids for the treatment of Duchenne muscular dystrophy. Cochrane Database Syst Rev 2016;(5):CD003725",
+    "Gowers WR. Pseudo-hypertrophic muscular paralysis: a clinical lecture. London: Churchill, 1879"
+   ],
+   "en": {
+    "name": "Duchenne muscular dystrophy",
+    "aka": "DMD, dystrophinopathy",
+    "summary": "The commonest muscular dystrophy of childhood, an X-linked genetic disease of boys (about 1 in 3500 to 5000). The muscle lacks dystrophin, so muscle fibres break down and are replaced by fat and fibrous tissue, starting in the hip and thigh muscles. Boys walk late, fall, rise from the floor by climbing up their legs (Gowers sign) and have large firm calves; walking is lost around 10 to 13 years, later with steroids. Heart and breathing muscles fail later on. Physiotherapy prevents contractures and keeps function and breathing.",
+    "sections": {
+     "causes": [
+      "Mutation of the dystrophin gene on the X chromosome: boys affected, mothers often carriers; a third are new mutations",
+      "Becker muscular dystrophy: a milder form with some dystrophin, later onset"
+     ],
+     "symptoms": [
+      "Delayed walking (after 18 months), frequent falls, difficulty running, jumping and climbing stairs, from age 2 to 5",
+      "Waddling gait, toe walking, a hollow lower back (lumbar lordosis)",
+      "Large, firm calves (pseudohypertrophy); learning and behavioural difficulties in some",
+      "Later: loss of walking, scoliosis, breathlessness, heart failure"
+     ],
+     "exam": [
+      "Gowers sign: rises from the floor by turning prone and pushing on the thighs",
+      "Proximal weakness (hips, thighs, shoulders), calf pseudohypertrophy, ankle and hip contractures",
+      "Timed function tests: rising from the floor, 10-metre run, 4 stairs, 6-minute walk; North Star Ambulatory Assessment",
+      "Range of motion (ankle dorsiflexion, hip, knee), spine, respiratory function (vital capacity, cough peak flow)"
+     ],
+     "imaging": [
+      "Very high creatine kinase (10 to 100 times normal)",
+      "Genetic testing confirms the mutation (muscle biopsy rarely needed); muscle MRI, heart echocardiography and MRI, spine X-rays"
+     ],
+     "differential": [
+      "Becker muscular dystrophy (milder, walking kept past 16)",
+      "Limb-girdle dystrophies, spinal muscular atrophy (low reflexes, tongue fasciculations, normal CK)",
+      "Cerebral palsy or idiopathic toe walking (normal CK)",
+      "Myositis (subacute, raised inflammatory markers)"
+     ],
+     "treatment": [
+      "Corticosteroids (prednisone or deflazacort) prolong walking, strength and breathing; new genetic treatments (exon skipping, gene therapy) for some",
+      "Daily stretching of the calves, hips and knees, night ankle-foot orthoses; standing frames and knee-ankle-foot orthoses when walking becomes difficult",
+      "Submaximal aerobic activity (swimming, cycling), play and sport; avoid exhausting, high-resistance or eccentric exercise that damages the muscle",
+      "Respiratory physiotherapy: lung volume recruitment, assisted cough (cough assist machine), non-invasive ventilation at night when needed",
+      "Seating and powered wheelchair, spine monitoring (scoliosis surgery), heart treatment, bone health, school and family support"
+     ],
+     "redflags": [
+      "Breathlessness, morning headaches, poor sleep: nocturnal hypoventilation",
+      "Chest infection with a weak cough",
+      "Palpitations or breathlessness: cardiomyopathy",
+      "Muscle pain and dark urine after anaesthesia or exercise: rhabdomyolysis (avoid some anaesthetic agents)",
+      "Bone pain after a minor fall: fracture or fat embolism on steroids"
+     ],
+     "prognosis": "A progressive disease: walking is lost in the early teens (later with steroids), then the arms, breathing and heart weaken. With ventilation and heart care, life expectancy has risen to the 30s and beyond."
+    },
+    "case": "A 5-year-old boy walked at 20 months, falls often at school and cannot keep up with his friends or hop. He walks on his toes with a waddle and gets up from the floor by turning onto his hands and knees and pushing on his thighs. His calves look big and feel firm, and his creatine kinase is 50 times the normal value."
+   },
+   "fr": {
+    "name": "Myopathie de Duchenne",
+    "aka": "Dystrophie musculaire de Duchenne (DMD), dystrophinopathie",
+    "summary": "La dystrophie musculaire de l'enfant la plus fréquente, maladie génétique liée à l'X qui touche les garçons (environ 1 sur 3500 à 5000). Le muscle manque de dystrophine : les fibres se détruisent et sont remplacées par de la graisse et du tissu fibreux, d'abord aux muscles de la hanche et de la cuisse. Les garçons marchent tard, tombent, se relèvent du sol en grimpant le long de leurs jambes (signe de Gowers) et ont des mollets gros et fermes ; la marche est perdue vers 10 à 13 ans, plus tard sous corticoïdes. Le cœur et les muscles respiratoires s'affaiblissent ensuite. La kinésithérapie prévient les rétractions et entretient la fonction et la respiration.",
+    "sections": {
+     "causes": [
+      "Mutation du gène de la dystrophine sur le chromosome X : garçons atteints, mères souvent conductrices ; un tiers de mutations nouvelles",
+      "Myopathie de Becker : forme plus légère avec un peu de dystrophine, début plus tardif"
+     ],
+     "symptoms": [
+      "Marche tardive (après 18 mois), chutes fréquentes, difficultés à courir, sauter et monter l'escalier, entre 2 et 5 ans",
+      "Marche dandinante, sur la pointe des pieds, hyperlordose lombaire",
+      "Mollets gros et fermes (pseudo-hypertrophie) ; troubles des apprentissages et du comportement chez certains",
+      "Plus tard : perte de la marche, scoliose, essoufflement, insuffisance cardiaque"
+     ],
+     "exam": [
+      "Signe de Gowers : se relève du sol en passant à plat ventre et en poussant sur ses cuisses",
+      "Déficit proximal (hanches, cuisses, épaules), pseudo-hypertrophie des mollets, rétractions des chevilles et des hanches",
+      "Épreuves chronométrées : relever du sol, course de 10 mètres, montée de 4 marches, test de marche de 6 minutes ; North Star Ambulatory Assessment",
+      "Amplitudes (flexion dorsale de cheville, hanche, genou), rachis, fonction respiratoire (capacité vitale, débit de pointe à la toux)"
+     ],
+     "imaging": [
+      "Créatine kinase très élevée (10 à 100 fois la normale)",
+      "Le test génétique confirme la mutation (biopsie musculaire rarement nécessaire) ; IRM musculaire, échographie et IRM cardiaques, radiographies du rachis"
+     ],
+     "differential": [
+      "Myopathie de Becker (plus légère, marche conservée après 16 ans)",
+      "Dystrophies des ceintures, amyotrophie spinale (réflexes diminués, fasciculations de la langue, CK normale)",
+      "Paralysie cérébrale ou marche idiopathique sur la pointe des pieds (CK normale)",
+      "Myosite (subaiguë, syndrome inflammatoire)"
+     ],
+     "treatment": [
+      "Corticoïdes (prednisone ou deflazacort) qui prolongent la marche, la force et la fonction respiratoire ; nouveaux traitements génétiques (saut d'exon, thérapie génique) pour certains",
+      "Étirements quotidiens des mollets, des hanches et des genoux, orthèses cheville-pied de nuit ; verticalisateurs et orthèses cruro-pédieuses quand la marche devient difficile",
+      "Activité aérobie sous-maximale (natation, vélo), jeu et sport ; éviter les exercices épuisants, contre forte résistance ou excentriques qui abîment le muscle",
+      "Kinésithérapie respiratoire : recrutement de volume, toux assistée (in-exsufflateur), ventilation non invasive nocturne quand nécessaire",
+      "Installation et fauteuil électrique, surveillance du rachis (arthrodèse de la scoliose), traitement cardiaque, santé osseuse, soutien scolaire et familial"
+     ],
+     "redflags": [
+      "Essoufflement, céphalées matinales, mauvais sommeil : hypoventilation nocturne",
+      "Infection pulmonaire avec une toux faible",
+      "Palpitations ou essoufflement : cardiomyopathie",
+      "Douleurs musculaires et urines foncées après une anesthésie ou un effort : rhabdomyolyse (certains anesthésiques sont contre-indiqués)",
+      "Douleur osseuse après une chute minime : fracture ou embolie graisseuse sous corticoïdes"
+     ],
+     "prognosis": "Une maladie évolutive : la marche est perdue au début de l'adolescence (plus tard sous corticoïdes), puis les membres supérieurs, la respiration et le cœur s'affaiblissent. Grâce à la ventilation et aux traitements cardiaques, l'espérance de vie dépasse aujourd'hui 30 ans."
+    },
+    "case": "Un garçon de 5 ans a marché à 20 mois, tombe souvent à l'école et ne suit pas ses copains à la course ni à cloche-pied. Il marche sur la pointe des pieds en se dandinant et se relève du sol en se mettant à quatre pattes puis en poussant sur ses cuisses. Ses mollets paraissent gros et fermes, et sa créatine kinase est à 50 fois la normale."
+   },
+   "tests": [
+    "gowers"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "gowers",
+   "level": 2,
+   "tested": [
+    "Gluteus maximus@B",
+    "Vastus lateralis@B",
+    "Vastus medialis@B"
+   ],
+   "involved": [
+    "Rectus femoris@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "duchenne"
+   ],
+   "view": [
+    -0.6,
+    0.2,
+    0.78
+   ],
+   "radius": 0.5,
+   "refs": [
+    "Gowers WR. Pseudo-hypertrophic muscular paralysis: a clinical lecture. London: Churchill, 1879",
+    "Birnkrant DJ et al. Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management. Lancet Neurol 2018;17:251-267"
+   ],
+   "en": {
+    "name": "Gowers sign",
+    "aka": "Gowers manoeuvre",
+    "purpose": "Weakness of the hip and knee extensors (proximal muscle weakness)",
+    "how": [
+     "Ask the child to get up from lying or sitting on the floor without help",
+     "Watch how they rise, and time it (time to stand from the floor)"
+    ],
+    "positive": "The child turns face down, gets onto hands and knees, pushes the bottom up, then walks the hands up the thighs to push the trunk upright: weak gluteus maximus and quadriceps, classic in Duchenne muscular dystrophy from about age 3",
+    "notes": [
+     "Not specific to Duchenne: any proximal weakness (other dystrophies, spinal muscular atrophy, myositis)",
+     "The time to rise from the floor is a useful outcome; a rise time that keeps getting longer announces the loss of walking",
+     "No movement shown: the model cannot get down to the floor or push on its thighs"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Gowers",
+    "aka": "Manœuvre de Gowers",
+    "purpose": "Faiblesse des extenseurs de hanche et de genou (déficit musculaire proximal)",
+    "how": [
+     "Demander à l'enfant de se relever seul à partir d'une position couchée ou assise au sol",
+     "Observer comment il se relève et chronométrer (temps de relever du sol)"
+    ],
+    "positive": "L'enfant se retourne à plat ventre, se met à quatre pattes, lève les fesses, puis « grimpe » avec les mains le long de ses cuisses pour redresser le tronc : faiblesse des grands fessiers et des quadriceps, classique dans la myopathie de Duchenne dès 3 ans environ",
+    "notes": [
+     "Non spécifique de la Duchenne : tout déficit proximal (autres dystrophies, amyotrophie spinale, myosite)",
+     "Le temps de relever du sol est un bon critère de suivi ; un temps qui s'allonge annonce la perte de la marche",
+     "Aucun mouvement montré : le modèle ne peut pas descendre au sol ni pousser sur ses cuisses"
+    ]
+   }
+  },
+  {
+   "id": "tinel-fibular",
+   "level": 2,
+   "tested": [
+    "Common fibular nerve"
+   ],
+   "involved": [
+    "Superficial fibular nerve",
+    "Deep fibular nerve"
+   ],
+   "marks": [
+    "Head of fibula",
+    "Neck of fibula"
+   ],
+   "frames": [],
+   "conditions": [
+    "fibular-palsy"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "radius": 0.25,
+   "refs": [
+    "Tinel J. Le signe du « fourmillement » dans les lésions des nerfs périphériques. Presse Med 1915;23:388-389",
+    "Poage C et al. Peroneal nerve palsy: evaluation and management. J Am Acad Orthop Surg 2016;24:1-10"
+   ],
+   "en": {
+    "name": "Tinel sign at the fibular head",
+    "aka": "Tinel sign of the common fibular nerve",
+    "purpose": "Irritation or regrowth of the common fibular nerve at the fibular neck",
+    "how": [
+     "Patient sitting, knee bent",
+     "Find the head of the fibula on the outside of the knee; the nerve winds round the neck just below and behind it",
+     "Tap gently over the nerve with a finger or a reflex hammer"
+    ],
+    "positive": "Tingling shooting down the outer side of the leg and onto the top of the foot: the nerve is irritated there; a Tinel sign that moves down the leg over the weeks follows the regrowing nerve",
+    "notes": [
+     "Of moderate value alone: compare sides, and combine with weak dorsiflexion and eversion with normal inversion, and nerve conduction studies",
+     "Described by Jules Tinel in 1915 in war nerve injuries",
+     "No movement shown"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Tinel au col de la fibula",
+    "aka": "Signe de Tinel du nerf fibulaire commun",
+    "purpose": "Irritation ou repousse du nerf fibulaire commun au col de la fibula",
+    "how": [
+     "Patient assis, genou fléchi",
+     "Repérer la tête de la fibula à la face latérale du genou ; le nerf contourne le col juste en dessous et en arrière",
+     "Percuter doucement le trajet du nerf avec le doigt ou un marteau à réflexes"
+    ],
+    "positive": "Des fourmillements qui irradient le long de la face latérale de la jambe et sur le dos du pied : le nerf est irrité à cet endroit ; un signe de Tinel qui descend le long de la jambe au fil des semaines suit la repousse nerveuse",
+    "notes": [
+     "Valeur modérée seul : comparer les deux côtés, et l'associer au déficit de flexion dorsale et d'éversion avec une inversion normale, et à l'électroneuromyogramme",
+     "Décrit par Jules Tinel en 1915 dans les blessures nerveuses de guerre",
+     "Aucun mouvement montré"
+    ]
+   }
+  },
+  {
+   "id": "monofilament",
+   "level": 2,
+   "tested": [
+    "Medial plantar nerve",
+    "Lateral plantar nerve"
+   ],
+   "involved": [
+    "Sural nerve",
+    "Superficial fibular nerve"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "polyneuropathy"
+   ],
+   "view": [
+    0.55,
+    -0.45,
+    0.2
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Feng Y, Schlösser FJ, Sumpio BE. The Semmes Weinstein monofilament examination as a screening tool for diabetic peripheral neuropathy. J Vasc Surg 2009;50:675-682",
+    "Boulton AJM et al. Comprehensive foot examination and risk assessment. Diabetes Care 2008;31:1679-1685",
+    "Schaper NC et al. Practical guidelines on the prevention and management of diabetes-related foot disease (IWGDF 2023 update). Diabetes Metab Res Rev 2024;40:e3657"
+   ],
+   "en": {
+    "name": "Semmes-Weinstein monofilament test",
+    "aka": "10 g monofilament test",
+    "purpose": "Loss of protective sensation of the foot (diabetic neuropathy)",
+    "how": [
+     "Show the patient the feel of the filament on the hand first; then eyes closed",
+     "Press the 10 g nylon filament at right angles to the skin until it bends, for 1 to 2 seconds, at the pulp of the big toe and under the first and fifth metatarsal heads, often the third too (sites vary by guideline), avoiding calluses",
+     "The patient says yes each time it is felt; repeat each site and include a sham application"
+    ],
+    "positive": "Not feeling the filament at one site or more: loss of protective sensation, a high risk of foot ulcers",
+    "notes": [
+     "Recommended every year in diabetes (IWGDF, ADA), with the 128 Hz tuning fork, ankle reflexes or the Ipswich touch test",
+     "Good at detecting large-fibre neuropathy but misses early small-fibre neuropathy; worn filaments lose accuracy",
+     "No movement shown"
+    ]
+   },
+   "fr": {
+    "name": "Test au monofilament de Semmes-Weinstein",
+    "aka": "Monofilament de 10 g",
+    "purpose": "Perte de la sensibilité de protection du pied (neuropathie diabétique)",
+    "how": [
+     "Faire d'abord sentir le filament sur la main ; puis yeux fermés",
+     "Appuyer le filament de nylon de 10 g perpendiculairement à la peau jusqu'à ce qu'il se courbe, 1 à 2 secondes, sur la pulpe de l'hallux et sous les têtes des 1er et 5e métatarsiens, souvent aussi du 3e (les sites varient selon les recommandations), en évitant les hyperkératoses",
+     "Le patient dit oui à chaque fois qu'il le sent ; répéter chaque site et faire une application fictive"
+    ],
+    "positive": "Le filament n'est pas perçu sur au moins un site : perte de la sensibilité de protection, risque élevé de plaie du pied",
+    "notes": [
+     "Recommandé chaque année chez le diabétique (IWGDF, ADA), avec le diapason 128 Hz, les réflexes achilléens ou le test du toucher d'Ipswich",
+     "Dépiste bien la neuropathie des grosses fibres mais méconnaît une neuropathie débutante des petites fibres ; un filament usé perd sa précision",
+     "Aucun mouvement montré"
+    ]
+   }
+  },
+  {
+   "id": "house-brackmann",
+   "level": 2,
+   "tested": [
+    "Facial nerve VII"
+   ],
+   "involved": [
+    "Frontalis",
+    "Orbital part of orbicularis oculi",
+    "Zygomaticus major",
+    "Orbicularis oris"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "facial-palsy"
+   ],
+   "view": [
+    -0.55,
+    0.15,
+    0.82
+   ],
+   "radius": 0.12,
+   "refs": [
+    "House JW, Brackmann DE. Facial nerve grading system. Otolaryngol Head Neck Surg 1985;93:146-147",
+    "Ross BG, Fradet G, Nedzelski JM. Development of a sensitive clinical facial grading system. Otolaryngol Head Neck Surg 1996;114:380-386"
+   ],
+   "en": {
+    "name": "House-Brackmann scale",
+    "aka": "House-Brackmann facial nerve grading system",
+    "purpose": "Severity of a facial nerve palsy (grade I to VI)",
+    "how": [
+     "Look at the face at rest: symmetry and tone",
+     "Ask the patient to raise the eyebrows, close the eyes gently then tightly, smile, show the teeth, puff out the cheeks",
+     "Look for synkinesis (the eye closes when smiling), contracture and spasm"
+    ],
+    "positive": "I normal; II mild (slight weakness, the eye closes fully with little effort); III moderate (obvious but not disfiguring, the eye closes with effort, synkinesis); IV moderately severe (the eye does not close fully); V severe (barely perceptible movement); VI total paralysis",
+    "notes": [
+     "The most widely used scale; the Sunnybrook scale is regional, more sensitive to change and better suited to rehabilitation",
+     "A forehead that still moves points to a central palsy (stroke)",
+     "No movement shown: the model cannot move the face"
+    ]
+   },
+   "fr": {
+    "name": "Échelle de House-Brackmann",
+    "aka": "Classification de House et Brackmann",
+    "purpose": "Gravité d'une paralysie faciale (grade I à VI)",
+    "how": [
+     "Observer le visage au repos : symétrie et tonus",
+     "Demander de lever les sourcils, de fermer les yeux doucement puis fort, de sourire, de montrer les dents, de gonfler les joues",
+     "Rechercher des syncinésies (l'œil se ferme au sourire), une contracture, un spasme"
+    ],
+    "positive": "I normal ; II légère (discrète faiblesse, occlusion complète de l'œil sans effort important) ; III modérée (nette mais non défigurante, occlusion de l'œil avec effort, syncinésies) ; IV modérément sévère (occlusion incomplète de l'œil) ; V sévère (mouvement à peine perceptible) ; VI paralysie totale",
+    "notes": [
+     "L'échelle la plus utilisée ; l'échelle de Sunnybrook, régionale, plus sensible au changement, convient mieux au suivi de rééducation",
+     "Un front qui bouge encore oriente vers une paralysie centrale (AVC)",
+     "Aucun mouvement montré : le modèle ne peut pas bouger le visage"
+    ]
+   }
+  },
+  {
+   "id": "wall-push-up",
+   "level": 2,
+   "tested": [
+    "Serratus anterior"
+   ],
+   "involved": [
+    "Long thoracic nerve"
+   ],
+   "marks": [
+    "Medial border of scapula",
+    "Inferior angle of scapula"
+   ],
+   "frames": [
+    {
+     "shoulder.R/flex": 90
+    },
+    {
+     "shoulder.R/flex": 90,
+     "elbow.R/flex": 70
+    },
+    {
+     "shoulder.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "long-thoracic-palsy",
+    "scapular-dyskinesis"
+   ],
+   "view": [
+    -0.35,
+    0.35,
+    -0.87
+   ],
+   "radius": 0.35,
+   "refs": [
+    "Martin RM, Fish DE. Scapular winging: anatomical review, diagnosis, and treatments. Curr Rev Musculoskelet Med 2008;1:1-11",
+    "Srikumaran U et al. Scapular winging: a great masquerader of shoulder disorders: AAOS exhibit selection. J Bone Joint Surg Am 2014;96:e122"
+   ],
+   "en": {
+    "name": "Wall push-up test",
+    "aka": "Scapular winging test",
+    "purpose": "Serratus anterior (long thoracic nerve) weakness: medial winging of the scapula",
+    "how": [
+     "Patient standing facing a wall, hands on the wall at shoulder height, arms straight",
+     "Slow push-ups against the wall, then the arms held forward at 90° against resistance",
+     "Watch both shoulder blades from behind"
+    ],
+    "positive": "The inner border and lower angle of the scapula lift off the chest wall (medial winging): serratus anterior weakness. Lateral winging, worse in abduction, points to the trapezius (spinal accessory nerve)",
+    "notes": [
+     "A clinical sign; electromyography confirms a nerve injury",
+     "Mild winging is common in healthy people and in scapular dyskinesis without palsy: compare sides",
+     "The model cannot move the scapula on its own or show it lifting off the chest; it shows the arm pushing with the scapula landmarks circled"
+    ]
+   },
+   "fr": {
+    "name": "Test des pompes contre le mur",
+    "aka": "Recherche du décollement scapulaire",
+    "purpose": "Faiblesse du dentelé antérieur (nerf thoracique long) : décollement interne de la scapula",
+    "how": [
+     "Patient debout face à un mur, mains au mur à hauteur des épaules, bras tendus",
+     "Pompes lentes contre le mur, puis bras tenus devant à 90° contre résistance",
+     "Observer les deux scapulas par derrière"
+    ],
+    "positive": "Le bord médial et l'angle inférieur de la scapula se décollent du thorax (décollement interne) : faiblesse du dentelé antérieur. Un décollement externe, pire en abduction, oriente vers le trapèze (nerf accessoire)",
+    "notes": [
+     "Un signe clinique ; l'électromyogramme confirme une lésion nerveuse",
+     "Un discret décollement est fréquent chez le sujet sain et dans la dyskinésie scapulaire sans paralysie : comparer les deux côtés",
+     "Le modèle ne peut pas bouger la scapula seule ni la décoller du thorax ; il montre le bras qui pousse, avec les repères de la scapula entourés"
+    ]
+   }
+  },
+  {
+   "id": "mrc-testing",
+   "level": 1,
+   "tested": [
+    "Extensor carpi radialis longus",
+    "Extensor carpi radialis brevis",
+    "Extensor carpi ulnaris"
+   ],
+   "involved": [
+    "Radial nerve"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "elbow.R/flex": 90,
+     "wrist.R/flex": 40
+    },
+    {
+     "elbow.R/flex": 90,
+     "wrist.R/flex": -50
+    }
+   ],
+   "conditions": [
+    "radial-palsy",
+    "fibular-palsy",
+    "brachial-plexus",
+    "guillain-barre",
+    "als",
+    "spinal-cord-injury",
+    "cervical-radiculopathy",
+    "lumbar-radiculopathy"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "radius": 0.3,
+   "refs": [
+    "Medical Research Council. Aids to the investigation of peripheral nerve injuries. War Memorandum No. 7. London: HMSO, 1943",
+    "Paternostro-Sluga T et al. Reliability and validity of the Medical Research Council (MRC) scale and a modified scale for testing muscle strength in patients with radial palsy. J Rehabil Med 2008;40:665-671",
+    "Kleyweg RP, van der Meché FG, Schmitz PI. Interobserver agreement in the assessment of muscle strength and functional abilities in Guillain-Barré syndrome. Muscle Nerve 1991;14:1103-1109"
+   ],
+   "en": {
+    "name": "Manual muscle testing (MRC scale)",
+    "aka": "Medical Research Council scale, Oxford scale",
+    "purpose": "Muscle strength graded 0 to 5, to map a nerve or root lesion and follow recovery",
+    "how": [
+     "Test each muscle in a standard position, the segment above held steady",
+     "First against gravity through the full range (grade 3), then against the examiner's resistance (4 and 5); with gravity eliminated (2) if needed; feel for a flicker (1)",
+     "Here the wrist extensors (radial nerve): forearm supported, the wrist lifts from flexion into extension",
+     "Map the weak muscles: one nerve, one root, or a pattern (proximal, distal, pyramidal)"
+    ],
+    "positive": "0 no contraction, 1 flicker, 2 movement with gravity eliminated, 3 against gravity, 4 against some resistance, 5 normal. The pattern of weak muscles locates the lesion",
+    "notes": [
+     "Reliable for grades 0 to 3, poor at telling grade 4 from 5 (use a dynamometer)",
+     "The MRC sum score (6 muscles on each side, 0 to 60) follows Guillain-Barré syndrome and intensive care weakness",
+     "The model shows wrist extension tested with the elbow bent"
+    ]
+   },
+   "fr": {
+    "name": "Testing musculaire manuel (échelle MRC)",
+    "aka": "Échelle du Medical Research Council, cotation de 0 à 5",
+    "purpose": "Force musculaire cotée de 0 à 5, pour cartographier une atteinte nerveuse ou radiculaire et suivre la récupération",
+    "how": [
+     "Tester chaque muscle dans une position standard, le segment sus-jacent stabilisé",
+     "D'abord contre la pesanteur sur toute l'amplitude (cotation 3), puis contre la résistance de l'examinateur (4 et 5) ; en apesanteur (2) si besoin ; palper une contraction (1)",
+     "Ici les extenseurs du poignet (nerf radial) : avant-bras soutenu, le poignet passe de la flexion à l'extension",
+     "Cartographier les muscles faibles : un nerf, une racine, ou un tableau (proximal, distal, pyramidal)"
+    ],
+    "positive": "0 aucune contraction, 1 contraction palpable, 2 mouvement sans pesanteur, 3 contre la pesanteur, 4 contre une résistance modérée, 5 normal. La répartition des muscles faibles localise la lésion",
+    "notes": [
+     "Fiable pour les cotations 0 à 3, peu discriminant entre 4 et 5 (préférer un dynamomètre)",
+     "Le score MRC global (6 muscles de chaque côté, 0 à 60) suit le syndrome de Guillain-Barré et la neuromyopathie de réanimation",
+     "Le modèle montre le test de l'extension du poignet, coude fléchi"
+    ]
+   }
+  },
+  {
+   "id": "pelvic-compression",
+   "level": 3,
+   "tested": [
+    "Lateral femoral cutaneous nerve"
+   ],
+   "involved": [
+    "Sartorius",
+    "Tensor fasciae latae"
+   ],
+   "marks": [
+    "Anterior superior iliac spine"
+   ],
+   "frames": [],
+   "conditions": [
+    "meralgia-paresthetica"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.25,
+   "refs": [
+    "Nouraei SAR et al. A novel approach to the diagnosis and management of meralgia paresthetica. Neurosurgery 2007;60:696-700",
+    "Harney D, Patijn J. Meralgia paresthetica: diagnosis and management strategies. Pain Med 2007;8:669-677"
+   ],
+   "en": {
+    "name": "Pelvic compression test",
+    "aka": "Pelvic compression test for meralgia paresthetica",
+    "purpose": "Compression of the lateral femoral cutaneous nerve at the inguinal ligament",
+    "how": [
+     "Patient lying on the unaffected side",
+     "The examiner presses down on the pelvis (iliac crest) for about 45 seconds, which slackens the inguinal ligament",
+     "Ask about the burning and tingling of the outer thigh"
+    ],
+    "positive": "The symptoms ease during the compression: meralgia paresthetica",
+    "notes": [
+     "Good sensitivity and specificity in its original study (Nouraei 2007), but little validated since",
+     "A nerve block next to the anterior superior iliac spine that relieves the symptoms also supports the diagnosis",
+     "No movement shown; the model has no inguinal ligament"
+    ]
+   },
+   "fr": {
+    "name": "Test de compression pelvienne",
+    "aka": "Test de compression pelvienne de la méralgie paresthésique",
+    "purpose": "Compression du nerf cutané latéral de la cuisse au ligament inguinal",
+    "how": [
+     "Patient couché sur le côté sain",
+     "L'examinateur appuie sur le bassin (crête iliaque) pendant 45 secondes environ, ce qui détend le ligament inguinal",
+     "Demander l'évolution des brûlures et des fourmillements de la face latérale de la cuisse"
+    ],
+    "positive": "Les symptômes diminuent pendant la compression : méralgie paresthésique",
+    "notes": [
+     "Bonne sensibilité et spécificité dans l'étude princeps (Nouraei 2007), mais peu validé depuis",
+     "Un bloc anesthésique près de l'épine iliaque antéro-supérieure qui soulage les symptômes conforte aussi le diagnostic",
+     "Aucun mouvement montré ; le modèle n'a pas de ligament inguinal"
+    ]
+   }
+  }
+ ]
+}

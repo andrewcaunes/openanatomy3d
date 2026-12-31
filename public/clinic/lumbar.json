@@ -1,0 +1,1969 @@
+{
+ "region": {
+  "id": "lumbar",
+  "en": "Low back & pelvis",
+  "fr": "Lombaires et bassin",
+  "domain": "msk",
+  "limb": {
+   "segs": [
+    "leg.R",
+    "foot.R"
+   ],
+   "tip": 0.16,
+   "above": 1.0,
+   "bones": "vertebra|sacrum|hip bone|femur|patella|tibia|fibula|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal|toe"
+  }
+ },
+ "conditions": [
+  {
+   "id": "low-back-pain",
+   "level": 1,
+   "affected": [],
+   "involved": [
+    "Multifidus lumborum",
+    "Iliocostalis lumborum",
+    "Longissimus thoracis",
+    "Quadratus lumborum",
+    "Intervertebral disc L4-L5",
+    "Intervertebral disc L5-S1",
+    "Iliolumbar ligament"
+   ],
+   "marks": [
+    "Spinous process of L3",
+    "Iliac crest",
+    "Posterior superior iliac spine"
+   ],
+   "view": [
+    -0.5,
+    0.25,
+    -0.82
+   ],
+   "radius": 0.22,
+   "refs": [
+    "Haute Autorité de Santé. Prise en charge du patient présentant une lombalgie commune. Recommandation de bonne pratique. HAS, mars 2019",
+    "National Institute for Health and Care Excellence. Low back pain and sciatica in over 16s: assessment and management (NG59). NICE 2016, updated 2020",
+    "Maher C, Underwood M, Buchbinder R. Non-specific low back pain. Lancet 2017;389:736-747",
+    "Foster NE et al. Prevention and treatment of low back pain: evidence, challenges, and promising directions. Lancet 2018;391:2368-2383",
+    "Hill JC et al. Comparison of stratified primary care management for low back pain with current best practice (STarT Back): a randomised controlled trial. Lancet 2011;378:1560-1571",
+    "Hayden JA et al. Exercise therapy for chronic low back pain. Cochrane Database Syst Rev 2021;9:CD009790"
+   ],
+   "en": {
+    "name": "Low back pain (non-specific)",
+    "aka": "Common low back pain, lumbago, mechanical back pain",
+    "summary": "Pain between the lowest ribs and the buttock creases, with or without pain in the thigh, for which no specific cause (fracture, infection, cancer, inflammatory disease, nerve root compression) is found: about 90% of back pain. The discs, facet joints, ligaments and muscles may all contribute, but no single structure can be blamed and imaging does not help. It is the leading cause of years lived with disability worldwide. The French guideline (HAS 2019) asks for an active approach from the first visit: reassure, keep moving and keep working, look for red flags, and screen early for the risk of chronic pain (yellow flags, STarT Back).",
+    "sections": {
+     "causes": [
+      "Usually no single cause; episodes often start after lifting, bending or twisting, or for no clear reason",
+      "Risk factors for persistence (yellow flags): fear of movement and catastrophising, low mood, the belief that pain means damage, passive coping, job dissatisfaction, heavy physical work, ongoing compensation claims",
+      "Smoking, obesity, low physical activity, poor sleep"
+     ],
+     "symptoms": [
+      "Pain in the lower back, sometimes into the buttocks or thighs (not below the knee in a root pattern)",
+      "Worse with some movements and postures (bending, sitting, lifting), eased by others; stiffness",
+      "Classed by duration: acute (under 6 weeks), subacute (6 to 12 weeks), chronic (over 3 months); recurrences are common"
+     ],
+     "exam": [
+      "History first: red flags, yellow flags (beliefs, mood, work), the impact on daily life and work",
+      "Observe and test movements (flexion, extension, side bending), palpate; neurological screen of the legs (strength, sensation, reflexes, straight leg raise)",
+      "Screen the risk of chronicity with the STarT Back tool or the Örebro questionnaire (HAS)",
+      "Measure: pain scale, disability (Oswestry, Roland-Morris), fear-avoidance (FABQ, Tampa)"
+     ],
+     "imaging": [
+      "No imaging in the absence of red flags: findings such as disc bulges and degeneration are common in people without pain and do not guide treatment",
+      "Imaging (MRI preferred) only if a serious cause is suspected, or for a radicular pain lasting beyond 6 to 8 weeks when an injection or surgery is considered"
+     ],
+     "differential": [
+      "Lumbar radiculopathy (sciatica)",
+      "Lumbar spinal stenosis",
+      "Vertebral fracture (osteoporotic or traumatic)",
+      "Axial spondyloarthritis",
+      "Sacroiliac joint pain, hip osteoarthritis",
+      "Non-spinal causes: kidney stones or infection, abdominal aortic aneurysm, gynaecological pain"
+     ],
+     "treatment": [
+      "Explain that the back is strong, that the pain does not mean damage and that the outlook is good; advise to stay active and keep working or return early (HAS)",
+      "Physiotherapy with active participation of the patient: graded exercise (any type: motor control, strengthening, aerobic, Pilates, yoga), progressed to the patient's goals; walking and physical activity",
+      "Passive techniques (massage, manipulation, TENS, heat) only as an add-on to the active approach, never alone; no lumbar belt, bed rest or orthotics",
+      "Psychologically informed physiotherapy or cognitive functional therapy for patients at high risk (STarT Back); multidisciplinary rehabilitation (programme de restauration fonctionnelle) for chronic pain with work loss",
+      "Medicines: a short course of NSAIDs at the lowest dose if needed; avoid opioids; paracetamol alone has little effect",
+      "Work: early contact with the occupational physician, adapted duties, short or no sick leave"
+     ],
+     "redflags": [
+      "Age under 20 or over 55 at first onset, history of cancer, unexplained weight loss, fever or recent infection, drug injection or immunosuppression",
+      "Constant, non-mechanical pain, worse at night or lying down; thoracic pain",
+      "Significant trauma, or minor trauma with osteoporosis or long-term steroid use",
+      "Saddle numbness, new bladder or bowel trouble, leg weakness: cauda equina syndrome, emergency"
+     ],
+     "prognosis": "Most acute episodes improve a lot within 4 to 6 weeks, but recurrences are common and some pain often lingers. Fewer than 10% develop chronic disabling pain; psychosocial factors predict this better than imaging or the physical examination, which is why the risk of chronicity is screened early."
+    },
+    "case": "A 41-year-old care assistant felt her lower back seize while turning a patient in bed 5 days ago. The pain sits across the lower back and both buttocks, never below the knees, and is worse bending and sitting. She has no fever, no weight loss and normal bladder function; strength, sensation and reflexes in the legs are normal. She is afraid that something is \"slipped\" and has stopped all activity."
+   },
+   "fr": {
+    "name": "Lombalgie commune",
+    "aka": "Lombalgie non spécifique, lumbago",
+    "summary": "Une douleur entre les dernières côtes et le pli fessier, avec ou sans douleur de cuisse, sans cause spécifique retrouvée (fracture, infection, cancer, rhumatisme inflammatoire, compression radiculaire) : environ 90 % des douleurs du dos. Disques, articulaires postérieures, ligaments et muscles peuvent y contribuer, mais aucune structure ne peut être désignée à elle seule et l'imagerie n'aide pas. C'est la première cause d'années vécues avec une incapacité dans le monde. La recommandation de la HAS (2019) demande une approche active dès la première consultation : rassurer, maintenir l'activité et le travail, rechercher les drapeaux rouges et repérer tôt le risque de chronicité (drapeaux jaunes, STarT Back).",
+    "sections": {
+     "causes": [
+      "En général pas de cause unique ; les épisodes débutent souvent après un port de charge, une flexion ou une rotation, ou sans raison claire",
+      "Facteurs de risque de chronicité (drapeaux jaunes) : peur du mouvement et catastrophisme, humeur dépressive, croyance que la douleur signifie une lésion, stratégies passives, insatisfaction au travail, travail physique lourd, litige ou indemnisation en cours",
+      "Tabac, obésité, sédentarité, mauvais sommeil"
+     ],
+     "symptoms": [
+      "Douleur lombaire, parfois vers les fesses ou les cuisses (pas sous le genou selon un trajet radiculaire)",
+      "Aggravée par certains mouvements et postures (flexion, position assise, port de charge), soulagée par d'autres ; raideur",
+      "Classée selon la durée : aiguë (moins de 6 semaines), subaiguë (6 à 12 semaines), chronique (plus de 3 mois) ; les récidives sont fréquentes"
+     ],
+     "exam": [
+      "D'abord l'interrogatoire : drapeaux rouges, drapeaux jaunes (croyances, humeur, travail), retentissement sur la vie quotidienne et le travail",
+      "Observer et tester les mouvements (flexion, extension, inclinaisons), palper ; dépistage neurologique des membres inférieurs (force, sensibilité, réflexes, Lasègue)",
+      "Évaluer le risque de chronicité avec le STarT Back ou le questionnaire Örebro (HAS)",
+      "Mesurer : échelle de douleur, incapacité (Oswestry, EIFEL/Roland-Morris), peur-évitement (FABQ, Tampa)"
+     ],
+     "imaging": [
+      "Pas d'imagerie en l'absence de drapeau rouge : protrusions et discopathies sont fréquentes chez les personnes sans douleur et ne guident pas le traitement",
+      "Imagerie (IRM de préférence) seulement si une cause grave est suspectée, ou pour une douleur radiculaire au-delà de 6 à 8 semaines quand une infiltration ou une chirurgie est envisagée"
+     ],
+     "differential": [
+      "Lombosciatique (radiculopathie lombaire)",
+      "Canal lombaire étroit",
+      "Fracture vertébrale (ostéoporotique ou traumatique)",
+      "Spondyloarthrite axiale",
+      "Douleur sacro-iliaque, coxarthrose",
+      "Causes non rachidiennes : colique néphrétique ou pyélonéphrite, anévrisme de l'aorte abdominale, douleur gynécologique"
+     ],
+     "treatment": [
+      "Expliquer que le dos est solide, que la douleur ne signifie pas une lésion et que le pronostic est bon ; conseiller de rester actif et de garder ou reprendre tôt le travail (HAS)",
+      "Kinésithérapie avec participation active du patient : exercices progressifs (peu importe le type : contrôle moteur, renforcement, aérobie, Pilates, yoga), adaptés aux objectifs du patient ; marche et activité physique",
+      "Techniques passives (massage, manipulations, TENS, chaleur) seulement en complément de l'approche active, jamais seules ; pas de ceinture lombaire, de repos au lit ni de semelles",
+      "Kinésithérapie à orientation cognitive et comportementale ou thérapie cognitivo-fonctionnelle pour les patients à haut risque (STarT Back) ; réadaptation pluridisciplinaire (programme de restauration fonctionnelle du rachis) pour la lombalgie chronique avec arrêt de travail",
+      "Médicaments : AINS à la dose minimale et sur une courte durée si besoin ; éviter les opioïdes ; le paracétamol seul a peu d'effet",
+      "Travail : contact précoce avec le médecin du travail, poste aménagé, arrêt court ou pas d'arrêt"
+     ],
+     "redflags": [
+      "Âge de début inférieur à 20 ans ou supérieur à 55 ans, antécédent de cancer, amaigrissement inexpliqué, fièvre ou infection récente, toxicomanie IV ou immunodépression",
+      "Douleur permanente, non mécanique, aggravée la nuit ou en décubitus ; douleur thoracique",
+      "Traumatisme important, ou traumatisme minime chez un patient ostéoporotique ou sous corticoïdes au long cours",
+      "Anesthésie en selle, troubles urinaires ou anaux récents, déficit moteur : syndrome de la queue de cheval, urgence"
+     ],
+     "prognosis": "La plupart des épisodes aigus s'améliorent nettement en 4 à 6 semaines, mais les récidives sont fréquentes et une gêne persiste souvent. Moins de 10 % évoluent vers une lombalgie chronique invalidante ; les facteurs psychosociaux la prédisent mieux que l'imagerie ou l'examen physique, d'où le repérage précoce du risque de chronicité."
+    },
+    "case": "Une aide-soignante de 41 ans a senti son dos se bloquer en retournant un patient dans son lit il y a 5 jours. La douleur barre le bas du dos et les deux fesses, jamais sous les genoux, et augmente en se penchant et en position assise. Pas de fièvre, pas d'amaigrissement, pas de trouble urinaire ; force, sensibilité et réflexes des membres inférieurs sont normaux. Elle a peur que « quelque chose se soit déplacé » et a arrêté toute activité."
+   }
+  },
+  {
+   "id": "lumbar-radiculopathy",
+   "level": 1,
+   "affected": [
+    "Intervertebral disc L4-L5"
+   ],
+   "involved": [
+    "Intervertebral disc L5-S1",
+    "Cauda equina",
+    "Sciatic nerve",
+    "Tibial nerve",
+    "Common fibular nerve"
+   ],
+   "marks": [],
+   "view": [
+    -0.85,
+    0.2,
+    0.5
+   ],
+   "radius": 0.5,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 35
+     },
+     {
+      "hip.R/flex": 55
+     },
+     {
+      "hip.R/flex": 45
+     },
+     {
+      "hip.R/flex": 45,
+      "ankle.R/flex": 15
+     }
+    ],
+    "hot": [
+     2,
+     4
+    ],
+    "en": "Raising the straight leg pulls the sciatic nerve and its L5 and S1 roots over the herniated disc: the leg pain comes back before 60° (Lasègue sign). Lowered a little until the pain eases, pulling the foot up brings it back (Bragard sign). The model cannot show the disc pressing on the root.",
+    "fr": "Lever la jambe tendue tire sur le nerf sciatique et ses racines L5 et S1 tendues sur la hernie : la douleur de jambe réapparaît avant 60° (signe de Lasègue). Redescendue jusqu'à ce que la douleur cède, la flexion dorsale du pied la fait revenir (signe de Bragard). Le modèle ne montre pas le disque qui comprime la racine."
+   },
+   "refs": [
+    "Koes BW, van Tulder MW, Peul WC. Diagnosis and treatment of sciatica. BMJ 2007;334:1313-1317",
+    "Jensen RK et al. Diagnosis and treatment of sciatica. BMJ 2019;367:l6273",
+    "Peul WC et al. Surgery versus prolonged conservative treatment for sciatica. N Engl J Med 2007;356:2245-2256",
+    "van der Windt DA et al. Physical examination for lumbar radiculopathy due to disc herniation in patients with low-back pain. Cochrane Database Syst Rev 2010;(2):CD007431",
+    "Devillé WL et al. The test of Lasègue: systematic review of the accuracy in diagnosing herniated discs. Spine 2000;25:1140-1147",
+    "National Institute for Health and Care Excellence. Low back pain and sciatica in over 16s: assessment and management (NG59). NICE 2016, updated 2020"
+   ],
+   "en": {
+    "name": "Lumbar radiculopathy (sciatica)",
+    "aka": "Disc herniation with L5 or S1 root pain, lumbosciatica",
+    "summary": "Pain radiating down the leg along a nerve root, most often L5 or S1, usually caused by a herniated L4-L5 or L5-S1 disc irritating and compressing the root (inflammation as much as pressure). The leg pain is typically worse than the back pain and goes below the knee in the root's territory, with pins and needles, numbness, weakness or a lost reflex. Most cases settle within weeks to a few months as the herniation shrinks; surgery speeds recovery for some but gives similar results at one year.",
+    "sections": {
+     "causes": [
+      "Disc herniation (age 30 to 50), often after a flexion or lifting effort, sometimes with no trigger",
+      "In older people: foraminal or lateral recess stenosis from facet and disc degeneration",
+      "Risk factors: heavy physical work, smoking, previous episodes of back pain"
+     ],
+     "symptoms": [
+      "Leg pain along the root, worse than the back pain; worse with coughing, sneezing, sitting",
+      "L5: back of the thigh, outer leg, top of the foot, big toe; S1: back of the thigh and calf, heel, sole and outer border of the foot",
+      "Pins and needles, numbness in the same territory; sometimes weakness"
+     ],
+     "exam": [
+      "Straight leg raise (Lasègue): radicular pain below about 60°; very sensitive, not specific. Crossed straight leg raise: specific",
+      "Slump test; motor, sensory and reflex testing: L5 = big toe extension, ankle dorsiflexion, hip abduction (heel walking); S1 = plantarflexion (toe walking), ankle reflex",
+      "Always ask about saddle numbness and bladder or bowel function (cauda equina)"
+     ],
+     "imaging": [
+      "No imaging in the first 6 weeks without red flags or a severe deficit",
+      "MRI if symptoms persist beyond 6 to 8 weeks and an injection or surgery is considered, or at once for a progressive motor deficit or cauda equina signs; disc herniations are common in people without symptoms, so the MRI must match the clinical root"
+     ],
+     "differential": [
+      "Non-specific low back pain with referred (somatic) leg pain, not below the knee, no neurological signs",
+      "Lumbar spinal stenosis",
+      "Hip pathology, piriformis syndrome",
+      "Peripheral neuropathy, fibular nerve palsy",
+      "Rare: tumour, infection, herpes zoster before the rash"
+     ],
+     "treatment": [
+      "Explain the good natural history; stay active within the limits of the pain; bed rest does not help",
+      "Physiotherapy: positions and movements that ease leg pain (directional preference, centralisation), neural mobilisation (sliders), graded exercise and walking, return to work",
+      "Monitor the neurological signs at each session; motor weakness usually recovers",
+      "Medicines: NSAIDs for a short time; evidence is weak for gabapentinoids and oral corticosteroids",
+      "Epidural (foraminal) corticosteroid injection: short-term relief for some",
+      "Surgery (microdiscectomy) for cauda equina syndrome, a severe or worsening motor deficit (paralysing sciatica), intractable pain (hyperalgesic sciatica), or persistent disabling pain after 6 to 12 weeks with a matching MRI; rehabilitation after surgery"
+     ],
+     "redflags": [
+      "Saddle numbness, urinary retention or incontinence, bilateral sciatica: emergency MRI (cauda equina)",
+      "Motor deficit graded 3/5 or less, or worsening: urgent surgical opinion",
+      "Pain resistant to strong painkillers (hyperalgesic sciatica)",
+      "Fever, weight loss, history of cancer"
+     ],
+     "prognosis": "About two thirds improve markedly within 12 weeks. Herniations, especially large extruded ones, often shrink on their own. Microdiscectomy relieves leg pain faster, but by one to two years outcomes are similar to conservative care. Recurrences occur in 5 to 15%."
+    },
+    "case": "A 36-year-old man had low back pain for a week, then a shooting pain down the back of his right thigh and calf to the outer side of the foot. The leg hurts more than the back, coughing makes it shoot, the outer border of the foot feels numb, and the right ankle reflex is reduced. Raising his straight right leg brings back the leg pain at 40°."
+   },
+   "fr": {
+    "name": "Lombosciatique (radiculopathie L5 ou S1)",
+    "aka": "Sciatique par hernie discale, lombosciatique commune",
+    "summary": "Une douleur qui descend dans la jambe le long d'une racine nerveuse, le plus souvent L5 ou S1, due en général à une hernie discale L4-L5 ou L5-S1 qui irrite et comprime la racine (l'inflammation compte autant que la compression). La douleur de jambe est typiquement plus forte que la douleur lombaire et descend sous le genou dans le territoire de la racine, avec fourmillements, hypoesthésie, déficit moteur ou abolition d'un réflexe. La plupart des sciatiques guérissent en quelques semaines à quelques mois, la hernie régressant ; la chirurgie soulage plus vite certains patients mais donne des résultats comparables à un an.",
+    "sections": {
+     "causes": [
+      "Hernie discale (30 à 50 ans), souvent après un effort de flexion ou de soulèvement, parfois sans facteur déclenchant",
+      "Chez le sujet âgé : sténose foraminale ou du récessus latéral par arthrose articulaire postérieure et discopathie",
+      "Facteurs de risque : travail physique lourd, tabac, antécédents de lombalgie"
+     ],
+     "symptoms": [
+      "Douleur de jambe selon un trajet radiculaire, plus forte que la lombalgie ; aggravée par la toux, l'éternuement (impulsivité), la position assise",
+      "L5 : face postérieure de cuisse, face latérale de jambe, dos du pied, gros orteil ; S1 : face postérieure de cuisse et mollet, talon, plante et bord latéral du pied",
+      "Paresthésies, hypoesthésie dans le même territoire ; parfois un déficit moteur"
+     ],
+     "exam": [
+      "Signe de Lasègue : douleur radiculaire avant 60° environ ; très sensible, peu spécifique. Lasègue controlatéral (croisé) : spécifique",
+      "Slump test ; testing moteur, sensitif et réflexes : L5 = extension du gros orteil, releveurs du pied, abducteurs de hanche (marche sur les talons) ; S1 = triceps sural (marche sur la pointe), réflexe achilléen",
+      "Toujours interroger sur une anesthésie en selle et les fonctions urinaire et anale (queue de cheval)"
+     ],
+     "imaging": [
+      "Pas d'imagerie les 6 premières semaines sans drapeau rouge ni déficit sévère",
+      "IRM si les symptômes persistent au-delà de 6 à 8 semaines et qu'une infiltration ou une chirurgie est envisagée, ou d'emblée en cas de déficit moteur progressif ou de signes de queue de cheval ; les hernies sont fréquentes sans symptômes, l'IRM doit correspondre à la racine clinique"
+     ],
+     "differential": [
+      "Lombalgie commune avec douleur projetée (somatique) dans la cuisse, sans dépasser le genou, sans signe neurologique",
+      "Canal lombaire étroit",
+      "Pathologie de hanche, syndrome du piriforme",
+      "Neuropathie périphérique, paralysie du nerf fibulaire",
+      "Rare : tumeur, infection, zona avant l'éruption"
+     ],
+     "treatment": [
+      "Expliquer la bonne évolution naturelle ; rester actif dans la limite de la douleur ; le repos au lit n'aide pas",
+      "Kinésithérapie : positions et mouvements qui soulagent la jambe (préférence directionnelle, centralisation, méthode McKenzie), mobilisation neurale (glissements), exercices progressifs et marche, reprise du travail",
+      "Surveiller les signes neurologiques à chaque séance ; le déficit moteur récupère en général",
+      "Médicaments : AINS sur une courte durée ; preuves faibles pour les gabapentinoïdes et les corticoïdes oraux",
+      "Infiltration épidurale (ou foraminale) de corticoïdes : soulagement à court terme chez certains",
+      "Chirurgie (discectomie) en cas de syndrome de la queue de cheval, de déficit moteur sévère ou qui s'aggrave (sciatique paralysante), de douleur rebelle aux antalgiques (sciatique hyperalgique), ou de douleur invalidante persistante après 6 à 12 semaines avec une IRM concordante ; rééducation postopératoire"
+     ],
+     "redflags": [
+      "Anesthésie en selle, rétention ou incontinence urinaire, sciatique bilatérale : IRM en urgence (queue de cheval)",
+      "Déficit moteur coté 3/5 ou moins, ou qui s'aggrave : avis chirurgical urgent",
+      "Douleur résistant aux antalgiques forts (sciatique hyperalgique)",
+      "Fièvre, amaigrissement, antécédent de cancer"
+     ],
+     "prognosis": "Environ deux tiers des patients s'améliorent nettement en 12 semaines. Les hernies, surtout volumineuses et exclues, régressent souvent spontanément. La discectomie soulage plus vite la douleur de jambe, mais à un ou deux ans les résultats rejoignent ceux du traitement conservateur. Les récidives touchent 5 à 15 % des patients."
+    },
+    "case": "Un homme de 36 ans a eu mal au bas du dos pendant une semaine, puis une douleur fulgurante est descendue à l'arrière de la cuisse et du mollet droits jusqu'au bord latéral du pied. La jambe fait plus mal que le dos, la toux réveille la douleur, le bord latéral du pied est engourdi et le réflexe achilléen droit est diminué. Lever sa jambe droite tendue reproduit la douleur de jambe à 40°."
+   }
+  },
+  {
+   "id": "femoral-radiculopathy",
+   "level": 2,
+   "affected": [
+    "Intervertebral disc L3-L4"
+   ],
+   "involved": [
+    "Intervertebral disc L2-L3",
+    "Cauda equina",
+    "Femoral nerve",
+    "Psoas major",
+    "Rectus femoris",
+    "Vastus medialis"
+   ],
+   "marks": [],
+   "view": [
+    -0.85,
+    0.2,
+    0.5
+   ],
+   "radius": 0.45,
+   "move": {
+    "frames": [
+     {},
+     {
+      "knee.R/flex": 70
+     },
+     {
+      "knee.R/flex": 110
+     },
+     {
+      "hip.R/flex": -15,
+      "knee.R/flex": 110
+     }
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Lying face down, bending the knee and then extending the hip pulls the femoral nerve and its L3 and L4 roots: the pain comes back in the front of the thigh (femoral nerve stretch test, Léri sign).",
+    "fr": "À plat ventre, fléchir le genou puis étendre la hanche tire sur le nerf fémoral et ses racines L3 et L4 : la douleur réapparaît à la face antérieure de la cuisse (signe de Léri)."
+   },
+   "refs": [
+    "Estridge MN, Rouhe SA, Johnson NG. The femoral stretching test: a valuable sign in diagnosing upper lumbar disc herniations. J Neurosurg 1982;57:813-817",
+    "Suri P et al. The accuracy of the physical examination for the diagnosis of midlumbar and low lumbar nerve root impingement. Spine 2011;36:63-73",
+    "National Institute for Health and Care Excellence. Low back pain and sciatica in over 16s: assessment and management (NG59). NICE 2016, updated 2020",
+    "Koes BW, van Tulder MW, Peul WC. Diagnosis and treatment of sciatica. BMJ 2007;334:1313-1317"
+   ],
+   "en": {
+    "name": "Femoral radiculopathy (L3 or L4 root pain)",
+    "aka": "Cruralgia, femoral neuralgia",
+    "summary": "Pain radiating into the front of the thigh along the L3 or L4 root, the territory of the femoral nerve: L3 to the front of the thigh and knee, L4 on to the inner side of the shin. Caused by an upper lumbar disc herniation (L2-L3, L3-L4) or a foraminal herniation or stenosis at L3-L4 or L4-L5, it affects older people more than sciatica does. It is typically worse at night and lying down. Hip disease and, in a patient on anticoagulants, a psoas haematoma are the traps.",
+    "sections": {
+     "causes": [
+      "Upper lumbar or foraminal disc herniation",
+      "Foraminal stenosis from degeneration (over 50)",
+      "Rarely: psoas haematoma, tumour, diabetic radiculoplexus neuropathy"
+     ],
+     "symptoms": [
+      "Pain in the front of the thigh, to the knee (L3) or the inner shin (L4); back pain may be mild",
+      "Often worse at night and lying flat, sometimes relieved by sitting",
+      "Numbness of the front of the thigh or inner shin; the knee may give way"
+     ],
+     "exam": [
+      "Femoral nerve stretch test (Léri sign): prone, knee bending with hip extension reproduces the thigh pain",
+      "Quadriceps weakness (L3, L4), hip flexor weakness (L2, L3), tibialis anterior (L4); reduced or absent knee reflex",
+      "Hip examination (rotations, flexion): painless in a femoral radiculopathy; check pulses and the abdomen"
+     ],
+     "imaging": [
+      "MRI: the herniation is often foraminal or extraforaminal and easy to miss",
+      "Blood tests and CT if a haematoma or another cause is suspected (anticoagulants, diabetes, weight loss)"
+     ],
+     "differential": [
+      "Hip osteoarthritis (groin pain, painful and limited rotation)",
+      "Meralgia paresthetica (purely sensory, outer thigh)",
+      "Knee osteoarthritis",
+      "Psoas haematoma or abscess, retroperitoneal tumour",
+      "Diabetic lumbosacral radiculoplexus neuropathy (amyotrophy)"
+     ],
+     "treatment": [
+      "Same principles as sciatica: explanation, painkillers, staying active, positions that ease the pain",
+      "Physiotherapy: neural mobilisation of the femoral nerve (sliders, side-lying), quadriceps strengthening as the deficit recovers, walking and stairs, a cane while the knee is unstable",
+      "Foraminal corticosteroid injection; surgery for a severe motor deficit or persistent pain with a matching MRI"
+     ],
+     "redflags": [
+      "Patient on anticoagulants with sudden groin and thigh pain and a weak quadriceps: psoas haematoma, emergency",
+      "Weight loss, cancer history, fever",
+      "Progressive quadriceps weakness (falls)",
+      "Saddle numbness or bladder trouble"
+     ],
+     "prognosis": "Like sciatica, most cases improve within weeks to a few months. The quadriceps weakness usually recovers but may take months; falls on stairs are a risk meanwhile."
+    },
+    "case": "A 63-year-old man has had pain down the front of his right thigh to the inner side of the shin for 3 weeks, worse at night, so that he gets up to sleep in an armchair. His right knee gave way on the stairs. The knee reflex is reduced, the quadriceps is weak, and hip rotations are full and painless."
+   },
+   "fr": {
+    "name": "Cruralgie (radiculopathie L3 ou L4)",
+    "aka": "Névralgie crurale, radiculopathie fémorale",
+    "summary": "Une douleur qui descend à la face antérieure de la cuisse selon la racine L3 ou L4, le territoire du nerf fémoral : L3 vers la face antérieure de la cuisse et le genou, L4 jusqu'à la face médiale de la jambe. Due à une hernie lombaire haute (L2-L3, L3-L4) ou à une hernie ou une sténose foraminale en L3-L4 ou L4-L5, elle touche des patients plus âgés que la sciatique. Elle est typiquement plus forte la nuit et en décubitus. Les pièges : une coxopathie et, chez un patient sous anticoagulants, un hématome du psoas.",
+    "sections": {
+     "causes": [
+      "Hernie discale lombaire haute ou foraminale",
+      "Sténose foraminale dégénérative (après 50 ans)",
+      "Rarement : hématome du psoas, tumeur, radiculoplexopathie lombosacrée diabétique"
+     ],
+     "symptoms": [
+      "Douleur de la face antérieure de cuisse, jusqu'au genou (L3) ou à la face médiale de jambe (L4) ; la lombalgie peut être discrète",
+      "Souvent aggravée la nuit et allongé à plat, parfois soulagée en position assise",
+      "Hypoesthésie de la face antérieure de cuisse ou médiale de jambe ; dérobements du genou"
+     ],
+     "exam": [
+      "Signe de Léri : à plat ventre, la flexion du genou avec extension de hanche reproduit la douleur de cuisse",
+      "Déficit du quadriceps (L3, L4), des fléchisseurs de hanche (L2, L3), du tibial antérieur (L4) ; réflexe rotulien diminué ou aboli",
+      "Examen de la hanche (rotations, flexion) : indolore dans une cruralgie ; vérifier les pouls et l'abdomen"
+     ],
+     "imaging": [
+      "IRM : la hernie est souvent foraminale ou extraforaminale, facile à manquer",
+      "Bilan sanguin et scanner si un hématome ou une autre cause est suspecté (anticoagulants, diabète, amaigrissement)"
+     ],
+     "differential": [
+      "Coxarthrose (douleur inguinale, rotations douloureuses et limitées)",
+      "Méralgie paresthésique (purement sensitive, face latérale de cuisse)",
+      "Gonarthrose",
+      "Hématome ou abcès du psoas, tumeur rétropéritonéale",
+      "Radiculoplexopathie lombosacrée diabétique (amyotrophie diabétique)"
+     ],
+     "treatment": [
+      "Mêmes principes que la sciatique : explications, antalgiques, maintien de l'activité, positions antalgiques",
+      "Kinésithérapie : mobilisation neurale du nerf fémoral (glissements, en latérocubitus), renforcement du quadriceps à mesure que le déficit récupère, marche et escaliers, canne tant que le genou se dérobe",
+      "Infiltration foraminale de corticoïdes ; chirurgie en cas de déficit moteur sévère ou de douleur persistante avec une IRM concordante"
+     ],
+     "redflags": [
+      "Patient sous anticoagulants avec une douleur brutale de l'aine et de la cuisse et un quadriceps faible : hématome du psoas, urgence",
+      "Amaigrissement, antécédent de cancer, fièvre",
+      "Déficit du quadriceps qui s'aggrave (chutes)",
+      "Anesthésie en selle ou troubles urinaires"
+     ],
+     "prognosis": "Comme pour la sciatique, la plupart des cas s'améliorent en quelques semaines à quelques mois. Le déficit du quadriceps récupère en général mais peut prendre des mois ; les chutes dans les escaliers sont un risque en attendant."
+    },
+    "case": "Un homme de 63 ans a depuis 3 semaines une douleur qui descend à l'avant de la cuisse droite jusqu'à la face médiale de la jambe, plus forte la nuit au point qu'il se lève pour dormir dans un fauteuil. Son genou droit s'est dérobé dans l'escalier. Le réflexe rotulien est diminué, le quadriceps est faible, et les rotations de hanche sont complètes et indolores."
+   }
+  },
+  {
+   "id": "lumbar-stenosis",
+   "level": 2,
+   "affected": [
+    "Ligamenta flava",
+    "Intervertebral disc L4-L5"
+   ],
+   "involved": [
+    "Intervertebral disc L3-L4",
+    "Cauda equina",
+    "Fourth lumbar vertebra",
+    "Fifth lumbar vertebra"
+   ],
+   "marks": [
+    "Spinous process of L3"
+   ],
+   "view": [
+    -0.9,
+    0.2,
+    -0.35
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Katz JN et al. Diagnosis and management of lumbar spinal stenosis: a review. JAMA 2022;327:1688-1699",
+    "Kreiner DS et al. An evidence-based clinical guideline for the diagnosis and treatment of degenerative lumbar spinal stenosis (update). Spine J 2013;13:734-743",
+    "Delitto A et al. Surgery versus nonsurgical treatment of lumbar spinal stenosis: a randomized trial. Ann Intern Med 2015;162:465-473",
+    "Weinstein JN et al. Surgical versus nonsurgical therapy for lumbar spinal stenosis. N Engl J Med 2008;358:794-810",
+    "Schneider MJ et al. Comparative clinical effectiveness of nonsurgical treatment methods in patients with lumbar spinal stenosis: a randomized clinical trial. JAMA Netw Open 2019;2:e186828"
+   ],
+   "en": {
+    "name": "Lumbar spinal stenosis",
+    "aka": "Neurogenic claudication, narrow lumbar canal",
+    "summary": "Narrowing of the lumbar spinal canal or of the root canals, most often at L4-L5, by a bulging disc, thickened ligamenta flava and arthritic facet joints, in people over 60. The nerve roots of the cauda equina are squeezed when the spine extends (standing, walking) and freed when it bends forward. The hallmark is neurogenic claudication: heaviness, pain or tingling in the buttocks and legs that comes on with walking or standing and is relieved by sitting or leaning forward. Most patients stay stable; physiotherapy and surgery give similar results at two years in trials.",
+    "sections": {
+     "causes": [
+      "Degeneration: disc bulge, hypertrophy of the ligamenta flava, facet joint osteoarthritis, often with a degenerative spondylolisthesis",
+      "Narrow canal from birth (short pedicles), less often"
+     ],
+     "symptoms": [
+      "Pain, heaviness, cramps or tingling in the buttocks and legs (often both) on walking or standing, after a fairly constant distance",
+      "Relief within minutes by sitting, squatting or bending forward (leaning on a shopping trolley); cycling and walking uphill are easier than walking downhill",
+      "Low back pain, a feeling of unsteadiness; few signs at rest"
+     ],
+     "exam": [
+      "Often little to find at rest: test strength, reflexes and sensation, and examine again after walking",
+      "Lumbar extension may reproduce the leg symptoms; wide-based gait, Romberg test",
+      "Feel the foot pulses and test the hips (vascular claudication and hip osteoarthritis are the main differentials); a treadmill or walking test measures the distance"
+     ],
+     "imaging": [
+      "MRI (or CT) when surgery or an injection is considered; the degree of narrowing correlates poorly with symptoms",
+      "Standing flexion-extension X-rays if a spondylolisthesis is suspected"
+     ],
+     "differential": [
+      "Vascular claudication (peripheral arterial disease: calf pain relieved by standing still, weak pulses)",
+      "Hip osteoarthritis",
+      "Peripheral neuropathy",
+      "Lumbar radiculopathy from a disc herniation",
+      "Cervical myelopathy (also causes leg symptoms and unsteadiness)"
+     ],
+     "treatment": [
+      "Explain the condition and the flexion-relief strategies; keep walking (intervals, a stick or trolley, cycling)",
+      "Physiotherapy: flexion-based exercises, hip and trunk mobility and strength, manual therapy of the spine and hips, aerobic training on a bike or unweighted treadmill, balance training; a programme combining manual therapy, education and exercise improves walking in the short term",
+      "Painkillers; epidural steroid injections bring little lasting benefit",
+      "Surgery (decompression, with fusion only if the spine is unstable) for severe or worsening symptoms after conservative care; rehabilitation after surgery"
+     ],
+     "redflags": [
+      "Saddle numbness, bladder or bowel trouble",
+      "Rapidly progressive weakness",
+      "Night pain, weight loss, history of cancer",
+      "Weak or absent pulses: vascular claudication"
+     ],
+     "prognosis": "Over years, about a third improve, half stay the same and a minority worsen; sudden catastrophic worsening is rare. In trials, surgery and physiotherapy gave similar results at two years, though many in the physiotherapy groups later had surgery."
+    },
+    "case": "A 72-year-old man can walk only about 200 m before both legs become heavy and tingling; he must sit on a bench or lean on a shopping trolley, and after two minutes he can go on. He cycles without trouble. His foot pulses are normal, and the neurological examination at rest is normal."
+   },
+   "fr": {
+    "name": "Canal lombaire étroit",
+    "aka": "Sténose lombaire, claudication neurogène",
+    "summary": "Un rétrécissement du canal rachidien lombaire ou des canaux radiculaires, le plus souvent en L4-L5, par une protrusion discale, des ligaments jaunes épaissis et une arthrose articulaire postérieure, après 60 ans. Les racines de la queue de cheval sont comprimées quand le rachis s'étend (debout, à la marche) et libérées quand il se fléchit. Le signe clé est la claudication neurogène : lourdeurs, douleurs ou fourmillements des fesses et des jambes qui apparaissent à la marche ou debout et cèdent en s'asseyant ou en se penchant en avant. La plupart des patients restent stables ; kinésithérapie et chirurgie donnent des résultats comparables à deux ans dans les essais.",
+    "sections": {
+     "causes": [
+      "Dégénératif : protrusion discale, hypertrophie des ligaments jaunes, arthrose articulaire postérieure, souvent avec un spondylolisthésis dégénératif",
+      "Canal étroit constitutionnel (pédicules courts), plus rarement"
+     ],
+     "symptoms": [
+      "Douleurs, lourdeurs, crampes ou fourmillements des fesses et des jambes (souvent des deux côtés) à la marche ou debout, après une distance assez constante",
+      "Soulagement en quelques minutes en s'asseyant, en s'accroupissant ou en se penchant en avant (appui sur un chariot de supermarché) ; le vélo et la montée sont plus faciles que la descente",
+      "Lombalgies, sensation d'instabilité ; peu de signes au repos"
+     ],
+     "exam": [
+      "Souvent peu de signes au repos : tester force, réflexes et sensibilité, et réexaminer après la marche",
+      "L'extension lombaire peut reproduire les symptômes de jambe ; marche élargie, signe de Romberg",
+      "Palper les pouls du pied et examiner les hanches (claudication vasculaire et coxarthrose sont les principaux diagnostics différentiels) ; un test de marche mesure le périmètre de marche"
+     ],
+     "imaging": [
+      "IRM (ou scanner) quand une chirurgie ou une infiltration est envisagée ; le degré de sténose est mal corrélé aux symptômes",
+      "Radiographies debout en flexion-extension si un spondylolisthésis est suspecté"
+     ],
+     "differential": [
+      "Claudication artérielle (artériopathie oblitérante : douleur du mollet soulagée par l'arrêt debout, pouls faibles)",
+      "Coxarthrose",
+      "Neuropathie périphérique",
+      "Radiculopathie par hernie discale",
+      "Myélopathie cervicale (donne aussi des troubles de la marche et des jambes)"
+     ],
+     "treatment": [
+      "Expliquer la pathologie et les stratégies en flexion ; continuer à marcher (fractionné, canne ou chariot, vélo)",
+      "Kinésithérapie : exercices en flexion, mobilité et force des hanches et du tronc, thérapie manuelle du rachis et des hanches, réentraînement aérobie sur vélo ou tapis avec allègement, travail de l'équilibre ; un programme associant thérapie manuelle, éducation et exercices améliore la marche à court terme",
+      "Antalgiques ; les infiltrations épidurales apportent peu de bénéfice durable",
+      "Chirurgie (décompression ou laminectomie, avec arthrodèse seulement si le rachis est instable) pour des symptômes sévères ou qui s'aggravent malgré le traitement conservateur ; rééducation postopératoire"
+     ],
+     "redflags": [
+      "Anesthésie en selle, troubles urinaires ou anaux",
+      "Déficit moteur rapidement progressif",
+      "Douleur nocturne, amaigrissement, antécédent de cancer",
+      "Pouls faibles ou absents : claudication vasculaire"
+     ],
+     "prognosis": "Sur plusieurs années, environ un tiers s'améliore, la moitié reste stable et une minorité s'aggrave ; une aggravation brutale est rare. Dans les essais, chirurgie et kinésithérapie donnaient des résultats comparables à deux ans, même si beaucoup de patients du groupe kinésithérapie ont été opérés ensuite."
+    },
+    "case": "Un homme de 72 ans ne peut marcher que 200 m environ avant que ses deux jambes deviennent lourdes et fourmillantes ; il doit s'asseoir sur un banc ou s'appuyer sur un chariot de supermarché, et après deux minutes il peut repartir. Il fait du vélo sans gêne. Ses pouls pédieux sont normaux et l'examen neurologique au repos est normal."
+   }
+  },
+  {
+   "id": "spondylolisthesis",
+   "level": 2,
+   "affected": [
+    "Fifth lumbar vertebra"
+   ],
+   "involved": [
+    "Intervertebral disc L5-S1",
+    "Sacrum",
+    "Cauda equina",
+    "Multifidus lumborum"
+   ],
+   "marks": [
+    "Median sacral crest",
+    "Spinous process of L4",
+    "Spinous process of L5"
+   ],
+   "view": [
+    -0.9,
+    0.2,
+    -0.35
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Wiltse LL, Newman PH, Macnab I. Classification of spondylolisis and spondylolisthesis. Clin Orthop Relat Res 1976;117:23-29",
+    "O'Sullivan PB et al. Evaluation of specific stabilizing exercise in the treatment of chronic low back pain with radiologic diagnosis of spondylolysis or spondylolisthesis. Spine 1997;22:2959-2967",
+    "Ghogawala Z et al. Laminectomy plus fusion versus laminectomy alone for lumbar spondylolisthesis. N Engl J Med 2016;374:1424-1434",
+    "Försth P et al. A randomized, controlled trial of fusion surgery for lumbar spinal stenosis. N Engl J Med 2016;374:1413-1423"
+   ],
+   "en": {
+    "name": "Spondylolysis and spondylolisthesis",
+    "aka": "Pars defect; isthmic or degenerative slip",
+    "summary": "Spondylolysis is a stress fracture of the pars interarticularis, the bridge of bone between the upper and lower facet joints, nearly always at L5. It is a common cause of back pain in adolescent athletes who repeatedly arch their back (gymnastics, dance, fast bowling, diving). If both sides break, the vertebra can slide forward on the one below: isthmic spondylolisthesis (L5 on S1). In older adults, especially women, facet arthritis lets L4 slide on L5 with an intact arch: degenerative spondylolisthesis, a frequent cause of spinal stenosis. Slips are graded by Meyerding (I to IV, by quarters of the vertebral body).",
+    "sections": {
+     "causes": [
+      "Isthmic: repetitive extension and rotation loading during growth; a family tendency",
+      "Degenerative: facet joint osteoarthritis and disc degeneration, over 50, women more than men",
+      "Rarer: congenital (dysplastic), traumatic, pathological, after surgery"
+     ],
+     "symptoms": [
+      "Adolescent: low back pain worse with arching, twisting and sport, eased by rest; sometimes hamstring tightness",
+      "Adult (degenerative): back pain and the symptoms of spinal stenosis (neurogenic claudication) or a radiculopathy (L5)",
+      "High-grade slips: a step at the lumbosacral junction, a stiff waddling gait with flexed hips and knees"
+     ],
+     "exam": [
+      "Pain on lumbar extension, especially standing on one leg and arching (one-leg extension test: poor accuracy)",
+      "A palpable step between the spinous processes; tight hamstrings (marked popliteal angle)",
+      "Neurological examination of the legs"
+     ],
+     "imaging": [
+      "Standing lateral X-ray shows the slip and its grade; flexion-extension views for instability",
+      "An early pars stress reaction is invisible on X-ray: MRI (no radiation, preferred in adolescents) or CT, SPECT-CT"
+     ],
+     "differential": [
+      "Non-specific low back pain",
+      "Lumbar disc herniation",
+      "Lumbar spinal stenosis (in the degenerative form)",
+      "Sacroiliac joint pain",
+      "In the young athlete: other bone stress injuries, tumour (osteoid osteoma)"
+     ],
+     "treatment": [
+      "Adolescent with an acute pars stress fracture: rest from the provoking sport for about 2 to 3 months (a brace in some protocols) so the bone can heal, then graded return",
+      "Physiotherapy: trunk motor control and stabilisation exercises (transversus abdominis, multifidus), hip and hamstring mobility, strengthening, then sport-specific loading of extension",
+      "Degenerative slip with stenosis: the same programme as for stenosis (flexion-based exercise, walking, cycling)",
+      "Surgery: fusion for high-grade or progressive slips in the young, or persistent pain or deficit; decompression with or without fusion for degenerative slips with stenosis"
+     ],
+     "redflags": [
+      "Saddle numbness, bladder trouble",
+      "Progressive neurological deficit",
+      "Slip progressing during growth (high-grade, dysplastic)",
+      "Night pain, fever, weight loss"
+     ],
+     "prognosis": "Most adolescents with spondylolysis return to sport within 3 to 6 months; a bony union is more likely when the fracture is caught early and unilateral, but a painless fibrous union is a good outcome too. Low-grade slips rarely progress after growth. Degenerative slips behave like spinal stenosis."
+    },
+    "case": "A 15-year-old competitive gymnast has had low back pain for 2 months, worse with back walkovers and arching, and better when she stops training. Standing on one leg and arching backwards reproduces the pain, and her hamstrings are very tight. There is no leg pain and the neurological examination is normal."
+   },
+   "fr": {
+    "name": "Spondylolyse et spondylolisthésis",
+    "aka": "Lyse isthmique ; spondylolisthésis isthmique ou dégénératif",
+    "summary": "La spondylolyse est une fracture de fatigue de l'isthme vertébral (pars interarticularis), le pont osseux entre les articulaires supérieures et inférieures, presque toujours en L5. C'est une cause fréquente de lombalgie chez l'adolescent sportif qui se cambre de façon répétée (gymnastique, danse, lancers, plongeon). Si les deux côtés sont rompus, la vertèbre peut glisser en avant sur la vertèbre sous-jacente : spondylolisthésis isthmique (L5 sur S1). Chez l'adulte âgé, surtout la femme, l'arthrose articulaire postérieure laisse glisser L4 sur L5 avec un arc intact : spondylolisthésis dégénératif, cause fréquente de canal lombaire étroit. Le glissement est gradé selon Meyerding (I à IV, par quarts du corps vertébral).",
+    "sections": {
+     "causes": [
+      "Isthmique : contraintes répétées en extension et rotation pendant la croissance ; terrain familial",
+      "Dégénératif : arthrose articulaire postérieure et discopathie, après 50 ans, plus chez la femme",
+      "Plus rare : congénital (dysplasique), traumatique, pathologique, postopératoire"
+     ],
+     "symptoms": [
+      "Adolescent : lombalgie aggravée par la cambrure, les rotations et le sport, soulagée par le repos ; parfois une raideur des ischio-jambiers",
+      "Adulte (dégénératif) : lombalgie et symptômes d'un canal lombaire étroit (claudication neurogène) ou d'une radiculopathie (L5)",
+      "Glissements de haut grade : une marche d'escalier lombosacrée palpable, une démarche raide avec hanches et genoux fléchis"
+     ],
+     "exam": [
+      "Douleur en extension lombaire, surtout en appui unipodal (test d'extension unipodale : faible valeur diagnostique)",
+      "Une marche d'escalier palpable entre les épineuses ; ischio-jambiers raides (angle poplité augmenté)",
+      "Examen neurologique des membres inférieurs"
+     ],
+     "imaging": [
+      "La radiographie de profil debout montre le glissement et son grade ; clichés dynamiques en flexion-extension pour l'instabilité",
+      "Une réaction de stress isthmique débutante est invisible en radiographie : IRM (sans irradiation, préférée chez l'adolescent) ou scanner, TEMP-TDM"
+     ],
+     "differential": [
+      "Lombalgie commune",
+      "Hernie discale lombaire",
+      "Canal lombaire étroit (dans la forme dégénérative)",
+      "Douleur sacro-iliaque",
+      "Chez le jeune sportif : autres fractures de fatigue, tumeur (ostéome ostéoïde)"
+     ],
+     "treatment": [
+      "Adolescent avec une lyse aiguë : arrêt du sport déclenchant pendant 2 à 3 mois environ (corset dans certains protocoles) pour permettre la consolidation, puis reprise progressive",
+      "Kinésithérapie : contrôle moteur et stabilisation du tronc (transverse de l'abdomen, multifides), mobilité des hanches et des ischio-jambiers, renforcement, puis remise en charge progressive de l'extension spécifique au sport",
+      "Spondylolisthésis dégénératif avec sténose : même programme que le canal lombaire étroit (exercices en flexion, marche, vélo)",
+      "Chirurgie : arthrodèse pour les glissements de haut grade ou évolutifs chez le jeune, ou une douleur ou un déficit persistants ; décompression avec ou sans arthrodèse pour les glissements dégénératifs avec sténose"
+     ],
+     "redflags": [
+      "Anesthésie en selle, troubles urinaires",
+      "Déficit neurologique progressif",
+      "Glissement qui progresse pendant la croissance (haut grade, dysplasique)",
+      "Douleur nocturne, fièvre, amaigrissement"
+     ],
+     "prognosis": "La plupart des adolescents avec une spondylolyse reprennent le sport en 3 à 6 mois ; la consolidation osseuse est plus probable quand la fracture est vue tôt et unilatérale, mais une pseudarthrose fibreuse indolore est aussi un bon résultat. Les glissements de bas grade progressent rarement après la croissance. Les formes dégénératives évoluent comme un canal lombaire étroit."
+    },
+    "case": "Une gymnaste de 15 ans en compétition a mal au bas du dos depuis 2 mois, surtout lors des renversements arrière et des cambrures, et moins quand elle arrête l'entraînement. Debout sur une jambe, se cambrer en arrière reproduit la douleur, et ses ischio-jambiers sont très raides. Pas de douleur de jambe, examen neurologique normal."
+   }
+  },
+  {
+   "id": "cauda-equina",
+   "level": 2,
+   "affected": [
+    "Cauda equina"
+   ],
+   "involved": [
+    "Intervertebral disc L4-L5",
+    "Intervertebral disc L5-S1",
+    "Pudendal nerve",
+    "Urinary bladder",
+    "External anal sphincter"
+   ],
+   "marks": [
+    "Spinous process of L3",
+    "Median sacral crest"
+   ],
+   "view": [
+    -0.9,
+    0.2,
+    -0.35
+   ],
+   "radius": 0.26,
+   "refs": [
+    "Todd NV, Dickson RA. Standards of care in cauda equina syndrome. Br J Neurosurg 2016;30:518-522",
+    "Ahn UM et al. Cauda equina syndrome secondary to lumbar disc herniation: a meta-analysis of surgical outcomes. Spine 2000;25:1515-1522",
+    "Dionne N et al. What is the diagnostic accuracy of red flags related to cauda equina syndrome (CES), when compared to Magnetic Resonance Imaging (MRI)? A systematic review. Musculoskelet Sci Pract 2019;42:125-133",
+    "Finucane LM et al. International framework for red flags for potential serious spinal pathologies. J Orthop Sports Phys Ther 2020;50:350-372"
+   ],
+   "en": {
+    "name": "Cauda equina syndrome",
+    "aka": "CES",
+    "summary": "Compression of the bundle of lumbar and sacral nerve roots below the end of the spinal cord (the cauda equina), most often by a large central L4-L5 or L5-S1 disc herniation. It is rare but a surgical emergency: without prompt decompression, people can be left with permanent bladder, bowel and sexual dysfunction. Every patient with back pain or sciatica should be asked about it, and told what to watch for. The model has no spinal cord, but it shows the cauda equina roots in the lumbar canal.",
+    "sections": {
+     "causes": [
+      "Large central disc herniation (the most common cause)",
+      "Also: spinal stenosis, tumour or metastasis, epidural abscess or haematoma, fracture, after spinal surgery or manipulation"
+     ],
+     "symptoms": [
+      "Back pain with sciatica in one or both legs (bilateral sciatica is a warning)",
+      "Numbness in the saddle area: perineum, genitals, inner buttocks, anus (wiping feels different)",
+      "New difficulty starting or feeling urination, poor stream, retention or incontinence; bowel incontinence or constipation; loss of genital sensation or erection",
+      "Leg weakness, often of both legs"
+     ],
+     "exam": [
+      "Ask every patient with back or leg pain about saddle sensation, bladder, bowel and sexual function, and document it",
+      "Lower limb neurology (often several roots, both sides); sensation of the saddle area and anal tone (by a doctor)",
+      "Post-void bladder scan: a large residual volume supports retention"
+     ],
+     "imaging": [
+      "Emergency MRI of the lumbar spine, the same day: the red flags alone are poor at confirming or ruling it out"
+     ],
+     "differential": [
+      "Severe sciatica with urinary hesitancy from pain or opioids",
+      "Conus medullaris syndrome",
+      "Spinal cord compression",
+      "Peripheral causes of urinary retention (prostate)"
+     ],
+     "treatment": [
+      "Suspected cauda equina syndrome: the physiotherapist stops the session and sends the patient to the emergency department at once, with a written note",
+      "Surgical decompression as soon as possible, ideally before retention sets in (incomplete stage, CES-I)",
+      "Safety-netting: give every patient with sciatica written information (a CES card) on the symptoms that need emergency care",
+      "After surgery: rehabilitation of strength and walking, pelvic floor physiotherapy, management of the bladder and bowel, psychological support"
+     ],
+     "redflags": [
+      "Saddle numbness",
+      "New bladder, bowel or sexual dysfunction",
+      "Bilateral or alternating sciatica",
+      "Progressive or bilateral leg weakness"
+     ],
+     "prognosis": "The outcome depends on the stage at surgery: patients operated on at the incomplete stage (before urinary retention) usually keep normal bladder function; once retention with overflow has set in, lasting bladder, bowel or sexual problems are common."
+    },
+    "case": "A 44-year-old man with a known L5-S1 disc herniation has had worsening pain in both legs for 2 days. Since this morning he has had trouble starting to pass urine and says the skin around his anus feels numb when he wipes. Both ankle reflexes are absent."
+   },
+   "fr": {
+    "name": "Syndrome de la queue de cheval",
+    "aka": "SQC",
+    "summary": "Une compression du faisceau de racines lombaires et sacrées situé sous la fin de la moelle (la queue de cheval), le plus souvent par une volumineuse hernie discale médiane L4-L5 ou L5-S1. C'est rare mais c'est une urgence chirurgicale : sans décompression rapide, le patient peut garder des séquelles urinaires, anales et sexuelles définitives. Tout patient lombalgique ou sciatique doit être interrogé à ce sujet et informé de ce qu'il doit surveiller. Le modèle n'a pas de moelle épinière, mais il montre les racines de la queue de cheval dans le canal lombaire.",
+    "sections": {
+     "causes": [
+      "Volumineuse hernie discale médiane (la cause la plus fréquente)",
+      "Aussi : canal lombaire étroit, tumeur ou métastase, abcès ou hématome épidural, fracture, après chirurgie ou manipulation du rachis"
+     ],
+     "symptoms": [
+      "Lombalgie avec sciatique d'une ou des deux jambes (une sciatique bilatérale est une alerte)",
+      "Anesthésie en selle : périnée, organes génitaux, face interne des fesses, anus (l'essuyage paraît différent)",
+      "Difficulté récente à déclencher ou à sentir la miction, jet faible, rétention ou incontinence ; incontinence anale ou constipation ; perte de la sensibilité génitale ou de l'érection",
+      "Déficit moteur des jambes, souvent bilatéral"
+     ],
+     "exam": [
+      "Interroger tout patient avec une douleur lombaire ou de jambe sur la sensibilité périnéale, les fonctions urinaire, anale et sexuelle, et le noter dans le dossier",
+      "Examen neurologique des membres inférieurs (souvent plusieurs racines, des deux côtés) ; sensibilité du périnée et tonus anal (par un médecin)",
+      "Échographie vésicale après miction : un résidu important oriente vers une rétention"
+     ],
+     "imaging": [
+      "IRM lombaire en urgence, le jour même : les drapeaux rouges seuls ne suffisent ni à confirmer ni à éliminer le diagnostic"
+     ],
+     "differential": [
+      "Sciatique sévère avec dysurie liée à la douleur ou aux opioïdes",
+      "Syndrome du cône terminal",
+      "Compression médullaire",
+      "Causes périphériques de rétention urinaire (prostate)"
+     ],
+     "treatment": [
+      "Suspicion de queue de cheval : le kinésithérapeute arrête la séance et adresse le patient aux urgences sans délai, avec un courrier",
+      "Décompression chirurgicale le plus tôt possible, idéalement avant la rétention (stade incomplet)",
+      "Information de sécurité : remettre à tout patient sciatique une information écrite sur les symptômes qui imposent de consulter en urgence",
+      "Après la chirurgie : rééducation de la force et de la marche, rééducation périnéale, prise en charge vésicale et intestinale, soutien psychologique"
+     ],
+     "redflags": [
+      "Anesthésie en selle",
+      "Troubles urinaires, anaux ou sexuels récents",
+      "Sciatique bilatérale ou à bascule",
+      "Déficit moteur progressif ou bilatéral"
+     ],
+     "prognosis": "Le pronostic dépend du stade au moment de la chirurgie : opérés au stade incomplet (avant la rétention urinaire), les patients gardent en général une fonction vésicale normale ; une fois installée une rétention avec mictions par regorgement, les séquelles urinaires, anales ou sexuelles sont fréquentes."
+    },
+    "case": "Un homme de 44 ans, porteur d'une hernie discale L5-S1 connue, a depuis 2 jours des douleurs croissantes dans les deux jambes. Depuis ce matin, il a du mal à déclencher la miction et trouve que la peau autour de l'anus est insensible à l'essuyage. Les deux réflexes achilléens sont abolis."
+   }
+  },
+  {
+   "id": "si-joint-pain",
+   "level": 3,
+   "affected": [
+    "Interosseous sacro-iliac ligament",
+    "Posterior sacro-iliac ligament"
+   ],
+   "involved": [
+    "Anterior sacro-iliac ligament",
+    "Sacrotuberous ligament",
+    "Sacrospinous ligament",
+    "Gluteus maximus",
+    "Sacrum"
+   ],
+   "marks": [
+    "Posterior superior iliac spine",
+    "Median sacral crest"
+   ],
+   "view": [
+    -0.5,
+    0.25,
+    -0.82
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Laslett M et al. Diagnosis of sacroiliac joint pain: validity of individual provocation tests and composites of tests. Man Ther 2005;10:207-218",
+    "Vleeming A et al. European guidelines for the diagnosis and treatment of pelvic girdle pain. Eur Spine J 2008;17:794-819",
+    "Szadek KM et al. Diagnostic validity of criteria for sacroiliac joint pain: a systematic review. J Pain 2009;10:354-368",
+    "Fortin JD, Falco FJ. The Fortin finger test: an indicator of sacroiliac pain. Am J Orthop 1997;26:477-480",
+    "Cohen SP. Sacroiliac joint pain: a comprehensive review of anatomy, diagnosis, and treatment. Anesth Analg 2005;101:1440-1453"
+   ],
+   "en": {
+    "name": "Sacroiliac joint pain",
+    "aka": "Pelvic girdle pain, sacroiliac dysfunction",
+    "summary": "Pain coming from the sacroiliac joint and its strong ligaments, felt below the belt line over the posterior superior iliac spine, in the buttock, and sometimes the groin or thigh. It is the source in perhaps 15 to 25% of chronic low back pain, and pelvic girdle pain is very common in pregnancy and after childbirth. No single test is reliable: the diagnosis rests on the pain location, a cluster of provocation tests (Laslett) and, in specialist practice, an anaesthetic block. Old palpation tests of 'blocked' or 'displaced' sacroiliac joints are unreliable and the joint moves only a few degrees.",
+    "sections": {
+     "causes": [
+      "Pregnancy and the postpartum period (hormonal laxity, load), a fall on the buttock, a car accident",
+      "Leg length or gait changes, after lumbar fusion (more load on the joint)",
+      "Inflammatory sacroiliitis (spondyloarthritis), infection (rare)"
+     ],
+     "symptoms": [
+      "One-sided pain below L5, over the PSIS and buttock; the patient points with one finger just below and inside the PSIS (Fortin finger test)",
+      "Worse on rolling in bed, standing on one leg, climbing stairs, getting in and out of a car, prolonged sitting",
+      "Pregnancy-related pelvic girdle pain: also pain at the pubic symphysis, difficulty walking and turning"
+     ],
+     "exam": [
+      "Laslett cluster: distraction, thigh thrust, compression, sacral thrust, Gaenslen; 3 or more of the 5 positive points to the joint, all negative makes it unlikely",
+      "Rule out the lumbar spine first (repeated movements: a centralising back pain is not from the sacroiliac joint)",
+      "Hip examination; active straight leg raise test (load transfer, pelvic girdle pain); FABER"
+     ],
+     "imaging": [
+      "X-rays and MRI are normal in mechanical sacroiliac pain; MRI to look for sacroiliitis if inflammatory back pain is suspected",
+      "Image-guided anaesthetic block of the joint (reference standard, specialist)"
+     ],
+     "differential": [
+      "Lumbar disc or facet pain, lumbar radiculopathy",
+      "Axial spondyloarthritis (sacroiliitis)",
+      "Hip pathology, gluteal tendinopathy",
+      "Piriformis syndrome, deep gluteal pain",
+      "Sacral stress fracture (runners, osteoporosis)"
+     ],
+     "treatment": [
+      "Explain and reassure: the joint is not \"out of place\"; adapt the activities that provoke it",
+      "Physiotherapy: progressive exercise for the trunk, gluteal and hip muscles, load transfer (single-leg stance, stairs), motor control; graded return to activity",
+      "Pregnancy-related pain: education, an individualised exercise programme, a pelvic belt for some, positions for sleep and daily tasks",
+      "Manual therapy as a short-term add-on to exercise",
+      "Specialist options: corticosteroid injection, radiofrequency denervation, fusion rarely"
+     ],
+     "redflags": [
+      "Inflammatory pain (night, morning stiffness, young adult): spondyloarthritis",
+      "Fever, intravenous drug use, recent delivery with fever: septic sacroiliitis",
+      "Osteoporosis or a runner with pain on hopping: sacral stress fracture",
+      "History of cancer"
+     ],
+     "prognosis": "Pregnancy-related pelvic girdle pain resolves within 3 to 6 months of delivery in most women; a minority have lasting pain. Other sacroiliac pain usually improves with active rehabilitation, but long-term results of injections and surgery are uncertain."
+    },
+    "case": "A 31-year-old woman, 4 months after the birth of her second child, has pain over her right buttock, below the belt line; she points with one finger just below the dimple over the back of the pelvis. It hurts to turn in bed, to climb stairs and to stand on her right leg to dress. Bending her back is nearly painless and the neurological examination is normal."
+   },
+   "fr": {
+    "name": "Douleur sacro-iliaque",
+    "aka": "Douleur de la ceinture pelvienne, dysfonction sacro-iliaque",
+    "summary": "Une douleur provenant de l'articulation sacro-iliaque et de ses ligaments puissants, ressentie sous la ceinture, en regard de l'épine iliaque postéro-supérieure, dans la fesse et parfois l'aine ou la cuisse. Elle serait en cause dans 15 à 25 % des lombalgies chroniques, et les douleurs de la ceinture pelvienne sont très fréquentes pendant la grossesse et après l'accouchement. Aucun test isolé n'est fiable : le diagnostic repose sur la topographie, un groupe de tests de provocation (Laslett) et, en milieu spécialisé, une infiltration anesthésique. Les vieux tests de palpation d'une sacro-iliaque « bloquée » ou « déplacée » ne sont pas fiables et l'articulation ne bouge que de quelques degrés.",
+    "sections": {
+     "causes": [
+      "Grossesse et post-partum (laxité hormonale, charge), chute sur les fesses, accident de voiture",
+      "Inégalité de longueur ou troubles de la marche, après une arthrodèse lombaire (surcharge de l'articulation)",
+      "Sacro-iliite inflammatoire (spondyloarthrite), infection (rare)"
+     ],
+     "symptoms": [
+      "Douleur unilatérale sous L5, en regard de l'EIPS et de la fesse ; le patient montre d'un doigt un point juste sous l'EIPS et en dedans (test du doigt de Fortin)",
+      "Aggravée en se retournant dans le lit, en appui unipodal, dans les escaliers, en entrant et sortant de voiture, assis longtemps",
+      "Douleur pelvienne de la grossesse : aussi une douleur de la symphyse pubienne, une marche et des retournements difficiles"
+     ],
+     "exam": [
+      "Groupe de Laslett : distraction, thigh thrust, compression, sacral thrust, Gaenslen ; 3 tests positifs sur 5 ou plus orientent vers l'articulation, tous négatifs la rendent peu probable",
+      "Éliminer d'abord le rachis lombaire (mouvements répétés : une douleur qui se centralise ne vient pas de la sacro-iliaque)",
+      "Examen de la hanche ; test d'élévation active de la jambe tendue (ASLR, transfert de charge) ; FABER (Patrick)"
+     ],
+     "imaging": [
+      "Radiographies et IRM sont normales dans la douleur sacro-iliaque mécanique ; IRM à la recherche d'une sacro-iliite si une lombalgie inflammatoire est suspectée",
+      "Infiltration anesthésique radioguidée de l'articulation (référence, spécialiste)"
+     ],
+     "differential": [
+      "Douleur discale ou articulaire postérieure lombaire, radiculopathie",
+      "Spondyloarthrite axiale (sacro-iliite)",
+      "Pathologie de hanche, tendinopathie glutéale",
+      "Syndrome du piriforme, syndrome fessier profond",
+      "Fracture de fatigue du sacrum (coureurs, ostéoporose)"
+     ],
+     "treatment": [
+      "Expliquer et rassurer : l'articulation n'est pas « déplacée » ; adapter les activités qui la provoquent",
+      "Kinésithérapie : exercices progressifs du tronc, des fessiers et des hanches, transfert de charge (appui unipodal, escaliers), contrôle moteur ; reprise progressive des activités",
+      "Douleur liée à la grossesse : éducation, programme d'exercices individualisé, ceinture pelvienne pour certaines, positions de sommeil et de la vie quotidienne",
+      "Thérapie manuelle en complément des exercices, à court terme",
+      "Options spécialisées : infiltration de corticoïdes, dénervation par radiofréquence, rarement arthrodèse"
+     ],
+     "redflags": [
+      "Douleur inflammatoire (nocturne, raideur matinale, adulte jeune) : spondyloarthrite",
+      "Fièvre, toxicomanie IV, accouchement récent fébrile : sacro-iliite infectieuse",
+      "Ostéoporose ou coureur avec douleur au saut : fracture de fatigue du sacrum",
+      "Antécédent de cancer"
+     ],
+     "prognosis": "La douleur pelvienne de la grossesse disparaît chez la plupart des femmes dans les 3 à 6 mois après l'accouchement ; une minorité garde des douleurs durables. Les autres douleurs sacro-iliaques s'améliorent en général avec une rééducation active, mais les résultats à long terme des infiltrations et de la chirurgie sont incertains."
+    },
+    "case": "Une femme de 31 ans, 4 mois après la naissance de son deuxième enfant, a mal à la fesse droite, sous la ceinture ; elle montre d'un doigt un point juste sous la fossette en arrière du bassin. Elle a mal en se retournant dans le lit, dans les escaliers et debout sur la jambe droite pour s'habiller. La flexion du dos est presque indolore et l'examen neurologique est normal."
+   }
+  },
+  {
+   "id": "axial-spa",
+   "level": 3,
+   "affected": [
+    "Interosseous sacro-iliac ligament",
+    "Anterior sacro-iliac ligament"
+   ],
+   "involved": [
+    "Sacrum",
+    "Anterior longitudinal ligament",
+    "Supraspinous ligament",
+    "Interspinous ligaments",
+    "Third lumbar vertebra",
+    "Fourth lumbar vertebra"
+   ],
+   "marks": [
+    "Posterior superior iliac spine",
+    "Spinous process of L3"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "radius": 0.28,
+   "refs": [
+    "Sieper J, Poddubnyy D. Axial spondyloarthritis. Lancet 2017;390:73-84",
+    "Rudwaleit M et al. The development of Assessment of SpondyloArthritis international Society classification criteria for axial spondyloarthritis (part II): validation and final selection. Ann Rheum Dis 2009;68:777-783",
+    "Sieper J et al. New criteria for inflammatory back pain in patients with chronic back pain: a real patient exercise by experts from the Assessment of SpondyloArthritis international Society (ASAS). Ann Rheum Dis 2009;68:784-788",
+    "Ramiro S et al. ASAS-EULAR recommendations for the management of axial spondyloarthritis: 2022 update. Ann Rheum Dis 2023;82:19-34",
+    "Regel A et al. Efficacy and safety of non-pharmacological treatment: a systematic literature review informing the 2016 update of the ASAS/EULAR recommendations for the management of axial spondyloarthritis. RMD Open 2017;3:e000397"
+   ],
+   "en": {
+    "name": "Axial spondyloarthritis",
+    "aka": "Ankylosing spondylitis (radiographic form), inflammatory back pain",
+    "summary": "A chronic inflammatory rheumatic disease of the sacroiliac joints and spine, starting before 45 and usually in the twenties, linked to HLA-B27. Inflammation of the entheses (where ligaments attach to bone) leads, in some patients, to new bone formation that fuses the spine (the bamboo spine of ankylosing spondylitis). It is often diagnosed years late because the back pain is taken for a common one: the clue is its inflammatory pattern. Exercise is a core treatment alongside NSAIDs and biologics.",
+    "sections": {
+     "causes": [
+      "Genetic background (HLA-B27 in most patients), family history",
+      "Associated with uveitis, psoriasis, inflammatory bowel disease (Crohn disease, ulcerative colitis)"
+     ],
+     "symptoms": [
+      "Inflammatory back pain: onset before 45, insidious, over 3 months, morning stiffness over 30 minutes, better with exercise and not with rest, waking in the second half of the night",
+      "Alternating buttock pain (sacroiliitis); heel pain (Achilles or plantar enthesitis), a swollen toe (dactylitis), chest wall pain",
+      "Fatigue; red painful eye (anterior uveitis)"
+     ],
+     "exam": [
+      "Reduced lumbar mobility (Schober test), side bending, chest expansion; occiput-to-wall distance in later stages (BASMI)",
+      "Tender entheses and sacroiliac joints",
+      "Questionnaires: BASDAI (disease activity), BASFI (function), ASDAS with CRP"
+     ],
+     "imaging": [
+      "MRI of the sacroiliac joints: bone marrow oedema (active sacroiliitis), long before X-ray changes",
+      "Pelvic X-ray: erosions, sclerosis, then fusion of the sacroiliac joints; spine: syndesmophytes",
+      "Blood: CRP (raised in about half), HLA-B27"
+     ],
+     "differential": [
+      "Non-specific low back pain",
+      "Sacroiliac joint pain (mechanical)",
+      "Diffuse idiopathic skeletal hyperostosis (older)",
+      "Fibromyalgia",
+      "Septic sacroiliitis, osteitis condensans ilii (after pregnancy)"
+     ],
+     "treatment": [
+      "Refer to a rheumatologist when inflammatory back pain is suspected",
+      "Regular exercise for life: supervised group or individual programmes, spinal mobility (extension, rotation), posture, breathing and chest expansion, aerobic fitness, strengthening; hydrotherapy; education and self-management",
+      "NSAIDs first line, then biologics (TNF or IL-17 inhibitors) or JAK inhibitors if the disease stays active",
+      "Smoking cessation; joint replacement for hip involvement; osteoporosis prevention"
+     ],
+     "redflags": [
+      "Minor trauma with new neck or back pain in a fused spine: fracture until proven otherwise (unstable, risk of cord injury)",
+      "Red painful eye: urgent eye review (uveitis)",
+      "Fever, unilateral sacroiliitis: infection"
+     ],
+     "prognosis": "The course varies: many keep good function, and only some develop spinal fusion. Early diagnosis, regular exercise and biologics when needed improve pain, stiffness and function; smoking and high CRP predict progression."
+    },
+    "case": "A 26-year-old man has had low back pain for 8 months. He wakes at 4 a.m. with pain, is stiff for an hour in the morning, and feels better after his morning run, not with rest. The pain switches between the right and left buttock. A year ago he was treated for a red, painful eye. Ibuprofen helps a lot."
+   },
+   "fr": {
+    "name": "Spondyloarthrite axiale",
+    "aka": "Spondylarthrite ankylosante (forme radiographique), lombalgie inflammatoire",
+    "summary": "Un rhumatisme inflammatoire chronique des sacro-iliaques et du rachis, qui débute avant 45 ans, le plus souvent vers 20-30 ans, lié à l'HLA-B27. L'inflammation des enthèses (insertions des ligaments sur l'os) conduit chez certains patients à une ossification qui soude le rachis (le rachis « bambou » de la spondylarthrite ankylosante). Le diagnostic est souvent posé avec des années de retard car la douleur est prise pour une lombalgie commune : l'indice est son horaire inflammatoire. L'exercice est un traitement de fond, avec les AINS et les biothérapies.",
+    "sections": {
+     "causes": [
+      "Terrain génétique (HLA-B27 chez la plupart des patients), antécédents familiaux",
+      "Associée à l'uvéite, au psoriasis, aux maladies inflammatoires de l'intestin (maladie de Crohn, rectocolite hémorragique)"
+     ],
+     "symptoms": [
+      "Lombalgie inflammatoire : début avant 45 ans, insidieux, plus de 3 mois, dérouillage matinal de plus de 30 minutes, améliorée par l'exercice et pas par le repos, réveils en seconde partie de nuit",
+      "Fessalgies à bascule (sacro-iliite) ; talalgies (enthésite achilléenne ou plantaire), orteil en saucisse (dactylite), douleurs thoraciques antérieures",
+      "Fatigue ; œil rouge et douloureux (uvéite antérieure)"
+     ],
+     "exam": [
+      "Mobilité lombaire diminuée (indice de Schober), inclinaisons, ampliation thoracique ; distance occiput-mur aux stades avancés (BASMI)",
+      "Enthèses et sacro-iliaques douloureuses à la pression",
+      "Questionnaires : BASDAI (activité), BASFI (fonction), ASDAS avec la CRP"
+     ],
+     "imaging": [
+      "IRM des sacro-iliaques : œdème osseux (sacro-iliite active), bien avant les signes radiographiques",
+      "Radiographie du bassin : érosions, condensation, puis fusion des sacro-iliaques ; rachis : syndesmophytes",
+      "Biologie : CRP (élevée dans la moitié des cas environ), HLA-B27"
+     ],
+     "differential": [
+      "Lombalgie commune",
+      "Douleur sacro-iliaque mécanique",
+      "Hyperostose vertébrale engainante (maladie de Forestier, sujet plus âgé)",
+      "Fibromyalgie",
+      "Sacro-iliite infectieuse, ostéite condensante iliaque (après grossesse)"
+     ],
+     "treatment": [
+      "Adresser au rhumatologue en cas de suspicion de lombalgie inflammatoire",
+      "Exercice régulier à vie : programmes supervisés en groupe ou individuels, mobilité rachidienne (extension, rotations), posture, ventilation et ampliation thoracique, endurance, renforcement ; balnéothérapie ; éducation thérapeutique et autogestion",
+      "AINS en première intention, puis biothérapies (anti-TNF, anti-IL-17) ou inhibiteurs de JAK si la maladie reste active",
+      "Arrêt du tabac ; prothèse en cas d'atteinte de hanche ; prévention de l'ostéoporose"
+     ],
+     "redflags": [
+      "Traumatisme minime avec nouvelle douleur cervicale ou lombaire sur un rachis ankylosé : fracture jusqu'à preuve du contraire (instable, risque médullaire)",
+      "Œil rouge douloureux : avis ophtalmologique urgent (uvéite)",
+      "Fièvre, sacro-iliite unilatérale : infection"
+     ],
+     "prognosis": "L'évolution est variable : beaucoup de patients gardent une bonne fonction, et seuls certains évoluent vers l'ankylose. Un diagnostic précoce, l'exercice régulier et les biothérapies si besoin améliorent douleur, raideur et fonction ; le tabac et une CRP élevée prédisent la progression."
+    },
+    "case": "Un homme de 26 ans a mal au bas du dos depuis 8 mois. Il est réveillé par la douleur vers 4 h du matin, met une heure à se dérouiller le matin et se sent mieux après son footing, pas au repos. La douleur passe d'une fesse à l'autre. Il y a un an, il a été traité pour un œil rouge et douloureux. L'ibuprofène le soulage nettement."
+   }
+  },
+  {
+   "id": "vertebral-fracture",
+   "level": 2,
+   "affected": [
+    "First lumbar vertebra"
+   ],
+   "involved": [
+    "Twelfth thoracic vertebra",
+    "Intervertebral disc T12-L1",
+    "Longissimus thoracis",
+    "Iliocostalis lumborum"
+   ],
+   "marks": [
+    "Body of T12",
+    "Body of L1"
+   ],
+   "view": [
+    0.9,
+    0.15,
+    -0.3
+   ],
+   "radius": 0.25,
+   "refs": [
+    "Kanis JA et al. European guidance for the diagnosis and management of osteoporosis in postmenopausal women. Osteoporos Int 2019;30:3-44",
+    "Giangregorio LM et al. Too Fit To Fracture: exercise recommendations for individuals with osteoporosis or osteoporotic vertebral fracture. Osteoporos Int 2014;25:821-835",
+    "Buchbinder R et al. A randomized trial of vertebroplasty for painful osteoporotic vertebral fractures. N Engl J Med 2009;361:557-568",
+    "Buchbinder R et al. Percutaneous vertebroplasty for osteoporotic vertebral compression fracture. Cochrane Database Syst Rev 2018;4:CD006349",
+    "Sinaki M et al. Stronger back muscles reduce the incidence of vertebral fractures: a prospective 10 year follow-up of postmenopausal women. Bone 2002;30:836-841"
+   ],
+   "en": {
+    "name": "Vertebral compression fracture",
+    "aka": "Osteoporotic vertebral fracture, vertebral collapse",
+    "summary": "A collapse of a vertebral body, most often at the thoracolumbar junction (T12-L1) or mid-thoracic spine, after little or no trauma in a person with osteoporosis. It is the most common osteoporotic fracture, yet two thirds are never diagnosed: the pain is put down to common back pain. One vertebral fracture multiplies the risk of the next ones, so it should trigger osteoporosis treatment and fall prevention. A fracture after major trauma, or with signs of cancer, is a different and urgent situation.",
+    "sections": {
+     "causes": [
+      "Osteoporosis (postmenopausal women, men over 70, long-term corticosteroids, low body weight, smoking, alcohol)",
+      "Minimal effort: lifting, bending, a cough, a fall from standing",
+      "Other causes: high-energy trauma (young people), bone metastases or myeloma (pathological fracture)"
+     ],
+     "symptoms": [
+      "Sudden sharp back pain at one level, sometimes wrapping round the chest or abdomen",
+      "Worse standing and moving, eased lying down",
+      "Over time: height loss, thoracic kyphosis, a protruding abdomen, breathlessness"
+     ],
+     "exam": [
+      "Tenderness on tapping the spinous process at the level; often no neurological deficit",
+      "Measure height (loss over 3 to 4 cm) and the gap between ribs and pelvis",
+      "Fall risk: balance, gait, timed up and go"
+     ],
+     "imaging": [
+      "Lateral X-ray of the thoracic and lumbar spine: wedge, biconcave or crush deformity (Genant grading)",
+      "MRI to date the fracture (oedema) and to look for malignancy; CT for traumatic fractures",
+      "Bone density (DXA) and blood tests for secondary osteoporosis"
+     ],
+     "differential": [
+      "Non-specific low back pain",
+      "Pathological fracture (metastasis, myeloma)",
+      "Traumatic burst fracture (unstable)",
+      "Spinal infection (spondylodiscitis)"
+     ],
+     "treatment": [
+      "Pain relief, a short period of relative rest then early mobilisation; a soft brace for comfort in some",
+      "Physiotherapy: posture and back extensor strengthening, safe movement (hip hinge, avoid loaded and repeated spinal flexion with twisting), breathing, then progressive resistance and balance training (Too Fit To Fracture)",
+      "Fall prevention: balance programme, home safety, walking aids if needed",
+      "Osteoporosis treatment (bisphosphonates, denosumab, teriparatide), calcium and vitamin D",
+      "Vertebroplasty or kyphoplasty: no better than a sham procedure in blinded trials; surgery for unstable or neurological fractures"
+     ],
+     "redflags": [
+      "History of cancer, weight loss, night pain: pathological fracture",
+      "Neurological signs (leg weakness, bladder trouble)",
+      "High-energy trauma: emergency imaging",
+      "Fever: infection"
+     ],
+     "prognosis": "The acute pain usually settles over 6 to 12 weeks, but some patients keep chronic pain and kyphosis. Without treatment, about one in five has another vertebral fracture within a year; treatment and exercise lower this risk."
+    },
+    "case": "A 74-year-old woman who has taken corticosteroids for years for asthma felt a sudden sharp pain in her back while lifting a heavy casserole dish. The pain sits at the junction of the chest and lower back, wraps around her ribs and eases when she lies still. Tapping that spinous process is very painful, and she has lost 4 cm in height."
+   },
+   "fr": {
+    "name": "Fracture vertébrale (tassement)",
+    "aka": "Tassement vertébral ostéoporotique, fracture vertébrale par compression",
+    "summary": "Un tassement d'un corps vertébral, le plus souvent à la charnière thoracolombaire (T12-L1) ou au rachis thoracique moyen, après un traumatisme minime ou nul chez une personne ostéoporotique. C'est la fracture ostéoporotique la plus fréquente, et pourtant deux tiers ne sont jamais diagnostiquées : la douleur est attribuée à une lombalgie commune. Une fracture vertébrale multiplie le risque des suivantes : elle doit déclencher le traitement de l'ostéoporose et la prévention des chutes. Une fracture après un traumatisme violent, ou avec des signes de cancer, est une autre situation, urgente.",
+    "sections": {
+     "causes": [
+      "Ostéoporose (femmes ménopausées, hommes de plus de 70 ans, corticoïdes au long cours, faible poids, tabac, alcool)",
+      "Effort minime : soulever, se pencher, une toux, une chute de sa hauteur",
+      "Autres causes : traumatisme à haute énergie (sujet jeune), métastases osseuses ou myélome (fracture pathologique)"
+     ],
+     "symptoms": [
+      "Douleur rachidienne brutale et vive à un étage, parfois en ceinture vers le thorax ou l'abdomen",
+      "Aggravée debout et en bougeant, soulagée allongé",
+      "À terme : perte de taille, cyphose thoracique, ventre proéminent, essoufflement"
+     ],
+     "exam": [
+      "Douleur à la percussion de l'épineuse de l'étage ; souvent pas de déficit neurologique",
+      "Mesurer la taille (perte de plus de 3 à 4 cm) et la distance côtes-bassin",
+      "Risque de chute : équilibre, marche, timed up and go"
+     ],
+     "imaging": [
+      "Radiographie de profil du rachis thoracique et lombaire : déformation cunéiforme, biconcave ou en galette (classification de Genant)",
+      "IRM pour dater la fracture (œdème) et rechercher une cause maligne ; scanner pour les fractures traumatiques",
+      "Densitométrie osseuse et bilan biologique d'ostéoporose secondaire"
+     ],
+     "differential": [
+      "Lombalgie commune",
+      "Fracture pathologique (métastase, myélome)",
+      "Fracture traumatique comminutive (burst, instable)",
+      "Spondylodiscite infectieuse"
+     ],
+     "treatment": [
+      "Antalgie, courte période de repos relatif puis mobilisation précoce ; un corset souple pour le confort chez certains",
+      "Kinésithérapie : posture et renforcement des extenseurs du dos, gestes sûrs (charnière de hanche, éviter la flexion rachidienne chargée et répétée avec rotation), ventilation, puis renforcement progressif contre résistance et équilibre (Too Fit To Fracture)",
+      "Prévention des chutes : programme d'équilibre, aménagement du domicile, aide technique si besoin",
+      "Traitement de l'ostéoporose (bisphosphonates, dénosumab, tériparatide), calcium et vitamine D",
+      "Vertébroplastie ou cyphoplastie : pas mieux qu'une procédure simulée dans les essais en aveugle ; chirurgie pour les fractures instables ou avec signes neurologiques"
+     ],
+     "redflags": [
+      "Antécédent de cancer, amaigrissement, douleur nocturne : fracture pathologique",
+      "Signes neurologiques (déficit des jambes, troubles urinaires)",
+      "Traumatisme à haute énergie : imagerie en urgence",
+      "Fièvre : infection"
+     ],
+     "prognosis": "La douleur aiguë cède en général en 6 à 12 semaines, mais certains patients gardent une douleur chronique et une cyphose. Sans traitement, environ une patiente sur cinq a une nouvelle fracture vertébrale dans l'année ; le traitement et l'exercice réduisent ce risque."
+    },
+    "case": "Une femme de 74 ans, sous corticoïdes depuis des années pour un asthme, a ressenti une douleur vive et brutale dans le dos en soulevant une lourde cocotte. La douleur siège à la jonction du thorax et des lombes, fait le tour des côtes et se calme quand elle reste allongée immobile. La percussion de l'épineuse à ce niveau est très douloureuse, et elle a perdu 4 cm de taille."
+   }
+  }
+ ],
+ "tests": [
+  {
+   "id": "slr",
+   "level": 1,
+   "tested": [
+    "Sciatic nerve"
+   ],
+   "involved": [
+    "Intervertebral disc L4-L5",
+    "Intervertebral disc L5-S1",
+    "Cauda equina",
+    "Tibial nerve",
+    "Semimembranosus",
+    "Long head of biceps femoris"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 30
+    },
+    {
+     "hip.R/flex": 60
+    },
+    {
+     "hip.R/flex": 50
+    },
+    {
+     "hip.R/flex": 50,
+     "ankle.R/flex": 15
+    }
+   ],
+   "conditions": [
+    "lumbar-radiculopathy",
+    "low-back-pain"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.25
+   ],
+   "refs": [
+    "Devillé WL et al. The test of Lasègue: systematic review of the accuracy in diagnosing herniated discs. Spine 2000;25:1140-1147",
+    "van der Windt DA et al. Physical examination for lumbar radiculopathy due to disc herniation in patients with low-back pain. Cochrane Database Syst Rev 2010;(2):CD007431",
+    "Rabin A et al. The sensitivity of the seated straight-leg raise test compared with the supine straight-leg raise test in patients presenting with magnetic resonance imaging evidence of lumbar nerve root compression. Arch Phys Med Rehabil 2007;88:840-843"
+   ],
+   "en": {
+    "name": "Straight leg raise (Lasègue sign)",
+    "aka": "SLR, Lasègue test; with ankle dorsiflexion: Bragard sign",
+    "purpose": "Lower lumbar nerve roots (L5, S1) and the sciatic nerve: radiculopathy from a disc herniation",
+    "how": [
+     "Patient lying on the back, head flat, the other leg straight",
+     "The examiner lifts the leg slowly with the knee kept straight, noting the angle at which symptoms appear and where they are felt",
+     "Bragard: lower the leg until the pain eases, then pull the foot up (ankle dorsiflexion); pain coming back confirms a neural origin"
+    ],
+    "positive": "Reproduces the radiating leg pain (below the knee, in the root territory) between about 30° and 70° of hip flexion; tightness or pain behind the thigh only is hamstring tension, not a positive test",
+    "notes": [
+     "Very sensitive (about 90%) but not specific (about 25%) for a disc herniation: a negative test makes an L5 or S1 herniation unlikely",
+     "Sensitising with ankle dorsiflexion (Bragard) or neck flexion separates nerve pain from hamstring tightness",
+     "The model raises the straight leg, then pulls the foot up"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Lasègue",
+    "aka": "Élévation de la jambe tendue (SLR) ; avec flexion dorsale de cheville : signe de Bragard",
+    "purpose": "Racines lombaires basses (L5, S1) et nerf sciatique : radiculopathie par hernie discale",
+    "how": [
+     "Patient en décubitus dorsal, tête à plat, l'autre jambe tendue",
+     "L'examinateur élève lentement la jambe, genou tendu, et note l'angle d'apparition des symptômes et leur localisation",
+     "Bragard : redescendre la jambe jusqu'à ce que la douleur cède, puis fléchir dorsalement la cheville ; le retour de la douleur confirme l'origine neurale"
+    ],
+    "positive": "Reproduit la douleur radiculaire (sous le genou, dans le territoire de la racine) entre 30° et 70° environ de flexion de hanche ; une simple tension ou douleur à l'arrière de la cuisse traduit la raideur des ischio-jambiers, pas un Lasègue positif",
+    "notes": [
+     "Très sensible (environ 90 %) mais peu spécifique (environ 25 %) pour une hernie discale : un Lasègue négatif rend peu probable une hernie L5 ou S1",
+     "La sensibilisation par la flexion dorsale de cheville (Bragard) ou la flexion de nuque distingue la douleur neurale de la raideur des ischio-jambiers",
+     "Le modèle lève la jambe tendue, puis fléchit le pied vers le haut"
+    ]
+   }
+  },
+  {
+   "id": "crossed-slr",
+   "level": 2,
+   "tested": [
+    "Sciatic nerve"
+   ],
+   "involved": [
+    "Sciatic nerve@L",
+    "Intervertebral disc L4-L5",
+    "Intervertebral disc L5-S1",
+    "Cauda equina"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.L/flex": 40
+    },
+    {
+     "hip.L/flex": 70
+    }
+   ],
+   "conditions": [
+    "lumbar-radiculopathy"
+   ],
+   "view": [
+    -0.6,
+    0.15,
+    0.78
+   ],
+   "refs": [
+    "Devillé WL et al. The test of Lasègue: systematic review of the accuracy in diagnosing herniated discs. Spine 2000;25:1140-1147",
+    "van der Windt DA et al. Physical examination for lumbar radiculopathy due to disc herniation in patients with low-back pain. Cochrane Database Syst Rev 2010;(2):CD007431"
+   ],
+   "en": {
+    "name": "Crossed straight leg raise",
+    "aka": "Crossed Lasègue, well leg raise",
+    "purpose": "Disc herniation compressing the L5 or S1 root (often a large or central herniation)",
+    "how": [
+     "Patient lying on the back",
+     "The examiner raises the unaffected (here left) leg with the knee straight",
+     "And asks where the patient feels pain"
+    ],
+    "positive": "Raising the healthy leg reproduces the pain in the affected leg",
+    "notes": [
+     "Specific (about 90%) but not sensitive (about 30%): a positive test strongly suggests a disc herniation; it complements the straight leg raise",
+     "The model raises the left leg; the right leg is the painful one"
+    ]
+   },
+   "fr": {
+    "name": "Lasègue controlatéral",
+    "aka": "Lasègue croisé",
+    "purpose": "Hernie discale comprimant la racine L5 ou S1 (souvent volumineuse ou médiane)",
+    "how": [
+     "Patient en décubitus dorsal",
+     "L'examinateur élève la jambe saine (ici la gauche), genou tendu",
+     "Et demande où le patient ressent la douleur"
+    ],
+    "positive": "L'élévation de la jambe saine reproduit la douleur dans la jambe atteinte",
+    "notes": [
+     "Spécifique (environ 90 %) mais peu sensible (environ 30 %) : positif, il oriente fortement vers une hernie discale ; il complète le Lasègue",
+     "Le modèle lève la jambe gauche ; la jambe droite est la jambe douloureuse"
+    ]
+   }
+  },
+  {
+   "id": "slump",
+   "level": 2,
+   "tested": [
+    "Sciatic nerve",
+    "Cauda equina"
+   ],
+   "involved": [
+    "Tibial nerve",
+    "Intervertebral disc L4-L5",
+    "Intervertebral disc L5-S1"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 25
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 25,
+     "ankle.R/flex": 15
+    }
+   ],
+   "conditions": [
+    "lumbar-radiculopathy",
+    "low-back-pain"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.25
+   ],
+   "refs": [
+    "Maitland GD. The slump test: examination and treatment. Aust J Physiother 1985;31:215-219",
+    "Majlesi J et al. The sensitivity and specificity of the Slump and the Straight Leg Raising tests in patients with lumbar disc herniation. J Clin Rheumatol 2008;14:87-91",
+    "Urban LM, MacNeil BJ. Diagnostic accuracy of the slump test for identifying neuropathic pain in the lower limb. J Orthop Sports Phys Ther 2015;45:596-603"
+   ],
+   "en": {
+    "name": "Slump test",
+    "aka": "",
+    "purpose": "Mechanosensitivity of the lumbosacral nerve roots, the sciatic nerve and the meninges",
+    "how": [
+     "Patient sitting on the edge of the couch, hands behind the back",
+     "Slumps the trunk forward, then bends the neck (chin to chest)",
+     "Straightens the knee, then pulls the foot up; then lifts the head: the change in symptoms is noted"
+    ],
+    "positive": "Reproduces the leg pain, and it eases when the neck is released (structural differentiation): the pain is neural, not muscular",
+    "notes": [
+     "More sensitive than the straight leg raise in some studies (about 84%, specificity about 83%)",
+     "The model cannot slump the trunk or bend the neck: it shows the hips at 90°, the knee straightening and the ankle dorsiflexing"
+    ]
+   },
+   "fr": {
+    "name": "Slump test",
+    "aka": "Test de l'avachissement",
+    "purpose": "Mécanosensibilité des racines lombosacrées, du nerf sciatique et des méninges",
+    "how": [
+     "Patient assis au bord de la table, mains dans le dos",
+     "Il s'avachit en flexion du tronc, puis fléchit la nuque (menton vers le sternum)",
+     "Il tend le genou, puis fléchit dorsalement la cheville ; puis relève la tête : on note la variation des symptômes"
+    ],
+    "positive": "Reproduit la douleur de jambe, qui diminue quand on relâche la nuque (différenciation structurelle) : la douleur est neurale, pas musculaire",
+    "notes": [
+     "Plus sensible que le Lasègue dans certaines études (environ 84 %, spécificité environ 83 %)",
+     "Le modèle ne peut ni avachir le tronc ni fléchir la nuque : il montre les hanches à 90°, le genou qui se tend et la cheville qui se fléchit"
+    ]
+   }
+  },
+  {
+   "id": "femoral-stretch",
+   "level": 2,
+   "tested": [
+    "Femoral nerve"
+   ],
+   "involved": [
+    "Intervertebral disc L3-L4",
+    "Intervertebral disc L2-L3",
+    "Rectus femoris",
+    "Psoas major"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "knee.R/flex": 70
+    },
+    {
+     "knee.R/flex": 110
+    },
+    {
+     "hip.R/flex": -15,
+     "knee.R/flex": 110
+    }
+   ],
+   "conditions": [
+    "femoral-radiculopathy",
+    "lumbar-radiculopathy"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.25
+   ],
+   "refs": [
+    "Estridge MN, Rouhe SA, Johnson NG. The femoral stretching test: a valuable sign in diagnosing upper lumbar disc herniations. J Neurosurg 1982;57:813-817",
+    "Suri P et al. The accuracy of the physical examination for the diagnosis of midlumbar and low lumbar nerve root impingement. Spine 2011;36:63-73"
+   ],
+   "en": {
+    "name": "Femoral nerve stretch test",
+    "aka": "Prone knee bend, reverse straight leg raise; Léri sign in French practice",
+    "purpose": "Upper lumbar roots (L2, L3, L4) and the femoral nerve",
+    "how": [
+     "Patient lying face down",
+     "The examiner bends the knee towards the buttock",
+     "Then lifts the thigh into hip extension, keeping the pelvis flat"
+    ],
+    "positive": "Reproduces pain in the front of the thigh (L3) or the inner shin (L4); a stretch felt only in the quadriceps or pain in the hip or back is not a positive test",
+    "notes": [
+     "Useful when positive for mid-lumbar root compression; less studied than the straight leg raise",
+     "Rectus femoris tightness and hip or knee pain can mimic it: compare sides and ask where the pain is",
+     "The model bends the knee, then extends the hip"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Léri",
+    "aka": "Test d'étirement du nerf fémoral, Lasègue inversé, prone knee bend",
+    "purpose": "Racines lombaires hautes (L2, L3, L4) et nerf fémoral",
+    "how": [
+     "Patient à plat ventre",
+     "L'examinateur fléchit le genou vers la fesse",
+     "Puis soulève la cuisse en extension de hanche, en gardant le bassin à plat"
+    ],
+    "positive": "Reproduit la douleur de la face antérieure de cuisse (L3) ou de la face médiale de jambe (L4) ; un simple étirement du quadriceps ou une douleur de hanche ou lombaire n'est pas un signe positif",
+    "notes": [
+     "Utile quand il est positif pour une compression radiculaire lombaire moyenne ; moins étudié que le Lasègue",
+     "La raideur du droit fémoral et les douleurs de hanche ou de genou peuvent l'imiter : comparer les côtés et demander où est la douleur",
+     "Le modèle fléchit le genou, puis étend la hanche"
+    ]
+   }
+  },
+  {
+   "id": "schober",
+   "level": 2,
+   "tested": [
+    "Third lumbar vertebra",
+    "Fourth lumbar vertebra",
+    "Fifth lumbar vertebra"
+   ],
+   "involved": [
+    "Sacrum"
+   ],
+   "marks": [
+    "Posterior superior iliac spine",
+    "Spinous process of L5"
+   ],
+   "frames": [],
+   "conditions": [
+    "axial-spa",
+    "low-back-pain"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "radius": 0.25,
+   "refs": [
+    "Macrae IF, Wright V. Measurement of back movement. Ann Rheum Dis 1969;28:584-589",
+    "Jenkinson TR et al. Defining spinal mobility in ankylosing spondylitis (AS): the Bath AS Metrology Index. J Rheumatol 1994;21:1694-1698"
+   ],
+   "en": {
+    "name": "Schober test",
+    "aka": "Modified Schober test",
+    "purpose": "Lumbar flexion range (follow-up of axial spondyloarthritis, part of BASMI)",
+    "how": [
+     "Patient standing; mark the skin on the midline at the level of the dimples of Venus (posterior superior iliac spines), then 10 cm above (modified Schober: also 5 cm below)",
+     "The patient bends forward as far as possible with the knees straight",
+     "Measure the new distance between the marks"
+    ],
+    "positive": "An increase of less than about 5 cm (10 cm becoming less than 15 cm; written \"10 + 5\" when normal) shows reduced lumbar flexion",
+    "notes": [
+     "Reliable and simple; it measures lumbar mobility, not the cause of back pain",
+     "The trunk cannot bend in the model: the circles show the landmarks used"
+    ]
+   },
+   "fr": {
+    "name": "Indice de Schober",
+    "aka": "Schober modifié",
+    "purpose": "Amplitude de flexion lombaire (suivi de la spondyloarthrite axiale, élément du BASMI)",
+    "how": [
+     "Patient debout ; faire un repère cutané sur la ligne médiane au niveau des fossettes lombaires (épines iliaques postéro-supérieures), puis 10 cm au-dessus (Schober modifié : aussi 5 cm en dessous)",
+     "Le patient se penche en avant au maximum, genoux tendus",
+     "Mesurer la nouvelle distance entre les repères"
+    ],
+    "positive": "Un allongement de moins de 5 cm environ (10 cm devenant moins de 15 cm ; noté « 10 + 5 » quand il est normal) traduit une flexion lombaire diminuée",
+    "notes": [
+     "Fiable et simple ; il mesure la mobilité lombaire, pas la cause de la douleur",
+     "Le tronc ne peut pas se fléchir dans le modèle : les cercles montrent les repères utilisés"
+    ]
+   }
+  },
+  {
+   "id": "thigh-thrust",
+   "level": 2,
+   "tested": [
+    "Interosseous sacro-iliac ligament",
+    "Posterior sacro-iliac ligament"
+   ],
+   "involved": [
+    "Sacrotuberous ligament",
+    "Sacrum"
+   ],
+   "marks": [
+    "Posterior superior iliac spine"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.R/abd": -12
+    }
+   ],
+   "conditions": [
+    "si-joint-pain"
+   ],
+   "view": [
+    -0.75,
+    0.2,
+    0.62
+   ],
+   "refs": [
+    "Laslett M et al. Diagnosis of sacroiliac joint pain: validity of individual provocation tests and composites of tests. Man Ther 2005;10:207-218",
+    "Laslett M, Williams M. The reliability of selected pain provocation tests for sacroiliac joint pathology. Spine 1994;19:1243-1249"
+   ],
+   "en": {
+    "name": "Thigh thrust test",
+    "aka": "Posterior shear test, P4 test",
+    "purpose": "Sacroiliac joint (pain provocation)",
+    "how": [
+     "Patient lying on the back; the hip on the tested side is bent to 90° with slight adduction, the knee bent",
+     "The examiner places a hand under the sacrum and pushes along the line of the femur, backwards",
+     "A firm, sustained push of a few seconds"
+    ],
+    "positive": "Reproduces the patient's familiar pain over the sacroiliac joint (buttock)",
+    "notes": [
+     "The most sensitive single sacroiliac provocation test (about 88%); part of the Laslett cluster",
+     "The model shows the hip at 90° with slight adduction; it cannot show the thrust along the femur"
+    ]
+   },
+   "fr": {
+    "name": "Thigh thrust test",
+    "aka": "Test de cisaillement postérieur, test P4",
+    "purpose": "Articulation sacro-iliaque (provocation de la douleur)",
+    "how": [
+     "Patient en décubitus dorsal ; la hanche du côté testé est fléchie à 90° en légère adduction, genou fléchi",
+     "L'examinateur place une main sous le sacrum et pousse dans l'axe du fémur, vers l'arrière",
+     "Une poussée ferme et maintenue quelques secondes"
+    ],
+    "positive": "Reproduit la douleur habituelle du patient en regard de la sacro-iliaque (fesse)",
+    "notes": [
+     "Le test de provocation sacro-iliaque isolé le plus sensible (environ 88 %) ; il fait partie du groupe de Laslett",
+     "Le modèle montre la hanche à 90° en légère adduction ; il ne peut pas montrer la poussée dans l'axe du fémur"
+    ]
+   }
+  },
+  {
+   "id": "gaenslen",
+   "level": 3,
+   "tested": [
+    "Interosseous sacro-iliac ligament",
+    "Anterior sacro-iliac ligament"
+   ],
+   "involved": [
+    "Posterior sacro-iliac ligament",
+    "Rectus femoris",
+    "Psoas major"
+   ],
+   "marks": [
+    "Posterior superior iliac spine"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": -10,
+     "knee.R/flex": 30
+    },
+    {
+     "hip.R/flex": -25,
+     "knee.R/flex": 60
+    }
+   ],
+   "conditions": [
+    "si-joint-pain"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.25
+   ],
+   "refs": [
+    "Laslett M et al. Diagnosis of sacroiliac joint pain: validity of individual provocation tests and composites of tests. Man Ther 2005;10:207-218",
+    "Gaenslen FJ. Sacro-iliac arthrodesis: indications, author's technic and end-results. JAMA 1927;89:2031-2035"
+   ],
+   "en": {
+    "name": "Gaenslen test",
+    "aka": "",
+    "purpose": "Sacroiliac joint (torsion of the pelvis)",
+    "how": [
+     "Patient lying on the back at the edge of the couch",
+     "The other hip and knee are held fully bent to the chest",
+     "The leg on the tested side hangs off the edge into hip extension; the examiner presses the thigh down"
+    ],
+    "positive": "Reproduces the familiar sacroiliac pain",
+    "notes": [
+     "Weak alone (sensitivity about 50%); used within the Laslett cluster",
+     "Also stretches the hip flexors and loads the hip and lumbar spine",
+     "The model extends the right hip off the edge of the couch; the other leg is hidden"
+    ]
+   },
+   "fr": {
+    "name": "Test de Gaenslen",
+    "aka": "",
+    "purpose": "Articulation sacro-iliaque (torsion du bassin)",
+    "how": [
+     "Patient en décubitus dorsal au bord de la table",
+     "L'autre hanche et le genou sont maintenus en flexion complète contre la poitrine",
+     "La jambe du côté testé pend hors de la table en extension de hanche ; l'examinateur appuie sur la cuisse"
+    ],
+    "positive": "Reproduit la douleur sacro-iliaque habituelle",
+    "notes": [
+     "Peu performant seul (sensibilité environ 50 %) ; utilisé dans le groupe de Laslett",
+     "Étire aussi les fléchisseurs de hanche et sollicite la hanche et le rachis lombaire",
+     "Le modèle étend la hanche droite hors de la table ; l'autre jambe est masquée"
+    ]
+   }
+  },
+  {
+   "id": "si-cluster",
+   "level": 2,
+   "tested": [
+    "Interosseous sacro-iliac ligament",
+    "Posterior sacro-iliac ligament",
+    "Anterior sacro-iliac ligament"
+   ],
+   "involved": [
+    "Sacrotuberous ligament",
+    "Sacrum"
+   ],
+   "marks": [
+    "Posterior superior iliac spine",
+    "Median sacral crest",
+    "Anterior superior iliac spine"
+   ],
+   "frames": [],
+   "conditions": [
+    "si-joint-pain"
+   ],
+   "view": [
+    -0.5,
+    0.25,
+    -0.82
+   ],
+   "radius": 0.22,
+   "refs": [
+    "Laslett M et al. Diagnosis of sacroiliac joint pain: validity of individual provocation tests and composites of tests. Man Ther 2005;10:207-218",
+    "Szadek KM et al. Diagnostic validity of criteria for sacroiliac joint pain: a systematic review. J Pain 2009;10:354-368",
+    "Vleeming A et al. European guidelines for the diagnosis and treatment of pelvic girdle pain. Eur Spine J 2008;17:794-819"
+   ],
+   "en": {
+    "name": "Sacroiliac provocation cluster (Laslett)",
+    "aka": "Distraction, compression, sacral thrust, thigh thrust, Gaenslen",
+    "purpose": "Sacroiliac joint pain",
+    "how": [
+     "Distraction: lying on the back, the examiner pushes both anterior superior iliac spines outwards and backwards",
+     "Compression: lying on the side, the examiner pushes down on the uppermost iliac crest",
+     "Sacral thrust: lying face down, the examiner pushes down on the middle of the sacrum",
+     "Then the thigh thrust and Gaenslen tests; stop as soon as two of the first four are positive"
+    ],
+    "positive": "Two or more of distraction, thigh thrust, compression and sacral thrust positive, or three or more of the five, point to the sacroiliac joint; all negative makes it unlikely",
+    "notes": [
+     "The cluster is far better than any single test: about 85 to 94% sensitive and about 78% specific against an anaesthetic block",
+     "Most useful after the lumbar spine has been ruled out (no centralisation with repeated movements)",
+     "Motion palpation tests (Gillet, standing flexion test) are unreliable and should not be used to diagnose the joint",
+     "These tests are done lying down with the pelvis pushed: nothing the model can move"
+    ]
+   },
+   "fr": {
+    "name": "Groupe de tests sacro-iliaques (Laslett)",
+    "aka": "Distraction, compression, sacral thrust, thigh thrust, Gaenslen",
+    "purpose": "Douleur sacro-iliaque",
+    "how": [
+     "Distraction : en décubitus dorsal, l'examinateur pousse les deux épines iliaques antéro-supérieures en dehors et en arrière",
+     "Compression : en décubitus latéral, l'examinateur appuie vers le bas sur la crête iliaque supérieure",
+     "Sacral thrust : à plat ventre, l'examinateur appuie vers le bas au milieu du sacrum",
+     "Puis le thigh thrust et le Gaenslen ; s'arrêter dès que deux des quatre premiers sont positifs"
+    ],
+    "positive": "Deux tests positifs ou plus parmi distraction, thigh thrust, compression et sacral thrust, ou trois ou plus sur les cinq, orientent vers la sacro-iliaque ; tous négatifs la rendent peu probable",
+    "notes": [
+     "Le groupe est bien meilleur que chaque test isolé : sensibilité de 85 à 94 % et spécificité d'environ 78 % comparé à l'infiltration anesthésique",
+     "Plus utile une fois le rachis lombaire éliminé (pas de centralisation aux mouvements répétés)",
+     "Les tests de mobilité palpatoire (Gillet, test de flexion debout) ne sont pas fiables et ne doivent pas servir au diagnostic",
+     "Ces tests se font allongé en poussant sur le bassin : rien que le modèle puisse bouger"
+    ]
+   }
+  },
+  {
+   "id": "prone-instability",
+   "level": 3,
+   "tested": [
+    "Multifidus lumborum",
+    "Longissimus thoracis",
+    "Iliocostalis lumborum"
+   ],
+   "involved": [
+    "Fourth lumbar vertebra",
+    "Fifth lumbar vertebra",
+    "Intervertebral disc L4-L5"
+   ],
+   "marks": [
+    "Spinous process of L3"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 85,
+     "knee.R/flex": 85
+    },
+    {
+     "hip.R/flex": 85,
+     "knee.R/flex": 85
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 40
+    }
+   ],
+   "conditions": [
+    "low-back-pain",
+    "spondylolisthesis"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    -0.2
+   ],
+   "refs": [
+    "Hicks GE et al. Interrater reliability of clinical examination measures for identification of lumbar segmental instability. Arch Phys Med Rehabil 2003;84:1858-1864",
+    "Hicks GE et al. Preliminary development of a clinical prediction rule for determining which patients with low back pain will respond to a stabilization exercise program. Arch Phys Med Rehabil 2005;86:1753-1762"
+   ],
+   "en": {
+    "name": "Prone instability test",
+    "aka": "",
+    "purpose": "Painful lumbar segment that the back muscles can stabilise (motor control or stabilisation subgroup)",
+    "how": [
+     "Patient lying face down with the trunk on the couch, legs over the edge and feet on the floor",
+     "The examiner presses on each lumbar spinous process (posterior to anterior) and notes the painful level",
+     "The patient lifts the feet off the floor (holding the couch), which contracts the back muscles, and the painful level is pressed again"
+    ],
+    "positive": "Pain on pressure with the feet on the floor that disappears or eases when the legs are lifted",
+    "notes": [
+     "Fair reliability; part of a prediction rule for stabilisation exercise (with age under 40, aberrant movements, straight leg raise over 91°) that was not well confirmed later",
+     "The model shows the hips bent with the feet down, then lifting"
+    ]
+   },
+   "fr": {
+    "name": "Test d'instabilité en procubitus",
+    "aka": "Prone instability test",
+    "purpose": "Étage lombaire douloureux que les muscles du dos peuvent stabiliser (sous-groupe contrôle moteur ou stabilisation)",
+    "how": [
+     "Patient à plat ventre, tronc sur la table, jambes hors de la table et pieds au sol",
+     "L'examinateur appuie sur chaque épineuse lombaire (postéro-antérieur) et note l'étage douloureux",
+     "Le patient décolle les pieds du sol (en se tenant à la table), ce qui contracte les muscles du dos, et l'étage douloureux est de nouveau pressé"
+    ],
+    "positive": "Douleur à la pression pieds au sol qui disparaît ou diminue quand les jambes sont soulevées",
+    "notes": [
+     "Fiabilité moyenne ; il fait partie d'une règle de prédiction pour les exercices de stabilisation (avec âge inférieur à 40 ans, mouvements aberrants, Lasègue au-delà de 91°) mal confirmée ensuite",
+     "Le modèle montre les hanches fléchies pieds au sol, puis les jambes qui se soulèvent"
+    ]
+   }
+  },
+  {
+   "id": "lumbar-neuro-exam",
+   "level": 1,
+   "tested": [
+    "Tibialis anterior",
+    "Extensor hallucis longus",
+    "Soleus",
+    "Medial head of gastrocnemius",
+    "Rectus femoris",
+    "Vastus medialis"
+   ],
+   "involved": [
+    "Cauda equina",
+    "Sciatic nerve",
+    "Femoral nerve"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "ankle.R/flex": 18
+    },
+    {
+     "ankle.R/flex": -40
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 0
+    }
+   ],
+   "conditions": [
+    "lumbar-radiculopathy",
+    "femoral-radiculopathy",
+    "cauda-equina",
+    "lumbar-stenosis"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.25
+   ],
+   "refs": [
+    "van der Windt DA et al. Physical examination for lumbar radiculopathy due to disc herniation in patients with low-back pain. Cochrane Database Syst Rev 2010;(2):CD007431",
+    "Suri P et al. The accuracy of the physical examination for the diagnosis of midlumbar and low lumbar nerve root impingement. Spine 2011;36:63-73",
+    "National Institute for Health and Care Excellence. Low back pain and sciatica in over 16s: assessment and management (NG59). NICE 2016, updated 2020"
+   ],
+   "en": {
+    "name": "Neurological examination of the lower limbs",
+    "aka": "Myotomes, dermatomes and reflexes L2 to S1",
+    "purpose": "Which lumbar or sacral root is affected, and how badly",
+    "how": [
+     "Strength: hip flexion (L2, L3), knee extension (L3, L4), ankle dorsiflexion and heel walking (L4, L5), big toe extension (L5), plantarflexion and toe walking (S1)",
+     "Sensation: front of the thigh (L3), inner shin (L4), top of the foot and big toe (L5), outer border of the foot and sole (S1); saddle area (S2 to S4) by questioning",
+     "Reflexes: knee (L3, L4), ankle (S1); plantar response (Babinski) and clonus for an upper motor neurone sign"
+    ],
+    "positive": "A deficit in one root territory (with the matching pain) localises the root; several roots on both sides, or saddle numbness, suggest cauda equina syndrome; brisk reflexes point above, to the spinal cord",
+    "notes": [
+     "Weakness and reflex loss are specific but not sensitive for a herniation; recheck at each session to spot a worsening",
+     "The model shows ankle dorsiflexion (heel walking), plantarflexion (toe walking) and knee extension while sitting; it cannot move the toes"
+    ]
+   },
+   "fr": {
+    "name": "Examen neurologique des membres inférieurs",
+    "aka": "Myotomes, dermatomes et réflexes de L2 à S1",
+    "purpose": "Quelle racine lombaire ou sacrée est atteinte, et à quel point",
+    "how": [
+     "Force : flexion de hanche (L2, L3), extension du genou (L3, L4), flexion dorsale de cheville et marche sur les talons (L4, L5), extension du gros orteil (L5), flexion plantaire et marche sur la pointe (S1)",
+     "Sensibilité : face antérieure de cuisse (L3), face médiale de jambe (L4), dos du pied et gros orteil (L5), bord latéral et plante du pied (S1) ; région périnéale (S2 à S4) à l'interrogatoire",
+     "Réflexes : rotulien (L3, L4), achilléen (S1) ; réflexe cutané plantaire (Babinski) et clonus à la recherche d'un signe central"
+    ],
+    "positive": "Un déficit dans le territoire d'une racine (avec la douleur correspondante) localise la racine ; plusieurs racines des deux côtés, ou une anesthésie en selle, évoquent une queue de cheval ; des réflexes vifs orientent plus haut, vers la moelle",
+    "notes": [
+     "Déficit moteur et abolition d'un réflexe sont spécifiques mais peu sensibles d'une hernie ; les réévaluer à chaque séance pour dépister une aggravation",
+     "Le modèle montre la flexion dorsale (marche sur les talons), la flexion plantaire (marche sur la pointe) et l'extension du genou en position assise ; il ne peut pas bouger les orteils"
+    ]
+   }
+  },
+  {
+   "id": "start-back",
+   "level": 1,
+   "tested": [],
+   "involved": [
+    "Multifidus lumborum",
+    "Iliocostalis lumborum"
+   ],
+   "marks": [
+    "Spinous process of L3",
+    "Iliac crest"
+   ],
+   "frames": [],
+   "conditions": [
+    "low-back-pain",
+    "lumbar-radiculopathy"
+   ],
+   "view": [
+    -0.5,
+    0.25,
+    -0.82
+   ],
+   "radius": 0.25,
+   "refs": [
+    "Hill JC et al. A primary care back pain screening tool: identifying patient subgroups for initial treatment. Arthritis Rheum 2008;59:632-641",
+    "Hill JC et al. Comparison of stratified primary care management for low back pain with current best practice (STarT Back): a randomised controlled trial. Lancet 2011;378:1560-1571",
+    "Bruyère O et al. Translation validation of a new back pain screening questionnaire (the STarT Back Screening Tool) in French. Arch Public Health 2012;70:12",
+    "Haute Autorité de Santé. Prise en charge du patient présentant une lombalgie commune. Recommandation de bonne pratique. HAS, mars 2019"
+   ],
+   "en": {
+    "name": "STarT Back screening tool",
+    "aka": "Keele STarT Back; the Örebro questionnaire is the alternative",
+    "purpose": "Risk of persistent disabling back pain, to match the care to the patient",
+    "how": [
+     "Nine yes/no questions (the last on a 5-point scale): leg pain, neck or shoulder pain, walking, dressing, and five psychosocial items (fear, worry, catastrophising, low mood, bothersomeness)",
+     "Total score 0 to 9; psychosocial subscore (items 5 to 9) 0 to 5",
+     "Recommended by the HAS to assess the risk of chronicity early in the episode, and again if the pain is not improving"
+    ],
+    "positive": "Low risk: total 0 to 3 (advice, reassurance, few sessions). Medium risk: total 4 or more with a psychosocial subscore of 3 or less (physiotherapy). High risk: psychosocial subscore 4 or more (psychologically informed physiotherapy)",
+    "notes": [
+     "In the STarT Back trial, stratified care improved disability and cut costs compared with usual care",
+     "It is a questionnaire: nothing moves in the model"
+    ]
+   },
+   "fr": {
+    "name": "Questionnaire STarT Back",
+    "aka": "Keele STarT Back ; l'alternative est le questionnaire Örebro (ÖMPSQ)",
+    "purpose": "Risque de lombalgie chronique invalidante, pour adapter la prise en charge",
+    "how": [
+     "Neuf questions oui/non (la dernière sur 5 niveaux) : douleur de jambe, douleur de nuque ou d'épaule, marche, habillage, et cinq items psychosociaux (peur, inquiétude, catastrophisme, humeur, gêne)",
+     "Score total de 0 à 9 ; sous-score psychosocial (items 5 à 9) de 0 à 5",
+     "Recommandé par la HAS pour évaluer le risque de chronicité tôt dans l'épisode, et de nouveau si la douleur ne s'améliore pas"
+    ],
+    "positive": "Risque faible : total de 0 à 3 (conseils, réassurance, peu de séances). Risque moyen : total de 4 ou plus avec un sous-score psychosocial de 3 ou moins (kinésithérapie). Risque élevé : sous-score psychosocial de 4 ou plus (kinésithérapie à orientation cognitive et comportementale)",
+    "notes": [
+     "Dans l'essai STarT Back, la prise en charge stratifiée a amélioré l'incapacité et réduit les coûts par rapport aux soins habituels",
+     "C'est un questionnaire : rien ne bouge dans le modèle"
+    ]
+   }
+  }
+ ]
+}

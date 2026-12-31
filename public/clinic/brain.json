@@ -1,0 +1,2268 @@
+{
+ "region": {
+  "id": "brain",
+  "en": "Brain & spinal cord",
+  "fr": "Système nerveux central",
+  "domain": "neuro",
+  "bones": "faint"
+ },
+ "conditions": [
+  {
+   "id": "stroke",
+   "level": 1,
+   "affected": [
+    "Precentral gyrus@L",
+    "Internal capsule@L"
+   ],
+   "involved": [
+    "Postcentral gyrus@L",
+    "Insular part of middle cerebral artery@L",
+    "Long head of biceps brachii",
+    "Brachialis",
+    "Flexor carpi radialis",
+    "Sternocostal part of pectoralis major"
+   ],
+   "marks": [],
+   "view": [
+    0.35,
+    0.3,
+    0.9
+   ],
+   "radius": 0.42,
+   "bones": "faint",
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/abd": -10,
+      "shoulder.R/rot": -45,
+      "elbow.R/flex": 95,
+      "wrist.R/flex": 50,
+      "hip.R/rot": -10,
+      "knee.R/flex": 0,
+      "ankle.R/flex": -25,
+      "ankle.R/inv": 20
+     },
+     {
+      "shoulder.R/abd": -10,
+      "shoulder.R/rot": -45,
+      "elbow.R/flex": 95,
+      "wrist.R/flex": 50,
+      "hip.R/rot": -10,
+      "knee.R/flex": 0,
+      "ankle.R/flex": -25,
+      "ankle.R/inv": 20
+     },
+     {
+      "shoulder.R/abd": -10,
+      "shoulder.R/rot": -45,
+      "elbow.R/flex": 95,
+      "wrist.R/flex": 50,
+      "hip.R/rot": -10,
+      "knee.R/flex": 0,
+      "ankle.R/flex": -25,
+      "ankle.R/inv": 20,
+      "hip.R/abd": 20,
+      "hip.R/flex": 15
+     },
+     {
+      "shoulder.R/abd": -10,
+      "shoulder.R/rot": -45,
+      "elbow.R/flex": 95,
+      "wrist.R/flex": 50,
+      "hip.R/rot": -10,
+      "knee.R/flex": 0,
+      "ankle.R/flex": -25,
+      "ankle.R/inv": 20
+     }
+    ],
+    "hot": [],
+    "en": "A left hemisphere stroke, a right hemiplegia: weeks later the right side takes the classic spastic posture (Wernicke-Mann). The shoulder is pulled in and turned in, the elbow, wrist and fingers bent; the hip and knee are stiff and straight and the foot points down and in (equinovarus). To walk, the stiff leg swings out in a half circle (circumduction). The model cannot show the forearm turned palm down or the clenched fingers.",
+    "fr": "AVC de l'hémisphère gauche, hémiplégie droite : après quelques semaines, le côté droit prend l'attitude spastique classique de Wernicke-Mann. L'épaule est en adduction et rotation interne, le coude, le poignet et les doigts fléchis ; la hanche et le genou sont raides en extension et le pied part en équin varus. À la marche, le membre raide fait un arc de cercle vers l'extérieur (fauchage). Le modèle ne peut pas montrer la pronation de l'avant-bras ni le poing fermé."
+   },
+   "refs": [
+    "Langhorne P, Bernhardt J, Kwakkel G. Stroke rehabilitation. Lancet 2011;377:1693-1702",
+    "Veerbeek JM et al. What is the evidence for physical therapy poststroke? A systematic review and meta-analysis. PLoS One 2014;9:e87987",
+    "Kollen BJ et al. The effectiveness of the Bobath concept in stroke rehabilitation: what is the evidence? Stroke 2009;40:e89-e97",
+    "Wolf SL et al. Effect of constraint-induced movement therapy on upper extremity function 3 to 9 months after stroke: the EXCITE randomized clinical trial. JAMA 2006;296:2095-2104",
+    "AVERT Trial Collaboration group. Efficacy and safety of very early mobilisation within 24 h of stroke onset (AVERT): a randomised controlled trial. Lancet 2015;386:46-55",
+    "HAS. Accident vasculaire cérébral : méthodes de rééducation de la fonction motrice chez l'adulte. Recommandation de bonne pratique, 2012"
+   ],
+   "en": {
+    "name": "Stroke (hemiplegia)",
+    "aka": "Cerebrovascular accident (CVA), hemiparesis",
+    "summary": "A stroke is the sudden loss of blood supply to part of the brain: a blocked artery (ischaemic stroke, about 80%) or a bleed (haemorrhagic stroke). Here a left middle cerebral artery stroke damages the motor cortex and the internal capsule and causes a right hemiplegia, often with aphasia. Over the following weeks weakness is joined by spasticity and stereotyped movement patterns, while recovery is fastest in the first 3 months. Stroke is the leading cause of acquired disability in adults, and physiotherapy starts in the stroke unit.",
+    "sections": {
+     "causes": [
+      "Ischaemic stroke (about 80%): atheroma of the carotid or cerebral arteries, embolism from the heart (atrial fibrillation), small-vessel disease (lacunar strokes)",
+      "Haemorrhagic stroke: high blood pressure, aneurysm or vascular malformation, anticoagulants",
+      "Risk factors: high blood pressure (the main one), smoking, diabetes, high cholesterol, atrial fibrillation, inactivity, age"
+     ],
+     "symptoms": [
+      "Sudden weakness of the face, arm and leg on one side (FAST: Face, Arm, Speech, Time)",
+      "Left hemisphere: aphasia (trouble speaking or understanding); right hemisphere: neglect of the left side of space, unawareness of the deficit",
+      "Sensory loss, loss of half the visual field (homonymous hemianopia), swallowing problems, fatigue, low mood",
+      "Later: spasticity, the arm held bent against the body and the leg stiff and straight; a painful shoulder in up to a third"
+     ],
+     "exam": [
+      "Motor function: Fugl-Meyer, Motricity Index; tone: modified Ashworth or Tardieu scale",
+      "Upper motor neuron signs: brisk reflexes, Babinski sign, clonus, pronator drift",
+      "Trunk control, sitting balance, Berg scale, Timed Up and Go, 10-metre walk test",
+      "Sensation, neglect (line bisection, cancellation tests), shoulder subluxation and pain, swallowing; NIHSS for severity, modified Rankin scale for disability"
+     ],
+     "imaging": [
+      "Emergency CT or MRI: separates infarct from haemorrhage and decides thrombolysis or thrombectomy",
+      "MRI diffusion shows the infarct; CT or MR angiography finds the blocked artery; heart rhythm monitoring and echocardiography look for a source of emboli"
+     ],
+     "differential": [
+      "Transient ischaemic attack (the symptoms resolve, usually within an hour)",
+      "Low blood sugar, migraine with aura, epileptic seizure followed by temporary weakness (Todd's paresis)",
+      "Brain tumour or subdural haematoma (slower onset)",
+      "Multiple sclerosis relapse",
+      "Functional neurological disorder"
+     ],
+     "treatment": [
+      "Emergency: stroke unit; thrombolysis within 4.5 h and thrombectomy up to 24 h in selected patients; then secondary prevention (antiplatelets or anticoagulants, blood pressure, statins)",
+      "Early mobilisation once stable, in short frequent sessions: very early high-dose mobilisation within 24 h did worse in the AVERT trial",
+      "Task-oriented, repetitive and intensive practice of real activities (sit to stand, walking, reaching, grasping): the amount of practice matters more than the named method",
+      "Bobath (neurodevelopmental) and Brunnstrom approaches are not better than task-oriented training; the Brunnstrom stages remain a way to describe recovery",
+      "Upper limb: constraint-induced movement therapy (CIMT) when some active wrist and finger extension is present; mirror therapy, electrical stimulation and robot-assisted training as add-ons",
+      "Walking: treadmill or overground training, electromechanical gait trainers for non-walkers; ankle-foot orthosis or fibular nerve stimulation for foot drop",
+      "Spasticity: positioning, stretching and active use; botulinum toxin for focal spasticity, always combined with rehabilitation",
+      "Shoulder: careful handling and positioning, arm supported in sitting, no overhead pulleys; treat a shoulder-hand syndrome (CRPS) early",
+      "Neglect: visual scanning training, prism adaptation; teach the family; shared goals and return home with the team (occupational and speech therapy)"
+     ],
+     "redflags": [
+      "New sudden neurological signs: call the emergency services (time is brain)",
+      "Severe headache, vomiting, drowsiness: bleeding or brain swelling",
+      "Coughing when drinking: aspiration pneumonia risk",
+      "Swollen calf or breathlessness: deep vein thrombosis, pulmonary embolism",
+      "Low mood: post-stroke depression is common and treatable"
+     ],
+     "prognosis": "Most motor recovery happens in the first 3 months, then slows down. Some shoulder abduction and finger extension within the first days strongly predicts a useful arm. About two thirds of survivors walk independently again, but many keep a weak hand; practice still brings gains years after the stroke."
+    },
+    "case": "A 68-year-old man with atrial fibrillation who had stopped his anticoagulant woke up unable to lift his right arm and could not find his words. Three weeks later his right elbow and wrist are held bent against his body, his right leg swings outward when he walks and his right reflexes are brisk."
+   },
+   "fr": {
+    "name": "AVC (hémiplégie vasculaire)",
+    "aka": "Accident vasculaire cérébral, hémiparésie",
+    "summary": "L'AVC est l'interruption brutale de la vascularisation d'une partie du cerveau : une artère bouchée (AVC ischémique, environ 80 %) ou un saignement (AVC hémorragique). Ici, un infarctus sylvien gauche lèse le cortex moteur et la capsule interne et donne une hémiplégie droite, souvent avec une aphasie. Dans les semaines qui suivent, la spasticité et les schémas moteurs stéréotypés (syncinésies) s'ajoutent au déficit, tandis que la récupération est la plus rapide pendant les 3 premiers mois. L'AVC est la première cause de handicap acquis de l'adulte, et la kinésithérapie commence dès l'unité neurovasculaire.",
+    "sections": {
+     "causes": [
+      "AVC ischémique (environ 80 %) : athérome des artères carotides ou cérébrales, embolie d'origine cardiaque (fibrillation atriale), maladie des petites artères (lacunes)",
+      "AVC hémorragique : hypertension artérielle, anévrisme ou malformation vasculaire, anticoagulants",
+      "Facteurs de risque : hypertension (le principal), tabac, diabète, hypercholestérolémie, fibrillation atriale, sédentarité, âge"
+     ],
+     "symptoms": [
+      "Déficit brutal de la face, du bras et de la jambe d'un côté (VITE : Visage, Inertie d'un membre, Trouble de la parole, En urgence le 15)",
+      "Hémisphère gauche : aphasie ; hémisphère droit : héminégligence gauche, anosognosie",
+      "Troubles sensitifs, hémianopsie latérale homonyme, troubles de la déglutition, fatigue, dépression",
+      "Plus tard : spasticité, membre supérieur fléchi collé au corps et membre inférieur raide en extension ; épaule douloureuse de l'hémiplégique chez jusqu'à un tiers des patients"
+     ],
+     "exam": [
+      "Motricité : Fugl-Meyer, Motricity Index ; tonus : échelle d'Ashworth modifiée ou de Tardieu",
+      "Syndrome pyramidal : réflexes vifs, signe de Babinski, clonus, manœuvre de Barré",
+      "Contrôle du tronc, équilibre assis, échelle de Berg, Timed Up and Go, test de marche de 10 mètres",
+      "Sensibilité, négligence (bissection de lignes, tests de barrage), subluxation et douleur de l'épaule, déglutition ; NIHSS pour la gravité, Rankin modifié pour le handicap"
+     ],
+     "imaging": [
+      "Scanner ou IRM en urgence : distingue infarctus et hémorragie et décide de la thrombolyse ou de la thrombectomie",
+      "L'IRM de diffusion montre l'infarctus ; l'angioscanner ou l'angio-IRM trouve l'artère occluse ; Holter ECG et échographie cardiaque cherchent une source d'embolie"
+     ],
+     "differential": [
+      "Accident ischémique transitoire (les symptômes régressent, en général en moins d'une heure)",
+      "Hypoglycémie, migraine avec aura, crise d'épilepsie suivie d'un déficit transitoire (paralysie de Todd)",
+      "Tumeur cérébrale ou hématome sous-dural (installation plus progressive)",
+      "Poussée de sclérose en plaques",
+      "Trouble neurologique fonctionnel"
+     ],
+     "treatment": [
+      "Urgence : unité neurovasculaire ; thrombolyse avant 4 h 30 et thrombectomie jusqu'à 24 h chez certains patients ; puis prévention secondaire (antiagrégants ou anticoagulants, tension, statines)",
+      "Mobilisation précoce dès que l'état est stable, en séances courtes et fréquentes : la mobilisation très précoce et intensive dans les 24 h a fait moins bien dans l'essai AVERT",
+      "Rééducation orientée vers la tâche, répétitive et intensive, sur des activités réelles (assis-debout, marche, atteinte, préhension) : la quantité de pratique compte plus que le nom de la méthode",
+      "Les approches de Bobath (neurodéveloppementale) et de Brunnstrom ne font pas mieux que l'entraînement orienté vers la tâche ; les stades de Brunnstrom restent une façon de décrire la récupération",
+      "Membre supérieur : thérapie par contrainte induite (CIMT) s'il existe une extension active du poignet et des doigts ; thérapie miroir, électrostimulation et robotique en complément",
+      "Marche : tapis roulant ou marche au sol, systèmes électromécaniques pour les non-marchants ; releveur (orthèse cheville-pied) ou stimulation du nerf fibulaire pour le pied tombant",
+      "Spasticité : installation, postures, étirements et utilisation active ; toxine botulique pour une spasticité focale, toujours associée à la rééducation",
+      "Épaule : manutention et installation soigneuses, bras soutenu en position assise, pas de poulie au-dessus de la tête ; traiter tôt un syndrome épaule-main (SDRC)",
+      "Négligence : entraînement à l'exploration visuelle, adaptation prismatique ; éducation de l'entourage ; objectifs partagés et retour à domicile avec l'équipe (ergothérapie, orthophonie)"
+     ],
+     "redflags": [
+      "Nouveaux signes neurologiques brutaux : appeler le 15 (chaque minute compte)",
+      "Céphalée intense, vomissements, somnolence : saignement ou œdème cérébral",
+      "Toux en buvant : risque de pneumopathie d'inhalation",
+      "Mollet gonflé ou essoufflement : thrombose veineuse profonde, embolie pulmonaire",
+      "Tristesse, repli : la dépression post-AVC est fréquente et se traite"
+     ],
+     "prognosis": "L'essentiel de la récupération motrice se fait pendant les 3 premiers mois, puis ralentit. Une abduction de l'épaule et une extension des doigts présentes dès les premiers jours prédisent fortement un membre supérieur fonctionnel. Environ deux tiers des survivants remarchent seuls, mais beaucoup gardent une main déficitaire ; la pratique apporte encore des progrès des années après l'AVC."
+    },
+    "case": "Un homme de 68 ans en fibrillation atriale, qui avait arrêté son anticoagulant, s'est réveillé sans pouvoir lever le bras droit et ne trouvait plus ses mots. Trois semaines plus tard, son coude et son poignet droits restent fléchis contre le corps, sa jambe droite fauche à la marche et ses réflexes droits sont vifs."
+   },
+   "tests": [
+    "babinski",
+    "modified-ashworth",
+    "tardieu",
+    "pronator-drift",
+    "mingazzini",
+    "fugl-meyer",
+    "ten-metre-walk",
+    "glasgow"
+   ]
+  },
+  {
+   "id": "parkinson",
+   "level": 1,
+   "affected": [
+    "Midbrain"
+   ],
+   "involved": [
+    "Putamen@B",
+    "Caudate nucleus@B",
+    "Globus pallidus@B",
+    "Thalamus@B"
+   ],
+   "marks": [],
+   "view": [
+    -0.45,
+    0.45,
+    0.77
+   ],
+   "radius": 0.12,
+   "bones": "faint",
+   "refs": [
+    "Bloem BR, Okun MS, Klein C. Parkinson's disease. Lancet 2021;397:2284-2303",
+    "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015;30:1591-1601",
+    "Keus SHJ et al. European Physiotherapy Guideline for Parkinson's Disease. KNGF/ParkinsonNet, 2014",
+    "Ebersbach G et al. Comparing exercise in Parkinson's disease: the Berlin LSVT BIG study. Mov Disord 2010;25:1902-1908",
+    "Nieuwboer A et al. Cueing training in the home improves gait-related mobility in Parkinson's disease: the RESCUE trial. J Neurol Neurosurg Psychiatry 2007;78:134-140",
+    "HAS. Guide du parcours de soins : maladie de Parkinson, 2016"
+   ],
+   "en": {
+    "name": "Parkinson's disease",
+    "aka": "Idiopathic Parkinson disease, parkinsonism",
+    "summary": "A slowly progressive degeneration of the dopamine-making neurons of the substantia nigra, in the midbrain, which drive the basal ganglia (putamen, caudate, globus pallidus). The core sign is slowness and smallness of movement (bradykinesia), with rigidity and a resting tremor, usually starting on one side. Walking becomes shuffling, with freezing and falls later on. Medication works well for years, and exercise and physiotherapy are part of the treatment from diagnosis.",
+    "sections": {
+     "causes": [
+      "Loss of dopamine neurons in the substantia nigra with Lewy bodies (alpha-synuclein); cause mostly unknown",
+      "Age (usually after 60), a few genes (LRRK2, GBA), pesticides; men slightly more often",
+      "Not idiopathic Parkinson: drug-induced parkinsonism (antipsychotics), vascular parkinsonism, atypical syndromes (multiple system atrophy, progressive supranuclear palsy)"
+     ],
+     "symptoms": [
+      "Slowness, small movements that shrink with repetition (micrographia, soft voice), reduced arm swing",
+      "Resting tremor of one hand (pill-rolling), stiffness, stooped posture",
+      "Shuffling gait, hurried small steps (festination), freezing at doorways and turns, falls in later stages",
+      "Non-motor signs, often earlier: loss of smell, constipation, acting out dreams (REM sleep behaviour disorder), depression, low blood pressure on standing, later cognitive decline"
+     ],
+     "exam": [
+      "Bradykinesia (finger tapping that slows and shrinks) plus rigidity (cogwheel) or resting tremor (MDS criteria)",
+      "Gait: step length, arm swing, turning, freezing; Timed Up and Go (with a dual task), 10-metre walk, Mini-BESTest",
+      "Pull test for postural instability; Hoehn and Yahr stage; MDS-UPDRS",
+      "Transfers (getting out of bed and up from a chair), falls history, physical activity, voice and swallowing"
+     ],
+     "imaging": [
+      "The diagnosis is clinical; brain MRI is normal in Parkinson's disease and helps exclude other causes",
+      "DaTscan (dopamine transporter imaging) when in doubt, for example tremor versus essential tremor"
+     ],
+     "differential": [
+      "Essential tremor (action tremor, both hands, no slowness)",
+      "Drug-induced parkinsonism (symmetrical, antipsychotics, some anti-sickness drugs)",
+      "Vascular parkinsonism (legs more than arms, white matter lesions)",
+      "Progressive supranuclear palsy, multiple system atrophy (early falls, poor response to levodopa)",
+      "Normal pressure hydrocephalus (gait, memory, urine)"
+     ],
+     "treatment": [
+      "Medication: levodopa, dopamine agonists, MAO-B inhibitors; later deep brain stimulation (subthalamic nucleus) or pumps for motor fluctuations",
+      "Regular exercise from diagnosis: aerobic training, strength, balance, treadmill, dancing or tai chi; it improves function and may slow decline",
+      "Cueing for gait and freezing: visual lines on the floor, rhythmic auditory cues (metronome, music), counting, attention to big steps",
+      "Cognitive movement strategies for complex tasks: break into steps, rehearse mentally (getting up from bed, turning in bed)",
+      "LSVT BIG: intensive training of large-amplitude movements (16 sessions in 4 weeks); LSVT LOUD with the speech therapist",
+      "Falls prevention: balance and dual-task training, home safety, walking aid if needed; train when the drugs work (on period)",
+      "Respiratory and swallowing care, posture (camptocormia), and support for the carer"
+     ],
+     "redflags": [
+      "Sudden worsening: infection, drug change or missed doses (never stop levodopa abruptly: risk of a severe hyperthermic syndrome)",
+      "Hallucinations or confusion",
+      "Repeated falls, fainting on standing",
+      "Choking and weight loss"
+     ],
+     "prognosis": "A slowly progressive disease over many years: most people stay independent for 10 years or more with treatment. Motor fluctuations and dyskinesia appear after some years of levodopa; falls, swallowing problems and cognitive decline mark the late stages. Active people do better."
+    },
+    "case": "A 66-year-old retired teacher's handwriting has become small and his wife says he no longer swings his left arm. His left hand shakes when it rests on his lap and stops when he reaches for his cup. He takes short steps, gets stuck at the kitchen door, and his finger taps get smaller and slower."
+   },
+   "fr": {
+    "name": "Maladie de Parkinson",
+    "aka": "Maladie de Parkinson idiopathique, syndrome parkinsonien",
+    "summary": "Une dégénérescence lentement progressive des neurones dopaminergiques de la substance noire, dans le mésencéphale, qui commandent les noyaux gris centraux (putamen, noyau caudé, pallidum). Le signe central est la lenteur et la diminution d'amplitude des mouvements (akinésie, bradykinésie), avec une rigidité et un tremblement de repos, débutant en général d'un côté. La marche devient traînante, avec plus tard des enrayages cinétiques (freezing) et des chutes. Le traitement médicamenteux est efficace pendant des années, et l'activité physique et la kinésithérapie font partie du traitement dès le diagnostic.",
+    "sections": {
+     "causes": [
+      "Perte des neurones dopaminergiques de la substance noire avec corps de Lewy (alpha-synucléine) ; cause le plus souvent inconnue",
+      "Âge (le plus souvent après 60 ans), quelques gènes (LRRK2, GBA), pesticides (maladie professionnelle agricole) ; un peu plus d'hommes",
+      "Ce n'est pas un Parkinson idiopathique : syndrome parkinsonien médicamenteux (neuroleptiques), parkinsonisme vasculaire, syndromes atypiques (atrophie multisystématisée, paralysie supranucléaire progressive)"
+     ],
+     "symptoms": [
+      "Lenteur, mouvements petits qui diminuent à la répétition (micrographie, voix faible), perte du ballant du bras",
+      "Tremblement de repos d'une main (émiettement), raideur, posture penchée en avant",
+      "Marche à petits pas traînants, accélération involontaire (festination), freezing aux portes et aux demi-tours, chutes aux stades avancés",
+      "Signes non moteurs, souvent plus précoces : perte de l'odorat, constipation, troubles du comportement en sommeil paradoxal, dépression, hypotension orthostatique, plus tard troubles cognitifs"
+     ],
+     "exam": [
+      "Akinésie (tapotement des doigts qui ralentit et diminue) avec rigidité (en roue dentée) ou tremblement de repos (critères MDS)",
+      "Marche : longueur du pas, ballant des bras, demi-tour, freezing ; Timed Up and Go (avec double tâche), test de marche de 10 mètres, Mini-BESTest",
+      "Pull test pour l'instabilité posturale ; stade de Hoehn et Yahr ; MDS-UPDRS",
+      "Transferts (sortir du lit, se lever d'une chaise), chutes, activité physique, voix et déglutition"
+     ],
+     "imaging": [
+      "Le diagnostic est clinique ; l'IRM cérébrale est normale dans la maladie de Parkinson et aide à exclure d'autres causes",
+      "DaTscan (scintigraphie du transporteur de la dopamine) en cas de doute, par exemple face à un tremblement essentiel"
+     ],
+     "differential": [
+      "Tremblement essentiel (tremblement d'action des deux mains, sans akinésie)",
+      "Syndrome parkinsonien médicamenteux (symétrique, neuroleptiques, certains antiémétiques)",
+      "Parkinsonisme vasculaire (membres inférieurs plus que supérieurs, lésions de la substance blanche)",
+      "Paralysie supranucléaire progressive, atrophie multisystématisée (chutes précoces, mauvaise réponse à la lévodopa)",
+      "Hydrocéphalie à pression normale (marche, mémoire, troubles urinaires)"
+     ],
+     "treatment": [
+      "Médicaments : lévodopa, agonistes dopaminergiques, IMAO-B ; plus tard stimulation cérébrale profonde (noyau subthalamique) ou pompes pour les fluctuations motrices",
+      "Activité physique régulière dès le diagnostic : réentraînement aérobie, renforcement, équilibre, tapis roulant, danse ou tai-chi ; elle améliore la fonction et pourrait ralentir le déclin",
+      "Indiçage (cueing) pour la marche et le freezing : repères visuels au sol, rythme sonore (métronome, musique), comptage, attention portée aux grands pas",
+      "Stratégies cognitives pour les tâches complexes : découper en étapes, répéter mentalement (se lever du lit, se retourner dans le lit)",
+      "LSVT BIG : entraînement intensif de mouvements de grande amplitude (16 séances en 4 semaines) ; LSVT LOUD avec l'orthophoniste",
+      "Prévention des chutes : équilibre et double tâche, aménagement du domicile, aide technique si besoin ; travailler pendant les périodes « on »",
+      "Kinésithérapie respiratoire et déglutition, posture (camptocormie), soutien de l'aidant"
+     ],
+     "redflags": [
+      "Aggravation brutale : infection, changement ou oubli de traitement (ne jamais arrêter brutalement la lévodopa : risque de syndrome malin)",
+      "Hallucinations ou confusion",
+      "Chutes répétées, malaises au lever",
+      "Fausses routes et amaigrissement"
+     ],
+     "prognosis": "Une maladie lentement évolutive sur de nombreuses années : la plupart des patients restent autonomes 10 ans ou plus sous traitement. Les fluctuations motrices et les dyskinésies apparaissent après quelques années de lévodopa ; chutes, troubles de la déglutition et déclin cognitif marquent les stades tardifs. Les patients actifs évoluent mieux."
+    },
+    "case": "L'écriture d'un professeur retraité de 66 ans est devenue minuscule et sa femme remarque qu'il ne balance plus le bras gauche. Sa main gauche tremble quand elle repose sur ses genoux et s'arrête quand il prend sa tasse. Il marche à petits pas, reste bloqué à la porte de la cuisine, et ses tapotements de doigts deviennent de plus en plus petits et lents."
+   },
+   "tests": [
+    "ten-metre-walk",
+    "pull-test"
+   ]
+  },
+  {
+   "id": "multiple-sclerosis",
+   "level": 1,
+   "affected": [
+    "Corpus callosum",
+    "Optic nerve",
+    "Pons",
+    "Cerebellum"
+   ],
+   "involved": [
+    "Lateral ventricle@B",
+    "Central canal of spinal cord"
+   ],
+   "marks": [],
+   "view": [
+    -0.8,
+    0.35,
+    0.45
+   ],
+   "radius": 0.14,
+   "bones": "faint",
+   "refs": [
+    "Thompson AJ et al. Diagnosis of multiple sclerosis: 2017 revisions of the McDonald criteria. Lancet Neurol 2018;17:162-173",
+    "Heine M et al. Exercise therapy for fatigue in multiple sclerosis. Cochrane Database Syst Rev 2015;(9):CD009956",
+    "Dalgas U, Stenager E, Ingemann-Hansen T. Multiple sclerosis and physical exercise: recommendations for the application of resistance-, endurance- and combined training. Mult Scler 2008;14:35-53",
+    "Kalb R et al. Exercise and lifestyle physical activity recommendations for people with multiple sclerosis throughout the disease course. Mult Scler 2020;26:1459-1469",
+    "Kurtzke JF. Rating neurologic impairment in multiple sclerosis: an expanded disability status scale (EDSS). Neurology 1983;33:1444-1452"
+   ],
+   "en": {
+    "name": "Multiple sclerosis",
+    "aka": "MS",
+    "summary": "An immune disease of the central nervous system in which patches of inflammation strip the myelin from nerve fibres (plaques), scattered in space (around the ventricles, the corpus callosum, the brainstem, the cerebellum, the spinal cord, the optic nerves) and in time. It usually starts in young adults, more often women, with relapses that recover (relapsing-remitting MS), and may later become progressive. Fatigue is the most common and disabling symptom. Physiotherapy keeps people active: exercise is safe and reduces fatigue.",
+    "sections": {
+     "causes": [
+      "Autoimmune demyelination in genetically susceptible people",
+      "Risk factors: Epstein-Barr virus infection, low vitamin D and sunlight, smoking, obesity in adolescence",
+      "Onset 20 to 40 years, women about 3 times more often"
+     ],
+     "symptoms": [
+      "Relapses over days: blurred painful vision in one eye (optic neuritis), numbness or tingling, weakness, double vision, unsteadiness",
+      "Fatigue (in most), heat sensitivity (symptoms worsen with heat or effort: Uhthoff phenomenon)",
+      "Electric shock down the spine on bending the neck (Lhermitte sign), bladder urgency, spasticity, pain, cognitive and mood changes",
+      "Progressive forms: slowly worsening walking with spastic or ataxic gait"
+     ],
+     "exam": [
+      "Mixed signs from several sites: pyramidal (spasticity, brisk reflexes, Babinski), cerebellar (ataxia, intention tremor), sensory (Romberg), brainstem (nystagmus)",
+      "Walking: Timed 25-foot walk or 10-metre walk, 2- or 6-minute walk (fatigability), balance (Berg)",
+      "Fatigue scales (Modified Fatigue Impact Scale), spasticity (Ashworth), EDSS for disability",
+      "Check bladder, skin, falls, and heat tolerance before exercise"
+     ],
+     "imaging": [
+      "MRI of the brain and spinal cord: plaques around the ventricles, under the cortex, in the brainstem, cerebellum and cord; new or enhancing lesions show activity (McDonald 2017 criteria)",
+      "Cerebrospinal fluid: oligoclonal bands; visual evoked potentials"
+     ],
+     "differential": [
+      "Neuromyelitis optica and MOG antibody disease (severe optic neuritis, long cord lesions)",
+      "Small-vessel disease, vasculitis, lupus",
+      "Vitamin B12 deficiency (cord and nerve damage)",
+      "Cervical myelopathy, a brain tumour",
+      "Functional neurological disorder"
+     ],
+     "treatment": [
+      "Relapses: high-dose corticosteroids; disease-modifying treatments (interferons, oral drugs, monoclonal antibodies) reduce relapses",
+      "Exercise: aerobic and resistance training 2 to 3 times a week at moderate intensity; it reduces fatigue and improves walking without triggering relapses",
+      "Fatigue management: energy conservation, pacing, rest breaks; cooling (cold drinks, cooling vest, cool water for the pool) for heat sensitivity",
+      "Balance and gait training; walking aids, ankle-foot orthosis or functional electrical stimulation for foot drop",
+      "Spasticity: stretching, standing, active exercise; baclofen, tizanidine, botulinum toxin, intrathecal baclofen in severe cases",
+      "Pelvic floor rehabilitation for bladder symptoms; respiratory care and positioning in advanced stages",
+      "Work and education: stay active and in work, cognitive rehabilitation"
+     ],
+     "redflags": [
+      "New symptoms lasting over 24 h: possible relapse, see the neurologist",
+      "Fever with worsening (pseudo-relapse from infection, often urinary)",
+      "Sudden loss of vision",
+      "Swallowing or breathing problems in advanced disease"
+     ],
+     "prognosis": "Very variable. Most people start with relapsing-remitting MS; modern treatments have made disability much less frequent. Without treatment about half needed a stick 15 to 20 years after onset. A progressive course from the start (about 10 to 15%) has the poorest outlook."
+    },
+    "case": "A 29-year-old woman had a week of blurred, painful vision in her left eye last year, which cleared. Now her legs tingle, she feels an electric shock down her back when she bends her head forward, and she is exhausted by mid-afternoon, worse after a hot shower. Her reflexes are brisk and one plantar response is extensor."
+   },
+   "fr": {
+    "name": "Sclérose en plaques",
+    "aka": "SEP",
+    "summary": "Une maladie immunitaire du système nerveux central : des foyers d'inflammation détruisent la myéline des fibres nerveuses (plaques), disséminés dans l'espace (autour des ventricules, corps calleux, tronc cérébral, cervelet, moelle, nerfs optiques) et dans le temps. Elle débute en général chez l'adulte jeune, plus souvent la femme, par des poussées qui récupèrent (forme rémittente-récurrente), et peut devenir progressive. La fatigue est le symptôme le plus fréquent et le plus invalidant. La kinésithérapie garde les patients actifs : l'exercice est sans danger et réduit la fatigue.",
+    "sections": {
+     "causes": [
+      "Démyélinisation auto-immune sur un terrain génétique",
+      "Facteurs de risque : infection par le virus d'Epstein-Barr, carence en vitamine D et faible ensoleillement, tabac, obésité à l'adolescence",
+      "Début entre 20 et 40 ans, environ 3 femmes pour 1 homme"
+     ],
+     "symptoms": [
+      "Poussées sur quelques jours : baisse de vision douloureuse d'un œil (névrite optique rétrobulbaire), fourmillements, faiblesse, vision double, instabilité",
+      "Fatigue (chez la plupart), thermosensibilité (aggravation à la chaleur ou à l'effort : phénomène d'Uhthoff)",
+      "Décharge électrique dans le dos à la flexion du cou (signe de Lhermitte), urgenturies, spasticité, douleurs, troubles cognitifs et de l'humeur",
+      "Formes progressives : aggravation lente de la marche, spastique ou ataxique"
+     ],
+     "exam": [
+      "Signes d'atteintes multiples : pyramidaux (spasticité, réflexes vifs, Babinski), cérébelleux (ataxie, tremblement intentionnel), sensitifs (Romberg), du tronc cérébral (nystagmus)",
+      "Marche : test des 25 pieds chronométré ou de 10 mètres, test de 2 ou 6 minutes (fatigabilité), équilibre (Berg)",
+      "Échelles de fatigue (EMIF-SEP, MFIS), spasticité (Ashworth), EDSS pour le handicap",
+      "Vérifier vessie, peau, chutes et tolérance à la chaleur avant l'effort"
+     ],
+     "imaging": [
+      "IRM cérébrale et médullaire : plaques périventriculaires, juxtacorticales, du tronc cérébral, du cervelet et de la moelle ; des lésions nouvelles ou rehaussées signent l'activité (critères de McDonald 2017)",
+      "Ponction lombaire : bandes oligoclonales ; potentiels évoqués visuels"
+     ],
+     "differential": [
+      "Neuromyélite optique et maladie à anticorps anti-MOG (névrite optique sévère, longues lésions médullaires)",
+      "Maladie des petites artères, vascularite, lupus",
+      "Carence en vitamine B12 (atteinte médullaire et nerveuse)",
+      "Myélopathie cervicarthrosique, tumeur cérébrale",
+      "Trouble neurologique fonctionnel"
+     ],
+     "treatment": [
+      "Poussées : corticoïdes à forte dose ; traitements de fond (interférons, traitements oraux, anticorps monoclonaux) qui réduisent les poussées",
+      "Exercice : réentraînement aérobie et renforcement 2 à 3 fois par semaine à intensité modérée ; il réduit la fatigue et améliore la marche sans déclencher de poussée",
+      "Gestion de la fatigue : économie d'énergie, fractionnement de l'effort, pauses ; refroidissement (boissons fraîches, gilet réfrigérant, piscine pas trop chaude) en cas de thermosensibilité",
+      "Travail de l'équilibre et de la marche ; aides techniques, releveur ou électrostimulation fonctionnelle pour le pied tombant",
+      "Spasticité : étirements, verticalisation, exercice actif ; baclofène, tizanidine, toxine botulique, baclofène intrathécal dans les formes sévères",
+      "Rééducation périnéale pour les troubles urinaires ; kinésithérapie respiratoire et installation aux stades avancés",
+      "Vie professionnelle : rester actif et au travail, remédiation cognitive"
+     ],
+     "redflags": [
+      "Nouveau symptôme de plus de 24 h : possible poussée, avis du neurologue",
+      "Fièvre avec aggravation (pseudo-poussée sur infection, souvent urinaire)",
+      "Perte brutale de la vision",
+      "Troubles de la déglutition ou respiratoires aux stades avancés"
+     ],
+     "prognosis": "Très variable. La plupart débutent par une forme rémittente-récurrente ; les traitements modernes ont rendu le handicap bien moins fréquent. Sans traitement, environ la moitié avait besoin d'une canne 15 à 20 ans après le début. Une forme progressive d'emblée (10 à 15 % environ) a le pronostic le moins bon."
+    },
+    "case": "Une femme de 29 ans a eu l'an dernier une semaine de vision floue et douloureuse de l'œil gauche, qui a régressé. Aujourd'hui ses jambes fourmillent, elle ressent une décharge électrique dans le dos quand elle penche la tête en avant, et elle est épuisée dès le milieu d'après-midi, davantage après une douche chaude. Ses réflexes sont vifs et un réflexe cutané plantaire est en extension."
+   },
+   "tests": [
+    "babinski",
+    "modified-ashworth",
+    "pronator-drift",
+    "mingazzini",
+    "romberg",
+    "finger-to-nose",
+    "heel-to-shin",
+    "ten-metre-walk",
+    "lhermitte"
+   ]
+  },
+  {
+   "id": "spinal-cord-injury",
+   "level": 2,
+   "affected": [
+    "Sixth cervical vertebra",
+    "Anterior root of spinal nerve",
+    "Posterior root of spinal nerve"
+   ],
+   "involved": [
+    "Fifth cervical vertebra",
+    "Seventh cervical vertebra",
+    "Long head of biceps brachii",
+    "Extensor carpi radialis longus",
+    "Lateral head of triceps brachii"
+   ],
+   "marks": [],
+   "view": [
+    -0.7,
+    0.3,
+    0.6
+   ],
+   "radius": 0.4,
+   "bones": "faint",
+   "move": {
+    "frames": [
+     {
+      "elbow.R/flex": 90,
+      "wrist.R/flex": 30
+     },
+     {
+      "elbow.R/flex": 90,
+      "wrist.R/flex": -45
+     },
+     {
+      "elbow.R/flex": 90,
+      "wrist.R/flex": -45
+     },
+     {
+      "elbow.R/flex": 90,
+      "wrist.R/flex": 30
+     }
+    ],
+    "hot": [],
+    "en": "Tenodesis grasp in a C6 tetraplegia: the wrist extensors (C6) work but the finger muscles (C7 to T1) do not. Extending the wrist pulls the fingers closed passively, flexing it lets them open: the physio keeps the long finger flexors slightly short for this (never stretch the wrist and fingers into extension together). The model cannot move the fingers.",
+    "fr": "Préhension par effet ténodèse dans une tétraplégie C6 : les extenseurs du poignet (C6) fonctionnent mais pas les muscles des doigts (C7 à T1). L'extension du poignet ferme passivement les doigts, sa flexion les ouvre : le kiné garde pour cela les fléchisseurs des doigts un peu courts (ne jamais étirer ensemble poignet et doigts en extension). Le modèle ne peut pas bouger les doigts."
+   },
+   "refs": [
+    "Kirshblum SC et al. International standards for neurological classification of spinal cord injury (revised 2011). J Spinal Cord Med 2011;34:535-546",
+    "Ahuja CS et al. Traumatic spinal cord injury. Nat Rev Dis Primers 2017;3:17018",
+    "Krassioukov A et al. A systematic review of the management of autonomic dysreflexia after spinal cord injury. Arch Phys Med Rehabil 2009;90:682-695",
+    "Harvey L. Management of spinal cord injuries: a guide for physiotherapists. Edinburgh: Churchill Livingstone Elsevier, 2008",
+    "Martin Ginis KA et al. Evidence-based scientific exercise guidelines for adults with spinal cord injury: an update and a new guideline. Spinal Cord 2018;56:308-321"
+   ],
+   "en": {
+    "name": "Spinal cord injury",
+    "aka": "Tetraplegia, paraplegia (SCI)",
+    "summary": "Damage to the spinal cord cuts the pathways between the brain and the body below the level of injury: tetraplegia after a cervical injury (arms, trunk and legs), paraplegia after a thoracic or lumbar one. The injury is described by its neurological level and its completeness on the ASIA Impairment Scale (AIS A complete to E normal). Here a C5-C6 fracture-dislocation leaves a C6 tetraplegia: elbow flexion and wrist extension work, the triceps and hands do not. Rehabilitation aims at the highest independence the level allows and at preventing complications. The model has no spinal cord: the spinal roots and the C6 vertebra stand in for it.",
+    "sections": {
+     "causes": [
+      "Trauma (most): road accidents, falls (rising in older people with a stiff spine), diving into shallow water, sport, violence",
+      "Non-traumatic: tumour, spinal cord ischaemia, infection, cervical myelopathy, multiple sclerosis",
+      "Young men and older adults after falls; the cervical level is the most common"
+     ],
+     "symptoms": [
+      "Weakness or paralysis and loss of sensation below the level",
+      "Spinal shock early (flaccid, no reflexes for days to weeks), then spasticity below the level",
+      "Bladder, bowel and sexual dysfunction; breathing weakness in cervical and high thoracic injuries",
+      "Above T6: autonomic dysreflexia (sudden very high blood pressure, pounding headache, sweating and flushing above the level, triggered by a full bladder or other pain below)"
+     ],
+     "exam": [
+      "ASIA (ISNCSCI) examination: key muscles, light touch and pin prick of each dermatome, S4-S5 (anal) sensation and contraction",
+      "Neurological level, AIS grade, zone of partial preservation; incomplete syndromes (central cord, Brown-Séquard, anterior cord)",
+      "Breathing (vital capacity, cough), skin, joint range, spasticity, sitting balance",
+      "Function: Spinal Cord Independence Measure (SCIM), wheelchair skills, transfers"
+     ],
+     "imaging": [
+      "CT of the spine for fractures; MRI for the cord (compression, bleeding, swelling)",
+      "Later: bladder studies, X-rays for heterotopic ossification around the hips"
+     ],
+     "differential": [
+      "Cervical myelopathy or tumour compressing the cord (slow onset)",
+      "Guillain-Barré syndrome (flaccid, ascending, no sensory level)",
+      "Transverse myelitis, spinal cord infarct",
+      "Cauda equina syndrome (lower motor neuron, saddle anaesthesia)"
+     ],
+     "treatment": [
+      "Acute: immobilise the spine, keep blood pressure up, surgical decompression and stabilisation early",
+      "Respiratory physiotherapy: assisted cough (manual or mechanical), breathing exercises, abdominal binder; ventilation in high lesions",
+      "Prevent complications: positioning and turning (pressure ulcers), daily passive range of motion, standing frames, management of spasticity",
+      "Tetraplegia: tenodesis grip (keep the finger flexors slightly short), upper limb strengthening, splints; tendon or nerve transfers later",
+      "Rehabilitation by level: sitting balance, transfers, wheelchair skills; walking training (body-weight-supported, robotic, orthoses) in incomplete injuries",
+      "Lifelong exercise: aerobic and strength training at least twice a week (SCI guidelines), sport",
+      "Teach the patient and family to recognise and treat autonomic dysreflexia; bladder and bowel programmes; psychological support, return to home, work and driving"
+     ],
+     "redflags": [
+      "Autonomic dysreflexia: sit the patient up, loosen clothes, find and remove the trigger (blocked catheter, full bladder, faecal impaction, pressure sore); a medical emergency",
+      "Breathing difficulty, weak cough, fever: chest infection",
+      "Calf or thigh swelling: deep vein thrombosis",
+      "Loss of function years later: syringomyelia (a cyst in the cord) or a new compression"
+     ],
+     "prognosis": "Depends on the level and on completeness: AIS A injuries rarely regain walking, while most AIS C and D patients walk again. Most recovery happens in the first 6 to 12 months; sacral sparing is a good sign. Life expectancy has improved but stays shorter, mainly from breathing and cardiovascular causes."
+    },
+    "case": "A 19-year-old dived into a shallow river and hit his head. Two months later he can bend his elbows and lift his wrists, but cannot straighten his elbows or move his fingers; he has no feeling below the nipples except around the anus. Last week, with a blocked catheter, he had a pounding headache, sweating of the face and a blood pressure of 200/110."
+   },
+   "fr": {
+    "name": "Blessé médullaire",
+    "aka": "Tétraplégie, paraplégie, lésion de la moelle épinière",
+    "summary": "Une lésion de la moelle épinière interrompt les voies entre le cerveau et le corps sous le niveau lésionnel : tétraplégie après une lésion cervicale (membres supérieurs, tronc et membres inférieurs), paraplégie après une lésion thoracique ou lombaire. La lésion se décrit par son niveau neurologique et son caractère complet ou non sur l'échelle ASIA (AIS A complète à E normale). Ici une fracture-luxation C5-C6 laisse une tétraplégie C6 : la flexion du coude et l'extension du poignet fonctionnent, pas le triceps ni les mains. La rééducation vise l'autonomie maximale permise par le niveau et la prévention des complications. Le modèle n'a pas de moelle : les racines rachidiennes et la vertèbre C6 la représentent.",
+    "sections": {
+     "causes": [
+      "Traumatismes (la majorité) : accidents de la route, chutes (de plus en plus chez la personne âgée au rachis enraidi), plongeon en eau peu profonde, sport, violences",
+      "Causes non traumatiques : tumeur, ischémie médullaire, infection, myélopathie cervicarthrosique, sclérose en plaques",
+      "Hommes jeunes et personnes âgées après une chute ; le niveau cervical est le plus fréquent"
+     ],
+     "symptoms": [
+      "Paralysie et perte de sensibilité sous le niveau",
+      "Choc spinal au début (paralysie flasque, aréflexie pendant des jours à des semaines), puis spasticité sous la lésion",
+      "Troubles vésico-sphinctériens, digestifs et sexuels ; insuffisance respiratoire dans les lésions cervicales et thoraciques hautes",
+      "Au-dessus de T6 : hyperréflexie autonome (poussée hypertensive brutale, céphalée pulsatile, sueurs et rougeur au-dessus du niveau, déclenchée par une vessie pleine ou une autre épine irritative sous la lésion)"
+     ],
+     "exam": [
+      "Examen ASIA (ISNCSCI) : muscles clés, tact léger et piqûre de chaque dermatome, sensibilité et contraction anales (S4-S5)",
+      "Niveau neurologique, grade AIS, zone de préservation partielle ; syndromes incomplets (centromédullaire, Brown-Séquard, syndrome antérieur)",
+      "Respiration (capacité vitale, toux), peau, amplitudes, spasticité, équilibre assis",
+      "Fonction : Spinal Cord Independence Measure (SCIM), maniement du fauteuil roulant, transferts"
+     ],
+     "imaging": [
+      "Scanner du rachis pour les fractures ; IRM pour la moelle (compression, hémorragie, œdème)",
+      "Plus tard : bilan urodynamique, radiographies à la recherche de para-ostéo-arthropathies neurogènes (POAN) des hanches"
+     ],
+     "differential": [
+      "Myélopathie cervicarthrosique ou tumeur comprimant la moelle (installation lente)",
+      "Syndrome de Guillain-Barré (flasque, ascendant, sans niveau sensitif)",
+      "Myélite transverse, infarctus médullaire",
+      "Syndrome de la queue de cheval (atteinte périphérique, anesthésie en selle)"
+     ],
+     "treatment": [
+      "Phase aiguë : immobilisation du rachis, maintien de la pression artérielle, décompression et stabilisation chirurgicales précoces",
+      "Kinésithérapie respiratoire : toux assistée (manuelle ou instrumentale), exercices ventilatoires, sangle abdominale ; ventilation dans les lésions hautes",
+      "Prévention des complications : installation et retournements (escarres), mobilisations passives quotidiennes, verticalisation, traitement de la spasticité",
+      "Tétraplégie : préhension par effet ténodèse (garder les fléchisseurs des doigts un peu courts), renforcement des membres supérieurs, orthèses ; transferts tendineux ou nerveux plus tard",
+      "Rééducation selon le niveau : équilibre assis, transferts, maniement du fauteuil ; rééducation de la marche (allègement du poids du corps, robotique, orthèses) dans les lésions incomplètes",
+      "Activité physique à vie : endurance et renforcement au moins deux fois par semaine (recommandations SCI), handisport",
+      "Apprendre au patient et à ses proches à reconnaître et traiter l'hyperréflexie autonome ; programmes vésical et intestinal ; soutien psychologique, retour à domicile, au travail et à la conduite"
+     ],
+     "redflags": [
+      "Hyperréflexie autonome : asseoir le patient, desserrer les vêtements, chercher et supprimer la cause (sonde bouchée, globe vésical, fécalome, escarre) ; une urgence médicale",
+      "Gêne respiratoire, toux faible, fièvre : infection pulmonaire",
+      "Gonflement du mollet ou de la cuisse : thrombose veineuse profonde",
+      "Perte de fonction des années après : syringomyélie (cavité dans la moelle) ou nouvelle compression"
+     ],
+     "prognosis": "Dépend du niveau et du caractère complet : les lésions AIS A récupèrent rarement la marche, alors que la plupart des AIS C et D remarchent. L'essentiel de la récupération se fait en 6 à 12 mois ; une préservation sacrée est de bon pronostic. L'espérance de vie s'est améliorée mais reste plus courte, surtout par des causes respiratoires et cardiovasculaires."
+    },
+    "case": "Un jeune homme de 19 ans a plongé dans une rivière peu profonde et s'est cogné la tête. Deux mois plus tard, il fléchit les coudes et relève les poignets, mais ne peut ni tendre les coudes ni bouger les doigts ; il ne sent plus rien sous les mamelons, sauf autour de l'anus. La semaine dernière, sonde bouchée, il a eu une céphalée pulsatile, des sueurs du visage et une tension à 200/110."
+   },
+   "tests": [
+    "babinski",
+    "modified-ashworth",
+    "tardieu",
+    "ten-metre-walk",
+    "asia-exam",
+    "mrc-testing"
+   ]
+  },
+  {
+   "id": "tbi",
+   "level": 2,
+   "affected": [
+    "Orbital gyrus@B",
+    "Inferior temporal gyrus@B",
+    "Corpus callosum"
+   ],
+   "involved": [
+    "Superior frontal gyrus@B",
+    "Midbrain"
+   ],
+   "marks": [],
+   "view": [
+    -0.75,
+    0.25,
+    0.6
+   ],
+   "radius": 0.14,
+   "bones": "faint",
+   "refs": [
+    "Maas AIR et al. Traumatic brain injury: integrated approaches to improve prevention, clinical care, and research. Lancet Neurol 2017;16:987-1048",
+    "Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. Lancet 1974;2:81-84",
+    "Hellweg S, Johannes S. Physiotherapy after traumatic brain injury: a systematic review of the literature. Brain Inj 2008;22:365-373",
+    "Turner-Stokes L et al. Multi-disciplinary rehabilitation for acquired brain injury in adults of working age. Cochrane Database Syst Rev 2015;(12):CD004170"
+   ],
+   "en": {
+    "name": "Traumatic brain injury",
+    "aka": "TBI, head injury",
+    "summary": "Brain damage from a blow or a sudden acceleration of the head. The brain hits the inside of the skull (contusions of the frontal and temporal poles, under the face and the temporal bone) and its fibres are sheared (diffuse axonal injury, often in the corpus callosum and the brainstem). Severity is graded by the Glasgow Coma Scale. Severe injuries leave a mix of motor (spasticity, ataxia), cognitive and behavioural problems, which often weigh most on daily life. Mild TBI (concussion) is covered with the head and jaw.",
+    "sections": {
+     "causes": [
+      "Road accidents, falls (the main cause in older people, often on anticoagulants), assaults, sport",
+      "Young men and older adults; alcohol often involved",
+      "Secondary injury: swelling, bleeding (extradural, subdural haematoma), low oxygen or blood pressure"
+     ],
+     "symptoms": [
+      "Loss of consciousness, coma; then a period of confusion and memory loss (post-traumatic amnesia)",
+      "Motor: hemiparesis or tetraparesis, spasticity, ataxia, tremor, swallowing and speech problems",
+      "Cognitive: attention, memory, slowed thinking, executive problems (planning, initiative)",
+      "Behaviour: irritability, disinhibition or apathy, poor awareness of the problems; fatigue, headaches, low mood"
+     ],
+     "exam": [
+      "Glasgow Coma Scale (severe 8 or less), length of post-traumatic amnesia",
+      "Motor examination: tone (Ashworth, Tardieu), strength, coordination, balance, walking",
+      "Disorders of consciousness: Coma Recovery Scale-Revised",
+      "Joint range: look for heterotopic ossification (hips, elbows, shoulders) and contractures"
+     ],
+     "imaging": [
+      "Emergency CT: haematomas, contusions, skull fracture, swelling",
+      "MRI shows diffuse axonal injury (small bleeds in the corpus callosum and brainstem)"
+     ],
+     "differential": [
+      "Stroke (a fall caused by a stroke)",
+      "Intoxication (alcohol, drugs) masking or mimicking a head injury",
+      "Hypoglycaemia, epileptic seizure",
+      "Spinal cord injury that goes with it (always check the neck)"
+     ],
+     "treatment": [
+      "Neurosurgical care: evacuating haematomas, controlling intracranial pressure; neurocritical care",
+      "Early: positioning, passive range of motion, splints and serial casts against contractures, respiratory care, early sitting and standing (tilt table)",
+      "Sensory stimulation and regular assessment in disorders of consciousness",
+      "Motor rehabilitation as for stroke: task-oriented practice, strength, balance, walking, treatment of spasticity (stretching, botulinum toxin) and ataxia",
+      "Structured environment for agitation and post-traumatic amnesia: calm, routine, short sessions",
+      "Interdisciplinary rehabilitation (neuropsychology, OT, speech therapy), return to home, school or work; support for the family"
+     ],
+     "redflags": [
+      "Worsening consciousness, a dilated pupil, vomiting, a new weakness: expanding haematoma, emergency",
+      "Seizures",
+      "A painful, swollen, stiffening joint: heterotopic ossification",
+      "Clear fluid from the nose or ear: CSF leak"
+     ],
+     "prognosis": "Depends on severity, age and the length of coma and post-traumatic amnesia. Many young patients with severe injuries make large gains over 1 to 2 years, but cognitive and behavioural sequelae often remain and limit return to work. Older patients recover less."
+    },
+    "case": "A 23-year-old motorcyclist was thrown off his bike without a helmet and stayed in a coma for 10 days. Three months later he walks with an unsteady, wide-based gait, his speech is slurred, he is easily distracted, impulsive and quick to anger, and he cannot remember his physiotherapy session of the day before."
+   },
+   "fr": {
+    "name": "Traumatisme crânien",
+    "aka": "TC, traumatisme cranio-encéphalique, cérébrolésé",
+    "summary": "Lésion cérébrale due à un choc ou une accélération brutale de la tête. Le cerveau heurte l'intérieur du crâne (contusions des pôles frontaux et temporaux, au contact de l'étage antérieur et de l'os temporal) et ses fibres sont cisaillées (lésions axonales diffuses, souvent dans le corps calleux et le tronc cérébral). La gravité se cote par le score de Glasgow. Les traumatismes graves laissent des troubles moteurs (spasticité, ataxie), cognitifs et comportementaux mêlés, ces derniers pesant souvent le plus dans la vie quotidienne. Le traumatisme crânien léger (commotion) est traité avec la tête et la mâchoire.",
+    "sections": {
+     "causes": [
+      "Accidents de la route, chutes (principale cause chez la personne âgée, souvent sous anticoagulants), agressions, sport",
+      "Hommes jeunes et personnes âgées ; alcool souvent en cause",
+      "Lésions secondaires : œdème, hématome (extradural, sous-dural), hypoxie ou hypotension"
+     ],
+     "symptoms": [
+      "Perte de connaissance, coma ; puis une période de confusion et d'oubli (amnésie post-traumatique)",
+      "Moteur : hémiparésie ou tétraparésie, spasticité, ataxie, tremblement, troubles de la déglutition et de la parole",
+      "Cognitif : attention, mémoire, ralentissement, syndrome dysexécutif (planification, initiative)",
+      "Comportement : irritabilité, désinhibition ou apathie, anosognosie ; fatigue, céphalées, dépression"
+     ],
+     "exam": [
+      "Score de Glasgow (grave si 8 ou moins), durée de l'amnésie post-traumatique",
+      "Examen moteur : tonus (Ashworth, Tardieu), force, coordination, équilibre, marche",
+      "Troubles de la conscience : Coma Recovery Scale-Revised (état végétatif, état de conscience minimale)",
+      "Amplitudes articulaires : rechercher des para-ostéo-arthropathies neurogènes (hanches, coudes, épaules) et des rétractions"
+     ],
+     "imaging": [
+      "Scanner en urgence : hématomes, contusions, fracture du crâne, œdème",
+      "L'IRM montre les lésions axonales diffuses (petits saignements du corps calleux et du tronc cérébral)"
+     ],
+     "differential": [
+      "AVC (une chute provoquée par un AVC)",
+      "Intoxication (alcool, drogues) masquant ou imitant un traumatisme crânien",
+      "Hypoglycémie, crise d'épilepsie",
+      "Lésion médullaire associée (toujours vérifier le rachis cervical)"
+     ],
+     "treatment": [
+      "Prise en charge neurochirurgicale : évacuation des hématomes, contrôle de la pression intracrânienne ; réanimation",
+      "Précocement : installation, mobilisations passives, orthèses et plâtres successifs contre les rétractions, kinésithérapie respiratoire, mise au fauteuil et verticalisation précoces (table de verticalisation)",
+      "Stimulations sensorielles et évaluations régulières en cas de trouble de la conscience",
+      "Rééducation motrice comme après un AVC : pratique orientée vers la tâche, renforcement, équilibre, marche, traitement de la spasticité (étirements, toxine botulique) et de l'ataxie",
+      "Cadre structuré pour l'agitation et l'amnésie post-traumatique : calme, routine, séances courtes",
+      "Rééducation pluridisciplinaire (neuropsychologie, ergothérapie, orthophonie), retour à domicile, à l'école ou au travail ; accompagnement de la famille"
+     ],
+     "redflags": [
+      "Baisse de la vigilance, mydriase, vomissements, nouveau déficit : hématome qui s'étend, urgence",
+      "Crises d'épilepsie",
+      "Articulation douloureuse, gonflée, qui s'enraidit : para-ostéo-arthropathie neurogène",
+      "Écoulement clair par le nez ou l'oreille : fuite de liquide cérébrospinal"
+     ],
+     "prognosis": "Dépend de la gravité, de l'âge et de la durée du coma et de l'amnésie post-traumatique. Beaucoup de jeunes patients graves progressent nettement pendant 1 à 2 ans, mais des séquelles cognitives et comportementales persistent souvent et freinent le retour au travail. Les patients âgés récupèrent moins."
+    },
+    "case": "Un motard de 23 ans a été éjecté de sa moto sans casque et est resté 10 jours dans le coma. Trois mois plus tard, il marche de façon instable, pieds écartés, sa parole est mal articulée, il est facilement distrait, impulsif, s'énerve vite, et ne se souvient pas de sa séance de kiné de la veille."
+   },
+   "tests": [
+    "babinski",
+    "modified-ashworth",
+    "tardieu",
+    "pronator-drift",
+    "mingazzini",
+    "glasgow"
+   ]
+  },
+  {
+   "id": "als",
+   "level": 3,
+   "affected": [
+    "Precentral gyrus@B",
+    "Anterior root of spinal nerve@B",
+    "Medulla oblongata"
+   ],
+   "involved": [
+    "Hypoglossal nerve XII@B",
+    "Genioglossus"
+   ],
+   "marks": [],
+   "view": [
+    -0.8,
+    0.3,
+    0.5
+   ],
+   "radius": 0.32,
+   "bones": "faint",
+   "refs": [
+    "Hardiman O et al. Amyotrophic lateral sclerosis. Nat Rev Dis Primers 2017;3:17071",
+    "Brooks BR et al. El Escorial revisited: revised criteria for the diagnosis of amyotrophic lateral sclerosis. Amyotroph Lateral Scler Other Motor Neuron Disord 2000;1:293-299",
+    "Dal Bello-Haas V, Florence JM. Therapeutic exercise for people with amyotrophic lateral sclerosis or motor neuron disease. Cochrane Database Syst Rev 2013;(5):CD005229",
+    "Bourke SC et al. Effects of non-invasive ventilation on survival and quality of life in patients with amyotrophic lateral sclerosis: a randomised controlled trial. Lancet Neurol 2006;5:140-147",
+    "HAS. Prise en charge des personnes atteintes de sclérose latérale amyotrophique. Conférence de consensus, 2005"
+   ],
+   "en": {
+    "name": "Amyotrophic lateral sclerosis",
+    "aka": "ALS, motor neuron disease, Charcot disease",
+    "summary": "A progressive degeneration of both the upper motor neurons (motor cortex, corticospinal tract) and the lower motor neurons (anterior horn of the spinal cord, motor nuclei of the brainstem). It gives weakness and wasting with fasciculations together with brisk reflexes and spasticity, without sensory loss. It starts in a limb (about two thirds) or with speech and swallowing (bulbar onset). There is no cure; physiotherapy keeps function, comfort and breathing for as long as possible. The anterior spinal roots stand in for the anterior horn, which the model lacks.",
+    "sections": {
+     "causes": [
+      "Unknown in most; about 10% familial (C9orf72, SOD1 and other genes)",
+      "Onset usually 50 to 70 years, men slightly more often",
+      "Overlap with frontotemporal dementia in some"
+     ],
+     "symptoms": [
+      "Painless weakness of a hand (clumsy fingers) or a foot (tripping), then spreading",
+      "Muscle wasting, fasciculations (twitching under the skin), cramps",
+      "Bulbar: slurred speech, swallowing problems, drooling, emotional lability",
+      "Breathlessness lying flat, morning headaches, poor sleep: weakness of the diaphragm"
+     ],
+     "exam": [
+      "Upper and lower motor neuron signs in the same region: wasting and fasciculations with brisk reflexes, Hoffmann or Babinski signs",
+      "No sensory loss, normal eye movements and sphincters",
+      "Strength (MRC), function (ALSFRS-R), walking, falls",
+      "Breathing: vital capacity lying and sitting, sniff nasal pressure, cough peak flow"
+     ],
+     "imaging": [
+      "Electromyography: widespread denervation in several regions (El Escorial or Gold Coast criteria)",
+      "MRI of the brain and spine excludes a compression or another cause"
+     ],
+     "differential": [
+      "Cervical myelopathy with radiculopathy (sensory signs, pain)",
+      "Multifocal motor neuropathy with conduction block (treatable)",
+      "Kennedy disease, spinal muscular atrophy, inclusion body myositis",
+      "Myasthenia gravis (bulbar onset, fatigable weakness)"
+     ],
+     "treatment": [
+      "Riluzole (modest gain in survival); multidisciplinary ALS clinic",
+      "Exercise at moderate intensity: range of motion, light strengthening and aerobic work that does not exhaust; avoid fatigue lasting into the next day",
+      "Prevent contractures and pain: stretching, positioning, shoulder care",
+      "Aids and orthoses as weakness progresses: ankle-foot orthosis, neck collar, walking aids, wheelchair, home adaptations",
+      "Respiratory physiotherapy: airway clearance, assisted cough (cough assist machine), lung volume recruitment; non-invasive ventilation improves survival and quality of life",
+      "Swallowing and nutrition (gastrostomy), communication aids; palliative care and advance planning"
+     ],
+     "redflags": [
+      "Breathlessness, orthopnoea, morning headaches: respiratory failure",
+      "Choking, chest infection",
+      "Rapid weight loss",
+      "Distress and depression"
+     ],
+     "prognosis": "A relentlessly progressive disease: median survival is 2 to 4 years from the first symptoms, mostly from respiratory failure; about 10% live more than 10 years. Bulbar onset and early breathing weakness carry a worse outlook."
+    },
+    "case": "A 58-year-old carpenter has found it harder to turn keys and do up buttons with his right hand for 6 months. The muscle between his thumb and index finger has wasted, small twitches ripple under the skin of both arms, his reflexes are brisk, and sensation is normal. His speech has started to slur at the end of the day."
+   },
+   "fr": {
+    "name": "Sclérose latérale amyotrophique",
+    "aka": "SLA, maladie de Charcot, maladie du motoneurone",
+    "summary": "Une dégénérescence progressive des motoneurones centraux (cortex moteur, faisceau pyramidal) et périphériques (corne antérieure de la moelle, noyaux moteurs du tronc cérébral). Elle associe faiblesse, amyotrophie et fasciculations à des réflexes vifs et une spasticité, sans trouble sensitif. Elle débute à un membre (deux tiers environ) ou par la parole et la déglutition (forme bulbaire). Il n'y a pas de traitement curatif ; la kinésithérapie préserve la fonction, le confort et la respiration le plus longtemps possible. Les racines antérieures représentent la corne antérieure, absente du modèle.",
+    "sections": {
+     "causes": [
+      "Cause inconnue le plus souvent ; environ 10 % de formes familiales (C9orf72, SOD1 et d'autres gènes)",
+      "Début le plus souvent entre 50 et 70 ans, un peu plus d'hommes",
+      "Association à une démence fronto-temporale chez certains"
+     ],
+     "symptoms": [
+      "Faiblesse indolore d'une main (maladresse des doigts) ou d'un pied (accrochage), qui s'étend",
+      "Amyotrophie, fasciculations (contractions visibles sous la peau), crampes",
+      "Bulbaire : dysarthrie, troubles de la déglutition, hypersialorrhée, rire et pleurer spasmodiques",
+      "Essoufflement à plat, céphalées matinales, mauvais sommeil : atteinte du diaphragme"
+     ],
+     "exam": [
+      "Signes centraux et périphériques dans la même région : amyotrophie et fasciculations avec réflexes vifs, signes de Hoffmann ou de Babinski",
+      "Pas de trouble sensitif, oculomotricité et sphincters normaux",
+      "Force (testing MRC), fonction (ALSFRS-R), marche, chutes",
+      "Respiration : capacité vitale couché et assis, pression inspiratoire nasale au reniflement (SNIP), débit de pointe à la toux"
+     ],
+     "imaging": [
+      "Électromyogramme : dénervation diffuse dans plusieurs régions (critères d'El Escorial ou de Gold Coast)",
+      "IRM cérébrale et médullaire pour éliminer une compression ou une autre cause"
+     ],
+     "differential": [
+      "Myélopathie cervicarthrosique avec radiculopathie (signes sensitifs, douleurs)",
+      "Neuropathie motrice multifocale à blocs de conduction (curable)",
+      "Maladie de Kennedy, amyotrophie spinale, myosite à inclusions",
+      "Myasthénie (début bulbaire, faiblesse fatigable)"
+     ],
+     "treatment": [
+      "Riluzole (gain de survie modeste) ; centre SLA pluridisciplinaire",
+      "Exercice d'intensité modérée : mobilisations, renforcement léger et travail aérobie sans épuisement ; éviter une fatigue qui persiste le lendemain",
+      "Prévenir rétractions et douleurs : étirements, installation, soins de l'épaule",
+      "Aides techniques et orthèses au fil de l'évolution : releveur, minerve, aides à la marche, fauteuil roulant, aménagement du domicile",
+      "Kinésithérapie respiratoire : désencombrement, toux assistée (in-exsufflateur), recrutement de volume ; la ventilation non invasive améliore la survie et la qualité de vie",
+      "Déglutition et nutrition (gastrostomie), aides à la communication ; soins palliatifs et directives anticipées"
+     ],
+     "redflags": [
+      "Essoufflement, orthopnée, céphalées matinales : insuffisance respiratoire",
+      "Fausses routes, infection pulmonaire",
+      "Amaigrissement rapide",
+      "Détresse et dépression"
+     ],
+     "prognosis": "Une maladie inexorablement progressive : la survie médiane est de 2 à 4 ans après les premiers symptômes, le plus souvent par insuffisance respiratoire ; environ 10 % vivent plus de 10 ans. Le début bulbaire et l'atteinte respiratoire précoce sont de moins bon pronostic."
+    },
+    "case": "Un menuisier de 58 ans a de plus en plus de mal, depuis 6 mois, à tourner une clé et à boutonner sa chemise de la main droite. Le muscle entre son pouce et son index a fondu, de petites contractions ondulent sous la peau des deux bras, ses réflexes sont vifs et sa sensibilité est normale. Sa parole commence à devenir pâteuse le soir."
+   },
+   "tests": [
+    "babinski",
+    "mrc-testing"
+   ]
+  },
+  {
+   "id": "cerebral-palsy",
+   "level": 2,
+   "affected": [
+    "White matter of cerebral hemisphere@B"
+   ],
+   "involved": [
+    "Lateral ventricle@B",
+    "Adductor longus@B",
+    "Semitendinosus@B",
+    "Medial head of gastrocnemius@B"
+   ],
+   "marks": [],
+   "view": [
+    -0.35,
+    0.15,
+    0.94
+   ],
+   "radius": 0.9,
+   "bones": "faint",
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 25,
+      "hip.R/abd": -12,
+      "hip.R/rot": -20,
+      "knee.R/flex": 30,
+      "ankle.R/flex": -25,
+      "hip.L/flex": 25,
+      "hip.L/abd": -12,
+      "hip.L/rot": -20,
+      "knee.L/flex": 30,
+      "ankle.L/flex": -25
+     },
+     {
+      "hip.R/flex": 25,
+      "hip.R/abd": -12,
+      "hip.R/rot": -20,
+      "knee.R/flex": 30,
+      "ankle.R/flex": -25,
+      "hip.L/flex": 25,
+      "hip.L/abd": -12,
+      "hip.L/rot": -20,
+      "knee.L/flex": 30,
+      "ankle.L/flex": -25
+     },
+     {
+      "hip.R/flex": 40,
+      "hip.R/abd": -15,
+      "hip.R/rot": -20,
+      "knee.R/flex": 45,
+      "ankle.R/flex": -25,
+      "hip.L/flex": 25,
+      "hip.L/abd": -12,
+      "hip.L/rot": -20,
+      "knee.L/flex": 30,
+      "ankle.L/flex": -25
+     },
+     {
+      "hip.R/flex": 25,
+      "hip.R/abd": -12,
+      "hip.R/rot": -20,
+      "knee.R/flex": 30,
+      "ankle.R/flex": -25,
+      "hip.L/flex": 25,
+      "hip.L/abd": -12,
+      "hip.L/rot": -20,
+      "knee.L/flex": 30,
+      "ankle.L/flex": -25
+     }
+    ],
+    "hot": [],
+    "en": "Spastic diplegia: the hips pull in and turn in (scissoring), the knees stay bent and the feet point down (crouch or jump gait), on both sides. The model is an adult: cerebral palsy is a disorder of childhood.",
+    "fr": "Diplégie spastique : les hanches partent en adduction et rotation interne (ciseaux), les genoux restent fléchis et les pieds en équin (marche en triple flexion ou en « jump gait »), des deux côtés. Le modèle est un adulte : la paralysie cérébrale est une affection de l'enfant."
+   },
+   "refs": [
+    "Rosenbaum P et al. A report: the definition and classification of cerebral palsy April 2006. Dev Med Child Neurol Suppl 2007;109:8-14",
+    "Palisano R et al. Development and reliability of a system to classify gross motor function in children with cerebral palsy. Dev Med Child Neurol 1997;39:214-223",
+    "Novak I et al. Early, accurate diagnosis and early intervention in cerebral palsy: advances in diagnosis and treatment. JAMA Pediatr 2017;171:897-907",
+    "Novak I et al. State of the evidence traffic lights 2019: systematic review of interventions for preventing and treating children with cerebral palsy. Curr Neurol Neurosci Rep 2020;20:3",
+    "Graham HK et al. Cerebral palsy. Nat Rev Dis Primers 2016;2:15082"
+   ],
+   "en": {
+    "name": "Cerebral palsy",
+    "aka": "CP, spastic diplegia (Little disease)",
+    "summary": "A group of permanent disorders of movement and posture caused by a non-progressive injury to the developing brain, before, around or soon after birth. The brain lesion does not progress, but the musculoskeletal problems do as the child grows: spasticity, short muscles, bone deformities and hip displacement. The most common form in children born preterm is spastic diplegia, from damage to the white matter around the ventricles (periventricular leukomalacia), where the fibres for the legs run. Severity of gross motor function is classified by the GMFCS (I to V).",
+    "sections": {
+     "causes": [
+      "Prematurity and low birth weight (periventricular leukomalacia, intraventricular haemorrhage)",
+      "Lack of oxygen around birth, stroke in the newborn, infections in pregnancy (cytomegalovirus), malformations, kernicterus",
+      "About 2 per 1000 live births"
+     ],
+     "symptoms": [
+      "Delayed motor milestones, early hand preference before age 1 (hemiplegia)",
+      "Spastic forms (most): diplegia (legs more than arms), hemiplegia, quadriplegia; dyskinetic (dystonia, choreoathetosis) and ataxic forms",
+      "Toe walking, scissoring, crouch; associated epilepsy, intellectual disability, visual and swallowing problems, pain"
+     ],
+     "exam": [
+      "GMFCS level, MACS for the hand; GMFM-66 to follow gross motor function",
+      "Tone and length: modified Tardieu and Ashworth, popliteal angle, Silfverskiöld test (gastrocnemius or soleus), Thomas test",
+      "Selective motor control, strength, gait analysis (3D when surgery is planned)",
+      "Hip surveillance: hip X-ray and migration percentage, more often from GMFCS III"
+     ],
+     "imaging": [
+      "Brain MRI shows the lesion (periventricular white matter, cortex and deep grey matter, malformation)",
+      "Hip X-rays for displacement; spine X-rays for scoliosis"
+     ],
+     "differential": [
+      "Progressive neurological or metabolic disease (loss of acquired skills)",
+      "Hereditary spastic paraplegia (a family history, slowly worsening)",
+      "Neuromuscular disease (Duchenne, spinal muscular atrophy)",
+      "Idiopathic toe walking (normal tone)"
+     ],
+     "treatment": [
+      "Early diagnosis and early intervention (before 6 months corrected age when possible): enriched environment, parents as partners",
+      "Goal-directed, task-specific training with high repetition: mobility, walking, sit to stand; CIMT and bimanual training (HABIT) for hemiplegia",
+      "Strengthening, treadmill training, sport and fitness",
+      "Spasticity: botulinum toxin with casting or orthoses, oral or intrathecal baclofen, selective dorsal rhizotomy in selected children",
+      "Ankle-foot orthoses, standing frames, night splints; postural management for GMFCS IV-V",
+      "Orthopaedic surgery: single-event multilevel surgery for gait, hip reconstruction for displacement, spine fusion for scoliosis"
+     ],
+     "redflags": [
+      "Loss of skills already acquired: think of a progressive disease",
+      "Hip pain or worsening sitting: hip dislocation",
+      "Choking, chest infections: aspiration",
+      "Pain or worsening walking in adolescence"
+     ],
+     "prognosis": "The brain lesion does not progress; the GMFCS level, stable after 2 to 5 years, predicts gross motor development: most children at level I-II walk without aids, at level V few gain head and trunk control. Gross motor function plateaus around age 7 and walking may decline in adolescence and adulthood (growth, weight, pain)."
+    },
+    "case": "A 6-year-old girl born at 30 weeks walked at 3. She walks on her toes with her knees bent and her thighs rubbing together, and falls often. Her arms are clumsy but strong enough for school. Quick stretching of her calves and adductors meets a catch, and her reflexes are brisk in both legs."
+   },
+   "fr": {
+    "name": "Paralysie cérébrale",
+    "aka": "IMC, infirmité motrice cérébrale, diplégie spastique (maladie de Little)",
+    "summary": "Un ensemble de troubles permanents du mouvement et de la posture dus à une lésion non évolutive du cerveau en développement, avant, pendant ou peu après la naissance. La lésion cérébrale n'évolue pas, mais les troubles orthopédiques progressent avec la croissance : spasticité, rétractions musculaires, déformations osseuses et luxation de hanche. La forme la plus fréquente chez l'ancien prématuré est la diplégie spastique, due à une atteinte de la substance blanche autour des ventricules (leucomalacie périventriculaire), là où passent les fibres destinées aux membres inférieurs. La gravité de la motricité globale se classe par le GMFCS (I à V).",
+    "sections": {
+     "causes": [
+      "Prématurité et petit poids de naissance (leucomalacie périventriculaire, hémorragie intraventriculaire)",
+      "Anoxie périnatale, AVC néonatal, infections pendant la grossesse (cytomégalovirus), malformations, ictère nucléaire",
+      "Environ 2 naissances vivantes sur 1000"
+     ],
+     "symptoms": [
+      "Retard des acquisitions motrices, préférence manuelle précoce avant 1 an (hémiplégie)",
+      "Formes spastiques (la majorité) : diplégie (membres inférieurs plus que supérieurs), hémiplégie, quadriplégie ; formes dyskinétiques (dystonie, choréo-athétose) et ataxiques",
+      "Marche sur la pointe des pieds, ciseaux, triple flexion ; épilepsie, déficience intellectuelle, troubles visuels et de la déglutition, douleurs associés"
+     ],
+     "exam": [
+      "Niveau GMFCS, MACS pour la main ; GMFM-66 pour suivre la motricité globale",
+      "Tonus et longueur : Tardieu modifiée et Ashworth, angle poplité, test de Silfverskiöld (gastrocnémiens ou soléaire), test de Thomas",
+      "Commande motrice sélective, force, analyse quantifiée de la marche (avant une chirurgie)",
+      "Surveillance des hanches : radiographie et pourcentage de migration de Reimers, plus souvent à partir du GMFCS III"
+     ],
+     "imaging": [
+      "L'IRM cérébrale montre la lésion (substance blanche périventriculaire, cortex et noyaux gris, malformation)",
+      "Radiographies de hanche pour la migration ; du rachis pour la scoliose"
+     ],
+     "differential": [
+      "Maladie neurologique ou métabolique évolutive (perte d'acquisitions)",
+      "Paraplégie spastique héréditaire (antécédents familiaux, aggravation lente)",
+      "Maladie neuromusculaire (Duchenne, amyotrophie spinale)",
+      "Marche idiopathique sur la pointe des pieds (tonus normal)"
+     ],
+     "treatment": [
+      "Diagnostic et intervention précoces (avant 6 mois d'âge corrigé si possible) : environnement enrichi, parents partenaires",
+      "Entraînement orienté vers des objectifs et des tâches, très répétitif : déplacements, marche, assis-debout ; CIMT et entraînement bimanuel (HABIT) pour l'hémiplégie",
+      "Renforcement, tapis roulant, sport et condition physique",
+      "Spasticité : toxine botulique avec plâtres ou orthèses, baclofène oral ou intrathécal, rhizotomie dorsale sélective chez certains enfants",
+      "Orthèses cheville-pied, verticalisateurs, attelles de nuit ; installation et gestion posturale pour les GMFCS IV-V",
+      "Chirurgie orthopédique : chirurgie multisite en un temps pour la marche, reconstruction de hanche en cas de migration, arthrodèse pour la scoliose"
+     ],
+     "redflags": [
+      "Perte d'acquisitions : penser à une maladie évolutive",
+      "Douleur de hanche ou aggravation de la station assise : luxation de hanche",
+      "Fausses routes, infections pulmonaires : inhalation",
+      "Douleurs ou dégradation de la marche à l'adolescence"
+     ],
+     "prognosis": "La lésion cérébrale n'évolue pas ; le niveau GMFCS, stable après 2 à 5 ans, prédit le développement moteur : la plupart des enfants de niveau I-II marchent sans aide, peu d'enfants de niveau V acquièrent le contrôle de la tête et du tronc. La motricité globale plafonne vers 7 ans et la marche peut se dégrader à l'adolescence et à l'âge adulte (croissance, poids, douleurs)."
+    },
+    "case": "Une fillette de 6 ans née à 30 semaines a marché à 3 ans. Elle marche sur la pointe des pieds, genoux fléchis et cuisses qui se frottent, et tombe souvent. Ses membres supérieurs sont maladroits mais suffisants pour l'école. L'étirement rapide des mollets et des adducteurs bute sur un accrochage, et ses réflexes sont vifs aux deux membres inférieurs."
+   },
+   "tests": [
+    "babinski",
+    "modified-ashworth",
+    "tardieu",
+    "gmfcs"
+   ]
+  },
+  {
+   "id": "cerebellar-syndrome",
+   "level": 3,
+   "affected": [
+    "Cerebellum"
+   ],
+   "involved": [
+    "Fourth ventricle",
+    "Pons"
+   ],
+   "marks": [],
+   "view": [
+    -0.5,
+    0.3,
+    -0.8
+   ],
+   "radius": 0.11,
+   "bones": "faint",
+   "refs": [
+    "Schmitz-Hübsch T et al. Scale for the assessment and rating of ataxia: development of a new clinical scale. Neurology 2006;66:1717-1720",
+    "Ilg W et al. Intensive coordinative training improves motor performance in degenerative cerebellar disease. Neurology 2009;73:1823-1830",
+    "Marquer A, Barbieri G, Pérennou D. The assessment and treatment of postural disorders in cerebellar ataxia: a systematic review. Ann Phys Rehabil Med 2014;57:67-78",
+    "Manto M et al. Consensus paper: roles of the cerebellum in motor control: the diversity of ideas on cerebellar involvement in movement. Cerebellum 2012;11:457-487"
+   ],
+   "en": {
+    "name": "Cerebellar syndrome",
+    "aka": "Cerebellar ataxia",
+    "summary": "Damage to the cerebellum, which tunes the timing, force and accuracy of movement and posture. It causes ataxia without weakness: a wide-based, staggering gait, overshooting movements (dysmetria), a tremor that grows near the target (intention tremor), clumsy rapid alternating movements and slurred speech. A lesion of one cerebellar hemisphere affects the same side of the body; the middle part (vermis) mainly affects stance and gait. Intensive coordination and balance training helps.",
+    "sections": {
+     "causes": [
+      "Stroke or haemorrhage of the cerebellum, multiple sclerosis, tumour (medulloblastoma in children)",
+      "Alcohol, drugs (antiepileptics, lithium), vitamin deficiency, hypothyroidism",
+      "Degenerative and hereditary ataxias (spinocerebellar ataxias, Friedreich ataxia, which also has a sensory component), multiple system atrophy"
+     ],
+     "symptoms": [
+      "Unsteady, wide-based gait like a drunk person, falls",
+      "Clumsy hands, writing large and irregular, intention tremor",
+      "Slurred, scanning speech (dysarthria), jerky eye movements (nystagmus), dizziness"
+     ],
+     "exam": [
+      "Static: wide base, sway, unstable even with the eyes open (the Romberg test is not worse with the eyes closed)",
+      "Kinetic: finger-to-nose and heel-to-shin (dysmetria, intention tremor), rapid alternating movements (dysdiadochokinesia), rebound",
+      "Hypotonia, pendular reflexes; nystagmus, dysarthria",
+      "SARA or ICARS ataxia scales, Berg balance scale, gait speed, falls"
+     ],
+     "imaging": [
+      "MRI of the brain: stroke, tumour, multiple sclerosis plaques, cerebellar atrophy",
+      "Blood tests and genetic tests for chronic ataxias"
+     ],
+     "differential": [
+      "Sensory (proprioceptive) ataxia: Romberg positive, worse in the dark (neuropathy, dorsal columns)",
+      "Vestibular disorder (vertigo, falls to one side)",
+      "Frontal gait disorder, normal pressure hydrocephalus",
+      "Weakness or spasticity making movements clumsy"
+     ],
+     "treatment": [
+      "Treat the cause (stroke care, stopping alcohol or a drug, MS treatment)",
+      "Intensive coordination and balance training: static and dynamic balance, multi-joint movements, stepping, whole-body exercises, at least 4 weeks and continued at home",
+      "Gait training with a wider base, walking aids (rollator), treadmill; exergames",
+      "Frenkel exercises (slow precise movements guided by vision): a classic, originally for sensory ataxia, with little evidence",
+      "Weighting the limbs or the trunk and compression bandaging: inconsistent effects",
+      "Falls prevention, home adaptations, speech therapy for dysarthria and swallowing"
+     ],
+     "redflags": [
+      "Sudden headache, vomiting and inability to stand: cerebellar stroke or haemorrhage, emergency (risk of brainstem compression)",
+      "Drowsiness with ataxia: raised pressure in the posterior fossa",
+      "Rapidly progressive ataxia"
+     ],
+     "prognosis": "Depends on the cause: ataxia after a cerebellar stroke often improves a lot over months, while degenerative ataxias slowly progress. Coordination training brings gains in both, which fade without continued practice."
+    },
+    "case": "A 54-year-old man had a sudden severe headache with vomiting three weeks ago. He now walks with his feet wide apart and veers to the right. His strength is normal, but when he reaches for a glass with his right hand the hand overshoots and shakes more as it gets closer. He is just as unsteady with his eyes open as closed."
+   },
+   "fr": {
+    "name": "Syndrome cérébelleux",
+    "aka": "Ataxie cérébelleuse",
+    "summary": "Une atteinte du cervelet, qui règle le moment, la force et la précision des mouvements et de la posture. Elle donne une ataxie sans déficit moteur : marche ébrieuse à base élargie, mouvements qui dépassent la cible (dysmétrie, hypermétrie), tremblement qui augmente près du but (tremblement intentionnel), mouvements alternatifs rapides maladroits (adiadococinésie) et parole mal articulée. Une lésion d'un hémisphère cérébelleux touche le même côté du corps ; l'atteinte du vermis touche surtout la station debout et la marche. Un entraînement intensif de la coordination et de l'équilibre est efficace.",
+    "sections": {
+     "causes": [
+      "AVC ou hémorragie du cervelet, sclérose en plaques, tumeur (médulloblastome chez l'enfant)",
+      "Alcool, médicaments (antiépileptiques, lithium), carence vitaminique, hypothyroïdie",
+      "Ataxies dégénératives et héréditaires (ataxies spinocérébelleuses, ataxie de Friedreich, qui a aussi une composante proprioceptive), atrophie multisystématisée"
+     ],
+     "symptoms": [
+      "Marche instable, ébrieuse, pieds écartés, chutes",
+      "Maladresse des mains, écriture grande et irrégulière (macrographie), tremblement intentionnel",
+      "Parole scandée, mal articulée (dysarthrie), nystagmus, sensations vertigineuses"
+     ],
+     "exam": [
+      "Syndrome statique : élargissement du polygone de sustentation, oscillations, instabilité même yeux ouverts (le Romberg ne s'aggrave pas à la fermeture des yeux)",
+      "Syndrome cinétique : épreuves doigt-nez et talon-genou (dysmétrie, tremblement intentionnel), marionnettes (adiadococinésie), absence de freinage (rebond)",
+      "Hypotonie, réflexes pendulaires ; nystagmus, dysarthrie",
+      "Échelles d'ataxie SARA ou ICARS, échelle de Berg, vitesse de marche, chutes"
+     ],
+     "imaging": [
+      "IRM cérébrale : AVC, tumeur, plaques de SEP, atrophie cérébelleuse",
+      "Bilan sanguin et génétique dans les ataxies chroniques"
+     ],
+     "differential": [
+      "Ataxie proprioceptive : Romberg positif, aggravation dans le noir (neuropathie, cordons postérieurs)",
+      "Syndrome vestibulaire (vertige, chute d'un côté)",
+      "Troubles de la marche d'origine frontale, hydrocéphalie à pression normale",
+      "Déficit moteur ou spasticité qui rendent le geste maladroit"
+     ],
+     "treatment": [
+      "Traiter la cause (AVC, arrêt de l'alcool ou d'un médicament, traitement de la SEP)",
+      "Entraînement intensif de la coordination et de l'équilibre : équilibre statique et dynamique, mouvements pluri-articulaires, pas, exercices globaux, au moins 4 semaines puis poursuivi à domicile",
+      "Rééducation de la marche avec une base élargie, aides techniques (déambulateur à roulettes), tapis roulant ; jeux vidéo actifs (exergames)",
+      "Exercices de Frenkel (mouvements lents et précis contrôlés par la vue) : un classique, conçu pour l'ataxie proprioceptive, peu évalué",
+      "Lestage des membres ou du tronc et bandes de contention : effets inconstants",
+      "Prévention des chutes, aménagement du domicile, orthophonie pour la dysarthrie et la déglutition"
+     ],
+     "redflags": [
+      "Céphalée brutale, vomissements et impossibilité de tenir debout : AVC ou hémorragie cérébelleuse, urgence (risque de compression du tronc cérébral)",
+      "Somnolence avec ataxie : hypertension dans la fosse postérieure",
+      "Ataxie d'aggravation rapide"
+     ],
+     "prognosis": "Dépend de la cause : l'ataxie après un AVC cérébelleux s'améliore souvent beaucoup en quelques mois, alors que les ataxies dégénératives s'aggravent lentement. L'entraînement de la coordination apporte des progrès dans les deux cas, qui s'estompent sans pratique régulière."
+    },
+    "case": "Un homme de 54 ans a eu il y a trois semaines une céphalée brutale et intense avec des vomissements. Il marche maintenant pieds écartés et dévie vers la droite. Sa force est normale, mais quand il attrape un verre de la main droite, la main dépasse la cible et tremble de plus en plus en s'en approchant. Il est aussi instable les yeux ouverts que fermés."
+   },
+   "tests": [
+    "romberg",
+    "finger-to-nose",
+    "heel-to-shin"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "babinski",
+   "level": 1,
+   "tested": [
+    "Extensor hallucis longus"
+   ],
+   "involved": [
+    "Lateral plantar nerve",
+    "Extensor digitorum longus"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "stroke",
+    "multiple-sclerosis",
+    "spinal-cord-injury",
+    "als",
+    "cerebral-palsy",
+    "tbi",
+    "cervical-myelopathy"
+   ],
+   "view": [
+    -0.6,
+    0.2,
+    0.75
+   ],
+   "radius": 0.22,
+   "refs": [
+    "Babinski J. Sur le réflexe cutané plantaire dans certaines affections organiques du système nerveux central. C R Soc Biol 1896;48:207-208",
+    "Miller TM, Johnston SC. Should the Babinski sign be part of the routine neurologic examination? Neurology 2005;65:1165-1168",
+    "Isaza Jaramillo SP et al. Accuracy of the Babinski sign in the identification of pyramidal tract dysfunction. J Neurol Sci 2014;343:66-68"
+   ],
+   "en": {
+    "name": "Babinski sign",
+    "aka": "Plantar reflex, extensor plantar response",
+    "purpose": "Corticospinal (pyramidal) tract: an upper motor neuron lesion",
+    "how": [
+     "Patient lying, leg relaxed, foot warm",
+     "Stroke the outer edge of the sole slowly with a blunt point, from the heel towards the little toe, then across the ball of the foot towards the big toe",
+     "Watch the first movement of the big toe"
+    ],
+    "positive": "The big toe extends (goes up), sometimes with the other toes fanning out: a lesion of the corticospinal tract anywhere from the brain to the spinal cord. Normally the toes curl down",
+    "notes": [
+     "Normal in babies up to 1 to 2 years",
+     "Specific but only moderately sensitive, and examiners often disagree; combine it with reflexes, tone and the pronator drift",
+     "The model cannot move the toes and has no corticospinal tract: it lights up extensor hallucis longus, the muscle that lifts the big toe"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Babinski",
+    "aka": "Réflexe cutané plantaire en extension",
+    "purpose": "Faisceau pyramidal (corticospinal) : une atteinte du motoneurone central",
+    "how": [
+     "Patient allongé, membre inférieur détendu, pied réchauffé",
+     "Stimuler lentement le bord externe de la plante avec une pointe mousse, du talon vers le petit orteil, puis en travers vers le gros orteil",
+     "Observer le premier mouvement du gros orteil"
+    ],
+    "positive": "Le gros orteil s'étend (se relève), parfois avec un écartement des autres orteils (signe de l'éventail) : atteinte du faisceau pyramidal, du cerveau à la moelle. Normalement les orteils se fléchissent",
+    "notes": [
+     "Normal chez le nourrisson jusqu'à 1 à 2 ans",
+     "Spécifique mais moyennement sensible, avec une concordance modeste entre examinateurs ; l'associer aux réflexes, au tonus et à la manœuvre de Barré",
+     "Le modèle ne bouge pas les orteils et n'a pas de faisceau pyramidal : il éclaire le long extenseur de l'hallux, le muscle qui relève le gros orteil"
+    ]
+   }
+  },
+  {
+   "id": "modified-ashworth",
+   "level": 1,
+   "tested": [
+    "Long head of biceps brachii",
+    "Short head of biceps brachii",
+    "Brachialis"
+   ],
+   "involved": [
+    "Brachioradialis"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "elbow.R/flex": 140
+    },
+    {
+     "elbow.R/flex": 0
+    },
+    {
+     "elbow.R/flex": 140
+    },
+    {
+     "elbow.R/flex": 0
+    }
+   ],
+   "conditions": [
+    "stroke",
+    "multiple-sclerosis",
+    "spinal-cord-injury",
+    "cerebral-palsy",
+    "tbi"
+   ],
+   "view": [
+    -0.9,
+    0.2,
+    0.4
+   ],
+   "radius": 0.32,
+   "refs": [
+    "Bohannon RW, Smith MB. Interrater reliability of a modified Ashworth scale of muscle spasticity. Phys Ther 1987;67:206-207",
+    "Pandyan AD et al. A review of the properties and limitations of the Ashworth and modified Ashworth Scales as measures of spasticity. Clin Rehabil 1999;13:373-383",
+    "Gracies JM et al. Five-step clinical assessment in spastic paresis. Eur J Phys Rehabil Med 2010;46:411-421"
+   ],
+   "en": {
+    "name": "Modified Ashworth Scale",
+    "aka": "MAS",
+    "purpose": "Spasticity (resistance to passive stretch), here of the elbow flexors",
+    "how": [
+     "Patient lying or sitting, relaxed, the elbow fully bent",
+     "The examiner straightens the elbow through its whole range in about one second",
+     "Grade the resistance: 0 none; 1 a catch at the end of the range; 1+ a catch then slight resistance through less than half the range; 2 marked resistance through most of the range; 3 passive movement difficult; 4 rigid"
+    ],
+    "positive": "Grade 1 or more: increased tone, as in spasticity after stroke, spinal cord injury, multiple sclerosis or cerebral palsy",
+    "notes": [
+     "Quick and widely used, but it mixes spasticity with stiffness of the muscles and joints, and its reliability is only fair (especially grade 1+)",
+     "The Tardieu scale, which compares a slow and a fast stretch, separates spasticity from contracture better",
+     "The model plays the passive movement: the elbow bent, then straightened quickly, twice"
+    ]
+   },
+   "fr": {
+    "name": "Échelle d'Ashworth modifiée",
+    "aka": "MAS",
+    "purpose": "Spasticité (résistance à l'étirement passif), ici des fléchisseurs du coude",
+    "how": [
+     "Patient allongé ou assis, détendu, coude fléchi au maximum",
+     "L'examinateur étend le coude sur toute l'amplitude en une seconde environ",
+     "Coter la résistance : 0 aucune ; 1 un ressaut en fin d'amplitude ; 1+ un ressaut puis une légère résistance sur moins de la moitié de l'amplitude ; 2 résistance nette sur la plus grande partie de l'amplitude ; 3 mobilisation passive difficile ; 4 rigidité"
+    ],
+    "positive": "Cotation de 1 ou plus : hypertonie, comme dans la spasticité après AVC, lésion médullaire, sclérose en plaques ou paralysie cérébrale",
+    "notes": [
+     "Rapide et très utilisée, mais elle mélange la spasticité et la raideur des muscles et des articulations, et sa reproductibilité n'est que moyenne (surtout le grade 1+)",
+     "L'échelle de Tardieu, qui compare un étirement lent et un étirement rapide, distingue mieux spasticité et rétraction",
+     "Le modèle joue la mobilisation passive : coude fléchi, puis étendu rapidement, deux fois"
+    ]
+   }
+  },
+  {
+   "id": "tardieu",
+   "level": 3,
+   "tested": [
+    "Soleus",
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius"
+   ],
+   "involved": [
+    "Calcaneal tendon"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "ankle.R/flex": -35
+    },
+    {
+     "ankle.R/flex": 15
+    },
+    {
+     "ankle.R/flex": -35
+    },
+    {
+     "ankle.R/flex": -5
+    }
+   ],
+   "conditions": [
+    "cerebral-palsy",
+    "stroke",
+    "spinal-cord-injury",
+    "tbi"
+   ],
+   "view": [
+    -0.8,
+    0.2,
+    -0.55
+   ],
+   "radius": 0.3,
+   "refs": [
+    "Tardieu G, Shentoub S, Delarue R. À la recherche d'une technique de mesure de la spasticité. Rev Neurol (Paris) 1954;91:143-144",
+    "Boyd RN, Graham HK. Objective measurement of clinical findings in the use of botulinum toxin type A for the management of children with cerebral palsy. Eur J Neurol 1999;6(Suppl 4):S23-S35",
+    "Haugh AB, Pandyan AD, Johnson GR. A systematic review of the Tardieu Scale for the measurement of spasticity. Disabil Rehabil 2006;28:899-907",
+    "Gracies JM et al. Five-step clinical assessment in spastic paresis. Eur J Phys Rehabil Med 2010;46:411-421"
+   ],
+   "en": {
+    "name": "Tardieu scale",
+    "aka": "Modified Tardieu scale",
+    "purpose": "Spasticity versus contracture, here of the calf (ankle plantarflexors)",
+    "how": [
+     "Patient lying, knee straight (gastrocnemius), then bent (soleus)",
+     "Move the ankle from plantarflexion into dorsiflexion as slowly as possible: the angle reached is R2, the passive range",
+     "Then as fast as possible: note the angle of the catch, R1, and the quality of the muscle reaction (0 to 5; clonus is 3 or 4)",
+     "R2 minus R1 is the dynamic (spastic) part; a small R2 means contracture"
+    ],
+    "positive": "A catch at fast speed well before the end of the slow range: spasticity, a velocity-dependent stretch reflex. A small R2 (the ankle cannot reach neutral even slowly): contracture",
+    "notes": [
+     "Better than the Ashworth scale at telling spasticity from contracture, to plan botulinum toxin, casts or surgery",
+     "Created by Guy Tardieu in France (1954); widely used in cerebral palsy and adult spastic paresis",
+     "The model plays a slow full dorsiflexion, then a fast one stopped early by the catch"
+    ]
+   },
+   "fr": {
+    "name": "Échelle de Tardieu",
+    "aka": "Échelle de Tardieu modifiée",
+    "purpose": "Spasticité ou rétraction, ici du triceps sural (fléchisseurs plantaires)",
+    "how": [
+     "Patient allongé, genou tendu (gastrocnémiens), puis fléchi (soléaire)",
+     "Mobiliser la cheville de la flexion plantaire vers la flexion dorsale le plus lentement possible : l'angle atteint est R2, l'amplitude passive",
+     "Puis le plus vite possible : noter l'angle de l'accrochage, R1, et la qualité de la réaction musculaire (0 à 5 ; un clonus est coté 3 ou 4)",
+     "R2 moins R1 est la part dynamique (spastique) ; un R2 faible signe une rétraction"
+    ],
+    "positive": "Un accrochage à vitesse rapide bien avant la fin de l'amplitude lente : spasticité, réflexe d'étirement dépendant de la vitesse. Un R2 faible (la cheville n'atteint pas l'angle droit même lentement) : rétraction",
+    "notes": [
+     "Meilleure que l'échelle d'Ashworth pour distinguer spasticité et rétraction, et décider toxine botulique, plâtres ou chirurgie",
+     "Conçue en France par Guy Tardieu (1954) ; très utilisée dans la paralysie cérébrale et la parésie spastique de l'adulte",
+     "Le modèle joue une flexion dorsale lente et complète, puis une rapide arrêtée tôt par l'accrochage"
+    ]
+   }
+  },
+  {
+   "id": "pronator-drift",
+   "level": 2,
+   "tested": [
+    "Clavicular part of deltoid@B"
+   ],
+   "involved": [
+    "Precentral gyrus@L"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/flex": 90,
+     "shoulder.L/flex": 90
+    },
+    {
+     "shoulder.R/flex": 90,
+     "shoulder.L/flex": 90
+    },
+    {
+     "shoulder.R/flex": 65,
+     "shoulder.L/flex": 90,
+     "elbow.R/flex": 15
+    }
+   ],
+   "conditions": [
+    "stroke",
+    "multiple-sclerosis",
+    "tbi"
+   ],
+   "view": [
+    -0.95,
+    0.2,
+    0.25
+   ],
+   "radius": 0.45,
+   "refs": [
+    "Darcy P, Moughty AM. Pronator drift. N Engl J Med 2013;369:e20",
+    "Anderson NE et al. Detection of focal cerebral hemisphere lesions using the neurological examination. J Neurol Neurosurg Psychiatry 2005;76:545-549",
+    "Campbell WW. DeJong's The Neurologic Examination. 8th ed. Philadelphia: Wolters Kluwer, 2019"
+   ],
+   "en": {
+    "name": "Pronator drift (Barré arm test)",
+    "aka": "Arm drift test",
+    "purpose": "Mild weakness from an upper motor neuron (pyramidal) lesion",
+    "how": [
+     "Patient sitting or standing, eyes closed",
+     "Both arms held straight out in front at shoulder height, palms up",
+     "Hold for 20 to 30 seconds and watch both arms"
+    ],
+    "positive": "One arm slowly drifts down and turns palm down (pronates), the elbow bending: a mild pyramidal deficit on that side. Drifting upward or outward points to cerebellar or proprioceptive loss",
+    "notes": [
+     "One of the most sensitive bedside signs of a mild hemisphere lesion, more than strength testing",
+     "The model shows both arms forward and the right one drifting down; it cannot show the forearm turning palm down"
+    ]
+   },
+   "fr": {
+    "name": "Manœuvre de Barré (membres supérieurs)",
+    "aka": "Épreuve des bras tendus, pronator drift",
+    "purpose": "Déficit moteur discret d'origine centrale (syndrome pyramidal)",
+    "how": [
+     "Patient assis ou debout, yeux fermés",
+     "Les deux bras tendus devant lui à hauteur des épaules, paumes vers le haut",
+     "Tenir 20 à 30 secondes en observant les deux bras"
+    ],
+    "positive": "Un bras descend lentement et tourne paume vers le bas (pronation), le coude se fléchit : déficit pyramidal discret de ce côté. Une dérive vers le haut ou en dehors oriente vers une atteinte cérébelleuse ou proprioceptive",
+    "notes": [
+     "L'un des signes d'examen les plus sensibles d'une lésion hémisphérique discrète, plus que le testing de la force",
+     "Le modèle montre les deux bras tendus et le droit qui descend ; il ne peut pas montrer la pronation de l'avant-bras"
+    ]
+   }
+  },
+  {
+   "id": "mingazzini",
+   "level": 2,
+   "tested": [
+    "Psoas major@B",
+    "Iliacus@B",
+    "Rectus femoris@B"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.L/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.L/flex": 90
+    },
+    {
+     "hip.R/flex": 70,
+     "knee.R/flex": 75,
+     "hip.L/flex": 90,
+     "knee.L/flex": 90
+    }
+   ],
+   "conditions": [
+    "stroke",
+    "multiple-sclerosis",
+    "tbi"
+   ],
+   "view": [
+    -0.95,
+    0.15,
+    0.3
+   ],
+   "radius": 0.5,
+   "refs": [
+    "Anderson NE et al. Detection of focal cerebral hemisphere lesions using the neurological examination. J Neurol Neurosurg Psychiatry 2005;76:545-549",
+    "Campbell WW. DeJong's The Neurologic Examination. 8th ed. Philadelphia: Wolters Kluwer, 2019"
+   ],
+   "en": {
+    "name": "Mingazzini test",
+    "aka": "Leg drift test (Barré leg test is the prone version)",
+    "purpose": "Mild pyramidal weakness of a lower limb",
+    "how": [
+     "Patient lying on the back, hips and knees bent at 90°, both legs lifted and held still",
+     "Eyes closed, hold for 20 to 30 seconds",
+     "Barré leg test: lying face down, knees bent at 90°; the weak leg sinks"
+    ],
+    "positive": "One leg slowly sinks (the knee, then the whole leg, drops): pyramidal weakness on that side",
+    "notes": [
+     "Detects mild weakness that manual muscle testing misses; part of the classic French neurological examination (manoeuvres de Barré and Mingazzini)",
+     "Little formal accuracy data",
+     "The body stands: the lying position is shown by its joint angles only, both hips and knees at 90°, then the right leg sinking"
+    ]
+   },
+   "fr": {
+    "name": "Manœuvre de Mingazzini",
+    "aka": "Manœuvre de Barré des membres inférieurs (version en décubitus ventral)",
+    "purpose": "Déficit pyramidal discret d'un membre inférieur",
+    "how": [
+     "Patient allongé sur le dos, hanches et genoux fléchis à 90°, les deux jambes décollées et immobiles",
+     "Yeux fermés, tenir 20 à 30 secondes",
+     "Manœuvre de Barré : à plat ventre, genoux fléchis à 90° ; la jambe déficitaire descend"
+    ],
+    "positive": "Une jambe descend lentement (le genou, puis tout le membre) : déficit pyramidal de ce côté",
+    "notes": [
+     "Dépiste un déficit discret que le testing musculaire méconnaît ; fait partie de l'examen neurologique classique (manœuvres de Barré et de Mingazzini)",
+     "Peu de données formelles de validité",
+     "Le corps est debout : la position couchée est montrée par les angles seuls, hanches et genoux à 90°, puis la jambe droite qui descend"
+    ]
+   }
+  },
+  {
+   "id": "romberg",
+   "level": 1,
+   "tested": [
+    "Posterior root of spinal nerve@B"
+   ],
+   "involved": [
+    "Vestibular nerve@B",
+    "Cerebellum@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "polyneuropathy",
+    "cerebellar-syndrome",
+    "multiple-sclerosis",
+    "cervical-myelopathy"
+   ],
+   "view": [
+    -0.75,
+    0.25,
+    0.6
+   ],
+   "radius": 0.4,
+   "refs": [
+    "Romberg MH. Lehrbuch der Nervenkrankheiten des Menschen. Berlin: Duncker, 1846",
+    "Lanska DJ, Goetz CG. Romberg's sign: development, adoption, and adaptation in the 19th century. Neurology 2000;55:1201-1206",
+    "Khasnis A, Gokula RM. Romberg's test. J Postgrad Med 2003;49:169-172"
+   ],
+   "en": {
+    "name": "Romberg test",
+    "aka": "Romberg sign",
+    "purpose": "Proprioception (sensory ataxia), compared with cerebellar and vestibular balance",
+    "how": [
+     "Patient standing, feet together, arms by the sides; stand close enough to catch",
+     "Watch for 30 seconds with the eyes open, then 30 seconds with the eyes closed",
+     "Sharpened (tandem) Romberg: one foot in front of the other"
+    ],
+    "positive": "Steady with the eyes open but sways and falls when they close: loss of proprioception (dorsal columns, large-fibre neuropathy). Unsteady even with the eyes open: cerebellar ataxia (the test then cannot be read). Slow fall to one side: vestibular",
+    "notes": [
+     "The classic sign of the dorsal columns and peripheral nerves (diabetic neuropathy, vitamin B12 deficiency, tabes); also positive in bilateral vestibular loss",
+     "Stance only, nothing to move; the posterior spinal roots stand in for the dorsal columns, which the model lacks"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Romberg",
+    "aka": "Épreuve de Romberg",
+    "purpose": "Proprioception (ataxie proprioceptive), par rapport à l'équilibre cérébelleux et vestibulaire",
+    "how": [
+     "Patient debout, pieds joints, bras le long du corps ; se tenir assez près pour le rattraper",
+     "Observer 30 secondes yeux ouverts, puis 30 secondes yeux fermés",
+     "Romberg sensibilisé : un pied devant l'autre"
+    ],
+    "positive": "Stable yeux ouverts mais oscille et tombe à la fermeture des yeux : atteinte proprioceptive (cordons postérieurs, neuropathie des grosses fibres). Instable même yeux ouverts : ataxie cérébelleuse (le test n'est alors pas interprétable). Chute lente d'un côté (Romberg latéralisé) : syndrome vestibulaire",
+    "notes": [
+     "Le signe classique des cordons postérieurs et des nerfs périphériques (neuropathie diabétique, carence en B12, tabès) ; positif aussi dans les atteintes vestibulaires bilatérales",
+     "Station debout seule, rien à bouger ; les racines postérieures représentent les cordons postérieurs, absents du modèle"
+    ]
+   }
+  },
+  {
+   "id": "finger-to-nose",
+   "level": 1,
+   "tested": [
+    "Cerebellum"
+   ],
+   "involved": [
+    "Clavicular part of deltoid",
+    "Long head of biceps brachii",
+    "Lateral head of triceps brachii"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/flex": 90
+    },
+    {
+     "shoulder.R/flex": 50,
+     "elbow.R/flex": 140
+    },
+    {
+     "shoulder.R/flex": 90
+    },
+    {
+     "shoulder.R/flex": 50,
+     "elbow.R/flex": 140
+    }
+   ],
+   "conditions": [
+    "cerebellar-syndrome",
+    "multiple-sclerosis"
+   ],
+   "view": [
+    -0.85,
+    0.25,
+    0.45
+   ],
+   "radius": 0.42,
+   "refs": [
+    "Schmitz-Hübsch T et al. Scale for the assessment and rating of ataxia: development of a new clinical scale. Neurology 2006;66:1717-1720",
+    "Campbell WW. DeJong's The Neurologic Examination. 8th ed. Philadelphia: Wolters Kluwer, 2019"
+   ],
+   "en": {
+    "name": "Finger-to-nose test",
+    "aka": "Finger-nose-finger test",
+    "purpose": "Coordination of the upper limb: cerebellar dysmetria and intention tremor",
+    "how": [
+     "Patient sitting, arm stretched out in front",
+     "Touch the tip of the nose with the index finger, then the examiner's finger, back and forth",
+     "First with the eyes open, then closed; the examiner can move the target finger"
+    ],
+    "positive": "The finger overshoots or misses the target (dysmetria), with a tremor that grows as it nears it (intention tremor) and a broken-up movement: cerebellar lesion on the same side. Worse only with the eyes closed: proprioceptive loss",
+    "notes": [
+     "Part of the SARA ataxia scale; weakness and spasticity also make it clumsy, so test strength first",
+     "Cerebellar signs are on the same side as the lesion, unlike cortical ones",
+     "The model plays the arm reaching forward, then the finger to the nose"
+    ]
+   },
+   "fr": {
+    "name": "Épreuve doigt-nez",
+    "aka": "Épreuve index-nez",
+    "purpose": "Coordination du membre supérieur : dysmétrie et tremblement intentionnel cérébelleux",
+    "how": [
+     "Patient assis, bras tendu devant lui",
+     "Toucher le bout du nez avec l'index, puis le doigt de l'examinateur, en allers-retours",
+     "D'abord yeux ouverts, puis fermés ; l'examinateur peut déplacer son doigt"
+    ],
+    "positive": "Le doigt dépasse ou manque la cible (dysmétrie), avec un tremblement qui augmente en s'en approchant (tremblement intentionnel) et un geste décomposé : lésion cérébelleuse du même côté. Aggravation seulement yeux fermés : atteinte proprioceptive",
+    "notes": [
+     "Fait partie de l'échelle SARA ; un déficit moteur ou une spasticité rendent aussi le geste maladroit, tester d'abord la force",
+     "Les signes cérébelleux sont du même côté que la lésion, contrairement aux signes corticaux",
+     "Le modèle joue le bras tendu vers l'avant, puis l'index au nez"
+    ]
+   }
+  },
+  {
+   "id": "heel-to-shin",
+   "level": 2,
+   "tested": [
+    "Cerebellum"
+   ],
+   "involved": [
+    "Psoas major",
+    "Rectus femoris",
+    "Semitendinosus"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 55,
+     "hip.R/abd": -15,
+     "hip.R/rot": 30,
+     "knee.R/flex": 110
+    },
+    {
+     "hip.R/flex": 30,
+     "hip.R/abd": -10,
+     "hip.R/rot": 20,
+     "knee.R/flex": 45
+    },
+    {
+     "hip.R/flex": 15,
+     "knee.R/flex": 10
+    }
+   ],
+   "conditions": [
+    "cerebellar-syndrome",
+    "multiple-sclerosis"
+   ],
+   "view": [
+    -0.5,
+    0.2,
+    0.85
+   ],
+   "radius": 0.8,
+   "refs": [
+    "Schmitz-Hübsch T et al. Scale for the assessment and rating of ataxia: development of a new clinical scale. Neurology 2006;66:1717-1720",
+    "Campbell WW. DeJong's The Neurologic Examination. 8th ed. Philadelphia: Wolters Kluwer, 2019"
+   ],
+   "en": {
+    "name": "Heel-to-shin test",
+    "aka": "Heel-knee-shin test",
+    "purpose": "Coordination of the lower limb: cerebellar ataxia",
+    "how": [
+     "Patient lying on the back",
+     "Place one heel on the opposite knee, then slide it down the shin to the ankle and back, several times",
+     "Eyes open, then closed"
+    ],
+    "positive": "The heel wobbles off the shin, overshoots the knee or moves in jerks: cerebellar ataxia on the same side (proprioceptive if much worse with the eyes closed)",
+    "notes": [
+     "Part of the SARA ataxia scale; check strength first",
+     "A lying test shown standing: the right hip and knee bend to bring the heel to the left knee, then the leg straightens as the heel slides down the shin"
+    ]
+   },
+   "fr": {
+    "name": "Épreuve talon-genou",
+    "aka": "Épreuve talon-genou-tibia",
+    "purpose": "Coordination du membre inférieur : ataxie cérébelleuse",
+    "how": [
+     "Patient allongé sur le dos",
+     "Poser un talon sur le genou opposé, puis le faire glisser le long du tibia jusqu'à la cheville et revenir, plusieurs fois",
+     "Yeux ouverts, puis fermés"
+    ],
+    "positive": "Le talon quitte le tibia, dépasse le genou ou avance par saccades : ataxie cérébelleuse du même côté (proprioceptive si l'aggravation est nette yeux fermés)",
+    "notes": [
+     "Fait partie de l'échelle SARA ; tester d'abord la force",
+     "Un test couché montré debout : la hanche et le genou droits se fléchissent pour poser le talon sur le genou gauche, puis la jambe s'étend quand le talon descend le long du tibia"
+    ]
+   }
+  },
+  {
+   "id": "fugl-meyer",
+   "level": 2,
+   "tested": [
+    "Acromial part of deltoid",
+    "Long head of biceps brachii",
+    "Lateral head of triceps brachii",
+    "Sternocostal part of pectoralis major"
+   ],
+   "involved": [
+    "Precentral gyrus@L"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "shoulder.R/abd": 80,
+     "shoulder.R/rot": 45,
+     "elbow.R/flex": 130
+    },
+    {
+     "shoulder.R/abd": -20,
+     "shoulder.R/flex": 20,
+     "shoulder.R/rot": -45,
+     "elbow.R/flex": 0
+    },
+    {
+     "shoulder.R/flex": 90
+    },
+    {
+     "shoulder.R/abd": 90
+    },
+    {
+     "shoulder.R/flex": 170
+    }
+   ],
+   "conditions": [
+    "stroke"
+   ],
+   "view": [
+    -0.5,
+    0.3,
+    0.8
+   ],
+   "radius": 0.5,
+   "refs": [
+    "Fugl-Meyer AR et al. The post-stroke hemiplegic patient. 1. A method for evaluation of physical performance. Scand J Rehabil Med 1975;7:13-31",
+    "Gladstone DJ, Danells CJ, Black SE. The Fugl-Meyer assessment of motor recovery after stroke: a critical review of its measurement properties. Neurorehabil Neural Repair 2002;16:232-240",
+    "Kwakkel G et al. Standardized measurement of sensorimotor recovery in stroke trials: consensus-based core recommendations from the Stroke Recovery and Rehabilitation Roundtable. Int J Stroke 2017;12:451-461"
+   ],
+   "en": {
+    "name": "Fugl-Meyer Assessment",
+    "aka": "FMA; upper extremity part FMA-UE",
+    "purpose": "Motor recovery after stroke (upper limb 66 points, lower limb 34)",
+    "how": [
+     "Reflexes first, then movements within the flexor synergy: hand to the ear (shoulder abduction and external rotation, elbow bent)",
+     "Then the extensor synergy: hand to the opposite knee (shoulder adduction and internal rotation, elbow straight)",
+     "Then movements mixing and leaving the synergies: shoulder flexion and abduction to 90° with the elbow straight, arm overhead",
+     "Then wrist, hand, coordination and speed; each item 0 (cannot), 1 (partly) or 2 (fully)"
+    ],
+    "positive": "A low score means severe impairment; the items follow the sequence of recovery described by Twitchell and Brunnstrom (reflexes, then synergies, then isolated movements)",
+    "notes": [
+     "The recommended core motor outcome for stroke trials; excellent reliability",
+     "About 30 minutes for the whole test",
+     "The model plays the upper-limb synergies, then the isolated movements"
+    ]
+   },
+   "fr": {
+    "name": "Évaluation de Fugl-Meyer",
+    "aka": "FMA ; partie membre supérieur FMA-UE",
+    "purpose": "Récupération motrice après AVC (membre supérieur 66 points, membre inférieur 34)",
+    "how": [
+     "D'abord les réflexes, puis les mouvements dans la synergie de flexion : main à l'oreille (abduction et rotation externe de l'épaule, coude fléchi)",
+     "Puis la synergie d'extension : main vers le genou opposé (adduction et rotation interne de l'épaule, coude tendu)",
+     "Puis des mouvements qui combinent puis quittent les synergies : flexion et abduction de l'épaule à 90° coude tendu, bras au-dessus de la tête",
+     "Puis poignet, main, coordination et vitesse ; chaque item 0 (impossible), 1 (partiel) ou 2 (complet)"
+    ],
+    "positive": "Un score faible signe un déficit sévère ; les items suivent la séquence de récupération décrite par Twitchell et Brunnstrom (réflexes, puis synergies, puis mouvements isolés)",
+    "notes": [
+     "Le critère moteur de référence recommandé dans les essais sur l'AVC ; excellente reproductibilité",
+     "Environ 30 minutes pour le test complet",
+     "Le modèle joue les synergies du membre supérieur, puis les mouvements isolés"
+    ]
+   }
+  },
+  {
+   "id": "ten-metre-walk",
+   "level": 2,
+   "tested": [
+    "Rectus femoris@B",
+    "Soleus@B"
+   ],
+   "involved": [
+    "Gluteus medius@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "stroke",
+    "parkinson",
+    "multiple-sclerosis",
+    "spinal-cord-injury",
+    "falls"
+   ],
+   "view": [
+    -0.8,
+    0.2,
+    0.55
+   ],
+   "radius": 0.8,
+   "refs": [
+    "Perry J et al. Classification of walking handicap in the stroke population. Stroke 1995;26:982-989",
+    "Fritz S, Lusardi M. White paper: \"walking speed: the sixth vital sign\". J Geriatr Phys Ther 2009;32:2-5",
+    "Studenski S et al. Gait speed and survival in older adults. JAMA 2011;305:50-58"
+   ],
+   "en": {
+    "name": "10-metre walk test",
+    "aka": "10MWT, gait speed",
+    "purpose": "Walking speed",
+    "how": [
+     "A straight 10-metre path with 2 extra metres at each end to speed up and slow down",
+     "Walk at comfortable speed (and at maximal speed if asked); time the middle 10 metres",
+     "Usually 3 trials; note the walking aid and orthosis"
+    ],
+    "positive": "Speed in metres per second: under 0.4 household walking, 0.4 to 0.8 limited community walking, over 0.8 community walking (after stroke); about 1.2 m/s is needed to cross a road at the lights",
+    "notes": [
+     "Called the sixth vital sign: in older adults gait speed predicts survival and disability",
+     "A change of about 0.1 to 0.2 m/s is clinically meaningful",
+     "No movement shown: the test is a stopwatch on a walk"
+    ]
+   },
+   "fr": {
+    "name": "Test de marche de 10 mètres",
+    "aka": "10MWT, vitesse de marche",
+    "purpose": "Vitesse de marche",
+    "how": [
+     "Un trajet rectiligne de 10 mètres avec 2 mètres de plus à chaque bout pour accélérer et ralentir",
+     "Marcher à vitesse confortable (et à vitesse maximale si demandé) ; chronométrer les 10 mètres du milieu",
+     "En général 3 essais ; noter l'aide technique et l'orthèse"
+    ],
+    "positive": "Vitesse en mètres par seconde : moins de 0,4 marche à domicile, 0,4 à 0,8 marche limitée à l'extérieur, plus de 0,8 marche en extérieur (après AVC) ; environ 1,2 m/s sont nécessaires pour traverser au feu",
+    "notes": [
+     "Surnommée le sixième signe vital : chez la personne âgée, la vitesse de marche prédit la survie et la dépendance",
+     "Une variation d'environ 0,1 à 0,2 m/s est cliniquement pertinente",
+     "Aucun mouvement montré : le test est un chronomètre sur une marche"
+    ]
+   }
+  },
+  {
+   "id": "asia-exam",
+   "level": 2,
+   "tested": [
+    "Anterior root of spinal nerve@B",
+    "Posterior root of spinal nerve@B"
+   ],
+   "involved": [
+    "External anal sphincter"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "spinal-cord-injury"
+   ],
+   "view": [
+    -0.55,
+    0.25,
+    0.8
+   ],
+   "radius": 0.45,
+   "refs": [
+    "Kirshblum SC et al. International standards for neurological classification of spinal cord injury (revised 2011). J Spinal Cord Med 2011;34:535-546",
+    "Roberts TT, Leonard GR, Cepela DJ. Classifications in brief: American Spinal Injury Association (ASIA) Impairment Scale. Clin Orthop Relat Res 2017;475:1499-1504"
+   ],
+   "en": {
+    "name": "ASIA examination (ISNCSCI)",
+    "aka": "International Standards for Neurological Classification of Spinal Cord Injury",
+    "purpose": "Neurological level and completeness of a spinal cord injury (AIS grade A to E)",
+    "how": [
+     "Sensation: light touch and pin prick at a key point of each of the 28 dermatomes on each side (0 absent, 1 altered, 2 normal), down to S4-S5 around the anus",
+     "Strength of 10 key muscles on each side, 0 to 5: C5 elbow flexors, C6 wrist extensors, C7 elbow extensors, C8 finger flexors, T1 little finger abductor; L2 hip flexors, L3 knee extensors, L4 ankle dorsiflexors, L5 long toe extensors, S1 ankle plantarflexors",
+     "Anal examination: voluntary anal contraction and deep anal pressure",
+     "Neurological level: the lowest level with normal sensation and strength (key muscle at least 3/5 with normal levels above)"
+    ],
+    "positive": "AIS A complete (no motor or sensory function in S4-S5); B sensory incomplete; C motor incomplete with most key muscles below the level under 3/5; D most at 3/5 or more; E normal",
+    "notes": [
+     "The reference examination, repeated over time: sacral sparing is the key sign of an incomplete injury and of a better prognosis",
+     "Most reliable from 72 hours on: spinal shock can hide function early",
+     "No movement shown; the spinal roots stand in for the spinal cord, which the model lacks, and the external anal sphincter for S4-S5"
+    ]
+   },
+   "fr": {
+    "name": "Examen ASIA (ISNCSCI)",
+    "aka": "Classification neurologique internationale des lésions médullaires",
+    "purpose": "Niveau neurologique et caractère complet d'une lésion médullaire (grade AIS A à E)",
+    "how": [
+     "Sensibilité : tact léger et piqûre sur un point clé de chacun des 28 dermatomes de chaque côté (0 absente, 1 altérée, 2 normale), jusqu'à S4-S5 autour de l'anus",
+     "Force de 10 muscles clés de chaque côté, de 0 à 5 : C5 fléchisseurs du coude, C6 extenseurs du poignet, C7 extenseurs du coude, C8 fléchisseurs des doigts, T1 abducteur du 5e doigt ; L2 fléchisseurs de hanche, L3 extenseurs du genou, L4 releveurs de cheville, L5 long extenseur de l'hallux, S1 fléchisseurs plantaires",
+     "Toucher rectal : contraction anale volontaire et sensibilité anale profonde",
+     "Niveau neurologique : le niveau le plus bas où sensibilité et force sont normales (muscle clé au moins à 3/5 avec des niveaux sus-jacents normaux)"
+    ],
+    "positive": "AIS A complète (aucune fonction motrice ni sensitive en S4-S5) ; B incomplète sensitive ; C incomplète motrice, la plupart des muscles clés sous le niveau à moins de 3/5 ; D la plupart à 3/5 ou plus ; E normale",
+    "notes": [
+     "L'examen de référence, répété dans le temps : la préservation sacrée est le signe clé d'une lésion incomplète et d'un meilleur pronostic",
+     "Plus fiable à partir de 72 heures : le choc spinal peut masquer la fonction au début",
+     "Aucun mouvement montré ; les racines rachidiennes représentent la moelle, absente du modèle, et le sphincter externe de l'anus les segments S4-S5"
+    ]
+   }
+  },
+  {
+   "id": "pull-test",
+   "level": 2,
+   "tested": [
+    "Globus pallidus@B",
+    "Putamen@B"
+   ],
+   "involved": [
+    "Midbrain"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "parkinson"
+   ],
+   "view": [
+    -0.45,
+    0.45,
+    0.77
+   ],
+   "radius": 0.12,
+   "refs": [
+    "Hunt AL, Sethi KD. The pull test: a history. Mov Disord 2006;21:894-899",
+    "Goetz CG et al. Movement Disorder Society-sponsored revision of the Unified Parkinson's Disease Rating Scale (MDS-UPDRS): scale presentation and clinimetric testing results. Mov Disord 2008;23:2129-2170",
+    "Nonnekes J et al. The retropulsion test: a good evaluation of postural instability in Parkinson's disease? J Parkinsons Dis 2015;5:43-47"
+   ],
+   "en": {
+    "name": "Pull test",
+    "aka": "Retropulsion test",
+    "purpose": "Postural instability (reactive balance) in Parkinson's disease",
+    "how": [
+     "Patient standing, feet slightly apart, eyes open; explain the test, stand behind with a wall behind you",
+     "Give a quick, firm pull backwards on the shoulders, strong enough to make the patient step back",
+     "Count the steps taken to recover"
+    ],
+    "positive": "More than 2 steps backwards, or no step at all (falling stiffly into the examiner's arms): postural instability (MDS-UPDRS item 3.12)",
+    "notes": [
+     "Postural instability comes later in Parkinson's disease (Hoehn and Yahr stage 3); early falls suggest another parkinsonian syndrome",
+     "Results depend on how the pull is given; an unannounced pull is more sensitive, and it predicts falls only moderately",
+     "No movement shown: the model cannot sway the trunk; the basal ganglia are lit"
+    ]
+   },
+   "fr": {
+    "name": "Pull test",
+    "aka": "Test de rétropulsion",
+    "purpose": "Instabilité posturale (réactions d'équilibration) dans la maladie de Parkinson",
+    "how": [
+     "Patient debout, pieds légèrement écartés, yeux ouverts ; expliquer le test, se placer derrière lui avec un mur dans son propre dos",
+     "Tirer brièvement et fermement les épaules vers l'arrière, assez pour obliger le patient à reculer",
+     "Compter les pas nécessaires pour se rattraper"
+    ],
+    "positive": "Plus de 2 pas en arrière, ou aucun pas (chute « en bloc » dans les bras de l'examinateur) : instabilité posturale (item 3.12 de la MDS-UPDRS)",
+    "notes": [
+     "L'instabilité posturale est tardive dans la maladie de Parkinson (stade 3 de Hoehn et Yahr) ; des chutes précoces font évoquer un autre syndrome parkinsonien",
+     "Le résultat dépend de la façon de tirer ; une traction non annoncée est plus sensible, et le test prédit moyennement les chutes",
+     "Aucun mouvement montré : le modèle ne peut pas faire osciller le tronc ; les noyaux gris centraux sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "lhermitte",
+   "level": 3,
+   "tested": [
+    "Central canal of spinal cord"
+   ],
+   "involved": [
+    "Fourth cervical vertebra",
+    "Fifth cervical vertebra"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "multiple-sclerosis",
+    "cervical-myelopathy"
+   ],
+   "view": [
+    -0.9,
+    0.2,
+    0.3
+   ],
+   "radius": 0.15,
+   "refs": [
+    "Lhermitte J, Bollak, Nicolas M. Les douleurs à type de décharge électrique consécutives à la flexion céphalique dans la sclérose en plaques. Rev Neurol (Paris) 1924;42:56-62",
+    "Al-Araji AH, Oger J. Reappraisal of Lhermitte's sign in multiple sclerosis. Mult Scler 2005;11:398-402"
+   ],
+   "en": {
+    "name": "Lhermitte sign",
+    "aka": "Barber chair sign",
+    "purpose": "Lesion of the dorsal columns of the cervical spinal cord",
+    "how": [
+     "Patient sitting",
+     "Ask the patient to bend the head forward, chin to chest (actively, or gently done by the examiner)",
+     "Ask what is felt"
+    ],
+    "positive": "An electric shock running down the spine, often into the arms or legs, on bending the neck: lesion of the cervical cord (multiple sclerosis plaque, cervical myelopathy, radiotherapy, vitamin B12 deficiency)",
+    "notes": [
+     "More a symptom than a test: about a third of people with multiple sclerosis feel it at some point",
+     "Not specific to multiple sclerosis",
+     "No movement shown: the model cannot bend the neck; the central canal and cervical vertebrae stand in for the cervical cord"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Lhermitte",
+    "aka": "",
+    "purpose": "Atteinte des cordons postérieurs de la moelle cervicale",
+    "how": [
+     "Patient assis",
+     "Lui demander de fléchir la tête en avant, menton vers le sternum (activement, ou doucement par l'examinateur)",
+     "Lui demander ce qu'il ressent"
+    ],
+    "positive": "Une décharge électrique qui descend le long du rachis, souvent dans les membres, à la flexion du cou : atteinte de la moelle cervicale (plaque de SEP, myélopathie cervicarthrosique, radiothérapie, carence en vitamine B12)",
+    "notes": [
+     "Plus un symptôme qu'un test : environ un tiers des personnes atteintes de SEP le ressentent à un moment",
+     "Non spécifique de la SEP",
+     "Aucun mouvement montré : le modèle ne peut pas fléchir le cou ; le canal central et les vertèbres cervicales représentent la moelle cervicale"
+    ]
+   }
+  },
+  {
+   "id": "glasgow",
+   "level": 2,
+   "tested": [
+    "Midbrain",
+    "Pons"
+   ],
+   "involved": [
+    "Thalamus@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "tbi",
+    "stroke"
+   ],
+   "view": [
+    -0.8,
+    0.25,
+    0.5
+   ],
+   "radius": 0.12,
+   "refs": [
+    "Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. Lancet 1974;2:81-84",
+    "Teasdale G et al. The Glasgow Coma Scale at 40 years: standing the test of time. Lancet Neurol 2014;13:844-854"
+   ],
+   "en": {
+    "name": "Glasgow Coma Scale",
+    "aka": "GCS",
+    "purpose": "Level of consciousness after a brain injury",
+    "how": [
+     "Eye opening, 1 to 4: spontaneous, to sound, to pressure, none",
+     "Verbal response, 1 to 5: oriented, confused, words, sounds, none",
+     "Best motor response, 1 to 6: obeys commands, localises pain, normal flexion, abnormal flexion, extension, none",
+     "Report each part, for example E2 V2 M4 = 8"
+    ],
+    "positive": "Severity of a brain injury: 13 to 15 mild, 9 to 12 moderate, 8 or less severe (coma; the airway usually needs protecting). A fall of 2 points is a warning sign",
+    "notes": [
+     "The most used scale worldwide; the motor score carries the most prognostic weight",
+     "Intubation, sedation and facial injuries limit the verbal score",
+     "No movement shown; the brainstem (arousal) is lit"
+    ]
+   },
+   "fr": {
+    "name": "Score de Glasgow",
+    "aka": "Glasgow Coma Scale (GCS)",
+    "purpose": "Niveau de conscience après une atteinte cérébrale",
+    "how": [
+     "Ouverture des yeux, 1 à 4 : spontanée, au bruit, à la pression, aucune",
+     "Réponse verbale, 1 à 5 : orientée, confuse, mots, sons, aucune",
+     "Meilleure réponse motrice, 1 à 6 : obéit aux ordres, localise la douleur, flexion normale (évitement), flexion anormale (décortication), extension (décérébration), aucune",
+     "Noter chaque composante, par exemple Y2 V2 M4 = 8"
+    ],
+    "positive": "Gravité d'un traumatisme crânien : 13 à 15 léger, 9 à 12 modéré, 8 ou moins grave (coma ; protection des voies aériennes en général nécessaire). Une baisse de 2 points est un signe d'alerte",
+    "notes": [
+     "L'échelle la plus utilisée au monde ; la réponse motrice a le plus de valeur pronostique",
+     "L'intubation, la sédation et les traumatismes de la face limitent la cotation verbale",
+     "Aucun mouvement montré ; le tronc cérébral (éveil) est éclairé"
+    ]
+   }
+  },
+  {
+   "id": "gmfcs",
+   "level": 2,
+   "tested": [
+    "White matter of cerebral hemisphere@B"
+   ],
+   "involved": [
+    "Internal capsule@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "cerebral-palsy"
+   ],
+   "view": [
+    -0.75,
+    0.3,
+    0.6
+   ],
+   "radius": 0.13,
+   "refs": [
+    "Palisano R et al. Development and reliability of a system to classify gross motor function in children with cerebral palsy. Dev Med Child Neurol 1997;39:214-223",
+    "Palisano RJ et al. Content validity of the expanded and revised Gross Motor Function Classification System. Dev Med Child Neurol 2008;50:744-750",
+    "Rosenbaum PL et al. Prognosis for gross motor function in cerebral palsy: creation of motor development curves. JAMA 2002;288:1357-1363"
+   ],
+   "en": {
+    "name": "Gross Motor Function Classification System",
+    "aka": "GMFCS-E&R",
+    "purpose": "Level of gross motor function in cerebral palsy (I to V)",
+    "how": [
+     "Classify what the child usually does at home, at school and outside, not the best performance on a good day",
+     "Use the descriptions for the age band (under 2, 2 to 4, 4 to 6, 6 to 12, 12 to 18 years)",
+     "I walks without limitations; II walks with limitations; III walks with a hand-held mobility device; IV self-mobility limited, may use powered mobility; V transported in a manual wheelchair"
+    ],
+    "positive": "The level, stable after about 2 to 5 years, predicts gross motor development (the motor curves) and the risk of hip displacement (from level III up), and guides goals and services",
+    "notes": [
+     "Reliable and used worldwide, with companion scales for the hand (MACS) and communication (CFCS)",
+     "A classification, not a measure of change: the GMFM-66 measures progress",
+     "No movement shown"
+    ]
+   },
+   "fr": {
+    "name": "Gross Motor Function Classification System",
+    "aka": "GMFCS-E&R, classification de la motricité globale",
+    "purpose": "Niveau de motricité globale dans la paralysie cérébrale (I à V)",
+    "how": [
+     "Classer ce que l'enfant fait habituellement à la maison, à l'école et à l'extérieur, et non sa meilleure performance",
+     "Utiliser les descriptions de la tranche d'âge (avant 2 ans, 2-4, 4-6, 6-12, 12-18 ans)",
+     "I marche sans limitation ; II marche avec des limitations ; III marche avec une aide technique tenue à la main ; IV déplacements autonomes limités, fauteuil électrique possible ; V déplacé en fauteuil manuel par un tiers"
+    ],
+    "positive": "Le niveau, stable après 2 à 5 ans environ, prédit le développement moteur (courbes motrices) et le risque de luxation de hanche (à partir du niveau III), et oriente les objectifs et les aides",
+    "notes": [
+     "Fiable et utilisé dans le monde entier, avec des échelles sœurs pour la main (MACS) et la communication (CFCS)",
+     "Une classification, pas une mesure du changement : la GMFM-66 mesure les progrès",
+     "Aucun mouvement montré"
+    ]
+   }
+  }
+ ]
+}

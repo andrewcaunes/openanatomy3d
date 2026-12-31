@@ -1,0 +1,2560 @@
+{
+ "region": {
+  "id": "hand",
+  "en": "Wrist & hand",
+  "fr": "Poignet et main",
+  "domain": "msk",
+  "limb": {
+   "segs": [
+    "forearm.R",
+    "hand.R"
+   ],
+   "tip": 0.12,
+   "follow": "hand.R",
+   "bones": "humerus|radius|ulna|carpal|finger|thumb|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate"
+  },
+  "bones": "limb"
+ },
+ "conditions": [
+  {
+   "id": "carpal-tunnel",
+   "level": 1,
+   "affected": [
+    "Median nerve"
+   ],
+   "involved": [
+    "Flexor retinaculum of wrist",
+    "Flexor digitorum superficialis",
+    "Flexor digitorum profundus",
+    "Flexor pollicis longus",
+    "Abductor pollicis brevis",
+    "Opponens pollicis",
+    "Proper palmar digital branches of median nerve"
+   ],
+   "marks": [
+    "Pisiform",
+    "Hook of hamate",
+    "Scaphoid tubercle"
+   ],
+   "view": [
+    -0.2,
+    0.12,
+    1
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "wrist.R/flex": 75
+     },
+     {
+      "wrist.R/flex": 75
+     },
+     {
+      "wrist.R/flex": -60
+     },
+     {
+      "wrist.R/flex": -60
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "en": "The pressure in the carpal tunnel is lowest with the wrist straight and rises sharply in full flexion (sleeping with the wrists curled) and in full extension (pushing up, using a mouse): this is why symptoms come at night and why a neutral night splint helps.",
+    "fr": "La pression dans le canal carpien est minimale poignet en rectitude et augmente fortement en flexion complète (dormir poignets repliés) et en extension complète (appui sur les mains, souris) : c'est pourquoi les symptômes surviennent la nuit et qu'une attelle de nuit en position neutre aide."
+   },
+   "refs": [
+    "Padua L et al. Carpal tunnel syndrome: clinical features, diagnosis, and management. Lancet Neurol 2016;15:1273-1284",
+    "Erickson M et al. Hand pain and sensory deficits: carpal tunnel syndrome. Clinical practice guidelines. J Orthop Sports Phys Ther 2019;49:CPG1-CPG85",
+    "Haute Autorité de Santé. Chirurgie du syndrome du canal carpien : approche multidimensionnelle pour une décision pertinente. 2012",
+    "Page MJ, Massy-Westropp N, O'Connor D, Pitt V. Splinting for carpal tunnel syndrome. Cochrane Database Syst Rev 2012;7:CD010003",
+    "Gerritsen AA et al. Splinting vs surgery in the treatment of carpal tunnel syndrome: a randomized controlled trial. JAMA 2002;288:1245-1251"
+   ],
+   "en": {
+    "name": "Carpal tunnel syndrome",
+    "aka": "Median nerve compression at the wrist",
+    "summary": "The most common nerve entrapment: the median nerve is squeezed in the carpal tunnel, under the flexor retinaculum, with the nine flexor tendons. It affects about 3 to 5% of adults, mostly women aged 40 to 60. Night pins and needles in the thumb, index and middle fingers, relieved by shaking the hand, are typical; weakness and wasting of the thenar muscles come late. Splints and injections help mild cases; surgical release is the treatment of severe or persistent ones.",
+    "sections": {
+     "causes": [
+      "Often idiopathic; women, age 40 to 60, obesity",
+      "Pregnancy, diabetes, hypothyroidism, rheumatoid arthritis, dialysis",
+      "Repeated forceful gripping, vibrating tools, sustained wrist flexion or extension",
+      "After a distal radius fracture (acute carpal tunnel syndrome), wrist arthritis"
+     ],
+     "symptoms": [
+      "Pins and needles and numbness of the thumb, index, middle and the radial half of the ring finger, often waking the patient at night",
+      "Shaking the hand relieves it (flick sign); symptoms when driving, holding a phone or a book",
+      "Later: clumsiness, dropping objects, weak pinch, wasting of the thenar eminence"
+     ],
+     "exam": [
+      "Katz hand diagram; sensation of the fingertips (light touch, two-point discrimination, monofilaments)",
+      "Provocative tests: Phalen, reverse Phalen, Tinel at the wrist, Durkan carpal compression",
+      "Strength of abductor pollicis brevis, thenar wasting",
+      "Sensation of the thenar eminence is spared (palmar branch leaves above the tunnel); screen the neck (C6-C7) and the pronator region"
+     ],
+     "imaging": [
+      "Nerve conduction studies (in France, ENMG): confirm, grade severity and are needed before surgery",
+      "Ultrasound: enlarged median nerve (cross-sectional area above about 10 to 12 mm² at the tunnel inlet), space-occupying lesions",
+      "Blood tests if a systemic cause is suspected (glucose, thyroid)"
+     ],
+     "differential": [
+      "Cervical radiculopathy C6-C7 (neck pain, reflexes, sensory loss above the wrist)",
+      "Pronator syndrome (proximal median nerve; palm numb too)",
+      "Polyneuropathy (both hands and feet)",
+      "Thoracic outlet syndrome, ulnar neuropathy",
+      "Thumb CMC osteoarthritis, de Quervain tenosynovitis"
+     ],
+     "treatment": [
+      "Education: avoid prolonged wrist flexion and extension, take breaks, adapt the work station; treat the cause (pregnancy often resolves after delivery)",
+      "Neutral wrist splint at night for 6 to 12 weeks: first line for mild to moderate cases",
+      "Corticosteroid injection: good relief at 1 to 3 months, often temporary",
+      "Nerve and tendon gliding exercises, manual therapy and desensitisation: low-quality evidence, can be added",
+      "Surgical release (open or endoscopic) for severe cases (wasting, axonal loss on ENMG) or after failure of well-conducted conservative care: better long-term than splinting",
+      "After surgery: early finger movement, scar massage, oedema control, gradual return of grip; pillar pain at the base of the palm settles over weeks"
+     ],
+     "redflags": [
+      "Thenar wasting, constant numbness, weakness: refer for nerve studies and surgery",
+      "Acute symptoms after a wrist fracture or injury: acute carpal tunnel syndrome, urgent release",
+      "Bilateral symptoms with gait problems or hand clumsiness: think of cervical myelopathy"
+     ],
+     "prognosis": "Mild cases often improve with a splint or settle on their own (pregnancy). About 70 to 90% are relieved after surgery, but long-standing numbness and wasting recover slowly and incompletely; recurrence is rare."
+    },
+    "case": "A 54-year-old woman who works at a supermarket checkout wakes several times a night with pins and needles in her right thumb, index and middle fingers. Shaking her hand makes it go away. The palm at the base of the thumb feels normal, her neck is not painful, and she has started dropping her keys."
+   },
+   "fr": {
+    "name": "Syndrome du canal carpien",
+    "aka": "Compression du nerf médian au poignet",
+    "summary": "Le plus fréquent des syndromes canalaires : le nerf médian est comprimé dans le canal carpien, sous le rétinaculum des fléchisseurs, avec les neuf tendons fléchisseurs. Il touche environ 3 à 5 % des adultes, surtout les femmes de 40 à 60 ans. Les paresthésies nocturnes du pouce, de l'index et du majeur, soulagées en secouant la main, sont typiques ; la faiblesse et l'amyotrophie thénarienne sont tardives. Attelle et infiltration soulagent les formes légères ; la libération chirurgicale est le traitement des formes sévères ou persistantes.",
+    "sections": {
+     "causes": [
+      "Souvent idiopathique ; femme, 40 à 60 ans, obésité",
+      "Grossesse, diabète, hypothyroïdie, polyarthrite rhumatoïde, dialyse",
+      "Préhension en force répétée, outils vibrants, flexion ou extension prolongée du poignet",
+      "Après une fracture de l'extrémité distale du radius (canal carpien aigu), arthrose du poignet"
+     ],
+     "symptoms": [
+      "Fourmillements et engourdissement du pouce, de l'index, du majeur et de la moitié radiale de l'annulaire, réveillant souvent la nuit",
+      "Secouer la main soulage (signe du « flick ») ; symptômes en conduisant, en tenant un téléphone ou un livre",
+      "Plus tard : maladresse, lâchage d'objets, pince faible, amyotrophie de l'éminence thénar"
+     ],
+     "exam": [
+      "Schéma de la main de Katz ; sensibilité des pulpes (tact, discrimination de deux points, monofilaments)",
+      "Tests de provocation : Phalen, Phalen inversé, Tinel au poignet, compression de Durkan",
+      "Force du court abducteur du pouce, amyotrophie thénarienne",
+      "La sensibilité de l'éminence thénar est respectée (la branche palmaire naît au-dessus du canal) ; dépister le rachis cervical (C6-C7) et la région du rond pronateur"
+     ],
+     "imaging": [
+      "ENMG : confirme, gradue la gravité et est requis avant une chirurgie",
+      "Échographie : nerf médian augmenté de volume (surface de section au-delà d'environ 10 à 12 mm² à l'entrée du canal), lésion occupant de l'espace",
+      "Bilan sanguin si une cause générale est suspectée (glycémie, TSH)"
+     ],
+     "differential": [
+      "Radiculopathie cervicale C6-C7 (cervicalgie, réflexes, trouble sensitif au-dessus du poignet)",
+      "Syndrome du rond pronateur (atteinte proximale du médian ; paume engourdie aussi)",
+      "Polyneuropathie (deux mains et pieds)",
+      "Syndrome du défilé thoraco-brachial, neuropathie ulnaire",
+      "Rhizarthrose, ténosynovite de De Quervain"
+     ],
+     "treatment": [
+      "Éducation : éviter la flexion et l'extension prolongées du poignet, faire des pauses, adapter le poste ; traiter la cause (le canal carpien de la grossesse régresse souvent après l'accouchement)",
+      "Attelle de repos nocturne poignet en position neutre pendant 6 à 12 semaines : en première intention dans les formes légères à modérées",
+      "Infiltration de corticoïdes : bon soulagement à 1 à 3 mois, souvent transitoire",
+      "Exercices de glissement nerveux et tendineux, thérapie manuelle et désensibilisation : preuves de faible qualité, en complément",
+      "Libération chirurgicale (à ciel ouvert ou endoscopique) pour les formes sévères (amyotrophie, atteinte axonale à l'ENMG) ou après échec d'un traitement conservateur bien conduit : meilleure à long terme que l'attelle (HAS 2012)",
+      "Après chirurgie : mobilisation précoce des doigts, massage de la cicatrice, lutte contre l'œdème, reprise progressive de la préhension ; les douleurs du talon de la main (pillar pain) disparaissent en quelques semaines"
+     ],
+     "redflags": [
+      "Amyotrophie thénarienne, hypoesthésie permanente, déficit moteur : ENMG et avis chirurgical",
+      "Symptômes aigus après une fracture ou un traumatisme du poignet : canal carpien aigu, libération en urgence",
+      "Symptômes bilatéraux avec troubles de la marche ou maladresse des mains : penser à une myélopathie cervicale"
+     ],
+     "prognosis": "Les formes légères s'améliorent souvent avec l'attelle ou régressent seules (grossesse). Environ 70 à 90 % des patients sont soulagés après chirurgie, mais une hypoesthésie et une amyotrophie anciennes récupèrent lentement et incomplètement ; la récidive est rare."
+    },
+    "case": "Une caissière de 54 ans se réveille plusieurs fois par nuit avec des fourmillements du pouce, de l'index et du majeur droits. Secouer la main les fait disparaître. La paume à la base du pouce est normale à la palpation et au toucher, elle n'a pas mal au cou, et elle commence à laisser tomber ses clés."
+   },
+   "tests": [
+    "phalen",
+    "reverse-phalen",
+    "tinel-wrist",
+    "durkan"
+   ]
+  },
+  {
+   "id": "de-quervain",
+   "level": 1,
+   "affected": [
+    "Abductor pollicis longus",
+    "Extensor pollicis brevis"
+   ],
+   "involved": [
+    "Superficial branch of radial nerve",
+    "Radial artery",
+    "First metacarpal bone"
+   ],
+   "marks": [
+    "Styloid process of radius"
+   ],
+   "view": [
+    -0.85,
+    0.15,
+    0.5
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "wrist.R/dev": 15
+     },
+     {
+      "wrist.R/dev": -30
+     },
+     {
+      "wrist.R/dev": -30
+     },
+     {}
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Tilting the wrist towards the little finger (ulnar deviation), especially with the thumb tucked in the fist, stretches the tendons of abductor pollicis longus and extensor pollicis brevis where they run in their tight sheath over the radial styloid.",
+    "fr": "Incliner le poignet vers le petit doigt (inclinaison ulnaire), surtout pouce replié dans le poing, étire les tendons du long abducteur et du court extenseur du pouce là où ils passent dans leur gaine serrée sur la styloïde radiale."
+   },
+   "refs": [
+    "Ilyas AM, Ast M, Schaffer AA, Thoder J. De Quervain tenosynovitis of the wrist. J Am Acad Orthop Surg 2007;15:757-764",
+    "Wolf JM, Sturdivant RX, Owens BD. Incidence of de Quervain's tenosynovitis in a young, active population. J Hand Surg Am 2009;34:112-115",
+    "Goubau JF et al. The wrist hyperflexion and abduction of the thumb (WHAT) test: a more specific and sensitive test to diagnose de Quervain tenosynovitis than the Eichhoff's test. J Hand Surg Eur 2014;39:286-292",
+    "Richie CA, Briner WW. Corticosteroid injection for treatment of de Quervain's tenosynovitis: a pooled quantitative literature evaluation. J Am Board Fam Pract 2003;16:102-106"
+   ],
+   "en": {
+    "name": "De Quervain tenosynovitis",
+    "aka": "Stenosing tenosynovitis of the first dorsal compartment",
+    "summary": "A thickening of the sheath of the first dorsal compartment of the wrist, where abductor pollicis longus and extensor pollicis brevis glide over the radial styloid. The tendons catch in a narrowed tunnel, which makes thumb and wrist movements painful. It is most common in women aged 30 to 50 and in new mothers. A thumb splint and a corticosteroid injection cure most cases.",
+    "sections": {
+     "causes": [
+      "Repeated thumb abduction and extension with wrist deviation: lifting a baby, smartphone, gardening, assembly work",
+      "Women 30 to 50, pregnancy and the months after birth, rheumatoid arthritis, diabetes"
+     ],
+     "symptoms": [
+      "Pain on the radial side of the wrist, over the styloid, sometimes spreading up the forearm or into the thumb",
+      "Worse when lifting a baby, wringing a cloth, opening a jar, pinching",
+      "Local swelling, sometimes a creak or catching of the tendons"
+     ],
+     "exam": [
+      "Tenderness and swelling over the first dorsal compartment, 1 to 2 cm above the radial styloid",
+      "Finkelstein or Eichhoff test (painful ulnar deviation with the thumb held); the WHAT test (resisted thumb abduction with the wrist flexed) is more specific",
+      "Pain on resisted thumb abduction and extension",
+      "Check the thumb CMC joint (grind test), the scaphoid and the superficial radial nerve (Tinel)"
+     ],
+     "imaging": [
+      "Not needed for the diagnosis",
+      "Ultrasound: thickened sheath, fluid, a separate compartment (septum) for extensor pollicis brevis, which matters for injection and surgery",
+      "X-ray if CMC arthritis or a scaphoid problem is suspected"
+     ],
+     "differential": [
+      "Thumb CMC osteoarthritis (pain lower, at the base of the thumb; grind test)",
+      "Intersection syndrome (pain and crepitus 4 to 8 cm above the wrist)",
+      "Superficial radial nerve entrapment (Wartenberg syndrome): tingling on the back of the thumb",
+      "Scaphoid fracture or nonunion, radial styloid arthritis"
+     ],
+     "treatment": [
+      "Relative rest and load modification: change how the baby is lifted, ergonomics, smartphone use",
+      "Forearm-based thumb spica splint (wrist and thumb MCP included) for 3 to 6 weeks, full time then at night",
+      "Corticosteroid injection into the sheath: cures about 70 to 80%, better when combined with a splint",
+      "Physiotherapy: education, splinting, then gradual tendon loading and return to activity; ice and short-term anti-inflammatories",
+      "Surgical release of the first compartment if it fails (watch for a separate EPB compartment and the superficial radial nerve)"
+     ],
+     "redflags": [
+      "Hot, red, very swollen sheath with fever: infection",
+      "Numbness or burning on the back of the thumb: nerve, not tendon",
+      "Trauma with snuffbox tenderness: think of the scaphoid"
+     ],
+     "prognosis": "Most cases settle with a splint and an injection, usually within weeks. Post-partum cases often resolve when the baby is weaned and lifted less. Surgery is very effective when needed."
+    },
+    "case": "A 32-year-old woman, 8 weeks after the birth of her first child, has pain on the thumb side of her right wrist when she lifts the baby under the arms. The area 1 cm above the bony point of the wrist on the thumb side is swollen and tender. Folding her thumb into her palm and tilting her wrist towards the little finger is very painful."
+   },
+   "fr": {
+    "name": "Ténosynovite de De Quervain",
+    "aka": "Ténosynovite sténosante du premier compartiment des extenseurs",
+    "summary": "Un épaississement de la gaine du premier compartiment dorsal du poignet, où le long abducteur et le court extenseur du pouce glissent sur la styloïde radiale. Les tendons accrochent dans un tunnel rétréci, ce qui rend douloureux les mouvements du pouce et du poignet. Elle est surtout fréquente chez la femme de 30 à 50 ans et chez la jeune mère. Une orthèse de pouce et une infiltration de corticoïdes guérissent la plupart des cas.",
+    "sections": {
+     "causes": [
+      "Abduction et extension répétées du pouce avec inclinaison du poignet : porter un bébé, smartphone, jardinage, travail à la chaîne",
+      "Femme de 30 à 50 ans, grossesse et post-partum, polyarthrite rhumatoïde, diabète"
+     ],
+     "symptoms": [
+      "Douleur du bord radial du poignet, sur la styloïde, irradiant parfois vers l'avant-bras ou le pouce",
+      "Aggravée en soulevant le bébé, en essorant un linge, en ouvrant un bocal, en pinçant",
+      "Gonflement local, parfois une crépitation ou un accrochage des tendons"
+     ],
+     "exam": [
+      "Douleur à la palpation et tuméfaction du premier compartiment, 1 à 2 cm au-dessus de la styloïde radiale",
+      "Test de Finkelstein ou d'Eichhoff (inclinaison ulnaire douloureuse, pouce maintenu) ; le WHAT test (abduction contrariée du pouce poignet fléchi) est plus spécifique",
+      "Douleur à l'abduction et à l'extension contrariées du pouce",
+      "Examiner la trapézo-métacarpienne (grind test), le scaphoïde et la branche superficielle du nerf radial (Tinel)"
+     ],
+     "imaging": [
+      "Inutile pour le diagnostic",
+      "Échographie : gaine épaissie, épanchement, cloison séparant un compartiment propre au court extenseur du pouce, ce qui compte pour l'infiltration et la chirurgie",
+      "Radiographie si une rhizarthrose ou une atteinte du scaphoïde est suspectée"
+     ],
+     "differential": [
+      "Rhizarthrose (douleur plus bas, à la base du pouce ; grind test)",
+      "Syndrome d'intersection (douleur et crépitation 4 à 8 cm au-dessus du poignet)",
+      "Compression de la branche superficielle du nerf radial (syndrome de Wartenberg) : fourmillements du dos du pouce",
+      "Fracture ou pseudarthrose du scaphoïde, arthrose radio-scaphoïdienne"
+     ],
+     "treatment": [
+      "Repos relatif et adaptation des gestes : changer la façon de porter le bébé, ergonomie, usage du smartphone",
+      "Orthèse d'immobilisation du pouce et du poignet (prenant la MCP du pouce) 3 à 6 semaines, en continu puis la nuit",
+      "Infiltration de corticoïdes dans la gaine : guérit environ 70 à 80 % des cas, mieux associée à l'orthèse",
+      "Kinésithérapie : éducation, orthèse, puis remise en charge progressive des tendons et reprise des activités ; glace et anti-inflammatoires de courte durée",
+      "Libération chirurgicale du premier compartiment en cas d'échec (attention à un compartiment séparé du court extenseur et à la branche superficielle du nerf radial)"
+     ],
+     "redflags": [
+      "Gaine chaude, rouge, très gonflée avec fièvre : infection",
+      "Engourdissement ou brûlure du dos du pouce : atteinte nerveuse, pas tendineuse",
+      "Traumatisme avec douleur de la tabatière anatomique : penser au scaphoïde"
+     ],
+     "prognosis": "La plupart des cas guérissent avec orthèse et infiltration, en général en quelques semaines. Les formes du post-partum régressent souvent quand le bébé est sevré et moins porté. La chirurgie est très efficace quand elle est nécessaire."
+    },
+    "case": "Une femme de 32 ans, 8 semaines après la naissance de son premier enfant, a mal au bord radial du poignet droit quand elle soulève le bébé sous les bras. La zone située 1 cm au-dessus de la saillie osseuse du poignet côté pouce est gonflée et douloureuse. Replier le pouce dans la paume et incliner le poignet vers le petit doigt est très douloureux."
+   },
+   "tests": [
+    "finkelstein"
+   ]
+  },
+  {
+   "id": "distal-radius-fracture",
+   "level": 1,
+   "affected": [
+    "Radius"
+   ],
+   "involved": [
+    "Articular disc of distal radio-ulnar joint",
+    "Ulna",
+    "Median nerve",
+    "Extensor pollicis longus",
+    "Scapholunate interosseous ligament"
+   ],
+   "marks": [
+    "Styloid process of radius",
+    "Styloid process of ulna",
+    "Dorsal tubercle of radius"
+   ],
+   "view": [
+    -0.85,
+    0.15,
+    0.5
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65
+     },
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "A fall on the outstretched hand with the wrist bent back: the end of the radius breaks and tilts backwards (Pouteau-Colles fracture, the 'dinner fork' deformity). A fall on the back of the hand gives the reverse, palmar tilt (Goyrand-Smith).",
+    "fr": "Une chute sur la main en avant, poignet en extension : l'extrémité du radius se rompt et bascule en arrière (fracture de Pouteau-Colles, déformation « en dos de fourchette »). Une chute sur le dos de la main donne la bascule inverse, palmaire (Goyrand-Smith)."
+   },
+   "refs": [
+    "Handoll HH, Elliott J. Rehabilitation for distal radial fractures in adults. Cochrane Database Syst Rev 2015;9:CD003324",
+    "Arora R et al. A prospective randomized trial comparing nonoperative treatment with volar locking plate fixation for displaced and unstable distal radial fractures in patients sixty-five years of age and older. J Bone Joint Surg Am 2011;93:2146-2153",
+    "Costa ML et al. Percutaneous fixation with Kirschner wires versus volar locking plate fixation in adults with dorsally displaced fracture of distal radius: randomised controlled trial. BMJ 2014;349:g4807",
+    "American Academy of Orthopaedic Surgeons. Management of distal radius fractures: evidence-based clinical practice guideline. 2020"
+   ],
+   "en": {
+    "name": "Distal radius fracture",
+    "aka": "Colles fracture (Pouteau-Colles), Smith fracture, Barton fracture",
+    "summary": "One of the most common fractures, with two peaks: young people after high-energy falls, and women over 50 after a simple fall, where it is often the first sign of osteoporosis. The Colles type, with backward tilt of the distal fragment, is the classic. Stable fractures are treated in a cast; unstable ones are fixed, most often with a volar locking plate, although in people over 65 a cast often gives similar function at one year. Rehabilitation aims at range of motion, grip and function, and watches for CRPS.",
+    "sections": {
+     "causes": [
+      "A fall on the outstretched hand from standing height (older adults, osteoporosis)",
+      "High-energy injuries in young adults: sport, road accidents, falls from a height",
+      "Risk factors: osteoporosis, falls (balance, vision, medication), female sex, age"
+     ],
+     "symptoms": [
+      "Pain, swelling and bruising of the wrist after a fall",
+      "Deformity: 'dinner fork' (dorsal displacement) or the reverse",
+      "Pins and needles in the median nerve area if the nerve is compressed"
+     ],
+     "exam": [
+      "Look for deformity, skin wounds (open fracture), swelling",
+      "Median nerve sensation and function, capillary refill",
+      "Check the scaphoid, the distal radio-ulnar joint, the elbow and the shoulder",
+      "After the cast: range of motion (wrist, forearm rotation, fingers), grip strength, oedema, PRWE score; look for signs of CRPS"
+     ],
+     "imaging": [
+      "X-rays (AP and lateral): displacement, dorsal tilt, radial shortening, joint involvement, ulnar styloid fracture",
+      "CT for intra-articular fractures before surgery",
+      "After a fragility fracture: bone density (DXA) and falls assessment"
+     ],
+     "differential": [
+      "Scaphoid fracture",
+      "Wrist sprain, scapholunate ligament tear",
+      "Forearm fracture (Galeazzi: radius fracture with distal radio-ulnar dislocation)",
+      "Carpal dislocation (perilunate)"
+     ],
+     "treatment": [
+      "Undisplaced or stable reduced fractures: cast or splint about 4 to 6 weeks, with X-rays to check the position",
+      "Unstable fractures: volar locking plate or K-wires (similar results in DRAFFT); over 65, non-operative treatment often gives similar function at 1 year despite worse X-ray position",
+      "From day 1: move the fingers, thumb, elbow and shoulder, elevate the hand against swelling",
+      "After immobilisation: active then active-assisted wrist and forearm movement, oedema control, scar care, progressive grip and functional training; many patients do well with a supervised home programme",
+      "Treat the bone: osteoporosis assessment and treatment, falls prevention"
+     ],
+     "redflags": [
+      "Acute carpal tunnel syndrome (increasing numbness in median nerve area): urgent decompression",
+      "Pain out of proportion, swelling, colour or temperature changes, stiff shiny fingers: CRPS, start early management",
+      "Sudden loss of thumb extension weeks later: extensor pollicis longus rupture",
+      "Tight cast, cold or blue fingers"
+     ],
+     "prognosis": "Most fractures heal in 6 to 8 weeks; function keeps improving for 6 to 12 months, with some loss of range and grip common in older adults. Complications: stiffness, CRPS, malunion, carpal tunnel syndrome, tendon rupture, ulnar-sided wrist pain."
+    },
+    "case": "A 67-year-old woman tripped on a kerb and fell onto her outstretched right hand. Her wrist is swollen, bruised and looks like the back of a fork from the side. Her fingers are warm and she can feel them. She has never had a fracture before."
+   },
+   "fr": {
+    "name": "Fracture de l'extrémité distale du radius",
+    "aka": "Fracture de Pouteau-Colles, fracture de Goyrand-Smith, fracture de Barton",
+    "summary": "L'une des fractures les plus fréquentes, avec deux pics : le sujet jeune après une chute à haute énergie, et la femme de plus de 50 ans après une simple chute, où elle est souvent le premier signe d'ostéoporose. Le type Pouteau-Colles, avec bascule dorsale du fragment distal, est le classique. Les fractures stables sont traitées par plâtre ; les instables sont ostéosynthésées, le plus souvent par plaque antérieure verrouillée, même si après 65 ans le plâtre donne souvent une fonction comparable à un an. La rééducation vise la mobilité, la préhension et la fonction, et surveille l'apparition d'un SDRC.",
+    "sections": {
+     "causes": [
+      "Chute sur la main en avant de sa hauteur (sujet âgé, ostéoporose)",
+      "Traumatismes à haute énergie chez l'adulte jeune : sport, accidents de la route, chutes de hauteur",
+      "Facteurs de risque : ostéoporose, chutes (équilibre, vue, médicaments), sexe féminin, âge"
+     ],
+     "symptoms": [
+      "Douleur, gonflement et ecchymose du poignet après une chute",
+      "Déformation : « en dos de fourchette » (déplacement dorsal) ou inverse",
+      "Fourmillements dans le territoire du médian si le nerf est comprimé"
+     ],
+     "exam": [
+      "Rechercher une déformation, une plaie (fracture ouverte), le gonflement",
+      "Sensibilité et motricité du nerf médian, temps de recoloration",
+      "Examiner le scaphoïde, la radio-ulnaire distale, le coude et l'épaule",
+      "Après le plâtre : amplitudes (poignet, prono-supination, doigts), force de préhension, œdème, score PRWE ; rechercher des signes de SDRC"
+     ],
+     "imaging": [
+      "Radiographies (face et profil) : déplacement, bascule dorsale, raccourcissement du radius, atteinte articulaire, fracture de la styloïde ulnaire (fracture de Gérard-Marchant)",
+      "Scanner pour les fractures articulaires avant chirurgie",
+      "Après une fracture de fragilité : ostéodensitométrie et évaluation du risque de chute"
+     ],
+     "differential": [
+      "Fracture du scaphoïde",
+      "Entorse du poignet, rupture du ligament scapho-lunaire",
+      "Fracture de l'avant-bras (Galeazzi : fracture du radius avec luxation radio-ulnaire distale)",
+      "Luxation du carpe (péri-lunaire)"
+     ],
+     "treatment": [
+      "Fractures non déplacées ou stables après réduction : plâtre ou attelle 4 à 6 semaines environ, avec radiographies de contrôle",
+      "Fractures instables : plaque antérieure verrouillée ou broches (résultats comparables dans DRAFFT) ; après 65 ans, le traitement orthopédique donne souvent une fonction comparable à 1 an malgré une moins bonne position radiologique",
+      "Dès le premier jour : mobiliser les doigts, le pouce, le coude et l'épaule, surélever la main contre l'œdème",
+      "Après l'immobilisation : mobilisation active puis active aidée du poignet et de la prono-supination, drainage de l'œdème, soins de la cicatrice, renforcement progressif de la préhension et travail fonctionnel ; beaucoup de patients vont bien avec un programme d'auto-rééducation encadré",
+      "Traiter l'os : bilan et traitement de l'ostéoporose, prévention des chutes"
+     ],
+     "redflags": [
+      "Canal carpien aigu (engourdissement croissant dans le territoire du médian) : décompression en urgence",
+      "Douleur disproportionnée, œdème, changements de couleur ou de température, doigts raides et luisants : SDRC, prise en charge précoce",
+      "Perte brutale de l'extension du pouce quelques semaines plus tard : rupture du long extenseur du pouce",
+      "Plâtre serré, doigts froids ou bleus"
+     ],
+     "prognosis": "La plupart des fractures consolident en 6 à 8 semaines ; la fonction continue de progresser pendant 6 à 12 mois, avec une perte d'amplitude et de force fréquente chez le sujet âgé. Complications : raideur, SDRC, cal vicieux, syndrome du canal carpien, rupture tendineuse, douleurs du bord ulnaire du poignet."
+    },
+    "case": "Une femme de 67 ans trébuche sur un trottoir et tombe sur la main droite tendue. Son poignet est gonflé, ecchymotique et, vu de profil, ressemble au dos d'une fourchette. Ses doigts sont chauds et elle les sent bien. Elle ne s'était jamais fracturé d'os auparavant."
+   },
+   "tests": [
+    "watson"
+   ]
+  },
+  {
+   "id": "scaphoid-fracture",
+   "level": 2,
+   "affected": [
+    "Scaphoid"
+   ],
+   "involved": [
+    "Dorsal carpal branch of radial artery",
+    "Scapholunate interosseous ligament",
+    "Radioscaphocapitate ligament",
+    "Extensor pollicis longus",
+    "Extensor pollicis brevis",
+    "Abductor pollicis longus"
+   ],
+   "marks": [
+    "Styloid process of radius",
+    "Anatomical snuffbox",
+    "Scaphoid tubercle"
+   ],
+   "view": [
+    -0.85,
+    0.15,
+    0.5
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65,
+      "wrist.R/dev": 15
+     },
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65,
+      "wrist.R/dev": 15
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "A fall on the outstretched hand with the wrist bent back and tilted towards the thumb: the scaphoid, which bridges the two rows of carpal bones, snaps at its waist against the edge of the radius.",
+    "fr": "Une chute sur la main en avant, poignet en extension et en inclinaison radiale : le scaphoïde, qui fait le pont entre les deux rangées du carpe, se rompt à sa partie moyenne contre le bord du radius."
+   },
+   "refs": [
+    "Parvizi J, Wayman J, Kelly P, Moran CG. Combining the clinical signs improves diagnosis of scaphoid fractures: a prospective study with follow-up. J Hand Surg Br 1998;23:324-327",
+    "Dias JJ et al. Surgery versus cast immobilisation for adults with a bicortical fracture of the scaphoid waist (SWIFFT): a pragmatic, multicentre, open-label, randomised superiority trial. Lancet 2020;396:390-401",
+    "Mallee WH et al. Computed tomography versus magnetic resonance imaging versus bone scintigraphy for clinically suspected scaphoid fractures in patients with negative plain radiographs. Cochrane Database Syst Rev 2015;6:CD010023",
+    "Duckworth AD et al. Assessment of the suspected fracture of the scaphoid. J Bone Joint Surg Br 2011;93:713-719"
+   ],
+   "en": {
+    "name": "Scaphoid fracture",
+    "aka": "Carpal navicular fracture; the clinically suspected scaphoid fracture",
+    "summary": "The most common carpal bone fracture, typically in young men after a fall on the outstretched hand. It is often missed: the first X-rays can be normal, and the wrist may look only 'sprained'. Its blood supply enters at the distal end, so a waist or proximal fracture risks nonunion and avascular necrosis of the proximal pole, leading to arthritis (SNAC wrist). Anyone with snuffbox tenderness after a fall is treated as a fracture until proven otherwise.",
+    "sections": {
+     "causes": [
+      "A fall on the outstretched hand, wrist extended and radially deviated: sport (football goalkeepers, cycling, skateboard), falls",
+      "Young adults, mostly men 15 to 40"
+     ],
+     "symptoms": [
+      "Pain on the thumb side of the wrist, often modest; mild swelling",
+      "Pain on gripping and on pushing up from a chair",
+      "Sometimes few symptoms, so patients present late"
+     ],
+     "exam": [
+      "Tenderness in the anatomical snuffbox and over the scaphoid tubercle (palm side)",
+      "Pain on axial compression of the thumb",
+      "Combining the three signs improves specificity; painful or reduced wrist and thumb movement",
+      "Check the distal radius and the scapholunate ligament"
+     ],
+     "imaging": [
+      "Scaphoid series of X-rays (4 views); a normal first X-ray does not rule it out",
+      "Suspected fracture with normal X-rays: MRI (best) or CT, or a splint and repeat X-rays at 10 to 14 days",
+      "CT to measure displacement and to check union"
+     ],
+     "differential": [
+      "Wrist sprain, scapholunate ligament injury",
+      "Distal radius fracture",
+      "De Quervain tenosynovitis",
+      "Trapezium or first metacarpal base fracture (Bennett)"
+     ],
+     "treatment": [
+      "Suspected fracture: removable splint or cast until imaging decides",
+      "Undisplaced or minimally displaced waist fracture: below-elbow cast 6 to 8 weeks (including the thumb or not: similar results); SWIFFT showed early surgery is not better",
+      "Displaced, proximal pole or delayed-presentation fractures: screw fixation",
+      "Nonunion: bone graft and fixation",
+      "Rehabilitation after union: wrist range, grip strength, progressive weight bearing through the hand (push-ups), return to contact sport with protection"
+     ],
+     "redflags": [
+      "Snuffbox tenderness after a fall: never label it a sprain without imaging",
+      "Persistent pain after 'healing': nonunion or avascular necrosis",
+      "Wrist deformity or major swelling: perilunate dislocation"
+     ],
+     "prognosis": "About 90% of waist fractures heal with a cast in 6 to 12 weeks; proximal fractures take longer. Missed or displaced fractures carry a high risk of nonunion, which leads to wrist arthritis within years."
+    },
+    "case": "A 22-year-old goalkeeper fell onto his outstretched right hand during a match. Two days later his wrist aches on the thumb side, only a little swollen, and pushing up from a chair hurts. Pressing in the hollow at the base of the thumb on the back of the wrist is painful, and so is pushing his thumb along its length. The emergency X-rays were read as normal."
+   },
+   "fr": {
+    "name": "Fracture du scaphoïde",
+    "aka": "Fracture du scaphoïde carpien ; la suspicion clinique de fracture du scaphoïde",
+    "summary": "La fracture la plus fréquente des os du carpe, typiquement chez l'homme jeune après une chute sur la main en avant. Elle est souvent méconnue : les premières radiographies peuvent être normales, et le poignet ne semble qu'« entorsé ». Sa vascularisation entre par son extrémité distale : une fracture de la partie moyenne ou du pôle proximal expose à la pseudarthrose et à la nécrose du pôle proximal, puis à l'arthrose (poignet SNAC). Toute douleur de la tabatière anatomique après une chute est traitée comme une fracture jusqu'à preuve du contraire.",
+    "sections": {
+     "causes": [
+      "Chute sur la main en avant, poignet en extension et inclinaison radiale : sport (gardien de but, vélo, skateboard), chutes",
+      "Adultes jeunes, surtout hommes de 15 à 40 ans"
+     ],
+     "symptoms": [
+      "Douleur du bord radial du poignet, souvent modérée ; gonflement discret",
+      "Douleur à la préhension et en se relevant d'une chaise en appui sur les mains",
+      "Parfois peu de symptômes, d'où des consultations tardives"
+     ],
+     "exam": [
+      "Douleur à la palpation de la tabatière anatomique et du tubercule du scaphoïde (face palmaire)",
+      "Douleur à la compression axiale du pouce",
+      "Associer les trois signes améliore la spécificité ; mobilité du poignet et du pouce douloureuse ou diminuée",
+      "Examiner l'extrémité distale du radius et le ligament scapho-lunaire"
+     ],
+     "imaging": [
+      "Radiographies spécifiques du scaphoïde (4 incidences) ; une première radiographie normale ne l'élimine pas",
+      "Fracture suspectée avec radiographies normales : IRM (le meilleur examen) ou scanner, ou attelle et radiographies de contrôle à 10 à 14 jours",
+      "Scanner pour mesurer le déplacement et contrôler la consolidation"
+     ],
+     "differential": [
+      "Entorse du poignet, lésion du ligament scapho-lunaire",
+      "Fracture de l'extrémité distale du radius",
+      "Ténosynovite de De Quervain",
+      "Fracture du trapèze ou de la base du premier métacarpien (Bennett)"
+     ],
+     "treatment": [
+      "Fracture suspectée : attelle amovible ou plâtre en attendant l'imagerie",
+      "Fracture de la partie moyenne non ou peu déplacée : plâtre antébrachio-palmaire 6 à 8 semaines (prenant le pouce ou non : résultats comparables) ; l'essai SWIFFT a montré que la chirurgie d'emblée n'est pas meilleure",
+      "Fractures déplacées, du pôle proximal ou vues tardivement : vissage",
+      "Pseudarthrose : greffe osseuse et ostéosynthèse",
+      "Rééducation après consolidation : mobilité du poignet, force de préhension, mise en charge progressive sur la main (pompes), reprise des sports de contact avec protection"
+     ],
+     "redflags": [
+      "Douleur de la tabatière après une chute : ne jamais conclure à une entorse sans imagerie",
+      "Douleur persistante après la « consolidation » : pseudarthrose ou nécrose",
+      "Déformation ou gonflement important du poignet : luxation péri-lunaire"
+     ],
+     "prognosis": "Environ 90 % des fractures de la partie moyenne consolident sous plâtre en 6 à 12 semaines ; les fractures proximales sont plus longues. Les fractures méconnues ou déplacées exposent fortement à la pseudarthrose, qui conduit à l'arthrose du poignet en quelques années."
+    },
+    "case": "Un gardien de but de 22 ans tombe sur la main droite tendue pendant un match. Deux jours après, son poignet est douloureux côté pouce, à peine gonflé, et se relever d'une chaise en appui sur les mains fait mal. Appuyer dans le creux à la base du pouce, au dos du poignet, est douloureux, tout comme pousser son pouce dans l'axe. Les radiographies des urgences ont été jugées normales."
+   },
+   "tests": [
+    "scaphoid-signs",
+    "watson"
+   ]
+  },
+  {
+   "id": "trigger-finger",
+   "level": 1,
+   "affected": [
+    "Flexor digitorum superficialis",
+    "Flexor digitorum profundus"
+   ],
+   "involved": [
+    "Articular capsules of metacarpophalangeal joints",
+    "Flexor pollicis longus"
+   ],
+   "marks": [],
+   "view": [
+    -0.2,
+    0.12,
+    1
+   ],
+   "refs": [
+    "Makkouk AH, Oetgen ME, Swigart CR, Dodds SD. Trigger finger: etiology, evaluation, and treatment. Curr Rev Musculoskelet Med 2008;1:92-96",
+    "Peters-Veluthamaningal C et al. Corticosteroid injection for trigger finger in adults. Cochrane Database Syst Rev 2009;1:CD005617",
+    "Fiorini HJ et al. Surgery for trigger finger. Cochrane Database Syst Rev 2018;2:CD009860",
+    "Colbourn J, Heath N, Manary S, Pacifico D. Effectiveness of splinting for the treatment of trigger finger. J Hand Ther 2008;21:336-343"
+   ],
+   "en": {
+    "name": "Trigger finger",
+    "aka": "Stenosing flexor tenosynovitis; trigger thumb",
+    "summary": "The flexor tendons of a finger catch at the entrance of their sheath, under the A1 pulley at the level of the metacarpal head, because the pulley thickens and the tendon swells into a nodule. The finger clicks, catches or locks bent and snaps straight. It is common in people over 50, in women and in diabetics, and most often affects the ring finger and the thumb. The model has no tendon sheaths or pulleys: the flexor muscles are lit.",
+    "sections": {
+     "causes": [
+      "Idiopathic in most cases; women, age 50 to 60",
+      "Diabetes (much higher risk, often several fingers), rheumatoid arthritis, carpal tunnel syndrome, Dupuytren disease",
+      "Repeated forceful gripping, tools"
+     ],
+     "symptoms": [
+      "Clicking or catching when bending the finger, worse in the morning",
+      "The finger locks bent and has to be straightened with the other hand, with a painful snap",
+      "A tender lump in the palm at the base of the finger"
+     ],
+     "exam": [
+      "A tender nodule over the A1 pulley, at the distal palmar crease (the MCP crease for the thumb), that moves with the tendon",
+      "Triggering reproduced on active fist and release; grade it (Quinnell or Green)",
+      "Look for other fingers involved, Dupuytren nodules, signs of carpal tunnel syndrome"
+     ],
+     "imaging": [
+      "Not needed for the diagnosis",
+      "Ultrasound: thickened A1 pulley and tendon, fluid, guides injection"
+     ],
+     "differential": [
+      "Dupuytren nodule (no triggering)",
+      "Ganglion of the tendon sheath",
+      "Extensor tendon subluxation (sagittal band rupture)",
+      "MCP joint locking, arthritis",
+      "Congenital trigger thumb in children"
+     ],
+     "treatment": [
+      "Activity modification and avoiding repeated forceful gripping",
+      "Splinting (MCP blocking orthosis for the fingers, IP splint for the thumb) for 6 to 10 weeks, worn day or night, often with tendon gliding exercises",
+      "Corticosteroid injection into the sheath: first-line treatment, cures about half to two thirds after one or two injections, less in diabetics",
+      "Surgical release of the A1 pulley (open or percutaneous) for persistent or locked fingers",
+      "After surgery: immediate finger movement, scar and oedema care, short hand therapy if stiff"
+     ],
+     "redflags": [
+      "Hot, red, swollen finger held bent, pain on passive extension: flexor sheath infection, surgical emergency (Kanavel signs)",
+      "Finger locked and impossible to straighten: refer quickly",
+      "Multiple fingers and joint swelling: inflammatory arthritis"
+     ],
+     "prognosis": "Splinting and injection cure most cases; recurrence is more common with diabetes and several fingers. Surgery is effective in over 90%, with few complications."
+    },
+    "case": "A 58-year-old woman with type 2 diabetes says her right ring finger clicks when she makes a fist and some mornings stays bent until she straightens it with the other hand, with a painful snap. There is a tender pea-sized lump in her palm at the base of that finger that moves when the finger bends."
+   },
+   "fr": {
+    "name": "Doigt à ressaut",
+    "aka": "Ténosynovite sténosante des fléchisseurs ; pouce à ressaut, « doigt gâchette »",
+    "summary": "Les tendons fléchisseurs d'un doigt accrochent à l'entrée de leur gaine, sous la poulie A1 en regard de la tête du métacarpien, parce que la poulie s'épaissit et que le tendon forme un nodule. Le doigt craque, accroche ou se bloque en flexion puis se détend d'un coup. C'est fréquent après 50 ans, chez la femme et le diabétique, surtout à l'annulaire et au pouce. Le modèle n'a ni gaines ni poulies : les muscles fléchisseurs sont éclairés.",
+    "sections": {
+     "causes": [
+      "Idiopathique le plus souvent ; femme, 50 à 60 ans",
+      "Diabète (risque bien plus élevé, souvent plusieurs doigts), polyarthrite rhumatoïde, syndrome du canal carpien, maladie de Dupuytren",
+      "Préhension en force répétée, outils"
+     ],
+     "symptoms": [
+      "Craquement ou accrochage à la flexion du doigt, plus marqué le matin",
+      "Le doigt se bloque en flexion et doit être redressé avec l'autre main, avec un ressaut douloureux",
+      "Une petite boule douloureuse dans la paume à la base du doigt"
+     ],
+     "exam": [
+      "Nodule douloureux en regard de la poulie A1, au pli palmaire distal (pli de la MCP pour le pouce), qui se déplace avec le tendon",
+      "Ressaut reproduit à la fermeture et à l'ouverture actives du poing ; le grader (Quinnell ou Green)",
+      "Rechercher d'autres doigts atteints, des nodules de Dupuytren, des signes de canal carpien"
+     ],
+     "imaging": [
+      "Inutile pour le diagnostic",
+      "Échographie : poulie A1 et tendon épaissis, épanchement, guide l'infiltration"
+     ],
+     "differential": [
+      "Nodule de Dupuytren (sans ressaut)",
+      "Kyste de la gaine des fléchisseurs",
+      "Luxation d'un tendon extenseur (rupture de la bandelette sagittale)",
+      "Blocage de la MCP, arthrite",
+      "Pouce à ressaut congénital chez l'enfant"
+     ],
+     "treatment": [
+      "Adapter les activités, éviter la préhension en force répétée",
+      "Orthèse (bloquant la MCP pour les doigts longs, l'IP pour le pouce) 6 à 10 semaines, de jour ou de nuit, souvent associée à des exercices de glissement tendineux",
+      "Infiltration de corticoïdes dans la gaine : traitement de première intention, guérit la moitié aux deux tiers des cas après une ou deux infiltrations, moins chez le diabétique",
+      "Section chirurgicale de la poulie A1 (à ciel ouvert ou percutanée) pour les formes persistantes ou bloquées",
+      "Après chirurgie : mobilisation immédiate des doigts, soins de la cicatrice et de l'œdème, courte rééducation si raideur"
+     ],
+     "redflags": [
+      "Doigt chaud, rouge, gonflé, tenu fléchi, douleur à l'extension passive : phlegmon des gaines des fléchisseurs, urgence chirurgicale (signes de Kanavel)",
+      "Doigt bloqué impossible à redresser : avis rapide",
+      "Plusieurs doigts et gonflements articulaires : rhumatisme inflammatoire"
+     ],
+     "prognosis": "L'orthèse et l'infiltration guérissent la plupart des cas ; les récidives sont plus fréquentes chez le diabétique et en cas d'atteinte de plusieurs doigts. La chirurgie est efficace dans plus de 90 % des cas, avec peu de complications."
+    },
+    "case": "Une femme de 58 ans, diabétique de type 2, raconte que son annulaire droit craque quand elle ferme le poing et que certains matins il reste plié jusqu'à ce qu'elle le redresse avec l'autre main, avec un ressaut douloureux. Il y a dans la paume, à la base de ce doigt, une petite boule douloureuse de la taille d'un petit pois qui bouge quand le doigt se fléchit."
+   },
+   "tests": []
+  },
+  {
+   "id": "dupuytren",
+   "level": 2,
+   "affected": [
+    "Articular capsules of metacarpophalangeal joints",
+    "Articular capsules of proximal interphalangeal joints"
+   ],
+   "involved": [
+    "Palmaris longus",
+    "Flexor digitorum superficialis",
+    "Flexor digitorum profundus",
+    "Proper palmar digital branches of ulnar nerve",
+    "Fourth metacarpal bone",
+    "Fifth metacarpal bone"
+   ],
+   "marks": [],
+   "view": [
+    0.5,
+    0.15,
+    0.85
+   ],
+   "refs": [
+    "Rayan GM. Dupuytren disease: anatomy, pathology, presentation, and treatment. J Bone Joint Surg Am 2007;89:189-198",
+    "Hindocha S, Stanley JK, Watson S, Bayat A. Dupuytren's diathesis revisited: evaluation of prognostic indicators for risk of disease recurrence. J Hand Surg Am 2006;31:1626-1634",
+    "van Rijssen AL, ter Linden H, Werker PM. Five-year results of a randomized clinical trial on treatment in Dupuytren's disease: percutaneous needle fasciotomy versus limited fasciectomy. Plast Reconstr Surg 2012;129:469-477",
+    "Hurst LC et al. Injectable collagenase clostridium histolyticum for Dupuytren's contracture. N Engl J Med 2009;361:968-979",
+    "Rodrigues JN et al. Surgery for Dupuytren's contracture of the fingers. Cochrane Database Syst Rev 2015;12:CD010143"
+   ],
+   "en": {
+    "name": "Dupuytren disease",
+    "aka": "Dupuytren's contracture",
+    "summary": "A benign fibroproliferative disease of the palmar fascia (palmar aponeurosis): nodules in the palm, then cords that pull the fingers into flexion at the MCP and PIP joints, most often the ring and little fingers. It is usually painless and progresses slowly. It is common in men over 50 of northern European ancestry and runs in families. Treatment is considered when the hand no longer lies flat on a table. The model has no palmar aponeurosis: the joints it pulls into flexion are lit, with palmaris longus, whose tendon fans out into it.",
+    "sections": {
+     "causes": [
+      "Genetic predisposition (family history, northern European ancestry), men, age over 50",
+      "Diabetes, alcohol, smoking, epilepsy and some antiepileptic drugs, manual work with vibration (debated)",
+      "'Diathesis' (aggressive form): onset before 50, both hands, family history, knuckle pads (Garrod), plantar (Ledderhose) or penile (Peyronie) disease"
+     ],
+     "symptoms": [
+      "A firm lump or pit in the palm, sometimes tender at first",
+      "Then a cord and a finger that will not straighten, usually painless",
+      "Difficulty putting the hand flat, putting on gloves, washing the face, shaking hands"
+     ],
+     "exam": [
+      "Nodules and cords in the palm and fingers, skin pits",
+      "Measure the extension deficit of the MCP and PIP joints with a goniometer (total passive extension deficit)",
+      "Hueston tabletop test",
+      "Look for knuckle pads, the other hand, the feet; check digital nerve sensation before surgery"
+     ],
+     "imaging": [
+      "Not needed: the diagnosis is clinical",
+      "Ultrasound sometimes for an unclear lump"
+     ],
+     "differential": [
+      "Trigger finger (painful, triggering)",
+      "Camptodactyly (congenital PIP contracture)",
+      "Flexor tendon adhesions or scar contracture after an injury",
+      "Diabetic cheiroarthropathy (limited joint mobility, 'prayer sign')",
+      "Ganglion or other soft-tissue tumour"
+     ],
+     "treatment": [
+      "Observation while the hand still lies flat; splints and stretching do not prevent progression",
+      "Percutaneous needle fasciotomy (needle aponeurotomy, widely used in France): quick, under local anaesthetic, but more recurrences",
+      "Limited fasciectomy (or dermofasciectomy for recurrent or aggressive disease): fewer recurrences, longer recovery",
+      "Collagenase injection, where available",
+      "Hand therapy after any procedure: oedema control, scar care, active flexion and extension, a night extension splint if contracture tends to return; recover grip progressively"
+     ],
+     "redflags": [
+      "Numb fingertip or cold finger after surgery: digital nerve or artery injury",
+      "Pain, swelling and stiffness out of proportion after surgery: CRPS",
+      "Rapidly growing painful lump: think of another tumour"
+     ],
+     "prognosis": "The disease progresses slowly and unpredictably; some nodules never form cords. MCP contractures correct better than PIP contractures. Recurrence is common: much more after needle fasciotomy (about 85% at 5 years) than after fasciectomy (about 20%), and more with a diathesis."
+    },
+    "case": "A 66-year-old retired engineer of Scandinavian origin has noticed over 2 years that his right ring and little fingers are drawn into the palm and cannot be straightened. There is a firm painless cord in the palm leading to the ring finger. He can no longer lay his hand flat on the table. His father had the same problem."
+   },
+   "fr": {
+    "name": "Maladie de Dupuytren",
+    "aka": "Rétraction de l'aponévrose palmaire",
+    "summary": "Une maladie fibro-proliférative bénigne de l'aponévrose palmaire : nodules dans la paume, puis brides qui tirent les doigts en flexion au niveau des MCP et des IPP, le plus souvent l'annulaire et l'auriculaire. Elle est en général indolore et évolue lentement. Elle est fréquente chez l'homme de plus de 50 ans d'ascendance nord-européenne et souvent familiale. Le traitement se discute quand la main ne se pose plus à plat sur une table. Le modèle n'a pas d'aponévrose palmaire : sont éclairées les articulations qu'elle tire en flexion, et le long palmaire, dont le tendon s'épanouit en elle.",
+    "sections": {
+     "causes": [
+      "Prédisposition génétique (antécédents familiaux, ascendance nord-européenne), homme, plus de 50 ans",
+      "Diabète, alcool, tabac, épilepsie et certains antiépileptiques, travail manuel avec vibrations (discuté)",
+      "« Diathèse » (forme agressive) : début avant 50 ans, atteinte des deux mains, antécédents familiaux, coussinets des phalanges (Garrod), atteinte plantaire (Ledderhose) ou pénienne (La Peyronie)"
+     ],
+     "symptoms": [
+      "Une boule ferme ou une fossette dans la paume, parfois sensible au début",
+      "Puis une bride et un doigt qui ne s'étend plus, en général sans douleur",
+      "Gêne pour poser la main à plat, mettre des gants, se laver le visage, serrer la main"
+     ],
+     "exam": [
+      "Nodules et brides de la paume et des doigts, ombilications cutanées",
+      "Mesurer le déficit d'extension des MCP et des IPP au goniomètre (déficit d'extension passive total, classification de Tubiana)",
+      "Test de la table de Hueston",
+      "Rechercher des coussinets des phalanges, l'autre main, les pieds ; vérifier la sensibilité des nerfs digitaux avant chirurgie"
+     ],
+     "imaging": [
+      "Inutile : le diagnostic est clinique",
+      "Échographie parfois pour une boule atypique"
+     ],
+     "differential": [
+      "Doigt à ressaut (douloureux, avec ressaut)",
+      "Camptodactylie (flessum congénital de l'IPP)",
+      "Adhérences des fléchisseurs ou rétraction cicatricielle après une plaie",
+      "Chéiroarthropathie diabétique (raideur articulaire, « signe de la prière »)",
+      "Kyste synovial ou autre tumeur des parties molles"
+     ],
+     "treatment": [
+      "Surveillance tant que la main se pose à plat ; orthèses et étirements n'empêchent pas l'évolution",
+      "Aponévrotomie percutanée à l'aiguille (très pratiquée en France) : rapide, sous anesthésie locale, mais plus de récidives",
+      "Aponévrectomie partielle (ou dermo-fasciectomie pour les récidives ou formes agressives) : moins de récidives, récupération plus longue",
+      "Injection de collagénase, là où elle est disponible",
+      "Rééducation de la main après toute intervention : lutte contre l'œdème, soins de la cicatrice, flexion et extension actives, orthèse d'extension nocturne si le flessum tend à récidiver ; récupération progressive de la force de préhension"
+     ],
+     "redflags": [
+      "Pulpe engourdie ou doigt froid après chirurgie : lésion d'un nerf ou d'une artère digitale",
+      "Douleur, œdème et raideur disproportionnés après chirurgie : SDRC",
+      "Boule douloureuse qui grossit vite : penser à une autre tumeur"
+     ],
+     "prognosis": "La maladie évolue lentement et de façon imprévisible ; certains nodules ne deviennent jamais des brides. Les flessums des MCP se corrigent mieux que ceux des IPP. Les récidives sont fréquentes : bien plus après aponévrotomie à l'aiguille (environ 85 % à 5 ans) qu'après aponévrectomie (environ 20 %), et plus encore en cas de diathèse."
+    },
+    "case": "Un ingénieur retraité de 66 ans, d'origine scandinave, constate depuis 2 ans que son annulaire et son auriculaire droits se replient dans la paume et ne s'étendent plus. Une bride ferme et indolore court dans la paume jusqu'à l'annulaire. Il ne peut plus poser la main à plat sur la table. Son père avait le même problème."
+   },
+   "tests": [
+    "tabletop"
+   ]
+  },
+  {
+   "id": "mallet-finger",
+   "level": 2,
+   "affected": [
+    "Extensor digitorum"
+   ],
+   "involved": [
+    "Articular capsules of distal interphalangeal joints",
+    "Articular capsules of proximal interphalangeal joints",
+    "Set of lumbricals of hand",
+    "Distal phalanx of middle finger"
+   ],
+   "marks": [],
+   "view": [
+    -0.55,
+    0.25,
+    -0.8
+   ],
+   "refs": [
+    "Handoll HH, Vaghela MV. Interventions for treating mallet finger injuries. Cochrane Database Syst Rev 2004;3:CD004574",
+    "O'Brien LJ, Bailey MJ. Single blind, prospective, randomized controlled trial comparing dorsal aluminum and custom thermoplastic splints to stack splint for acute mallet finger. Arch Phys Med Rehabil 2011;92:191-198",
+    "Lin JS, Samora JB. Surgical and nonsurgical management of mallet finger: a systematic review. J Hand Surg Am 2018;43:146-163"
+   ],
+   "en": {
+    "name": "Mallet finger",
+    "aka": "Baseball finger, drop finger; tendinous or bony mallet",
+    "summary": "Rupture of the terminal extensor tendon at the base of the distal phalanx, or an avulsion fracture of its insertion (bony mallet). The fingertip droops and cannot be actively straightened, although it can be passively. It usually follows a ball hitting the tip of a straight finger, or a minor knock in older people. Continuous extension splinting of the DIP joint for 6 to 8 weeks cures most cases. The terminal tendon is the end of extensor digitorum, which is lit.",
+    "sections": {
+     "causes": [
+      "A sudden forced flexion of the straight fingertip: ball sports (basketball, volleyball, cricket), tucking in a sheet, a minor knock in older adults",
+      "A deep cut on the back of the DIP joint (open mallet, needs repair)"
+     ],
+     "symptoms": [
+      "The fingertip droops at the DIP joint and cannot be lifted",
+      "Pain and swelling on the back of the DIP joint, often modest",
+      "Later, if untreated: swan-neck deformity (PIP hyperextension)"
+     ],
+     "exam": [
+      "Extension lag of the DIP joint with full passive extension",
+      "Tenderness and swelling over the back of the DIP joint",
+      "Check the PIP joint (swan neck) and the skin (wound)"
+     ],
+     "imaging": [
+      "X-ray (lateral view of the finger): bony fragment, its size, and whether the distal phalanx subluxes towards the palm"
+     ],
+     "differential": [
+      "Boutonnière deformity (central slip rupture at the PIP joint)",
+      "DIP fracture or dislocation",
+      "DIP osteoarthritis (Heberden nodes)",
+      "Flexor tendon avulsion (jersey finger): cannot flex the tip"
+     ],
+     "treatment": [
+      "Continuous DIP extension splint (stack splint or custom thermoplastic splint) for 6 to 8 weeks, day and night, PIP left free; any flexion during this time restarts the count",
+      "Teach the patient to change the splint and clean the skin while keeping the fingertip straight (on a table); check the skin for pressure sores",
+      "Then 2 to 4 weeks of night splinting and gradual active flexion",
+      "Surgery for open injuries, large bony fragments with subluxation of the joint, or failure of splinting; late cases can still be splinted"
+     ],
+     "redflags": [
+      "Open wound over the joint: surgical repair",
+      "Joint subluxation on the X-ray",
+      "Skin maceration or ulcer under the splint"
+     ],
+     "prognosis": "With good compliance most heal with a small residual extension lag (5 to 10°) that rarely matters. Poor compliance or no treatment can leave a permanent droop and a swan-neck deformity."
+    },
+    "case": "A 35-year-old volleyball player jammed the tip of his right middle finger on the ball. The end of the finger now droops and he cannot lift it, although it straightens fully if he pushes it up. The back of the last joint is slightly swollen and the X-ray shows no fracture."
+   },
+   "fr": {
+    "name": "Doigt en maillet",
+    "aka": "Mallet finger ; rupture du tendon extenseur terminal, maillet tendineux ou osseux",
+    "summary": "Une rupture du tendon extenseur terminal à la base de la phalange distale, ou un arrachement osseux de son insertion (mallet osseux). L'extrémité du doigt tombe et ne peut pas être étendue activement, alors qu'elle s'étend passivement. Il fait suite le plus souvent à un ballon qui heurte la pointe d'un doigt tendu, ou à un choc minime chez le sujet âgé. Une orthèse maintenant l'IPD en extension en continu pendant 6 à 8 semaines guérit la plupart des cas. Le tendon terminal est l'extrémité de l'extenseur des doigts, qui est éclairé.",
+    "sections": {
+     "causes": [
+      "Une flexion forcée brutale de la pointe du doigt tendu : sports de ballon (basket, volley, handball), border un drap, un choc minime chez le sujet âgé",
+      "Une plaie profonde du dos de l'IPD (maillet ouvert, à réparer)"
+     ],
+     "symptoms": [
+      "La dernière phalange tombe au niveau de l'IPD et ne peut pas être relevée",
+      "Douleur et gonflement du dos de l'IPD, souvent modérés",
+      "Plus tard, sans traitement : déformation en col de cygne (hyperextension de l'IPP)"
+     ],
+     "exam": [
+      "Déficit d'extension active de l'IPD avec extension passive complète",
+      "Douleur à la palpation et gonflement du dos de l'IPD",
+      "Examiner l'IPP (col de cygne) et la peau (plaie)"
+     ],
+     "imaging": [
+      "Radiographie (profil strict du doigt) : fragment osseux, sa taille, et subluxation palmaire de la phalange distale"
+     ],
+     "differential": [
+      "Déformation en boutonnière (rupture de la bandelette médiane à l'IPP)",
+      "Fracture ou luxation de l'IPD",
+      "Arthrose de l'IPD (nodules d'Heberden)",
+      "Avulsion du fléchisseur profond (jersey finger) : impossible de fléchir la pointe"
+     ],
+     "treatment": [
+      "Orthèse d'extension de l'IPD en continu (attelle de Stack ou thermoformée sur mesure) pendant 6 à 8 semaines, jour et nuit, IPP libre ; toute flexion pendant cette période remet le compteur à zéro",
+      "Apprendre au patient à changer l'orthèse et à nettoyer la peau en gardant la pointe du doigt tendue (à plat sur une table) ; surveiller les points d'appui",
+      "Puis 2 à 4 semaines d'orthèse nocturne et reprise progressive de la flexion active",
+      "Chirurgie pour les plaies, les gros fragments osseux avec subluxation, ou l'échec de l'orthèse ; les cas vus tardivement peuvent encore être traités par orthèse"
+     ],
+     "redflags": [
+      "Plaie en regard de l'articulation : réparation chirurgicale",
+      "Subluxation articulaire à la radiographie",
+      "Macération ou escarre sous l'orthèse"
+     ],
+     "prognosis": "Avec une bonne observance, la plupart guérissent avec un petit déficit d'extension résiduel (5 à 10°) rarement gênant. Une mauvaise observance ou l'absence de traitement peuvent laisser une chute permanente et une déformation en col de cygne."
+    },
+    "case": "Un volleyeur de 35 ans s'est cogné la pointe du majeur droit sur le ballon. Le bout du doigt tombe maintenant et il ne peut pas le relever, alors qu'il s'étend complètement si on le pousse. Le dos de la dernière articulation est un peu gonflé et la radiographie ne montre pas de fracture."
+   },
+   "tests": []
+  },
+  {
+   "id": "skier-thumb",
+   "level": 2,
+   "affected": [
+    "Collateral metacarpophalangeal ligaments"
+   ],
+   "involved": [
+    "Oblique head of adductor pollicis",
+    "Transverse head of adductor pollicis",
+    "Proximal phalanx of thumb",
+    "First metacarpal bone",
+    "Articular capsules of metacarpophalangeal joints"
+   ],
+   "marks": [],
+   "view": [
+    -0.35,
+    0.2,
+    0.95
+   ],
+   "refs": [
+    "Stener B. Displacement of the ruptured ulnar collateral ligament of the metacarpo-phalangeal joint of the thumb: a clinical and anatomical study. J Bone Joint Surg Br 1962;44:869-879",
+    "Heyman P, Gelberman RH, Duncan K, Hipp JA. Injuries of the ulnar collateral ligament of the thumb metacarpophalangeal joint: biomechanical and prospective clinical studies on the usefulness of valgus stress testing. Clin Orthop Relat Res 1993;(292):165-171",
+    "Mahajan M, Rhemrev SJ. Rupture of the ulnar collateral ligament of the thumb - a review. Int J Emerg Med 2013;6:31",
+    "Campbell CS. Gamekeeper's thumb. J Bone Joint Surg Br 1955;37:148-149"
+   ],
+   "en": {
+    "name": "Skier's thumb",
+    "aka": "Ulnar collateral ligament injury of the thumb MCP joint; gamekeeper's thumb (chronic); Stener lesion",
+    "summary": "A sprain or tear of the ulnar collateral ligament of the thumb's MCP joint, from a forced abduction of the thumb, classically a fall on a ski pole. It weakens pinch and grip. In a complete tear the adductor pollicis aponeurosis can slip between the torn ligament and its insertion (Stener lesion), and then the ligament cannot heal without surgery. The model has one group for all the MCP collateral ligaments: they are all lit, the injured one is on the index side of the thumb MCP.",
+    "sections": {
+     "causes": [
+      "A forced abduction (radial deviation) of the thumb: a fall holding a ski pole, ball sports, falls on the hand",
+      "Chronic form from repeated stress (gamekeeper's thumb)"
+     ],
+     "symptoms": [
+      "Pain, swelling and bruising on the index side of the thumb MCP joint",
+      "Weak, painful pinch (keys, writing, opening jars)",
+      "Feeling of instability"
+     ],
+     "exam": [
+      "Tenderness over the ulnar side of the thumb MCP; a palpable lump there suggests a Stener lesion",
+      "X-ray before any stress testing (avulsion fracture)",
+      "Valgus stress test in full extension and at 30° of flexion: more than about 30 to 35° of opening, or 15° more than the other side, with no firm end point, means a complete tear"
+     ],
+     "imaging": [
+      "X-ray first: avulsion fracture of the base of the proximal phalanx",
+      "Ultrasound or MRI: complete tear and Stener lesion"
+     ],
+     "differential": [
+      "Thumb MCP fracture or dislocation",
+      "Radial collateral ligament injury (other side)",
+      "Scaphoid fracture, Bennett fracture",
+      "Thumb CMC sprain or arthritis"
+     ],
+     "treatment": [
+      "Partial tear (stable joint): hand- or forearm-based thumb splint (spica) for 4 to 6 weeks, IP joint free",
+      "Complete tear, Stener lesion or displaced avulsion fragment: surgical repair, ideally within 3 weeks; late instability needs reconstruction",
+      "Physiotherapy: splint care, oedema control, then active movement from about 3 to 4 weeks, pinch strength from about 6 weeks",
+      "Return to sport with a protective splint or taping for about 3 months"
+     ],
+     "redflags": [
+      "Palpable lump on the ulnar side of the MCP or a grossly unstable joint: refer for surgery",
+      "Displaced fracture on the X-ray",
+      "Numbness of the thumb (digital nerve)"
+     ],
+     "prognosis": "Partial tears heal well with a splint in 4 to 6 weeks. Repaired complete tears usually recover good stability and pinch. A missed complete tear leads to chronic instability, weak pinch and arthritis of the MCP joint."
+    },
+    "case": "A 29-year-old skier fell holding his pole, which bent his right thumb away from the hand. The index side of the base of his thumb is swollen and bruised, pinching a key is weak and painful, and the X-ray shows no fracture. When the joint is stressed outwards it opens much more than on the other side, with no clear end point."
+   },
+   "fr": {
+    "name": "Entorse du ligament collatéral ulnaire du pouce",
+    "aka": "Pouce du skieur ; entorse de la MCP du pouce ; pouce du garde-chasse (forme chronique) ; lésion de Stener",
+    "summary": "Une entorse ou une rupture du ligament collatéral ulnaire de la métacarpo-phalangienne du pouce, par abduction forcée du pouce, classiquement une chute avec un bâton de ski. Elle affaiblit la pince et la poigne. En cas de rupture complète, l'aponévrose de l'adducteur du pouce peut s'interposer entre le ligament rompu et son insertion (lésion de Stener), et le ligament ne peut alors pas cicatriser sans chirurgie. Le modèle a un seul groupe pour tous les ligaments collatéraux des MCP : ils sont tous éclairés, le ligament lésé est du côté de l'index sur la MCP du pouce.",
+    "sections": {
+     "causes": [
+      "Une abduction forcée (inclinaison radiale) du pouce : chute avec un bâton de ski, sports de ballon, chutes sur la main",
+      "Forme chronique par contraintes répétées (pouce du garde-chasse)"
+     ],
+     "symptoms": [
+      "Douleur, gonflement et ecchymose du côté de l'index sur la MCP du pouce",
+      "Pince faible et douloureuse (clés, écriture, ouvrir un bocal)",
+      "Sensation d'instabilité"
+     ],
+     "exam": [
+      "Douleur à la palpation du bord ulnaire de la MCP du pouce ; une tuméfaction palpable à cet endroit évoque une lésion de Stener",
+      "Radiographie avant tout test de stabilité (arrachement osseux)",
+      "Test en valgus en extension complète et à 30° de flexion : une ouverture de plus de 30 à 35° environ, ou de 15° de plus que de l'autre côté, sans arrêt dur, signe une rupture complète"
+     ],
+     "imaging": [
+      "D'abord la radiographie : arrachement de la base de la phalange proximale",
+      "Échographie ou IRM : rupture complète et lésion de Stener"
+     ],
+     "differential": [
+      "Fracture ou luxation de la MCP du pouce",
+      "Entorse du ligament collatéral radial (de l'autre côté)",
+      "Fracture du scaphoïde, fracture de Bennett",
+      "Entorse ou arthrose de la trapézo-métacarpienne"
+     ],
+     "treatment": [
+      "Rupture partielle (articulation stable) : orthèse d'immobilisation du pouce (manchette ou anté-brachiale) 4 à 6 semaines, IP libre",
+      "Rupture complète, lésion de Stener ou fragment arraché déplacé : réparation chirurgicale, idéalement dans les 3 semaines ; une instabilité ancienne nécessite une ligamentoplastie",
+      "Kinésithérapie : surveillance de l'orthèse, lutte contre l'œdème, puis mobilisation active vers 3 à 4 semaines, renforcement de la pince vers 6 semaines",
+      "Reprise du sport avec une orthèse de protection ou un strapping pendant environ 3 mois"
+     ],
+     "redflags": [
+      "Tuméfaction palpable au bord ulnaire de la MCP ou articulation franchement instable : avis chirurgical",
+      "Fracture déplacée à la radiographie",
+      "Engourdissement du pouce (nerf digital)"
+     ],
+     "prognosis": "Les ruptures partielles guérissent bien sous orthèse en 4 à 6 semaines. Les ruptures complètes réparées retrouvent en général une bonne stabilité et une bonne pince. Une rupture complète méconnue laisse une instabilité chronique, une pince faible et une arthrose de la MCP."
+    },
+    "case": "Un skieur de 29 ans est tombé en tenant son bâton, qui a écarté son pouce droit de la main. Le côté index de la base du pouce est gonflé et ecchymotique, pincer une clé est faible et douloureux, et la radiographie ne montre pas de fracture. Quand on force l'articulation en dehors, elle s'ouvre bien plus que de l'autre côté, sans arrêt net."
+   },
+   "tests": [
+    "thumb-ucl-stress"
+   ]
+  },
+  {
+   "id": "thumb-cmc-oa",
+   "level": 1,
+   "affected": [
+    "Trapezium",
+    "First metacarpal bone"
+   ],
+   "involved": [
+    "Palmar carpometacarpal ligaments",
+    "Dorsal carpometacarpal ligaments",
+    "Abductor pollicis longus",
+    "Opponens pollicis",
+    "Set of dorsal interossei of hand"
+   ],
+   "marks": [],
+   "view": [
+    -0.85,
+    0.15,
+    0.5
+   ],
+   "refs": [
+    "Kloppenburg M et al. 2018 update of the EULAR recommendations for the management of hand osteoarthritis. Ann Rheum Dis 2019;78:16-24",
+    "Bertozzi L et al. Investigation of the effect of conservative interventions in thumb carpometacarpal osteoarthritis: systematic review and meta-analysis. Disabil Rehabil 2015;37:2025-2043",
+    "Wajon A, Vinycomb T, Carr E, Edmunds I, Ada L. Surgery for thumb (trapeziometacarpal joint) osteoarthritis. Cochrane Database Syst Rev 2015;2:CD004631",
+    "Eaton RG, Glickel SZ. Trapeziometacarpal osteoarthritis. Staging as a rationale for treatment. Hand Clin 1987;3:455-471",
+    "Choa RM, Parvizi N, Giele HP. A prospective case-control study to compare the sensitivity and specificity of the grind and traction-shift (subluxation-relocation) clinical tests in osteoarthritis of the thumb carpometacarpal joint. J Hand Surg Eur 2014;39:282-285"
+   ],
+   "en": {
+    "name": "Thumb base osteoarthritis",
+    "aka": "Trapeziometacarpal (first CMC) osteoarthritis, rhizarthrosis",
+    "summary": "Osteoarthritis of the joint between the trapezium and the first metacarpal, at the base of the thumb. It is very common in women after 50 and causes pain on pinching and gripping, then a squared, adducted thumb base with a hyperextended MCP (Z deformity). Treatment follows the EULAR recommendations: education, joint protection, exercise and a thumb-base orthosis first, then topical anti-inflammatories; surgery (trapeziectomy or prosthesis) for persistent disabling pain.",
+    "sections": {
+     "causes": [
+      "Age, female sex (post-menopausal women), family history, ligament laxity",
+      "Repeated pinch and grip loading, previous fracture (Bennett)",
+      "Often with osteoarthritis of the finger joints (Heberden, Bouchard nodes)"
+     ],
+     "symptoms": [
+      "Pain at the base of the thumb on pinching and twisting: keys, jars, taps, writing, peeling vegetables",
+      "Weak pinch, dropping things",
+      "Later: stiffness, a bump at the base of the thumb, a closed first web space"
+     ],
+     "exam": [
+      "Tenderness of the trapeziometacarpal joint (base of the anatomical snuffbox, on the thenar side)",
+      "Grind test (axial compression and rotation), crepitus; the traction-shift test is more sensitive",
+      "'Shoulder sign' (squared base), MCP hyperextension, first web space closing (adduction)",
+      "Pinch and grip strength, function (e.g. Cochin hand scale, AUSCAN)"
+     ],
+     "imaging": [
+      "X-ray (including a Kapandji/Robert view): joint narrowing, osteophytes, subluxation; Eaton-Littler stages",
+      "Not needed in typical cases; X-ray findings correlate poorly with pain"
+     ],
+     "differential": [
+      "De Quervain tenosynovitis (pain higher, over the radial styloid; Finkelstein)",
+      "Scaphotrapeziotrapezoid (STT) arthritis",
+      "Carpal tunnel syndrome (often associated)",
+      "Trigger thumb, scaphoid nonunion",
+      "Inflammatory arthritis (several swollen joints, morning stiffness)"
+     ],
+     "treatment": [
+      "Education and joint protection: thick handles, jar openers, avoid key pinch under load, rest the thumb in flares",
+      "Exercise: thumb and hand range of motion, strengthening of the thenar muscles and first dorsal interosseous to stabilise the base, opening the first web space",
+      "Thumb-base orthosis (prefabricated or custom), worn at night and during heavy tasks, for long-term pain relief",
+      "Topical anti-inflammatories first, short courses of oral ones; joint injection only in selected cases",
+      "Surgery after failed conservative care: trapeziectomy (with or without ligament reconstruction), trapeziometacarpal prosthesis (common in France), or arthrodesis; no technique is clearly superior",
+      "After surgery: orthosis for some weeks, then gradual movement and pinch strengthening by a hand therapist"
+     ],
+     "redflags": [
+      "Hot, red, swollen joint: crystals or infection",
+      "Many joints swollen with morning stiffness: inflammatory arthritis",
+      "Numbness of the fingers: associated carpal tunnel syndrome"
+     ],
+     "prognosis": "A slowly progressive condition with flares; pain often settles over years even as the joint stiffens. Orthoses and exercise reduce pain; surgery relieves pain in most patients, with recovery over 3 to 6 months."
+    },
+    "case": "A 61-year-old woman has had pain at the base of her right thumb for a year. It hurts to turn a key, open jars and write, and the base of the thumb looks squared. Pressing the thumb along its axis into the wrist and rotating it reproduces the pain and a grating feeling. The bony point of the wrist above is not tender."
+   },
+   "fr": {
+    "name": "Rhizarthrose",
+    "aka": "Arthrose trapézo-métacarpienne (arthrose de la base du pouce)",
+    "summary": "L'arthrose de l'articulation entre le trapèze et le premier métacarpien, à la base du pouce. Très fréquente chez la femme après 50 ans, elle donne des douleurs à la pince et à la prise, puis une base de pouce « en épaule », fermée en adduction, avec une MCP en hyperextension (pouce en Z). Le traitement suit les recommandations EULAR : éducation, économie articulaire, exercices et orthèse de la base du pouce d'abord, puis anti-inflammatoires locaux ; chirurgie (trapézectomie ou prothèse) pour une douleur invalidante persistante.",
+    "sections": {
+     "causes": [
+      "Âge, sexe féminin (femme ménopausée), antécédents familiaux, laxité ligamentaire",
+      "Sollicitations répétées en pince et en prise, fracture ancienne (Bennett)",
+      "Souvent associée à une arthrose digitale (nodules d'Heberden, de Bouchard)"
+     ],
+     "symptoms": [
+      "Douleur de la base du pouce à la pince et en torsion : clés, bocaux, robinets, écriture, éplucher les légumes",
+      "Pince faible, lâchage d'objets",
+      "Plus tard : raideur, une saillie à la base du pouce, une première commissure fermée"
+     ],
+     "exam": [
+      "Douleur à la palpation de la trapézo-métacarpienne (au fond de la tabatière anatomique, côté thénar)",
+      "Grind test (compression axiale et rotation), crépitation ; le traction-shift test est plus sensible",
+      "« Signe de l'épaule » (base en épaule), hyperextension de la MCP, fermeture de la première commissure (adduction)",
+      "Force de pince et de préhension, fonction (échelle de Cochin, AUSCAN)"
+     ],
+     "imaging": [
+      "Radiographie (dont l'incidence de Kapandji) : pincement, ostéophytes, subluxation ; stades d'Eaton-Littler (ou Dell)",
+      "Inutile dans les formes typiques ; les images sont mal corrélées à la douleur"
+     ],
+     "differential": [
+      "Ténosynovite de De Quervain (douleur plus haute, sur la styloïde radiale ; Finkelstein)",
+      "Arthrose scapho-trapézo-trapézoïdienne (STT)",
+      "Syndrome du canal carpien (souvent associé)",
+      "Pouce à ressaut, pseudarthrose du scaphoïde",
+      "Rhumatisme inflammatoire (plusieurs articulations gonflées, raideur matinale)"
+     ],
+     "treatment": [
+      "Éducation et économie articulaire : manches épais, ouvre-bocaux, éviter la pince latérale en force, mettre le pouce au repos en poussée",
+      "Exercices : mobilité du pouce et de la main, renforcement des muscles thénariens et du premier interosseux dorsal pour stabiliser la base, ouverture de la première commissure",
+      "Orthèse de la base du pouce (préfabriquée ou sur mesure), portée la nuit et lors des tâches lourdes, pour un effet antalgique à long terme",
+      "Anti-inflammatoires locaux d'abord, cures courtes d'anti-inflammatoires oraux ; infiltration seulement dans certains cas",
+      "Chirurgie après échec du traitement conservateur : trapézectomie (avec ou sans ligamentoplastie), prothèse trapézo-métacarpienne (fréquente en France) ou arthrodèse ; aucune technique n'est nettement supérieure",
+      "Après chirurgie : orthèse quelques semaines, puis mobilisation progressive et renforcement de la pince en rééducation de la main"
+     ],
+     "redflags": [
+      "Articulation chaude, rouge, gonflée : cristaux ou infection",
+      "Plusieurs articulations gonflées avec raideur matinale : rhumatisme inflammatoire",
+      "Engourdissement des doigts : canal carpien associé"
+     ],
+     "prognosis": "Une affection lentement évolutive, par poussées ; la douleur s'atténue souvent avec les années alors que l'articulation s'enraidit. Orthèse et exercices diminuent la douleur ; la chirurgie soulage la plupart des patients, avec une récupération en 3 à 6 mois."
+    },
+    "case": "Une femme de 61 ans a mal à la base du pouce droit depuis un an. Tourner une clé, ouvrir les bocaux et écrire sont douloureux, et la base du pouce paraît « en épaule ». Comprimer le pouce dans son axe vers le poignet en le faisant tourner reproduit la douleur avec une sensation de frottement. La saillie osseuse du poignet, plus haut, n'est pas douloureuse."
+   },
+   "tests": [
+    "cmc-grind"
+   ]
+  },
+  {
+   "id": "crps",
+   "level": 2,
+   "affected": [
+    "Dorsal venous network of hand",
+    "Superficial palmar arterial arch"
+   ],
+   "involved": [
+    "Articular capsule of radiocarpal joint",
+    "Articular capsules of metacarpophalangeal joints",
+    "Articular capsules of proximal interphalangeal joints",
+    "Radius",
+    "Median nerve"
+   ],
+   "marks": [],
+   "view": [
+    -0.2,
+    0.15,
+    -1
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "wrist.R/flex": 25
+     },
+     {
+      "wrist.R/flex": -20
+     },
+     {
+      "wrist.R/flex": 25
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2,
+     3
+    ],
+    "en": "A stiff, swollen, painful hand after a wrist fracture: the wrist moves only a little before the pain stops it. Forcing passive movement makes CRPS worse; active, graded use is the way forward. The model has no skin, so the vessels of the hand stand for the swelling and colour changes.",
+    "fr": "Une main raide, gonflée et douloureuse après une fracture du poignet : le poignet ne bouge que de quelques degrés avant que la douleur ne l'arrête. Forcer la mobilisation passive aggrave le SDRC ; l'utilisation active et progressive est la voie à suivre. Le modèle n'a pas de peau : les vaisseaux de la main représentent l'œdème et les troubles vasomoteurs."
+   },
+   "refs": [
+    "Harden RN et al. Validation of proposed diagnostic criteria (the \"Budapest Criteria\") for complex regional pain syndrome. Pain 2010;150:268-274",
+    "Goebel A et al. Complex regional pain syndrome in adults: UK guidelines for diagnosis, referral and management in primary and secondary care. 2nd ed. London: Royal College of Physicians, 2018",
+    "Harden RN et al. Complex regional pain syndrome: practical diagnostic and treatment guidelines, 5th edition. Pain Med 2022;23(Suppl 1):S1-S53",
+    "Smart KM, Wand BM, O'Connell NE. Physiotherapy for pain and disability in adults with complex regional pain syndrome (CRPS) types I and II. Cochrane Database Syst Rev 2016;2:CD010853",
+    "Moseley GL. Graded motor imagery is effective for long-standing complex regional pain syndrome: a randomised controlled trial. Pain 2004;108:192-198"
+   ],
+   "en": {
+    "name": "Complex regional pain syndrome",
+    "aka": "CRPS type I (formerly reflex sympathetic dystrophy, algodystrophy) and type II (causalgia, with a nerve injury)",
+    "summary": "A persistent pain condition, usually of a hand or foot, that follows an injury (fracture, sprain, surgery) but is out of proportion to it, with sensory, vasomotor, sudomotor/oedema and motor/trophic changes. The distal radius fracture is the classic trigger in the upper limb. The diagnosis is clinical (Budapest criteria). Early, active, graded rehabilitation with education is the core of treatment; immobilisation and painful passive stretching make it worse.",
+    "sections": {
+     "causes": [
+      "A fracture (especially distal radius), sprain, surgery, a tight cast, sometimes a trivial injury",
+      "Women, age 50 to 70, high pain early after the injury, prolonged immobilisation",
+      "Type II: after a definite nerve injury"
+     ],
+     "symptoms": [
+      "Burning, deep pain spreading beyond the injured area, out of proportion",
+      "Allodynia (pain from light touch, clothing, cold air), hypersensitivity",
+      "Swelling, colour (red or blue) and temperature differences, sweating changes",
+      "Stiffness, weakness, tremor or dystonia; hair, nail and skin changes; the hand feels 'foreign' or bigger"
+     ],
+     "exam": [
+      "Budapest criteria: symptoms in 3 of 4 categories and signs in 2 of 4 (sensory, vasomotor, sudomotor/oedema, motor/trophic), no better explanation",
+      "Compare skin temperature, colour, swelling (volumeter or figure-of-eight) with the other hand",
+      "Range of motion, grip, sensory testing for allodynia; questionnaires on pain, function and fear of movement",
+      "Body perception disturbance (Bath scale), left/right judgement"
+     ],
+     "imaging": [
+      "No test proves it; imaging rules out other causes",
+      "X-ray: patchy osteopenia; three-phase bone scan or MRI sometimes support the diagnosis"
+     ],
+     "differential": [
+      "Normal slow recovery after a fracture or surgery",
+      "Infection, deep vein thrombosis, arthritis, gout",
+      "Peripheral nerve injury or entrapment (carpal tunnel)",
+      "Malunion, fracture not healed, tight cast"
+     ],
+     "treatment": [
+      "Early education and reassurance: pain does not mean damage, the hand needs to be used",
+      "Physiotherapy and occupational therapy: active, graded, functional use of the hand, oedema control, desensitisation, graded exposure",
+      "Graded motor imagery (left/right recognition, imagined movements, mirror therapy) in persistent cases",
+      "Avoid immobilisation and forceful painful passive mobilisation",
+      "Medical: simple analgesics, neuropathic pain drugs, bisphosphonates and short corticosteroid courses early on; psychological support; pain clinic for resistant cases",
+      "Prevention after wrist fracture: good analgesia, a well-fitting cast, early finger movement; vitamin C remains debated"
+     ],
+     "redflags": [
+      "Spreading to other limbs, rapidly worsening",
+      "Signs of infection, ischaemia or a tight cast",
+      "Severe distress, depression, suicidal thoughts"
+     ],
+     "prognosis": "Many patients improve markedly within the first year, especially when treated early, but a significant minority keep pain, stiffness and disability for years."
+    },
+    "case": "A 58-year-old woman had a distal radius fracture treated in a cast 8 weeks ago. Since the cast came off her whole right hand is swollen, shiny and reddish-purple, warmer than the other hand and sweaty. Even a sleeve touching the skin hurts, the fingers are stiff, and she says the hand does not feel like hers."
+   },
+   "fr": {
+    "name": "Syndrome douloureux régional complexe",
+    "aka": "SDRC de type I (anciennement algodystrophie, algoneurodystrophie) et de type II (causalgie, avec lésion nerveuse)",
+    "summary": "Un syndrome douloureux persistant, le plus souvent d'une main ou d'un pied, qui suit un traumatisme (fracture, entorse, chirurgie) mais disproportionné par rapport à lui, avec des troubles sensitifs, vasomoteurs, sudomoteurs/œdémateux et moteurs/trophiques. La fracture de l'extrémité distale du radius en est le déclencheur classique au membre supérieur. Le diagnostic est clinique (critères de Budapest). Une rééducation précoce, active et progressive, avec éducation, est le cœur du traitement ; l'immobilisation et les mobilisations passives douloureuses l'aggravent.",
+    "sections": {
+     "causes": [
+      "Une fracture (surtout de l'extrémité distale du radius), une entorse, une chirurgie, un plâtre serré, parfois un traumatisme minime",
+      "Femme, 50 à 70 ans, douleur forte précoce après le traumatisme, immobilisation prolongée",
+      "Type II : après une lésion nerveuse avérée"
+     ],
+     "symptoms": [
+      "Douleur profonde, à type de brûlure, débordant la zone lésée, disproportionnée",
+      "Allodynie (douleur au toucher léger, aux vêtements, à l'air froid), hypersensibilité",
+      "Œdème, différences de couleur (rouge ou violacée) et de température, troubles de la sudation",
+      "Raideur, faiblesse, tremblement ou dystonie ; modifications des poils, des ongles et de la peau ; la main paraît « étrangère » ou plus grosse"
+     ],
+     "exam": [
+      "Critères de Budapest : symptômes dans 3 des 4 catégories et signes dans 2 des 4 (sensitive, vasomotrice, sudomotrice/œdème, motrice/trophique), sans autre explication",
+      "Comparer la température cutanée, la couleur, l'œdème (volumétrie ou mesure en huit) à l'autre main",
+      "Amplitudes, force de préhension, recherche de l'allodynie ; questionnaires de douleur, de fonction et de peur du mouvement",
+      "Troubles de la perception du corps (échelle de Bath), reconnaissance de latéralité"
+     ],
+     "imaging": [
+      "Aucun examen ne le prouve ; l'imagerie élimine les autres causes",
+      "Radiographie : déminéralisation mouchetée ; la scintigraphie osseuse en trois temps ou l'IRM confortent parfois le diagnostic"
+     ],
+     "differential": [
+      "Récupération normale mais lente après une fracture ou une chirurgie",
+      "Infection, thrombose veineuse profonde, arthrite, goutte",
+      "Lésion ou compression d'un nerf périphérique (canal carpien)",
+      "Cal vicieux, fracture non consolidée, plâtre serré"
+     ],
+     "treatment": [
+      "Éducation et réassurance précoces : la douleur ne signifie pas une lésion, la main doit servir",
+      "Kinésithérapie et ergothérapie : utilisation active, progressive et fonctionnelle de la main, drainage de l'œdème, désensibilisation, exposition graduée",
+      "Imagerie motrice graduée (reconnaissance de latéralité, mouvements imaginés, thérapie miroir) dans les formes persistantes",
+      "Éviter l'immobilisation et les mobilisations passives forcées et douloureuses",
+      "Médical : antalgiques simples, traitements de la douleur neuropathique, bisphosphonates et corticoïdes de courte durée au début ; soutien psychologique ; structure douleur pour les formes résistantes",
+      "Prévention après fracture du poignet : bonne antalgie, plâtre bien ajusté, mobilisation précoce des doigts ; la vitamine C reste débattue"
+     ],
+     "redflags": [
+      "Extension à d'autres membres, aggravation rapide",
+      "Signes d'infection, d'ischémie ou de plâtre trop serré",
+      "Détresse importante, dépression, idées suicidaires"
+     ],
+     "prognosis": "Beaucoup de patients s'améliorent nettement dans la première année, surtout si la prise en charge est précoce, mais une minorité non négligeable garde douleur, raideur et handicap pendant des années."
+    },
+    "case": "Une femme de 58 ans a eu une fracture de l'extrémité distale du radius traitée par plâtre il y a 8 semaines. Depuis l'ablation du plâtre, toute sa main droite est gonflée, luisante, rouge violacé, plus chaude que l'autre main et moite. Le simple frottement d'une manche sur la peau est douloureux, les doigts sont raides, et elle dit que cette main ne lui semble plus être la sienne."
+   },
+   "tests": [
+    "budapest"
+   ]
+  },
+  {
+   "id": "rheumatoid-hand",
+   "level": 3,
+   "affected": [
+    "Articular capsules of metacarpophalangeal joints",
+    "Articular capsules of proximal interphalangeal joints",
+    "Articular capsule of radiocarpal joint"
+   ],
+   "involved": [
+    "Extensor digitorum",
+    "Extensor carpi ulnaris",
+    "Extensor digiti minimi",
+    "Articular disc of distal radio-ulnar joint",
+    "Median nerve"
+   ],
+   "marks": [
+    "Styloid process of ulna"
+   ],
+   "view": [
+    -0.2,
+    0.15,
+    -1
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "wrist.R/dev": 15
+     },
+     {
+      "wrist.R/dev": 15
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The typical 'zigzag' deformity: the wrist drifts into radial deviation while the fingers drift towards the ulna at the MCP joints. The model shows the wrist; the fingers do not move.",
+    "fr": "La déformation typique « en zigzag » (en coup de vent) : le poignet part en inclinaison radiale tandis que les doigts dérivent vers le bord ulnaire au niveau des MCP. Le modèle montre le poignet ; les doigts ne bougent pas."
+   },
+   "refs": [
+    "Aletaha D et al. 2010 Rheumatoid arthritis classification criteria: an American College of Rheumatology/European League Against Rheumatism collaborative initiative. Arthritis Rheum 2010;62:2569-2581",
+    "Smolen JS et al. EULAR recommendations for the management of rheumatoid arthritis with synthetic and biological disease-modifying antirheumatic drugs: 2022 update. Ann Rheum Dis 2023;82:3-18",
+    "Lamb SE et al. Exercises to improve function of the rheumatoid hand (SARAH): a randomised controlled trial. Lancet 2015;385:421-429",
+    "Haute Autorité de Santé. Polyarthrite rhumatoïde : aspects thérapeutiques hors médicaments et chirurgie, aspects médico-sociaux et organisationnels. 2007",
+    "Emery P et al. Early referral recommendation for newly diagnosed rheumatoid arthritis: evidence based development of a clinical guide. Ann Rheum Dis 2002;61:290-297"
+   ],
+   "en": {
+    "name": "Rheumatoid hand",
+    "aka": "Rheumatoid arthritis of the wrist and hand",
+    "summary": "Rheumatoid arthritis is an autoimmune polyarthritis that typically starts in the small joints of the hands and feet, symmetrically: the MCP and PIP joints and the wrist, sparing the DIP joints. Synovitis destroys cartilage, bone and the soft tissues that hold the joints, giving the classic deformities: ulnar drift of the fingers, swan-neck and boutonnière fingers, Z-thumb, a radially deviated wrist and a prominent ulnar head with risk of extensor tendon rupture. Early disease-modifying treatment has made deformities much rarer; the physiotherapist works on exercise, joint protection and orthoses.",
+    "sections": {
+     "causes": [
+      "Autoimmune disease; women 2 to 3 times more than men, onset often 30 to 60",
+      "Genetic background, smoking (anti-CCP positive disease)"
+     ],
+     "symptoms": [
+      "Pain, swelling and morning stiffness of the hands lasting more than 30 to 60 minutes, both sides",
+      "Fatigue, general malaise",
+      "Weak grip, difficulty with buttons, jars and keys; later visible deformities"
+     ],
+     "exam": [
+      "Count swollen and tender joints (DAS28); MCP squeeze test",
+      "Look for the deformities: ulnar drift, swan neck, boutonnière, Z-thumb, caput ulnae, wrist radial deviation",
+      "Check active finger extension (extensor tendon rupture of the little and ring fingers) and median nerve (carpal tunnel)",
+      "Grip and pinch strength, hand function questionnaires; ask about the neck"
+     ],
+     "imaging": [
+      "Blood tests: rheumatoid factor, anti-CCP antibodies, CRP and ESR",
+      "X-rays of hands and feet: erosions, joint narrowing, osteopenia around the joints",
+      "Ultrasound (power Doppler) or MRI to detect early synovitis",
+      "Classification: ACR/EULAR 2010 criteria"
+     ],
+     "differential": [
+      "Hand osteoarthritis (DIP and PIP nodes, CMC; little morning stiffness)",
+      "Psoriatic arthritis (DIP joints, nails, dactylitis)",
+      "Gout, viral polyarthritis, lupus",
+      "Carpal tunnel syndrome alone"
+     ],
+     "treatment": [
+      "Early referral to a rheumatologist and disease-modifying drugs (methotrexate first, then biologics or targeted drugs), treat to target remission",
+      "Exercise: a tailored programme of hand stretching and strengthening (SARAH trial) improves hand function; general aerobic and strength exercise",
+      "Joint protection and energy conservation, assistive devices, occupational therapy",
+      "Orthoses: resting splints at night during flares, working wrist splints, finger splints for swan-neck deformities",
+      "Surgery: synovectomy, tendon repair or transfer, MCP arthroplasty, wrist arthrodesis",
+      "Avoid strong passive stretching and manipulation of inflamed joints and of the neck"
+     ],
+     "redflags": [
+      "Neck pain, arm or leg tingling, weakness: atlanto-axial instability, no neck manipulation, urgent imaging",
+      "Sudden loss of finger extension: tendon rupture, refer to a hand surgeon",
+      "Hot, very painful single joint, fever: septic arthritis (immunosuppressed)",
+      "Infection, cough or breathlessness on treatment: drug side effects, interstitial lung disease"
+     ],
+     "prognosis": "With early treatment to target, many patients reach remission and deformities are now much less common. Uncontrolled disease leads to joint destruction, deformity and disability, and raises cardiovascular risk."
+    },
+    "case": "A 44-year-old woman has had painful, swollen knuckles and middle finger joints in both hands for 3 months, with stiffness every morning that lasts about 2 hours. Squeezing across her knuckles is painful, both wrists are swollen, and the end joints of the fingers are normal. She feels tired all the time."
+   },
+   "fr": {
+    "name": "Main rhumatoïde",
+    "aka": "Polyarthrite rhumatoïde du poignet et de la main",
+    "summary": "La polyarthrite rhumatoïde est une polyarthrite auto-immune qui débute typiquement aux petites articulations des mains et des pieds, de façon symétrique : MCP, IPP et poignet, en respectant les IPD. La synovite détruit cartilage, os et parties molles qui tiennent les articulations, d'où les déformations classiques : coup de vent ulnaire des doigts, doigts en col de cygne et en boutonnière, pouce en Z, poignet en inclinaison radiale et tête ulnaire saillante avec risque de rupture des tendons extenseurs. Le traitement de fond précoce a beaucoup réduit les déformations ; le kiné agit par l'exercice, l'économie articulaire et les orthèses.",
+    "sections": {
+     "causes": [
+      "Maladie auto-immune ; 2 à 3 fois plus de femmes que d'hommes, début souvent entre 30 et 60 ans",
+      "Terrain génétique, tabac (formes à anticorps anti-CCP)"
+     ],
+     "symptoms": [
+      "Douleurs, gonflements et raideur matinale des mains de plus de 30 à 60 minutes, des deux côtés",
+      "Fatigue, altération de l'état général",
+      "Poigne faible, difficultés pour les boutons, les bocaux et les clés ; plus tard des déformations visibles"
+     ],
+     "exam": [
+      "Compter les articulations gonflées et douloureuses (DAS28) ; squeeze test des MCP",
+      "Rechercher les déformations : coup de vent ulnaire, col de cygne, boutonnière, pouce en Z, tête ulnaire saillante (« touche de piano »), inclinaison radiale du poignet",
+      "Vérifier l'extension active des doigts (rupture des extenseurs des quatrième et cinquième doigts) et le nerf médian (canal carpien)",
+      "Force de préhension et de pince, questionnaires de fonction de la main ; interroger sur le rachis cervical"
+     ],
+     "imaging": [
+      "Biologie : facteur rhumatoïde, anticorps anti-CCP, CRP et VS",
+      "Radiographies des mains et des pieds : érosions, pincements articulaires, déminéralisation en bande",
+      "Échographie (Doppler puissance) ou IRM pour détecter une synovite précoce",
+      "Classification : critères ACR/EULAR 2010"
+     ],
+     "differential": [
+      "Arthrose digitale (nodules des IPD et IPP, rhizarthrose ; peu de raideur matinale)",
+      "Rhumatisme psoriasique (IPD, ongles, dactylite)",
+      "Goutte, polyarthrite virale, lupus",
+      "Syndrome du canal carpien isolé"
+     ],
+     "treatment": [
+      "Adresser tôt au rhumatologue et traitement de fond (méthotrexate en premier, puis biothérapies ou thérapies ciblées), objectif de rémission (treat to target)",
+      "Exercice : un programme personnalisé d'étirements et de renforcement de la main (essai SARAH) améliore la fonction ; activité physique aérobie et renforcement global",
+      "Économie articulaire et gestion de la fatigue, aides techniques, ergothérapie",
+      "Orthèses : de repos nocturnes en poussée, de poignet de travail, orthèses digitales pour les cols de cygne",
+      "Chirurgie : synovectomie, réparation ou transfert tendineux, arthroplastie des MCP, arthrodèse du poignet",
+      "Éviter les étirements passifs forcés et les manipulations des articulations inflammatoires et du rachis cervical"
+     ],
+     "redflags": [
+      "Cervicalgies, fourmillements ou faiblesse des membres : instabilité atloïdo-axoïdienne, pas de manipulation cervicale, imagerie en urgence",
+      "Perte brutale de l'extension d'un doigt : rupture tendineuse, avis d'un chirurgien de la main",
+      "Monoarthrite chaude et très douloureuse, fièvre : arthrite septique (immunodéprimé)",
+      "Infection, toux ou essoufflement sous traitement : effets indésirables, pneumopathie interstitielle"
+     ],
+     "prognosis": "Avec un traitement précoce et un objectif de rémission, beaucoup de patients entrent en rémission et les déformations sont devenues bien plus rares. Une maladie non contrôlée conduit à la destruction articulaire, aux déformations et au handicap, et augmente le risque cardiovasculaire."
+    },
+    "case": "Une femme de 44 ans a depuis 3 mois des articulations des jointures et des articulations moyennes des doigts douloureuses et gonflées aux deux mains, avec une raideur chaque matin qui dure environ 2 heures. Presser transversalement ses jointures est douloureux, les deux poignets sont gonflés, et les dernières articulations des doigts sont normales. Elle se sent fatiguée en permanence."
+   },
+   "tests": [
+    "mcp-squeeze"
+   ]
+  },
+  {
+   "id": "guyon-canal",
+   "level": 3,
+   "affected": [
+    "Deep branch of ulnar nerve",
+    "Superficial branch of ulnar nerve"
+   ],
+   "involved": [
+    "Ulnar artery",
+    "Pisiform",
+    "Hamate",
+    "Pisohamate ligament",
+    "Abductor digiti minimi of hand",
+    "Set of dorsal interossei of hand",
+    "Transverse head of adductor pollicis"
+   ],
+   "marks": [
+    "Styloid process of ulna",
+    "Pisiform",
+    "Hook of hamate"
+   ],
+   "view": [
+    0.5,
+    0.15,
+    0.85
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 70,
+      "elbow.R/flex": 20,
+      "wrist.R/flex": -40,
+      "wrist.R/dev": -20
+     },
+     {
+      "shoulder.R/flex": 70,
+      "elbow.R/flex": 20,
+      "wrist.R/flex": -40,
+      "wrist.R/dev": -20
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The cyclist's posture: leaning on the handlebar with the wrist extended and tilted towards the little finger presses the heel of the hand, where the ulnar nerve runs through Guyon's canal between the pisiform and the hook of the hamate.",
+    "fr": "La posture du cycliste : l'appui sur le guidon, poignet en extension et en inclinaison ulnaire, comprime le talon de la main, là où le nerf ulnaire traverse le canal de Guyon entre le pisiforme et l'hamulus de l'hamatum."
+   },
+   "refs": [
+    "Shea JD, McClain EJ. Ulnar-nerve compression syndromes at and below the wrist. J Bone Joint Surg Am 1969;51:1095-1103",
+    "Gross MS, Gelberman RH. The anatomy of the distal ulnar tunnel. Clin Orthop Relat Res 1985;(196):238-247",
+    "Akuthota V et al. The effect of long-distance bicycling on ulnar and median nerves: an electrophysiologic evaluation of cyclist palsy. Am J Sports Med 2005;33:1224-1230"
+   ],
+   "en": {
+    "name": "Guyon canal syndrome",
+    "aka": "Ulnar tunnel syndrome, ulnar nerve compression at the wrist, cyclist's (handlebar) palsy",
+    "summary": "Compression of the ulnar nerve in Guyon's canal, at the heel of the hand between the pisiform and the hook of the hamate. Depending on the level it gives a mixed, purely motor (deep branch) or purely sensory (superficial branch) picture. Its key sign is what it spares: the back of the hand keeps normal sensation, because the dorsal branch leaves the nerve above the wrist. Ganglions, repeated pressure (cycling, tools) and hook of hamate fractures are the usual causes. The ulnar artery runs alongside and can thrombose (hypothenar hammer syndrome).",
+    "sections": {
+     "causes": [
+      "Ganglion (the most common cause), hook of hamate fracture (golf, racket, baseball), pisotriquetral arthritis",
+      "Repeated pressure on the heel of the hand: long-distance cycling, pushing tools, using the hand as a hammer (ulnar artery thrombosis)",
+      "Anomalous muscles, lipoma, ulnar artery aneurysm"
+     ],
+     "symptoms": [
+      "Numbness of the little finger and the ulnar half of the ring finger, with normal sensation on the back of the hand",
+      "Or a purely motor form: clumsiness, weak pinch, wasting of the first web space without numbness",
+      "Pain at the heel of the hand, worse with pressure"
+     ],
+     "exam": [
+      "Sensation of the little finger and of the dorsal ulnar hand (normal here, abnormal in cubital tunnel syndrome)",
+      "Intrinsic weakness: finger spreading, Froment sign, Wartenberg sign, clawing; flexor carpi ulnaris and FDP of the little finger normal",
+      "Tinel over Guyon's canal; tenderness over the hook of the hamate",
+      "Allen test for the ulnar artery; check the elbow and the neck"
+     ],
+     "imaging": [
+      "Nerve conduction studies (ENMG): localise the lesion at the wrist",
+      "Ultrasound or MRI: ganglion, artery, anomalous muscle",
+      "CT or a carpal tunnel X-ray view for a hook of hamate fracture"
+     ],
+     "differential": [
+      "Cubital tunnel syndrome (dorsal hand numb, FCU and FDP may be weak)",
+      "C8-T1 radiculopathy, thoracic outlet syndrome",
+      "Motor neuron disease (pure motor form)",
+      "Hypothenar hammer syndrome (cold, white ring and little fingers)"
+     ],
+     "treatment": [
+      "Remove the cause: padded gloves, handlebar position and grip changes for cyclists, tool modification",
+      "Wrist splint in neutral, rest from pressure; nerve gliding and hand strengthening as symptoms settle",
+      "Surgery: decompression, ganglion excision, excision of a fractured hook of hamate; vascular surgery for ulnar artery thrombosis",
+      "Rehabilitation after surgery: early movement, scar care, intrinsic strengthening and dexterity"
+     ],
+     "redflags": [
+      "Progressive wasting or weakness: early surgical opinion",
+      "Cold, pale or painful fingertips: ulnar artery thrombosis or embolism",
+      "Wasting without any numbness, other limbs involved: motor neuron disease"
+     ],
+     "prognosis": "Compression from cycling or pressure usually recovers within weeks to months once the cause is removed. After removal of a ganglion or fractured hamate hook, recovery is usually good, but long-standing motor loss can remain."
+    },
+    "case": "A 45-year-old amateur cyclist noticed numbness of his right little and ring fingers after a 300 km weekend ride. The back of his hand feels normal. Spreading his fingers is weak, and when he holds a sheet of paper between thumb and index finger, the end of his thumb bends. Pressing on the heel of his hand on the little-finger side reproduces the tingling."
+   },
+   "fr": {
+    "name": "Syndrome du canal de Guyon",
+    "aka": "Compression du nerf ulnaire au poignet, paralysie du cycliste (du guidon)",
+    "summary": "Une compression du nerf ulnaire dans le canal de Guyon, au talon de la main, entre le pisiforme et l'hamulus de l'hamatum. Selon le niveau, le tableau est mixte, purement moteur (branche profonde) ou purement sensitif (branche superficielle). Son signe clé est ce qu'il épargne : le dos de la main garde une sensibilité normale, car la branche dorsale quitte le nerf au-dessus du poignet. Les kystes, les appuis répétés (vélo, outils) et les fractures de l'hamulus en sont les causes habituelles. L'artère ulnaire chemine à côté et peut se thromboser (syndrome du marteau hypothénarien).",
+    "sections": {
+     "causes": [
+      "Kyste synovial (la cause la plus fréquente), fracture de l'hamulus de l'hamatum (golf, raquette, baseball), arthrose pisi-triquétrale",
+      "Appuis répétés sur le talon de la main : vélo au long cours, pousser des outils, utiliser la main comme marteau (thrombose de l'artère ulnaire)",
+      "Muscles anormaux, lipome, anévrisme de l'artère ulnaire"
+     ],
+     "symptoms": [
+      "Engourdissement du cinquième doigt et de la moitié ulnaire du quatrième, avec une sensibilité normale du dos de la main",
+      "Ou une forme purement motrice : maladresse, pince faible, amyotrophie de la première commissure sans engourdissement",
+      "Douleur du talon de la main, aggravée par l'appui"
+     ],
+     "exam": [
+      "Sensibilité du cinquième doigt et du bord ulnaire du dos de la main (normale ici, anormale dans le syndrome du tunnel cubital)",
+      "Déficit des intrinsèques : écartement des doigts, signe de Froment, signe de Wartenberg, griffe ; fléchisseur ulnaire du carpe et fléchisseur profond du cinquième doigt normaux",
+      "Tinel en regard du canal de Guyon ; douleur à la palpation de l'hamulus",
+      "Test d'Allen pour l'artère ulnaire ; examiner le coude et le rachis cervical"
+     ],
+     "imaging": [
+      "ENMG : localise la lésion au poignet",
+      "Échographie ou IRM : kyste, artère, muscle anormal",
+      "Scanner ou incidence du canal carpien pour une fracture de l'hamulus"
+     ],
+     "differential": [
+      "Syndrome du tunnel cubital (dos de la main engourdi, FCU et FDP parfois faibles)",
+      "Radiculopathie C8-T1, syndrome du défilé thoraco-brachial",
+      "Sclérose latérale amyotrophique (forme motrice pure)",
+      "Syndrome du marteau hypothénarien (quatrième et cinquième doigts froids et blancs)"
+     ],
+     "treatment": [
+      "Supprimer la cause : gants rembourrés, position du guidon et changement de prise chez le cycliste, adaptation des outils",
+      "Orthèse de poignet en position neutre, suppression des appuis ; glissements nerveux et renforcement de la main quand les symptômes s'apaisent",
+      "Chirurgie : neurolyse, exérèse d'un kyste, résection d'un hamulus fracturé ; chirurgie vasculaire pour une thrombose de l'artère ulnaire",
+      "Rééducation après chirurgie : mobilisation précoce, soins de la cicatrice, renforcement des intrinsèques et dextérité"
+     ],
+     "redflags": [
+      "Amyotrophie ou déficit qui s'aggrave : avis chirurgical rapide",
+      "Pulpes froides, pâles ou douloureuses : thrombose ou embolie de l'artère ulnaire",
+      "Amyotrophie sans aucun engourdissement, autres membres atteints : sclérose latérale amyotrophique"
+     ],
+     "prognosis": "Les compressions dues au vélo ou aux appuis récupèrent en général en quelques semaines à quelques mois une fois la cause supprimée. Après exérèse d'un kyste ou d'un hamulus fracturé, la récupération est le plus souvent bonne, mais un déficit moteur ancien peut persister."
+    },
+    "case": "Un cycliste amateur de 45 ans a remarqué un engourdissement de l'auriculaire et de l'annulaire droits après un week-end de 300 km à vélo. Le dos de sa main est normal au toucher. L'écartement des doigts est faible, et quand il tient une feuille entre le pouce et l'index, le bout de son pouce se fléchit. Appuyer sur le talon de la main, côté petit doigt, reproduit les fourmillements."
+   },
+   "tests": [
+    "froment",
+    "allen"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "phalen",
+   "level": 1,
+   "tested": [
+    "Median nerve"
+   ],
+   "involved": [
+    "Flexor retinaculum of wrist"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/flex": 45,
+     "elbow.R/flex": 100
+    },
+    {
+     "shoulder.R/flex": 45,
+     "elbow.R/flex": 100,
+     "wrist.R/flex": 80
+    },
+    {
+     "shoulder.R/flex": 45,
+     "elbow.R/flex": 100,
+     "wrist.R/flex": 80
+    }
+   ],
+   "conditions": [
+    "carpal-tunnel"
+   ],
+   "view": [
+    -0.75,
+    0.3,
+    0.6
+   ],
+   "refs": [
+    "Phalen GS. The carpal-tunnel syndrome: seventeen years' experience in diagnosis and treatment of six hundred fifty-four hands. J Bone Joint Surg Am 1966;48:211-228",
+    "MacDermid JC, Wessel J. Clinical diagnosis of carpal tunnel syndrome: a systematic review. J Hand Ther 2004;17:309-319"
+   ],
+   "en": {
+    "name": "Phalen test",
+    "aka": "Wrist flexion test",
+    "purpose": "Median nerve in the carpal tunnel",
+    "how": [
+     "Patient sitting, elbows bent, forearms vertical",
+     "The wrists are flexed fully, backs of the hands pressed together, without forcing",
+     "Held for 60 seconds"
+    ],
+    "positive": "Pins and needles or numbness in the median nerve area (thumb, index, middle finger) within 60 seconds",
+    "notes": [
+     "Moderate accuracy (sensitivity and specificity around 70%): it supports the diagnosis but does not confirm it; nerve conduction studies grade severity",
+     "Full wrist flexion raises the pressure in the carpal tunnel",
+     "The model cannot pronate the forearms: the wrist flexes with the palm facing the patient"
+    ]
+   },
+   "fr": {
+    "name": "Test de Phalen",
+    "aka": "Test de flexion du poignet",
+    "purpose": "Nerf médian dans le canal carpien",
+    "how": [
+     "Patient assis, coudes fléchis, avant-bras verticaux",
+     "Les poignets sont fléchis au maximum, dos des mains l'un contre l'autre, sans forcer",
+     "Position maintenue 60 secondes"
+    ],
+    "positive": "Fourmillements ou engourdissement dans le territoire du médian (pouce, index, majeur) en moins de 60 secondes",
+    "notes": [
+     "Précision moyenne (sensibilité et spécificité autour de 70 %) : il conforte le diagnostic sans le confirmer ; l'ENMG en précise la gravité",
+     "La flexion complète du poignet augmente la pression dans le canal carpien",
+     "Le modèle ne peut pas mettre les avant-bras en pronation : le poignet fléchit paume tournée vers le patient"
+    ]
+   }
+  },
+  {
+   "id": "reverse-phalen",
+   "level": 2,
+   "tested": [
+    "Median nerve"
+   ],
+   "involved": [
+    "Flexor retinaculum of wrist"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/flex": 45,
+     "elbow.R/flex": 100
+    },
+    {
+     "shoulder.R/flex": 45,
+     "elbow.R/flex": 100,
+     "wrist.R/flex": -70
+    },
+    {
+     "shoulder.R/flex": 45,
+     "elbow.R/flex": 100,
+     "wrist.R/flex": -70
+    }
+   ],
+   "conditions": [
+    "carpal-tunnel"
+   ],
+   "view": [
+    -0.75,
+    0.3,
+    0.6
+   ],
+   "refs": [
+    "Werner RA, Bir C, Armstrong TJ. Reverse Phalen's maneuver as an aid in diagnosing carpal tunnel syndrome. Arch Phys Med Rehabil 1994;75:783-786",
+    "MacDermid JC, Wessel J. Clinical diagnosis of carpal tunnel syndrome: a systematic review. J Hand Ther 2004;17:309-319"
+   ],
+   "en": {
+    "name": "Reverse Phalen test",
+    "aka": "Prayer test, wrist extension test",
+    "purpose": "Median nerve in the carpal tunnel",
+    "how": [
+     "Patient sitting, palms and fingers pressed together in front of the chest (prayer position)",
+     "The elbows are lifted to extend the wrists fully",
+     "Held for 60 seconds"
+    ],
+    "positive": "Pins and needles or numbness in the median nerve area",
+    "notes": [
+     "Full extension raises carpal tunnel pressure even more than flexion; accuracy similar to Phalen",
+     "Combining several tests and the symptom pattern (Katz hand diagram) is better than any single test"
+    ]
+   },
+   "fr": {
+    "name": "Test de Phalen inversé",
+    "aka": "Test de la prière, test d'extension du poignet",
+    "purpose": "Nerf médian dans le canal carpien",
+    "how": [
+     "Patient assis, paumes et doigts accolés devant la poitrine (position de prière)",
+     "Les coudes sont relevés pour mettre les poignets en extension complète",
+     "Position maintenue 60 secondes"
+    ],
+    "positive": "Fourmillements ou engourdissement dans le territoire du médian",
+    "notes": [
+     "L'extension complète augmente encore plus la pression dans le canal que la flexion ; précision comparable au Phalen",
+     "Associer plusieurs tests et la topographie des symptômes (schéma de Katz) vaut mieux qu'un test isolé"
+    ]
+   }
+  },
+  {
+   "id": "tinel-wrist",
+   "level": 1,
+   "tested": [
+    "Median nerve"
+   ],
+   "involved": [
+    "Flexor retinaculum of wrist"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "carpal-tunnel"
+   ],
+   "view": [
+    -0.2,
+    0.12,
+    1
+   ],
+   "refs": [
+    "Tinel J. Le signe du « fourmillement » dans les lésions des nerfs périphériques. Presse Med 1915;47:388-389",
+    "MacDermid JC, Wessel J. Clinical diagnosis of carpal tunnel syndrome: a systematic review. J Hand Ther 2004;17:309-319"
+   ],
+   "en": {
+    "name": "Tinel sign at the wrist",
+    "aka": "",
+    "purpose": "Median nerve irritation at the carpal tunnel",
+    "how": [
+     "Patient sitting, forearm supinated and resting on the table, wrist in neutral",
+     "The examiner taps over the median nerve at the wrist crease and the carpal tunnel, with a finger or a reflex hammer",
+     "From proximal to distal"
+    ],
+    "positive": "Tingling shooting into the thumb, index and middle fingers",
+    "notes": [
+     "Specific but not very sensitive (about 50%): a negative test does not rule out carpal tunnel syndrome",
+     "No movement: the test is a tap"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Tinel au poignet",
+    "aka": "",
+    "purpose": "Irritation du nerf médian au canal carpien",
+    "how": [
+     "Patient assis, avant-bras en supination posé sur la table, poignet en position neutre",
+     "L'examinateur percute le nerf médian au pli du poignet et sur le canal carpien, avec un doigt ou un marteau à réflexes",
+     "De proximal en distal"
+    ],
+    "positive": "Fourmillements irradiant vers le pouce, l'index et le majeur",
+    "notes": [
+     "Spécifique mais peu sensible (environ 50 %) : un test négatif n'élimine pas un canal carpien",
+     "Pas de mouvement : le test est une percussion"
+    ]
+   }
+  },
+  {
+   "id": "durkan",
+   "level": 2,
+   "tested": [
+    "Median nerve"
+   ],
+   "involved": [
+    "Flexor retinaculum of wrist"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "carpal-tunnel"
+   ],
+   "view": [
+    -0.2,
+    0.12,
+    1
+   ],
+   "refs": [
+    "Durkan JA. A new diagnostic test for carpal tunnel syndrome. J Bone Joint Surg Am 1991;73:535-538",
+    "MacDermid JC, Wessel J. Clinical diagnosis of carpal tunnel syndrome: a systematic review. J Hand Ther 2004;17:309-319"
+   ],
+   "en": {
+    "name": "Durkan carpal compression test",
+    "aka": "Carpal compression test",
+    "purpose": "Median nerve in the carpal tunnel",
+    "how": [
+     "Patient sitting, forearm supinated, wrist in neutral",
+     "The examiner presses firmly with both thumbs over the carpal tunnel (just distal to the wrist crease)",
+     "For up to 30 seconds"
+    ],
+    "positive": "Pins and needles or numbness in the median nerve area within 30 seconds",
+    "notes": [
+     "Among the more accurate provocative tests in several studies (sensitivity and specificity often above 80%), though results vary",
+     "Can be combined with wrist flexion",
+     "No movement: the test is a pressure"
+    ]
+   },
+   "fr": {
+    "name": "Test de Durkan",
+    "aka": "Test de compression carpienne",
+    "purpose": "Nerf médian dans le canal carpien",
+    "how": [
+     "Patient assis, avant-bras en supination, poignet en position neutre",
+     "L'examinateur appuie fermement avec les deux pouces sur le canal carpien (juste en aval du pli du poignet)",
+     "Pendant 30 secondes au plus"
+    ],
+    "positive": "Fourmillements ou engourdissement dans le territoire du médian en moins de 30 secondes",
+    "notes": [
+     "Parmi les tests de provocation les plus précis dans plusieurs études (sensibilité et spécificité souvent supérieures à 80 %), mais les résultats varient",
+     "Peut être associé à une flexion du poignet",
+     "Pas de mouvement : le test est une pression"
+    ]
+   }
+  },
+  {
+   "id": "finkelstein",
+   "level": 1,
+   "tested": [
+    "Abductor pollicis longus",
+    "Extensor pollicis brevis"
+   ],
+   "involved": [
+    "Superficial branch of radial nerve"
+   ],
+   "marks": [
+    "Styloid process of radius"
+   ],
+   "frames": [
+    {
+     "elbow.R/flex": 90
+    },
+    {
+     "elbow.R/flex": 90,
+     "wrist.R/dev": -30
+    }
+   ],
+   "conditions": [
+    "de-quervain"
+   ],
+   "view": [
+    -0.8,
+    0.45,
+    0.4
+   ],
+   "refs": [
+    "Finkelstein H. Stenosing tendovaginitis at the radial styloid process. J Bone Joint Surg 1930;12:509-540",
+    "Goubau JF et al. The wrist hyperflexion and abduction of the thumb (WHAT) test: a more specific and sensitive test to diagnose de Quervain tenosynovitis than the Eichhoff's test. J Hand Surg Eur 2014;39:286-292"
+   ],
+   "en": {
+    "name": "Finkelstein test",
+    "aka": "Eichhoff test (the fist version); WHAT test",
+    "purpose": "Abductor pollicis longus and extensor pollicis brevis in the first dorsal compartment",
+    "how": [
+     "Eichhoff version (often called Finkelstein): the patient tucks the thumb into the palm and closes the fingers over it",
+     "The examiner, holding the forearm in neutral rotation, tilts the wrist towards the little finger (ulnar deviation)",
+     "Finkelstein's original version: the examiner grasps the thumb and pulls it while deviating the wrist ulnarly"
+    ],
+    "positive": "Sharp pain over the radial styloid (first compartment), much more than on the other side",
+    "notes": [
+     "The Eichhoff version is uncomfortable for many healthy people too, so false positives are common; Finkelstein's original is gentler",
+     "The WHAT test (resisted thumb abduction with the wrist flexed) is more specific",
+     "The model shows the ulnar deviation; the thumb does not move"
+    ]
+   },
+   "fr": {
+    "name": "Test de Finkelstein",
+    "aka": "Test d'Eichhoff (version poing fermé) ; WHAT test",
+    "purpose": "Long abducteur et court extenseur du pouce dans le premier compartiment des extenseurs",
+    "how": [
+     "Version d'Eichhoff (souvent appelée Finkelstein) : le patient replie le pouce dans la paume et referme les doigts dessus",
+     "L'examinateur, avant-bras en rotation neutre, incline le poignet vers le petit doigt (inclinaison ulnaire)",
+     "Version originale de Finkelstein : l'examinateur saisit le pouce et le tire en inclinant le poignet en ulnaire"
+    ],
+    "positive": "Douleur vive sur la styloïde radiale (premier compartiment), bien plus que de l'autre côté",
+    "notes": [
+     "La version d'Eichhoff est inconfortable chez beaucoup de sujets sains, d'où de nombreux faux positifs ; la version originale de Finkelstein est plus douce",
+     "Le WHAT test (abduction contrariée du pouce poignet fléchi) est plus spécifique",
+     "Le modèle montre l'inclinaison ulnaire ; le pouce ne bouge pas"
+    ]
+   }
+  },
+  {
+   "id": "scaphoid-signs",
+   "level": 1,
+   "tested": [
+    "Scaphoid"
+   ],
+   "involved": [
+    "Extensor pollicis longus",
+    "Extensor pollicis brevis",
+    "Abductor pollicis longus",
+    "Radial artery"
+   ],
+   "marks": [
+    "Styloid process of radius",
+    "Anatomical snuffbox",
+    "Scaphoid tubercle"
+   ],
+   "frames": [],
+   "conditions": [
+    "scaphoid-fracture"
+   ],
+   "view": [
+    -0.85,
+    0.15,
+    0.5
+   ],
+   "refs": [
+    "Parvizi J, Wayman J, Kelly P, Moran CG. Combining the clinical signs improves diagnosis of scaphoid fractures: a prospective study with follow-up. J Hand Surg Br 1998;23:324-327",
+    "Grover R. Clinical assessment of scaphoid injuries and the detection of fractures. J Hand Surg Br 1996;21:341-343",
+    "Duckworth AD et al. Assessment of the suspected fracture of the scaphoid. J Bone Joint Surg Br 2011;93:713-719"
+   ],
+   "en": {
+    "name": "Scaphoid clinical signs",
+    "aka": "Anatomical snuffbox tenderness, scaphoid tubercle tenderness, axial thumb compression",
+    "purpose": "Scaphoid fracture after a fall on the hand",
+    "how": [
+     "Snuffbox: with the thumb extended, press in the hollow between the tendons of extensor pollicis longus and brevis, just beyond the radial styloid",
+     "Tubercle: with the wrist slightly extended, press the scaphoid tubercle at the base of the thenar eminence, on the palm side",
+     "Axial compression: hold the thumb and push it along its axis towards the wrist"
+    ],
+    "positive": "Pain at the scaphoid in one or more of the three signs, compared with the other side",
+    "notes": [
+     "Each sign is very sensitive but poorly specific: a negative test makes a fracture unlikely, a positive one means splint and image",
+     "Combining the three signs within 24 hours raises specificity to about 75%",
+     "The model has no landmark for the snuffbox or the tubercle: the radial styloid is circled just above them; no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Signes cliniques du scaphoïde",
+    "aka": "Douleur de la tabatière anatomique, douleur du tubercule du scaphoïde, compression axiale du pouce",
+    "purpose": "Fracture du scaphoïde après une chute sur la main",
+    "how": [
+     "Tabatière : pouce en extension, appuyer dans le creux entre les tendons du long et du court extenseur du pouce, juste au-delà de la styloïde radiale",
+     "Tubercule : poignet en légère extension, appuyer sur le tubercule du scaphoïde à la base de l'éminence thénar, face palmaire",
+     "Compression axiale : tenir le pouce et le pousser dans son axe vers le poignet"
+    ],
+    "positive": "Douleur au niveau du scaphoïde à l'un ou plusieurs des trois signes, comparée à l'autre côté",
+    "notes": [
+     "Chaque signe est très sensible mais peu spécifique : un test négatif rend une fracture peu probable, un test positif impose attelle et imagerie",
+     "Associer les trois signes dans les 24 heures porte la spécificité à environ 75 %",
+     "Le modèle n'a pas de repère pour la tabatière ni pour le tubercule : la styloïde radiale, juste au-dessus, est entourée ; aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "watson",
+   "level": 3,
+   "tested": [
+    "Scaphoid",
+    "Scapholunate interosseous ligament"
+   ],
+   "involved": [
+    "Lunate",
+    "Radioscaphocapitate ligament"
+   ],
+   "marks": [
+    "Styloid process of radius"
+   ],
+   "frames": [
+    {
+     "elbow.R/flex": 90,
+     "wrist.R/dev": -25,
+     "wrist.R/flex": -15
+    },
+    {
+     "elbow.R/flex": 90,
+     "wrist.R/dev": 15,
+     "wrist.R/flex": 25
+    }
+   ],
+   "conditions": [
+    "scaphoid-fracture",
+    "distal-radius-fracture"
+   ],
+   "view": [
+    -0.8,
+    0.45,
+    0.4
+   ],
+   "refs": [
+    "Watson HK, Ashmead D, Makhlouf MV. Examination of the scaphoid. J Hand Surg Am 1988;13:657-660",
+    "Easterling KJ, Wolfe SW. Scaphoid shift in the uninjured wrist. J Hand Surg Am 1994;19:604-606"
+   ],
+   "en": {
+    "name": "Watson scaphoid shift test",
+    "aka": "Scaphoid shift test",
+    "purpose": "Scapholunate ligament (scapholunate instability), often injured with wrist fractures and falls",
+    "how": [
+     "Patient sitting, forearm pronated, elbow on the table",
+     "The examiner presses the thumb on the scaphoid tubercle (palm side) and holds the wrist in ulnar deviation and slight extension",
+     "Then moves the wrist into radial deviation and slight flexion while still pressing, then releases the thumb"
+    ],
+    "positive": "Pain on the back of the wrist, or a clunk as the scaphoid, pushed out of the back of the radius, snaps back when the thumb is released",
+    "notes": [
+     "Positive in about a quarter to a third of uninjured wrists (lax people): compare both sides; MRI or arthroscopy confirms",
+     "Scapholunate tears go with distal radius and scaphoid fractures and are a cause of lasting pain after a \"sprained wrist\"",
+     "The model cannot pronate the forearm: the wrist moves from ulnar deviation and extension to radial deviation and flexion"
+    ]
+   },
+   "fr": {
+    "name": "Test de Watson",
+    "aka": "Scaphoid shift test, test de translation du scaphoïde",
+    "purpose": "Ligament scapho-lunaire (instabilité scapho-lunaire), souvent lésé avec les fractures et les chutes sur le poignet",
+    "how": [
+     "Patient assis, avant-bras en pronation, coude sur la table",
+     "L'examinateur appuie avec le pouce sur le tubercule du scaphoïde (face palmaire) et tient le poignet en inclinaison ulnaire et légère extension",
+     "Puis amène le poignet en inclinaison radiale et légère flexion tout en appuyant, puis relâche le pouce"
+    ],
+    "positive": "Douleur au dos du poignet, ou un ressaut quand le scaphoïde, poussé hors du bord postérieur du radius, reprend sa place au relâchement du pouce",
+    "notes": [
+     "Positif dans environ un quart à un tiers des poignets sains (sujets laxes) : comparer les deux côtés ; l'IRM ou l'arthroscopie confirment",
+     "Les ruptures scapho-lunaires accompagnent les fractures du radius distal et du scaphoïde et expliquent des douleurs persistantes après une « entorse du poignet »",
+     "Le modèle ne peut pas mettre l'avant-bras en pronation : le poignet passe de l'inclinaison ulnaire en extension à l'inclinaison radiale en flexion"
+    ]
+   }
+  },
+  {
+   "id": "cmc-grind",
+   "level": 2,
+   "tested": [
+    "Trapezium",
+    "First metacarpal bone"
+   ],
+   "involved": [
+    "Palmar carpometacarpal ligaments",
+    "Dorsal carpometacarpal ligaments"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "thumb-cmc-oa"
+   ],
+   "view": [
+    -0.85,
+    0.15,
+    0.5
+   ],
+   "refs": [
+    "Choa RM, Parvizi N, Giele HP. A prospective case-control study to compare the sensitivity and specificity of the grind and traction-shift (subluxation-relocation) clinical tests in osteoarthritis of the thumb carpometacarpal joint. J Hand Surg Eur 2014;39:282-285",
+    "Kloppenburg M et al. 2018 update of the EULAR recommendations for the management of hand osteoarthritis. Ann Rheum Dis 2019;78:16-24"
+   ],
+   "en": {
+    "name": "Grind test (thumb CMC)",
+    "aka": "Axial compression and rotation test; traction-shift test",
+    "purpose": "Trapeziometacarpal joint (thumb base osteoarthritis)",
+    "how": [
+     "The examiner steadies the trapezium (wrist) with one hand",
+     "With the other hand holds the first metacarpal and pushes it along its axis into the trapezium",
+     "While rotating it and moving it back and forth"
+    ],
+    "positive": "Pain and crepitus at the base of the thumb",
+    "notes": [
+     "Very specific but insensitive (about 30%): a negative grind test does not rule out osteoarthritis",
+     "The traction-shift test (subluxation and relocation of the metacarpal base) is more sensitive",
+     "The thumb does not move in the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Grind test (trapézo-métacarpienne)",
+    "aka": "Test de compression-rotation ; traction-shift test",
+    "purpose": "Articulation trapézo-métacarpienne (rhizarthrose)",
+    "how": [
+     "L'examinateur stabilise le trapèze (poignet) d'une main",
+     "De l'autre, il tient le premier métacarpien et le pousse dans son axe contre le trapèze",
+     "En le faisant tourner et en le déplaçant d'avant en arrière"
+    ],
+    "positive": "Douleur et crépitation à la base du pouce",
+    "notes": [
+     "Très spécifique mais peu sensible (environ 30 %) : un grind test négatif n'élimine pas une rhizarthrose",
+     "Le traction-shift test (subluxation puis réduction de la base du métacarpien) est plus sensible",
+     "Le pouce ne bouge pas dans le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "froment",
+   "level": 2,
+   "tested": [
+    "Oblique head of adductor pollicis",
+    "Transverse head of adductor pollicis",
+    "Deep branch of ulnar nerve"
+   ],
+   "involved": [
+    "Set of dorsal interossei of hand",
+    "Flexor pollicis longus",
+    "Ulnar nerve"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "cubital-tunnel",
+    "guyon-canal"
+   ],
+   "view": [
+    -0.3,
+    0.2,
+    0.95
+   ],
+   "refs": [
+    "Froment J. La préhension dans les paralysies du nerf cubital et le signe du pouce. Presse Med 1915;23:409",
+    "Goldman SB, Brininger TL, Schrader JW, Koceja DM. A review of clinical tests and signs for the assessment of ulnar neuropathy. J Hand Ther 2009;22:209-219"
+   ],
+   "en": {
+    "name": "Froment sign",
+    "aka": "Paper sign; Jeanne sign (thumb MCP hyperextension)",
+    "purpose": "Adductor pollicis and first dorsal interosseous (ulnar nerve motor function)",
+    "how": [
+     "The patient holds a sheet of paper between the thumb and the side of the index finger (key pinch), both hands",
+     "The examiner pulls the paper away",
+     "And watches the thumb"
+    ],
+    "positive": "The end joint of the thumb bends (flexor pollicis longus, median nerve, compensates for the weak adductor pollicis): ulnar nerve weakness",
+    "notes": [
+     "A sign of established motor loss: positive in moderate to severe ulnar neuropathy, at the elbow or the wrist",
+     "Look also for first dorsal interosseous wasting and weak finger spreading",
+     "The thumb does not move in the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Froment",
+    "aka": "Signe du journal ; signe de Jeanne (hyperextension de la MCP du pouce)",
+    "purpose": "Adducteur du pouce et premier interosseux dorsal (motricité du nerf ulnaire)",
+    "how": [
+     "Le patient tient une feuille de papier entre le pouce et le bord latéral de l'index (pince latérale), des deux mains",
+     "L'examinateur tire sur la feuille",
+     "Et observe le pouce"
+    ],
+    "positive": "L'interphalangienne du pouce se fléchit (le long fléchisseur du pouce, innervé par le médian, compense la faiblesse de l'adducteur) : déficit du nerf ulnaire",
+    "notes": [
+     "Signe d'un déficit moteur installé : positif dans les neuropathies ulnaires modérées à sévères, au coude comme au poignet",
+     "Rechercher aussi l'amyotrophie du premier interosseux dorsal et la faiblesse de l'écartement des doigts",
+     "Le pouce ne bouge pas dans le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "thumb-ucl-stress",
+   "level": 2,
+   "tested": [
+    "Collateral metacarpophalangeal ligaments"
+   ],
+   "involved": [
+    "Oblique head of adductor pollicis",
+    "Transverse head of adductor pollicis",
+    "Articular capsules of metacarpophalangeal joints"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "skier-thumb"
+   ],
+   "view": [
+    -0.35,
+    0.2,
+    0.95
+   ],
+   "refs": [
+    "Heyman P, Gelberman RH, Duncan K, Hipp JA. Injuries of the ulnar collateral ligament of the thumb metacarpophalangeal joint: biomechanical and prospective clinical studies on the usefulness of valgus stress testing. Clin Orthop Relat Res 1993;(292):165-171",
+    "Mahajan M, Rhemrev SJ. Rupture of the ulnar collateral ligament of the thumb - a review. Int J Emerg Med 2013;6:31"
+   ],
+   "en": {
+    "name": "Valgus stress test of the thumb MCP",
+    "aka": "Ulnar collateral ligament stress test",
+    "purpose": "Ulnar collateral ligament of the thumb MCP joint",
+    "how": [
+     "X-ray first, to exclude an avulsion fracture",
+     "The examiner steadies the first metacarpal and pushes the proximal phalanx into radial deviation (valgus)",
+     "At 30° of MCP flexion (proper ligament) and in full extension (accessory ligament and volar plate), comparing with the other thumb"
+    ],
+    "positive": "Opening of more than about 30 to 35°, or 15° more than the other side, with no firm end point: complete tear",
+    "notes": [
+     "Pain and guarding can hide a complete tear: local anaesthetic helps; ultrasound or MRI if in doubt",
+     "Opening in 30° flexion but not in extension: isolated proper ligament tear",
+     "The thumb does not move in the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Test en valgus de la MCP du pouce",
+    "aka": "Test de stabilité du ligament collatéral ulnaire",
+    "purpose": "Ligament collatéral ulnaire de la métacarpo-phalangienne du pouce",
+    "how": [
+     "D'abord une radiographie, pour éliminer un arrachement osseux",
+     "L'examinateur stabilise le premier métacarpien et pousse la phalange proximale en inclinaison radiale (valgus)",
+     "À 30° de flexion de la MCP (ligament principal) et en extension complète (ligament accessoire et plaque palmaire), en comparant à l'autre pouce"
+    ],
+    "positive": "Ouverture de plus de 30 à 35° environ, ou de 15° de plus que de l'autre côté, sans arrêt dur : rupture complète",
+    "notes": [
+     "La douleur et la défense peuvent masquer une rupture complète : une anesthésie locale aide ; échographie ou IRM en cas de doute",
+     "Ouverture à 30° de flexion mais pas en extension : rupture isolée du ligament principal",
+     "Le pouce ne bouge pas dans le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "allen",
+   "level": 3,
+   "tested": [
+    "Ulnar artery",
+    "Radial artery"
+   ],
+   "involved": [
+    "Superficial palmar arterial arch",
+    "Deep palmar arch"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "guyon-canal"
+   ],
+   "view": [
+    -0.2,
+    0.12,
+    1
+   ],
+   "refs": [
+    "Allen EV. Thromboangiitis obliterans: methods of diagnosis of chronic occlusive arterial lesions distal to the wrist with illustrative cases. Am J Med Sci 1929;178:237-244",
+    "Jarvis MA, Jarvis CL, Jones PR, Spyt TJ. Reliability of Allen's test in selection of patients for radial artery harvest. Ann Thorac Surg 2000;70:1362-1365"
+   ],
+   "en": {
+    "name": "Allen test",
+    "aka": "Modified Allen test",
+    "purpose": "Patency of the ulnar and radial arteries and of the palmar arches",
+    "how": [
+     "The patient makes a tight fist several times, then holds it closed",
+     "The examiner compresses both the radial and ulnar arteries at the wrist; the patient opens the hand, which is pale",
+     "The examiner releases the ulnar artery (then repeats, releasing the radial artery) and times the return of colour"
+    ],
+    "positive": "Colour returns slowly (more than about 7 to 10 seconds) or only in part of the hand: the released artery or the arch is blocked (for example ulnar artery thrombosis in hypothenar hammer syndrome)",
+    "notes": [
+     "Used before radial artery puncture or harvest, and when Guyon canal symptoms come with cold or pale fingers",
+     "Poor reliability between examiners; Doppler ultrasound is the reference",
+     "The fingers do not move in the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Test d'Allen",
+    "aka": "Test d'Allen modifié",
+    "purpose": "Perméabilité des artères ulnaire et radiale et des arcades palmaires",
+    "how": [
+     "Le patient serre fortement le poing plusieurs fois, puis le garde fermé",
+     "L'examinateur comprime à la fois les artères radiale et ulnaire au poignet ; le patient ouvre la main, qui est pâle",
+     "L'examinateur relâche l'artère ulnaire (puis recommence en relâchant l'artère radiale) et chronomètre la recoloration"
+    ],
+    "positive": "La couleur revient lentement (plus de 7 à 10 secondes environ) ou seulement sur une partie de la main : l'artère relâchée ou l'arcade est obstruée (par exemple thrombose de l'artère ulnaire du syndrome du marteau hypothénarien)",
+    "notes": [
+     "Utilisé avant une ponction ou un prélèvement de l'artère radiale, et quand des signes de canal de Guyon s'accompagnent de doigts froids ou pâles",
+     "Faible reproductibilité entre examinateurs ; l'écho-Doppler est la référence",
+     "Les doigts ne bougent pas dans le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "tabletop",
+   "level": 2,
+   "tested": [
+    "Articular capsules of metacarpophalangeal joints",
+    "Articular capsules of proximal interphalangeal joints"
+   ],
+   "involved": [
+    "Palmaris longus",
+    "Flexor digitorum superficialis"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "dupuytren"
+   ],
+   "view": [
+    0.5,
+    0.15,
+    0.85
+   ],
+   "refs": [
+    "Hueston JT. Dupuytren's contracture. Edinburgh: Livingstone, 1963",
+    "Rayan GM. Dupuytren disease: anatomy, pathology, presentation, and treatment. J Bone Joint Surg Am 2007;89:189-198"
+   ],
+   "en": {
+    "name": "Hueston tabletop test",
+    "aka": "",
+    "purpose": "Flexion contracture in Dupuytren disease: when to refer",
+    "how": [
+     "The patient places the hand palm down on a flat table",
+     "And tries to lay the palm and all the fingers flat",
+     "The examiner looks from the side"
+    ],
+    "positive": "The palm or a finger cannot lie flat (a fixed MCP or PIP contracture): refer to a hand surgeon to discuss treatment",
+    "notes": [
+     "Simple self-test patients can do at home to know when to come back",
+     "Measure the contractures with a goniometer to follow them",
+     "The fingers do not move in the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Test de la table de Hueston",
+    "aka": "",
+    "purpose": "Flessum de la maladie de Dupuytren : quand adresser",
+    "how": [
+     "Le patient pose la main paume vers le bas sur une table",
+     "Et essaie de mettre à plat la paume et tous les doigts",
+     "L'examinateur regarde de profil"
+    ],
+    "positive": "La paume ou un doigt ne se pose pas à plat (flessum fixé d'une MCP ou d'une IPP) : adresser à un chirurgien de la main pour discuter un traitement",
+    "notes": [
+     "Un auto-test simple que le patient peut faire chez lui pour savoir quand reconsulter",
+     "Mesurer les flessums au goniomètre pour les suivre",
+     "Les doigts ne bougent pas dans le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "mcp-squeeze",
+   "level": 3,
+   "tested": [
+    "Articular capsules of metacarpophalangeal joints"
+   ],
+   "involved": [
+    "Second metacarpal bone",
+    "Third metacarpal bone",
+    "Fourth metacarpal bone",
+    "Fifth metacarpal bone"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "rheumatoid-hand"
+   ],
+   "view": [
+    -0.2,
+    0.15,
+    -1
+   ],
+   "refs": [
+    "Emery P et al. Early referral recommendation for newly diagnosed rheumatoid arthritis: evidence based development of a clinical guide. Ann Rheum Dis 2002;61:290-297",
+    "Aletaha D et al. 2010 Rheumatoid arthritis classification criteria: an American College of Rheumatology/European League Against Rheumatism collaborative initiative. Arthritis Rheum 2010;62:2569-2581"
+   ],
+   "en": {
+    "name": "MCP squeeze test",
+    "aka": "Metacarpophalangeal compression test (and MTP squeeze test of the feet)",
+    "purpose": "Synovitis of the MCP joints (early inflammatory arthritis)",
+    "how": [
+     "Patient sitting, hand relaxed",
+     "The examiner squeezes the row of knuckles (MCP joints) from the sides, between thumb and fingers",
+     "Compare both hands; do the same across the forefoot (MTP joints)"
+    ],
+    "positive": "Pain on squeezing: suspect synovitis; with 3 or more swollen joints or morning stiffness over 30 minutes, refer early to a rheumatologist",
+    "notes": [
+     "Part of the EULAR early referral advice; sensitivity is modest, so a negative test does not rule out arthritis",
+     "Ultrasound confirms synovitis",
+     "No movement: the test is a squeeze"
+    ]
+   },
+   "fr": {
+    "name": "Squeeze test des MCP",
+    "aka": "Test de compression des métacarpo-phalangiennes (et des MTP au pied)",
+    "purpose": "Synovite des MCP (rhumatisme inflammatoire débutant)",
+    "how": [
+     "Patient assis, main détendue",
+     "L'examinateur comprime latéralement la rangée des articulations métacarpo-phalangiennes, entre pouce et doigts",
+     "Comparer les deux mains ; faire de même transversalement à l'avant-pied (MTP)"
+    ],
+    "positive": "Douleur à la compression : suspecter une synovite ; avec 3 articulations gonflées ou plus, ou une raideur matinale de plus de 30 minutes, adresser rapidement au rhumatologue",
+    "notes": [
+     "Fait partie des recommandations EULAR d'adressage précoce ; sensibilité modeste, un test négatif n'élimine donc pas une arthrite",
+     "L'échographie confirme la synovite",
+     "Pas de mouvement : le test est une compression"
+    ]
+   }
+  },
+  {
+   "id": "budapest",
+   "level": 2,
+   "tested": [
+    "Dorsal venous network of hand"
+   ],
+   "involved": [
+    "Articular capsule of radiocarpal joint",
+    "Articular capsules of metacarpophalangeal joints",
+    "Median nerve"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "crps"
+   ],
+   "view": [
+    -0.2,
+    0.15,
+    -1
+   ],
+   "refs": [
+    "Harden RN et al. Validation of proposed diagnostic criteria (the \"Budapest Criteria\") for complex regional pain syndrome. Pain 2010;150:268-274",
+    "Goebel A et al. Complex regional pain syndrome in adults: UK guidelines for diagnosis, referral and management in primary and secondary care. 2nd ed. London: Royal College of Physicians, 2018"
+   ],
+   "en": {
+    "name": "Budapest criteria",
+    "aka": "Clinical diagnostic criteria for CRPS",
+    "purpose": "Diagnosis of complex regional pain syndrome",
+    "how": [
+     "Continuing pain disproportionate to any inciting event",
+     "Symptoms reported in at least 3 of 4 categories, and signs seen at examination in at least 2 of 4: sensory (allodynia, hyperalgesia), vasomotor (temperature, colour asymmetry), sudomotor/oedema (swelling, sweating asymmetry), motor/trophic (reduced range, weakness, tremor, dystonia, hair, nail or skin changes)",
+     "No other diagnosis better explains the signs and symptoms"
+    ],
+    "positive": "All four conditions met: CRPS (clinical diagnosis)",
+    "notes": [
+     "About 85% sensitive and 69% specific for the clinical criteria; stricter research criteria exist",
+     "Compare with the other limb: temperature (infrared thermometer), swelling, colour",
+     "Not a movement test: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Critères de Budapest",
+    "aka": "Critères diagnostiques cliniques du SDRC",
+    "purpose": "Diagnostic du syndrome douloureux régional complexe",
+    "how": [
+     "Douleur persistante, disproportionnée par rapport à l'événement déclenchant",
+     "Symptômes rapportés dans au moins 3 des 4 catégories, et signes constatés à l'examen dans au moins 2 des 4 : sensitive (allodynie, hyperalgésie), vasomotrice (asymétrie de température, de couleur), sudomotrice/œdème (gonflement, asymétrie de sudation), motrice/trophique (amplitudes réduites, faiblesse, tremblement, dystonie, modifications des poils, des ongles ou de la peau)",
+     "Aucun autre diagnostic n'explique mieux les signes et les symptômes"
+    ],
+    "positive": "Les quatre conditions sont remplies : SDRC (diagnostic clinique)",
+    "notes": [
+     "Environ 85 % de sensibilité et 69 % de spécificité pour les critères cliniques ; des critères de recherche plus stricts existent",
+     "Comparer au membre controlatéral : température (thermomètre infrarouge), œdème, couleur",
+     "Ce n'est pas un test de mouvement : aucun mouvement n'est montré"
+    ]
+   }
+  }
+ ]
+}

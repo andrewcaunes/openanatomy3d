@@ -1,0 +1,1729 @@
+{
+ "region": {
+  "id": "lungs",
+  "en": "Lungs",
+  "fr": "Poumons",
+  "domain": "cardioresp",
+  "bones": "faint"
+ },
+ "conditions": [
+  {
+   "id": "copd",
+   "level": 1,
+   "affected": [
+    "Superior lobe of lung@B",
+    "Middle lobe of lung",
+    "Inferior lobe of lung@B"
+   ],
+   "involved": [
+    "Main bronchus proper",
+    "Main bronchus@L",
+    "Trachea",
+    "Diaphragm",
+    "Sternocleidomastoid@B",
+    "Scalenus anterior@B",
+    "Scalenus medius@B"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Global Initiative for Chronic Obstructive Lung Disease (GOLD). Global strategy for the diagnosis, management and prevention of COPD: 2025 report",
+    "Spruit MA et al. An official American Thoracic Society/European Respiratory Society statement: key concepts and advances in pulmonary rehabilitation. Am J Respir Crit Care Med 2013;188:e13-e64",
+    "McCarthy B et al. Pulmonary rehabilitation for chronic obstructive pulmonary disease. Cochrane Database Syst Rev 2015;(2):CD003793",
+    "Osadnik CR et al. Airway clearance techniques for chronic obstructive pulmonary disease. Cochrane Database Syst Rev 2012;(3):CD008328",
+    "HAS. Guide du parcours de soins : bronchopneumopathie chronique obstructive. Haute Autorité de santé, 2019",
+    "Celli BR et al. The body-mass index, airflow obstruction, dyspnea, and exercise capacity index in chronic obstructive pulmonary disease. N Engl J Med 2004;350:1005-1012"
+   ],
+   "en": {
+    "name": "Chronic obstructive pulmonary disease (COPD)",
+    "aka": "Chronic bronchitis, emphysema",
+    "summary": "A common, preventable lung disease with persistent breathlessness, cough and sputum, caused by narrowed small airways (chronic bronchitis, bronchiolitis) and destroyed alveoli (emphysema), mostly from tobacco smoke. The airflow obstruction is not fully reversible: post-bronchodilator FEV1/FVC below 0.70 on spirometry. Air trapping flattens the diaphragm and the patient recruits the neck muscles; breathlessness leads to inactivity, deconditioning and more breathlessness (the dyspnoea spiral). Pulmonary rehabilitation is one of the most effective treatments there is, and the physiotherapist is at its heart.",
+    "sections": {
+     "causes": [
+      "Tobacco smoking (about 80% in high-income countries); passive smoking, cannabis",
+      "Occupational dusts and fumes (mining, farming, building), biomass smoke indoors",
+      "Alpha-1 antitrypsin deficiency (young emphysema), poor lung growth in childhood, asthma"
+     ],
+     "symptoms": [
+      "Breathlessness on exertion that slowly gets worse over years, graded with the mMRC scale",
+      "Chronic cough and sputum, often in the morning",
+      "Exacerbations: more breathlessness, more and purulent sputum, often after a viral infection",
+      "Fatigue, weight and muscle loss, anxiety and depression"
+     ],
+     "exam": [
+      "Spirometry confirms it: post-bronchodilator FEV1/FVC < 0.70; GOLD grade 1 to 4 by FEV1 (80, 50, 30% of predicted)",
+      "Barrel chest, pursed-lip breathing, neck muscles working, Hoover sign (lower ribs drawn in on inspiration)",
+      "Auscultation: quiet breath sounds, wheezes, crackles or rhonchi from secretions",
+      "Exercise capacity: 6-minute walk or 1-minute sit-to-stand test with SpO2, mMRC and CAT, quadriceps strength"
+     ],
+     "imaging": [
+      "Chest X-ray: hyperinflation, flat diaphragm, excludes other causes",
+      "CT: emphysema pattern, bronchiectasis, lung cancer screening",
+      "Arterial blood gases if SpO2 is low: hypoxaemia, chronic hypercapnia"
+     ],
+     "differential": [
+      "Asthma (reversible, variable, younger onset, atopy)",
+      "Heart failure",
+      "Bronchiectasis",
+      "Lung cancer",
+      "Interstitial lung disease (restrictive, fine crackles)",
+      "Deconditioning or obesity alone"
+     ],
+     "treatment": [
+      "Stopping smoking first (the only measure that slows the loss of lung function); vaccinations (flu, pneumococcus, COVID-19, RSV)",
+      "Inhaled long-acting bronchodilators (LAMA, LABA), adding inhaled steroid for frequent exacerbations with eosinophilia; inhaler technique checked",
+      "Pulmonary rehabilitation (réhabilitation respiratoire) for every patient breathless in daily life (mMRC 2 and above) and within 4 weeks of a hospital exacerbation: 6 to 12 weeks of endurance training (cycling or walking at 60 to 80% of peak, or dyspnoea Borg 4 to 6), interval training if very breathless, strength training of the legs and arms, education and self-management",
+      "Airway clearance if sputum: slow expiratory techniques (ELTGOL, autogenic drainage), expiratory flow increase (AFE), huffing (forced expiration technique), oscillating PEP devices",
+      "Breathing control: pursed-lip breathing, positions that ease breathlessness (leaning forward on the arms), inspiratory muscle training if the muscles are weak",
+      "Long-term oxygen if PaO2 ≤ 55 mmHg; home non-invasive ventilation (VNI) for chronic hypercapnia; lung volume reduction or transplant in selected patients"
+     ],
+     "redflags": [
+      "Exacerbation with breathlessness at rest, confusion or drowsiness (rising CO2), cyanosis, SpO2 below the target",
+      "Chest pain, haemoptysis or weight loss: lung cancer, pulmonary embolism",
+      "Sudden breathlessness and chest pain: pneumothorax",
+      "Ankle swelling and raised neck veins: cor pulmonale"
+     ],
+     "prognosis": "A slowly progressive disease with exacerbations that drive the decline. Pulmonary rehabilitation does not improve FEV1 but markedly reduces breathlessness and improves exercise capacity and quality of life, and after an exacerbation it reduces readmissions; the benefit fades within a year without maintained activity. The BODE index (BMI, FEV1, dyspnoea, 6-minute walk) predicts survival better than FEV1 alone."
+    },
+    "case": "A 64-year-old former bricklayer, who smoked a pack a day for 40 years, has had a morning cough with sputum for years and now gets out of breath climbing one floor. He breathes out through pursed lips, his neck muscles work at rest, the chest sounds quiet with a few wheezes, and his post-bronchodilator FEV1/FVC is 0.58."
+   },
+   "fr": {
+    "name": "Bronchopneumopathie chronique obstructive (BPCO)",
+    "aka": "Bronchite chronique, emphysème",
+    "summary": "Une maladie respiratoire fréquente et évitable, avec dyspnée persistante, toux et expectoration, due au rétrécissement des petites voies aériennes (bronchite chronique, bronchiolite) et à la destruction des alvéoles (emphysème), surtout par le tabac. Le trouble ventilatoire obstructif n'est pas complètement réversible : VEMS/CVF après bronchodilatateur inférieur à 0,70 à la spirométrie. La distension aplatit le diaphragme et le patient recrute ses muscles du cou ; la dyspnée entraîne l'inactivité, le déconditionnement puis plus de dyspnée (la spirale de la dyspnée). La réhabilitation respiratoire est l'un des traitements les plus efficaces qui soient, et le kinésithérapeute en est au cœur.",
+    "sections": {
+     "causes": [
+      "Le tabagisme (environ 80 % dans les pays riches) ; le tabagisme passif, le cannabis",
+      "Les poussières et fumées professionnelles (mines, agriculture, BTP), la fumée de biomasse à domicile",
+      "Le déficit en alpha-1 antitrypsine (emphysème du sujet jeune), une croissance pulmonaire insuffisante dans l'enfance, l'asthme"
+     ],
+     "symptoms": [
+      "Une dyspnée d'effort qui s'aggrave lentement sur des années, cotée avec l'échelle mMRC",
+      "Une toux et une expectoration chroniques, souvent le matin",
+      "Des exacerbations : plus de dyspnée, des crachats plus abondants et purulents, souvent après une infection virale",
+      "Fatigue, amaigrissement et fonte musculaire, anxiété et dépression"
+     ],
+     "exam": [
+      "La spirométrie confirme : VEMS/CVF après bronchodilatateur < 0,70 ; stade GOLD 1 à 4 selon le VEMS (80, 50, 30 % de la théorique)",
+      "Thorax en tonneau, expiration lèvres pincées, muscles du cou en action, signe de Hoover (rentrée inspiratoire des dernières côtes)",
+      "Auscultation : murmure vésiculaire diminué, sibilants, crépitants ou ronchi liés aux sécrétions",
+      "Capacité d'effort : test de marche de 6 minutes ou test de lever de chaise d'une minute avec SpO2, mMRC et CAT, force du quadriceps"
+     ],
+     "imaging": [
+      "Radiographie thoracique : distension, diaphragme aplati, élimine d'autres causes",
+      "Scanner : emphysème, dilatations des bronches, dépistage du cancer",
+      "Gaz du sang si la SpO2 est basse : hypoxémie, hypercapnie chronique"
+     ],
+     "differential": [
+      "Asthme (réversible, variable, début plus jeune, atopie)",
+      "Insuffisance cardiaque",
+      "Dilatations des bronches (bronchectasies)",
+      "Cancer bronchique",
+      "Pneumopathie interstitielle (restrictive, crépitants fins)",
+      "Déconditionnement ou obésité seuls"
+     ],
+     "treatment": [
+      "D'abord l'arrêt du tabac (la seule mesure qui ralentit le déclin du VEMS) ; les vaccinations (grippe, pneumocoque, COVID-19, VRS)",
+      "Bronchodilatateurs inhalés de longue durée (LAMA, LABA), avec un corticoïde inhalé en cas d'exacerbations fréquentes et d'éosinophilie ; vérifier la technique d'inhalation",
+      "Réhabilitation respiratoire pour tout patient dyspnéique dans la vie quotidienne (mMRC 2 et plus) et dans les 4 semaines suivant une exacerbation hospitalisée : 6 à 12 semaines de réentraînement à l'endurance (vélo ou marche à 60 à 80 % du pic, ou dyspnée Borg 4 à 6), en fractionné si la dyspnée est sévère, renforcement des membres inférieurs et supérieurs, éducation thérapeutique et autogestion",
+      "Désencombrement s'il y a des sécrétions : techniques expiratoires lentes (ELTGOL, drainage autogène), augmentation du flux expiratoire (AFE), expiration forcée (huffing, TEF), dispositifs de PEP oscillante",
+      "Contrôle ventilatoire : expiration lèvres pincées, positions de soulagement de la dyspnée (penché en avant en appui sur les bras), entraînement des muscles inspiratoires s'ils sont faibles",
+      "Oxygénothérapie de longue durée si PaO2 ≤ 55 mmHg ; ventilation non invasive (VNI) à domicile en cas d'hypercapnie chronique ; réduction de volume ou greffe chez certains patients"
+     ],
+     "redflags": [
+      "Exacerbation avec dyspnée de repos, confusion ou somnolence (hypercapnie), cyanose, SpO2 sous la cible",
+      "Douleur thoracique, hémoptysie ou amaigrissement : cancer bronchique, embolie pulmonaire",
+      "Dyspnée et douleur thoracique brutales : pneumothorax",
+      "Œdèmes des chevilles et turgescence jugulaire : cœur pulmonaire chronique"
+     ],
+     "prognosis": "Une maladie lentement évolutive, ponctuée d'exacerbations qui accélèrent le déclin. La réhabilitation respiratoire n'améliore pas le VEMS mais réduit nettement la dyspnée, améliore la capacité d'effort et la qualité de vie, et après une exacerbation elle diminue les réhospitalisations ; le bénéfice s'estompe en un an sans activité physique entretenue. L'indice BODE (IMC, VEMS, dyspnée, test de marche de 6 minutes) prédit la survie mieux que le VEMS seul."
+    },
+    "case": "Un ancien maçon de 64 ans, qui a fumé un paquet par jour pendant 40 ans, tousse et crache le matin depuis des années et s'essouffle maintenant en montant un étage. Il expire lèvres pincées, ses muscles du cou travaillent au repos, le murmure vésiculaire est diminué avec quelques sibilants, et son VEMS/CVF après bronchodilatateur est de 0,58."
+   }
+  },
+  {
+   "id": "asthma",
+   "level": 1,
+   "affected": [
+    "Main bronchus proper",
+    "Main bronchus@L",
+    "Apical segmental bronchial tree@B",
+    "Posterior segmental bronchial tree@B",
+    "Anterior segmental bronchial tree@B",
+    "Superior segmental bronchial tree@B",
+    "Anterior basal segmental bronchial tree@B",
+    "Lateral basal segmental bronchial tree@B",
+    "Medial basal segmental bronchial tree@B",
+    "Posterior basal segmental bronchial tree@B",
+    "Lateral segmental bronchial tree",
+    "Medial segmental bronchial tree",
+    "Superior lingular bronchial tree",
+    "Inferior lingular bronchial tree"
+   ],
+   "involved": [
+    "Trachea",
+    "Diaphragm",
+    "Sternocleidomastoid@B",
+    "Scalenus anterior@B",
+    "Scalenus medius@B"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Global Initiative for Asthma (GINA). Global strategy for asthma management and prevention, 2024 update",
+    "Bruton A et al. Physiotherapy breathing retraining for asthma: a randomised controlled trial. Lancet Respir Med 2018;6:19-28",
+    "Santino TA et al. Breathing exercises for adults with asthma. Cochrane Database Syst Rev 2020;3:CD001277",
+    "Carson KV et al. Physical training for asthma. Cochrane Database Syst Rev 2013;(9):CD001116"
+   ],
+   "en": {
+    "name": "Asthma",
+    "aka": "",
+    "summary": "A chronic inflammatory disease of the airways with variable symptoms (wheeze, breathlessness, chest tightness, cough) and variable airflow obstruction that reverses, fully or partly, on its own or with treatment. Triggers (allergens, viral infections, exercise, cold air, smoke) set off bronchospasm, mucosal swelling and mucus. Inhaled steroids are the base of treatment; the physiotherapist teaches breathing retraining, inhaler use and safe exercise, and recognises a severe attack.",
+    "sections": {
+     "causes": [
+      "Atopy (allergic rhinitis, eczema), family history; often starts in childhood",
+      "Triggers: house-dust mite, pollens, pets, viral colds, exercise, cold dry air, tobacco smoke, aspirin or NSAIDs, work exposures (occupational asthma)",
+      "Obesity, gastro-oesophageal reflux and dysfunctional breathing make control worse"
+     ],
+     "symptoms": [
+      "Episodes of wheeze, breathlessness, chest tightness and cough, worse at night and early morning",
+      "Symptoms during or just after exercise (exercise-induced bronchoconstriction)",
+      "Free of symptoms between attacks when controlled"
+     ],
+     "exam": [
+      "Between attacks the examination may be normal",
+      "During an attack: wheezes on expiration, prolonged expiration, accessory muscles, inability to finish sentences",
+      "Peak expiratory flow diary: variability over the day",
+      "Spirometry with reversibility: FEV1 rises by 12% and 200 mL after a bronchodilator",
+      "Screen for dysfunctional breathing (Nijmegen questionnaire) and check inhaler technique"
+     ],
+     "imaging": [
+      "Usually none; chest X-ray in a first severe attack or if a pneumothorax or pneumonia is suspected",
+      "Allergy tests, FeNO, blood eosinophils to guide treatment"
+     ],
+     "differential": [
+      "COPD (older smoker, not fully reversible)",
+      "Dysfunctional breathing or inducible laryngeal obstruction",
+      "Heart failure (\"cardiac asthma\")",
+      "Inhaled foreign body (child, one-sided wheeze)",
+      "Bronchiectasis, cystic fibrosis"
+     ],
+     "treatment": [
+      "Inhaled corticosteroid in every adult and adolescent: as-needed or daily ICS-formoterol (GINA track 1) rather than a short-acting bronchodilator alone; written action plan",
+      "Avoid triggers, stop smoking, treat rhinitis and reflux; biologics for severe eosinophilic or allergic asthma",
+      "Breathing retraining (Papworth-type: slow, nasal, abdominal breathing, longer exhalation) improves symptoms and quality of life, not lung function",
+      "Teach and check inhaler and spacer technique at every visit",
+      "Aerobic exercise training is safe and improves fitness; warm up, and take the reliever before exercise if needed",
+      "In an attack: sitting upright, slow breathing, reliever, and call for help if no improvement; airway clearance only if there is sputum"
+     ],
+     "redflags": [
+      "Cannot complete sentences, respiratory rate ≥ 25, heart rate ≥ 110, peak flow below half of best: acute severe asthma",
+      "Silent chest, cyanosis, SpO2 < 92%, exhaustion, confusion: life-threatening asthma, call the emergency services",
+      "Using the reliever more than twice a week: poor control"
+     ],
+     "prognosis": "Most people with asthma can be well controlled and live a normal, active life; children often improve at puberty. Deaths still happen, mostly in people who rely on relievers without inhaled steroids or who delay help in a severe attack. Breathing retraining improves quality of life for years in adults with poorly controlled asthma."
+    },
+    "case": "A 22-year-old student with hay fever gets a tight chest and wheeze when she runs in cold air and often wakes coughing at 4 a.m. Between episodes she feels well and her chest sounds clear. Her FEV1 rises by 18% and 400 mL after salbutamol."
+   },
+   "fr": {
+    "name": "Asthme",
+    "aka": "",
+    "summary": "Une maladie inflammatoire chronique des bronches, avec des symptômes variables (sifflements, dyspnée, oppression thoracique, toux) et une obstruction bronchique variable qui régresse, totalement ou en partie, spontanément ou sous traitement. Des facteurs déclenchants (allergènes, viroses, effort, air froid, fumée) provoquent bronchospasme, œdème de la muqueuse et hypersécrétion. Les corticoïdes inhalés sont la base du traitement ; le kinésithérapeute enseigne la rééducation ventilatoire, l'utilisation des inhalateurs et l'activité physique en sécurité, et reconnaît une crise grave.",
+    "sections": {
+     "causes": [
+      "Atopie (rhinite allergique, eczéma), antécédents familiaux ; débute souvent dans l'enfance",
+      "Facteurs déclenchants : acariens, pollens, animaux, rhumes viraux, effort, air froid et sec, tabac, aspirine ou AINS, expositions professionnelles (asthme professionnel)",
+      "L'obésité, le reflux gastro-œsophagien et le syndrome d'hyperventilation aggravent le contrôle"
+     ],
+     "symptoms": [
+      "Des épisodes de sifflements, dyspnée, oppression thoracique et toux, plus marqués la nuit et au petit matin",
+      "Des symptômes pendant ou juste après l'effort (bronchoconstriction induite par l'exercice)",
+      "Pas de symptômes entre les crises quand l'asthme est contrôlé"
+     ],
+     "exam": [
+      "Entre les crises l'examen peut être normal",
+      "Pendant une crise : sibilants expiratoires, expiration prolongée, muscles accessoires, difficulté à finir ses phrases",
+      "Carnet de débit expiratoire de pointe : variabilité au cours de la journée",
+      "Spirométrie avec test de réversibilité : le VEMS augmente de 12 % et 200 mL après bronchodilatateur",
+      "Rechercher un syndrome d'hyperventilation (questionnaire de Nijmegen) et vérifier la technique d'inhalation"
+     ],
+     "imaging": [
+      "Le plus souvent aucune ; radiographie thoracique lors d'une première crise grave ou si l'on suspecte un pneumothorax ou une pneumopathie",
+      "Tests allergologiques, FeNO, éosinophiles sanguins pour orienter le traitement"
+     ],
+     "differential": [
+      "BPCO (fumeur plus âgé, non complètement réversible)",
+      "Syndrome d'hyperventilation ou obstruction laryngée induite",
+      "Insuffisance cardiaque (« asthme cardiaque »)",
+      "Corps étranger inhalé (enfant, sibilant unilatéral)",
+      "Dilatations des bronches, mucoviscidose"
+     ],
+     "treatment": [
+      "Un corticoïde inhalé chez tout adulte et adolescent : association corticoïde-formotérol à la demande ou en continu (GINA voie 1) plutôt qu'un bronchodilatateur de courte durée seul ; plan d'action écrit",
+      "Éviction des facteurs déclenchants, arrêt du tabac, traitement de la rhinite et du reflux ; biothérapies dans l'asthme sévère éosinophilique ou allergique",
+      "Rééducation ventilatoire (type Papworth : respiration lente, nasale, abdominale, expiration allongée) : elle améliore les symptômes et la qualité de vie, pas la fonction respiratoire",
+      "Enseigner et vérifier la technique d'inhalation et de la chambre d'inhalation à chaque séance",
+      "Le réentraînement aérobie est sans danger et améliore la condition physique ; échauffement, et prise du traitement de secours avant l'effort si besoin",
+      "En crise : position assise, respiration lente, traitement de secours, et appel à l'aide sans amélioration ; désencombrement seulement s'il y a des sécrétions"
+     ],
+     "redflags": [
+      "Ne peut pas finir ses phrases, fréquence respiratoire ≥ 25, fréquence cardiaque ≥ 110, DEP inférieur à la moitié du meilleur : asthme aigu grave",
+      "Silence auscultatoire, cyanose, SpO2 < 92 %, épuisement, confusion : asthme menaçant le pronostic vital, appeler le SAMU",
+      "Traitement de secours plus de deux fois par semaine : asthme mal contrôlé"
+     ],
+     "prognosis": "La plupart des asthmatiques peuvent être bien contrôlés et mener une vie normale et active ; les enfants s'améliorent souvent à la puberté. Des décès surviennent encore, surtout chez ceux qui se contentent du traitement de secours sans corticoïde inhalé ou qui tardent à consulter lors d'une crise grave. La rééducation ventilatoire améliore la qualité de vie pendant des années chez l'adulte mal contrôlé."
+    },
+    "case": "Une étudiante de 22 ans, qui a un rhume des foins, a la poitrine serrée et siffle quand elle court dans l'air froid, et se réveille souvent en toussant à 4 heures du matin. Entre les épisodes elle va bien et l'auscultation est normale. Son VEMS augmente de 18 % et de 400 mL après salbutamol."
+   }
+  },
+  {
+   "id": "cystic-fibrosis",
+   "level": 2,
+   "affected": [
+    "Apical segmental bronchial tree@B",
+    "Posterior segmental bronchial tree@B",
+    "Anterior segmental bronchial tree@B",
+    "Main bronchus proper",
+    "Main bronchus@L"
+   ],
+   "involved": [
+    "Superior segmental bronchial tree@B",
+    "Trachea",
+    "Pancreas"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Castellani C et al. ECFS best practice guidelines: the 2018 revision. J Cyst Fibros 2018;17:153-178",
+    "Wilson LM et al. Airway clearance techniques for cystic fibrosis: an overview of Cochrane systematic reviews. Cochrane Database Syst Rev 2019;1:CD011231",
+    "McIlwaine M et al. Positive expiratory pressure physiotherapy for airway clearance in people with cystic fibrosis. Cochrane Database Syst Rev 2019;11:CD003147",
+    "Middleton PG et al. Elexacaftor-tezacaftor-ivacaftor for cystic fibrosis with a single Phe508del allele. N Engl J Med 2019;381:1809-1819"
+   ],
+   "en": {
+    "name": "Cystic fibrosis",
+    "aka": "Mucoviscidosis",
+    "summary": "The commonest severe inherited disease in white populations (autosomal recessive, mutations of the CFTR chloride channel, F508del most often). Thick, dehydrated secretions block the airways, the pancreas and other ducts: chronic infection (Staphylococcus aureus, then Pseudomonas aeruginosa) and inflammation lead to bronchiectasis, mostly in the upper lobes, and to respiratory failure. Daily airway clearance physiotherapy and exercise are lifelong, alongside inhaled treatments; CFTR modulators (elexacaftor-tezacaftor-ivacaftor) have transformed the disease for most patients.",
+    "sections": {
+     "causes": [
+      "Two mutated copies of the CFTR gene (1 in about 30 white people carries one)",
+      "Thick mucus, impaired mucociliary clearance, infection and inflammation in a vicious circle",
+      "Detected by newborn screening in France since 2002; confirmed by the sweat test (chloride ≥ 60 mmol/L)"
+     ],
+     "symptoms": [
+      "Chronic productive cough, recurrent chest infections, breathlessness",
+      "Pulmonary exacerbations: more sputum, haemoptysis, weight loss",
+      "Pancreatic insufficiency: fatty stools, poor growth; diabetes, liver disease, sinusitis and nasal polyps, male infertility",
+      "In adults: back pain and thoracic kyphosis, urinary incontinence from coughing"
+     ],
+     "exam": [
+      "Auscultation: crackles and rhonchi over the upper lobes",
+      "Spirometry (FEV1) at every visit, sputum cultures, SpO2",
+      "Exercise testing (shuttle or cycle test), posture and thoracic mobility, pelvic floor questions"
+     ],
+     "imaging": [
+      "Chest X-ray and CT: bronchiectasis, mucus plugging, upper-lobe predominance",
+      "Genetic testing and sweat test"
+     ],
+     "differential": [
+      "Primary ciliary dyskinesia",
+      "Bronchiectasis of another cause",
+      "Asthma",
+      "Immune deficiency",
+      "Allergic bronchopulmonary aspergillosis (a complication)"
+     ],
+     "treatment": [
+      "Daily airway clearance for life, from the time of diagnosis: in infants assisted techniques (AFE, gentle expiratory flow increase); then autogenic drainage, active cycle of breathing techniques, PEP and oscillating PEP devices, chosen with the patient (no technique is clearly better than another)",
+      "Timing with inhaled treatments: bronchodilator, then hypertonic saline or dornase alfa before clearance, inhaled antibiotics after",
+      "Regular exercise and sport (improves fitness and helps clearance); strength, posture and thoracic mobility work; pelvic floor muscle training",
+      "Infection control between patients (no group sessions, cleaning of equipment)",
+      "Antibiotics, nutrition with pancreatic enzymes, CFTR modulators; NIV and oxygen in advanced disease; lung transplant",
+      "Care coordinated by a specialised centre (CRCM in France)"
+     ],
+     "redflags": [
+      "Large haemoptysis (more than a cupful): emergency, stop airway clearance",
+      "Sudden chest pain and breathlessness: pneumothorax (no PEP until drained)",
+      "Fever, falling FEV1 and weight: exacerbation"
+     ],
+     "prognosis": "Life expectancy has risen from childhood to well beyond 50 years for people born now, and modulators improve FEV1, weight and exacerbations for the roughly 90% of patients eligible. Airway clearance and exercise remain part of care, adapted as sputum becomes less abundant on modulators."
+    },
+    "case": "A 19-year-old woman, followed since newborn screening, does her airway clearance with an oscillating PEP device every morning. For two weeks she has had more green sputum, a little blood in it, weight loss and a fall in FEV1; crackles are heard over both upper lobes. Her sweat test was 98 mmol/L as a baby."
+   },
+   "fr": {
+    "name": "Mucoviscidose",
+    "aka": "Fibrose kystique",
+    "summary": "La maladie héréditaire grave la plus fréquente dans les populations d'origine européenne (autosomique récessive, mutations du canal chlorure CFTR, le plus souvent F508del). Des sécrétions épaisses et déshydratées obstruent les bronches, le pancréas et d'autres canaux : l'infection chronique (Staphylococcus aureus, puis Pseudomonas aeruginosa) et l'inflammation conduisent à des dilatations des bronches, surtout aux lobes supérieurs, puis à l'insuffisance respiratoire. Le désencombrement bronchique quotidien et l'activité physique durent toute la vie, avec les traitements inhalés ; les modulateurs du CFTR (élexacaftor-tézacaftor-ivacaftor, Kaftrio) ont transformé la maladie pour la plupart des patients.",
+    "sections": {
+     "causes": [
+      "Deux copies mutées du gène CFTR (environ 1 personne sur 30 d'origine européenne en porte une)",
+      "Mucus épais, clairance mucociliaire altérée, infection et inflammation en cercle vicieux",
+      "Dépistée à la naissance en France depuis 2002 ; confirmée par le test de la sueur (chlore ≥ 60 mmol/L)"
+     ],
+     "symptoms": [
+      "Toux productive chronique, infections bronchiques à répétition, dyspnée",
+      "Exacerbations : plus de crachats, hémoptysies, amaigrissement",
+      "Insuffisance pancréatique : selles grasses, retard de croissance ; diabète, atteinte hépatique, sinusite et polypes nasaux, infertilité masculine",
+      "Chez l'adulte : douleurs du dos et cyphose thoracique, incontinence urinaire liée à la toux"
+     ],
+     "exam": [
+      "Auscultation : crépitants et ronchi aux sommets",
+      "Spirométrie (VEMS) à chaque consultation, examens des crachats, SpO2",
+      "Test d'effort (navette ou cycloergomètre), posture et mobilité thoracique, questions sur le périnée"
+     ],
+     "imaging": [
+      "Radiographie et scanner thoraciques : dilatations des bronches, impactions mucoïdes, prédominance aux sommets",
+      "Analyse génétique et test de la sueur"
+     ],
+     "differential": [
+      "Dyskinésie ciliaire primitive",
+      "Dilatations des bronches d'une autre cause",
+      "Asthme",
+      "Déficit immunitaire",
+      "Aspergillose bronchopulmonaire allergique (une complication)"
+     ],
+     "treatment": [
+      "Désencombrement bronchique quotidien à vie, dès le diagnostic : chez le nourrisson techniques passives (AFE, augmentation douce du flux expiratoire) ; ensuite drainage autogène, cycle actif des techniques respiratoires, PEP et PEP oscillante, choisis avec le patient (aucune technique n'est nettement supérieure aux autres)",
+      "Articulation avec les aérosols : bronchodilatateur, puis sérum salé hypertonique ou dornase alfa avant le désencombrement, antibiotiques inhalés après",
+      "Activité physique et sport réguliers (condition physique et aide au désencombrement) ; renforcement, posture et mobilité thoracique ; rééducation périnéale",
+      "Prévention de la transmission croisée (pas de séances de groupe, désinfection du matériel)",
+      "Antibiotiques, nutrition avec extraits pancréatiques, modulateurs du CFTR ; VNI et oxygène aux stades avancés ; greffe pulmonaire",
+      "Prise en charge coordonnée par un centre spécialisé (CRCM)"
+     ],
+     "redflags": [
+      "Hémoptysie abondante (plus d'un verre) : urgence, arrêter le désencombrement",
+      "Douleur thoracique et dyspnée brutales : pneumothorax (pas de PEP avant drainage)",
+      "Fièvre, baisse du VEMS et du poids : exacerbation"
+     ],
+     "prognosis": "L'espérance de vie est passée de l'enfance à bien plus de 50 ans pour les enfants qui naissent aujourd'hui, et les modulateurs améliorent le VEMS, le poids et les exacerbations chez les quelque 90 % de patients éligibles. Le désencombrement et l'activité physique restent dans le soin, adaptés quand les sécrétions diminuent sous modulateur."
+    },
+    "case": "Une jeune femme de 19 ans, suivie depuis le dépistage néonatal, fait son désencombrement chaque matin avec un dispositif de PEP oscillante. Depuis deux semaines elle crache plus, des crachats verts parfois striés de sang, elle maigrit et son VEMS a baissé ; on entend des crépitants aux deux sommets. Son test de la sueur était à 98 mmol/L quand elle était bébé."
+   }
+  },
+  {
+   "id": "bronchiolitis",
+   "level": 1,
+   "affected": [
+    "Apical segmental bronchial tree@B",
+    "Posterior segmental bronchial tree@B",
+    "Anterior segmental bronchial tree@B",
+    "Superior segmental bronchial tree@B",
+    "Anterior basal segmental bronchial tree@B",
+    "Lateral basal segmental bronchial tree@B",
+    "Medial basal segmental bronchial tree@B",
+    "Posterior basal segmental bronchial tree@B",
+    "Lateral segmental bronchial tree",
+    "Medial segmental bronchial tree",
+    "Superior lingular bronchial tree",
+    "Inferior lingular bronchial tree"
+   ],
+   "involved": [
+    "Main bronchus proper",
+    "Main bronchus@L",
+    "Trachea",
+    "Diaphragm"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "HAS. Prise en charge du premier épisode de bronchiolite aiguë chez le nourrisson de moins de 12 mois. Recommandation de bonne pratique, novembre 2019",
+    "Roqué-Figuls M et al. Chest physiotherapy for acute bronchiolitis in infants younger than 24 months. Cochrane Database Syst Rev 2023;4:CD004873",
+    "Gajdos V et al. Effectiveness of chest physiotherapy in infants hospitalized with acute bronchiolitis: a multicenter, randomized, controlled trial. PLoS Med 2010;7:e1000345",
+    "NICE. Bronchiolitis in children: diagnosis and management (NG9). 2015, updated 2021",
+    "Hammitt LL et al. Nirsevimab for prevention of RSV in healthy late-preterm and term infants. N Engl J Med 2022;386:837-846"
+   ],
+   "en": {
+    "name": "Acute bronchiolitis of the infant",
+    "aka": "RSV bronchiolitis",
+    "summary": "A viral infection (respiratory syncytial virus in most cases) of the small airways in infants under 1 year, in winter epidemics. After a runny nose comes cough, fast breathing, signs of increased work of breathing, wheezes and crackles; most cases are mild and get better in about 10 days. Since the HAS 2019 guideline, chest physiotherapy (airway clearance by increased expiratory flow) is no longer recommended for infants in hospital, and there is no evidence to recommend it for outpatients; postural drainage, clapping and vibrations are contraindicated. The physiotherapist's role is now assessment of severity, nasal clearance and parent education.",
+    "sections": {
+     "causes": [
+      "Respiratory syncytial virus (RSV) most often; rhinovirus, others",
+      "Spread by droplets and hands; day care, older siblings, epidemics from October to March",
+      "Higher risk of severe forms: age under 2 months, prematurity, heart disease, chronic lung disease, neuromuscular disease, poor social conditions"
+     ],
+     "symptoms": [
+      "Runny nose for 1 to 3 days, then cough and fast breathing",
+      "Feeding difficulty (the blocked nose matters a lot at this age)",
+      "Sometimes fever; apnoeas in the very young"
+     ],
+     "exam": [
+      "Count the breathing rate over a full minute; SpO2",
+      "Signs of struggle: nasal flaring, intercostal and subcostal recession, head bobbing, thoraco-abdominal paradox, grunting",
+      "Auscultation: fine crackles and/or wheezes",
+      "How much the baby feeds compared with usual, and how alert it is: severity grid of HAS (SpO2 < 92%, rate ≥ 60, feeding < 50% suggest a moderate form; SpO2 < 90%, rate ≥ 70 or < 30, apnoeas, exhaustion a severe form)"
+     ],
+     "imaging": [
+      "None routinely: the diagnosis is clinical",
+      "Chest X-ray, blood tests and viral tests only in atypical or severe forms"
+     ],
+     "differential": [
+      "Asthma or virus-induced wheeze (older infant, recurrent episodes)",
+      "Pneumonia (high fever, focal signs)",
+      "Pertussis (whooping cough)",
+      "Heart failure from congenital heart disease",
+      "Inhaled foreign body"
+     ],
+     "treatment": [
+      "Nasal clearance with saline (désobstruction rhinopharyngée) before feeds, split feeds, semi-upright position, monitoring at home; parents taught the warning signs",
+      "Chest physiotherapy: not indicated in hospital (Bronkinou trial and Cochrane: no effect on recovery, possible distress and vomiting); no evidence to recommend it for outpatients; postural drainage, clapping and vibrations contraindicated; it may be discussed for infants with another disease (neuromuscular, cystic fibrosis)",
+      "Hospital if moderate to severe: oxygen if SpO2 < 92%, nasogastric feeding, high-flow nasal oxygen or CPAP if struggling",
+      "No bronchodilators, steroids or antibiotics routinely",
+      "Prevention: hand washing, avoiding smoke and crowds; nirsevimab antibody for newborns and infants in their first RSV season, maternal vaccination in pregnancy"
+     ],
+     "redflags": [
+      "Apnoeas, cyanosis, exhaustion, slowing breathing in a struggling baby",
+      "SpO2 < 92%, breathing rate ≥ 70, feeding less than half of usual, drowsiness",
+      "Age under 2 months, prematurity, heart or lung disease: lower threshold for hospital"
+     ],
+     "prognosis": "Most infants recover in about 10 days, though the cough may last longer; 2 to 3% are admitted, very few need intensive care, and deaths are rare in high-income countries. Some go on to have recurrent wheezing; three or more episodes before 2 years raise the question of infant asthma."
+    },
+    "case": "A 3-month-old girl has had a runny nose for two days and is now coughing and breathing fast, at 58 breaths per minute, with intercostal recession. She took about two-thirds of her usual bottles today. Fine crackles and wheezes are heard on both sides and her SpO2 is 94%. Her older brother goes to nursery and it is January."
+   },
+   "fr": {
+    "name": "Bronchiolite aiguë du nourrisson",
+    "aka": "Bronchiolite à VRS",
+    "summary": "Une infection virale (le virus respiratoire syncytial le plus souvent) des petites voies aériennes du nourrisson de moins d'un an, en épidémies hivernales. Après une rhinite apparaissent toux, polypnée, signes de lutte respiratoire, sibilants et crépitants ; la plupart des formes sont légères et guérissent en une dizaine de jours. Depuis la recommandation HAS de 2019, la kinésithérapie respiratoire de désencombrement (augmentation du flux expiratoire) n'est plus indiquée chez le nourrisson hospitalisé, et aucun argument ne permet de la recommander en ambulatoire ; le drainage postural, le clapping et les vibrations sont contre-indiqués. Le rôle du kinésithérapeute est désormais l'évaluation de la gravité, le désencombrement des voies aériennes supérieures et l'éducation des parents.",
+    "sections": {
+     "causes": [
+      "Le virus respiratoire syncytial (VRS) le plus souvent ; le rhinovirus, d'autres",
+      "Transmission par les gouttelettes et les mains ; crèche, fratrie, épidémies d'octobre à mars",
+      "Risque de forme grave plus élevé : âge de moins de 2 mois, prématurité, cardiopathie, maladie respiratoire chronique, maladie neuromusculaire, contexte social difficile"
+     ],
+     "symptoms": [
+      "Rhinite pendant 1 à 3 jours, puis toux et polypnée",
+      "Difficultés alimentaires (le nez bouché compte beaucoup à cet âge)",
+      "Parfois de la fièvre ; des apnées chez les plus jeunes"
+     ],
+     "exam": [
+      "Compter la fréquence respiratoire sur une minute entière ; SpO2",
+      "Signes de lutte : battement des ailes du nez, tirage intercostal et sous-costal, balancement de la tête, balancement thoraco-abdominal, geignement",
+      "Auscultation : crépitants fins et/ou sibilants",
+      "Prise alimentaire par rapport à l'habitude, et vigilance : grille de gravité HAS (SpO2 < 92 %, fréquence ≥ 60, alimentation < 50 % évoquent une forme modérée ; SpO2 < 90 %, fréquence ≥ 70 ou < 30, apnées, épuisement une forme grave)"
+     ],
+     "imaging": [
+      "Aucun en routine : le diagnostic est clinique",
+      "Radiographie thoracique, bilan sanguin et recherche virale seulement dans les formes atypiques ou graves"
+     ],
+     "differential": [
+      "Asthme du nourrisson ou sifflements viro-induits (nourrisson plus grand, épisodes répétés)",
+      "Pneumopathie (fièvre élevée, signes en foyer)",
+      "Coqueluche",
+      "Insuffisance cardiaque d'une cardiopathie congénitale",
+      "Corps étranger inhalé"
+     ],
+     "treatment": [
+      "Désobstruction rhinopharyngée au sérum physiologique avant les repas, fractionnement de l'alimentation, position proclive, surveillance à domicile ; enseigner aux parents les signes d'alerte",
+      "Kinésithérapie respiratoire : non indiquée chez le nourrisson hospitalisé (essai Bronkinou et Cochrane : pas d'effet sur la guérison, possibles détresse et vomissements) ; pas d'argument pour la recommander en ambulatoire ; drainage postural, clapping et vibrations contre-indiqués ; elle peut se discuter chez le nourrisson ayant une autre pathologie (neuromusculaire, mucoviscidose)",
+      "Hospitalisation si forme modérée à grave : oxygène si SpO2 < 92 %, nutrition par sonde gastrique, oxygénothérapie à haut débit ou PPC en cas de lutte",
+      "Ni bronchodilatateurs, ni corticoïdes, ni antibiotiques en routine",
+      "Prévention : lavage des mains, éviter le tabac et la foule ; anticorps nirsévimab (Beyfortus) pour les nouveau-nés et nourrissons dans leur première saison de VRS, vaccination de la mère pendant la grossesse"
+     ],
+     "redflags": [
+      "Apnées, cyanose, épuisement, ralentissement de la respiration chez un bébé qui lutte",
+      "SpO2 < 92 %, fréquence respiratoire ≥ 70, alimentation inférieure à la moitié de l'habitude, somnolence",
+      "Âge de moins de 2 mois, prématurité, cardiopathie ou maladie respiratoire : hospitalisation plus facile"
+     ],
+     "prognosis": "La plupart des nourrissons guérissent en une dizaine de jours, même si la toux peut durer plus longtemps ; 2 à 3 % sont hospitalisés, très peu ont besoin de réanimation, et les décès sont rares dans les pays riches. Certains font ensuite des épisodes sifflants à répétition ; trois épisodes ou plus avant 2 ans posent la question d'un asthme du nourrisson."
+    },
+    "case": "Une petite fille de 3 mois a le nez qui coule depuis deux jours, puis tousse et respire vite, à 58 cycles par minute, avec un tirage intercostal. Elle a pris environ les deux tiers de ses biberons habituels aujourd'hui. On entend des crépitants fins et des sibilants des deux côtés, et sa SpO2 est à 94 %. Son grand frère va à la crèche et nous sommes en janvier."
+   }
+  },
+  {
+   "id": "postop-pulmonary",
+   "level": 1,
+   "affected": [
+    "Inferior lobe of lung@B"
+   ],
+   "involved": [
+    "Diaphragm",
+    "Rectus abdominis@B",
+    "Transversus abdominis@B"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Canet J et al. Prediction of postoperative pulmonary complications in a population-based surgical cohort. Anesthesiology 2010;113:1338-1350",
+    "Boden I et al. Preoperative physiotherapy for the prevention of respiratory complications after upper abdominal surgery: pragmatic, double blinded, multicentre randomised controlled trial. BMJ 2018;360:j5916",
+    "do Nascimento Junior P et al. Incentive spirometry for prevention of postoperative pulmonary complications in upper abdominal surgery. Cochrane Database Syst Rev 2014;(2):CD006058",
+    "Katsura M et al. Preoperative inspiratory muscle training for postoperative pulmonary complications in adults undergoing cardiac and major abdominal surgery. Cochrane Database Syst Rev 2015;(10):CD010356",
+    "Gustafsson UO et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg 2019;43:659-695"
+   ],
+   "en": {
+    "name": "Postoperative pulmonary complications",
+    "aka": "Postoperative atelectasis, pneumonia after surgery",
+    "summary": "Atelectasis, chest infection and respiratory failure after surgery, most often after upper abdominal and thoracic surgery. Anaesthesia, lying flat, pain and the wound reduce lung volumes (especially the functional residual capacity) and the strength of the cough, and the lung bases collapse. They are common (from 5 to over 30% depending on the surgery and the definition) and lengthen the hospital stay. Prevention is the physiotherapist's job before and after the operation: education, early mobilisation and breathing exercises.",
+    "sections": {
+     "causes": [
+      "Upper abdominal or thoracic incision, surgery longer than 2 hours, emergency surgery",
+      "Patient factors: age, smoking, COPD, obesity, low preoperative SpO2, recent chest infection, anaemia, poor fitness (ARISCAT score)",
+      "Pain, opioids, nasogastric tube and lying in bed after surgery"
+     ],
+     "symptoms": [
+      "Fever, fast breathing, falling SpO2 in the first days",
+      "Weak, painful cough; sputum retention",
+      "Breathlessness, confusion in older patients"
+     ],
+     "exam": [
+      "Auscultation: reduced breath sounds and crackles at the bases, bronchial breathing if collapse",
+      "Breathing rate, SpO2 and oxygen needs, temperature, pain score, ability to cough",
+      "Melbourne group scale or similar to define a complication"
+     ],
+     "imaging": [
+      "Chest X-ray: basal atelectasis, consolidation, raised hemidiaphragm, effusion",
+      "Lung ultrasound at the bedside"
+     ],
+     "differential": [
+      "Pulmonary embolism",
+      "Pleural effusion, pneumothorax",
+      "Heart failure or fluid overload",
+      "Aspiration",
+      "Subphrenic abscess or anastomotic leak (fever, raised diaphragm)"
+     ],
+     "treatment": [
+      "Before surgery: a 30-minute physiotherapy education session (breathing exercises, coughing with wound support, why to get up) halves complications after upper abdominal surgery (LIPPSMAck POP); inspiratory muscle training and prehabilitation in high-risk patients",
+      "After surgery: early mobilisation, sitting out of bed on the day of surgery or the next morning, then walking several times a day (enhanced recovery, ERAS)",
+      "Deep breathing exercises with an inspiratory hold, thoracic expansion, positioning upright and on the side",
+      "Supported cough and huff with a pillow over the wound; airway clearance if secretions",
+      "Incentive spirometry only as an adjunct, not on its own",
+      "Good pain relief (epidural, regional blocks); CPAP or high-flow oxygen if hypoxaemic; antibiotics for pneumonia"
+     ],
+     "redflags": [
+      "SpO2 falling despite oxygen, rising breathing rate, confusion",
+      "Sudden breathlessness, chest pain or tachycardia: pulmonary embolism",
+      "Fever with abdominal pain: surgical complication"
+     ],
+     "prognosis": "Most atelectasis resolves within a few days with mobilisation. Pneumonia or respiratory failure after surgery raise the risk of death and lengthen the hospital stay; preoperative education, prehabilitation and early mobilisation reduce them."
+    },
+    "case": "A 72-year-old smoker had an open right hemicolectomy two days ago. He has stayed in bed because of pain, coughs weakly holding his abdomen, has a temperature of 38 °C, and his SpO2 has fallen to 91% on room air. Breath sounds are reduced at both bases with a few crackles; his calves are soft and not tender."
+   },
+   "fr": {
+    "name": "Complications respiratoires postopératoires",
+    "aka": "Atélectasie postopératoire, pneumopathie postopératoire",
+    "summary": "Atélectasies, infections et insuffisance respiratoire après une chirurgie, surtout abdominale sus-mésocolique et thoracique. L'anesthésie, le décubitus, la douleur et la cicatrice diminuent les volumes pulmonaires (surtout la capacité résiduelle fonctionnelle) et l'efficacité de la toux, et les bases pulmonaires s'affaissent. Elles sont fréquentes (de 5 à plus de 30 % selon la chirurgie et la définition) et allongent l'hospitalisation. Leur prévention est le travail du kinésithérapeute avant et après l'intervention : éducation, mobilisation précoce et exercices ventilatoires.",
+    "sections": {
+     "causes": [
+      "Incision abdominale haute ou thoracique, chirurgie de plus de 2 heures, chirurgie en urgence",
+      "Facteurs liés au patient : âge, tabac, BPCO, obésité, SpO2 préopératoire basse, infection respiratoire récente, anémie, mauvaise condition physique (score ARISCAT)",
+      "Douleur, morphiniques, sonde nasogastrique et alitement après l'intervention"
+     ],
+     "symptoms": [
+      "Fièvre, polypnée, SpO2 qui baisse les premiers jours",
+      "Toux faible et douloureuse ; encombrement",
+      "Dyspnée, confusion chez le sujet âgé"
+     ],
+     "exam": [
+      "Auscultation : murmure vésiculaire diminué et crépitants aux bases, souffle tubaire en cas d'atélectasie",
+      "Fréquence respiratoire, SpO2 et besoins en oxygène, température, douleur, efficacité de la toux",
+      "Échelle de Melbourne ou équivalent pour définir une complication"
+     ],
+     "imaging": [
+      "Radiographie thoracique : atélectasie basale, condensation, ascension d'une coupole, épanchement",
+      "Échographie pulmonaire au lit"
+     ],
+     "differential": [
+      "Embolie pulmonaire",
+      "Épanchement pleural, pneumothorax",
+      "Insuffisance cardiaque ou surcharge hydrique",
+      "Inhalation",
+      "Abcès sous-phrénique ou fistule anastomotique (fièvre, coupole surélevée)"
+     ],
+     "treatment": [
+      "Avant l'intervention : une séance d'éducation kinésithérapique de 30 minutes (exercices ventilatoires, toux avec maintien de la cicatrice, intérêt du lever) divise par deux les complications après chirurgie abdominale haute (LIPPSMAck POP) ; entraînement des muscles inspiratoires et préhabilitation chez les patients à haut risque",
+      "Après l'intervention : mobilisation précoce, lever au fauteuil le jour même ou le lendemain matin, puis marche plusieurs fois par jour (réhabilitation améliorée après chirurgie, RAAC)",
+      "Exercices de ventilation dirigée avec pause téléinspiratoire, expansion thoracique, position assise et latérale",
+      "Toux et huffing avec maintien de la cicatrice par un oreiller ; désencombrement s'il y a des sécrétions",
+      "Spirométrie incitative seulement en complément, jamais seule",
+      "Bonne analgésie (péridurale, blocs) ; PPC ou oxygène à haut débit si hypoxémie ; antibiotiques en cas de pneumopathie"
+     ],
+     "redflags": [
+      "SpO2 qui baisse malgré l'oxygène, fréquence respiratoire qui augmente, confusion",
+      "Dyspnée brutale, douleur thoracique ou tachycardie : embolie pulmonaire",
+      "Fièvre avec douleur abdominale : complication chirurgicale"
+     ],
+     "prognosis": "La plupart des atélectasies régressent en quelques jours avec la mobilisation. Une pneumopathie ou une insuffisance respiratoire postopératoire augmentent le risque de décès et la durée de séjour ; l'éducation préopératoire, la préhabilitation et le lever précoce les réduisent."
+    },
+    "case": "Un fumeur de 72 ans a eu une hémicolectomie droite par laparotomie il y a deux jours. Il est resté au lit à cause de la douleur, tousse faiblement en se tenant le ventre, a 38 °C de température, et sa SpO2 est descendue à 91 % en air ambiant. Le murmure vésiculaire est diminué aux deux bases avec quelques crépitants ; ses mollets sont souples et indolores."
+   }
+  },
+  {
+   "id": "pneumonia",
+   "level": 2,
+   "affected": [
+    "Inferior lobe of lung"
+   ],
+   "involved": [
+    "Main bronchus proper",
+    "Middle lobe of lung"
+   ],
+   "marks": [],
+   "view": [
+    -0.45,
+    0.2,
+    0.87
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Metlay JP et al. Diagnosis and treatment of adults with community-acquired pneumonia: an official clinical practice guideline of the ATS and IDSA. Am J Respir Crit Care Med 2019;200:e45-e67",
+    "Lim WS et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. Thorax 2003;58:377-382",
+    "Yang M et al. Chest physiotherapy for pneumonia in adults. Cochrane Database Syst Rev 2013;(2):CD006338",
+    "Mundy LM et al. Early mobilization of patients hospitalized with community-acquired pneumonia. Chest 2003;124:883-889"
+   ],
+   "en": {
+    "name": "Pneumonia",
+    "aka": "Community-acquired pneumonia, lobar pneumonia",
+    "summary": "An acute infection of the lung tissue: the alveoli fill with inflammatory fluid (consolidation), often in one lobe. Streptococcus pneumoniae is the commonest cause in adults; viruses and atypical bacteria too, and hospital or aspiration pneumonia in frail patients. It is treated with antibiotics; routine chest physiotherapy does not speed recovery, but early mobilisation does shorten the hospital stay, and airway clearance helps the patients who cannot clear their sputum.",
+    "sections": {
+     "causes": [
+      "Streptococcus pneumoniae, Haemophilus, Mycoplasma, Legionella, influenza and other viruses",
+      "Risk: age, smoking, COPD, heart failure, diabetes, alcohol, immune suppression",
+      "Swallowing problems (stroke, Parkinson, dementia): aspiration pneumonia, often in the right lower lobe"
+     ],
+     "symptoms": [
+      "Fever, chills, cough, purulent or rusty sputum",
+      "Breathlessness, pleuritic chest pain on the affected side",
+      "In older patients often only confusion, falls or loss of appetite"
+     ],
+     "exam": [
+      "Fast breathing, tachycardia, SpO2",
+      "Over the consolidation: dull percussion, crackles, bronchial breathing, increased vocal resonance",
+      "CURB-65 score: confusion, urea, respiratory rate ≥ 30, low blood pressure, age ≥ 65"
+     ],
+     "imaging": [
+      "Chest X-ray: lobar consolidation with air bronchogram",
+      "Lung ultrasound; blood tests (CRP, white cells), cultures in severe cases"
+     ],
+     "differential": [
+      "Acute bronchitis (no consolidation)",
+      "Pulmonary embolism with infarction",
+      "Heart failure",
+      "Lung cancer behind a pneumonia that does not clear",
+      "Tuberculosis"
+     ],
+     "treatment": [
+      "Antibiotics (amoxicillin first line for pneumococcus), oxygen to target, fluids",
+      "Early mobilisation: sitting out of bed for 20 minutes on the first day, then walking, shortens the stay",
+      "Airway clearance only if sputum is retained and the cough is weak (ACBT, PEP, AFE, assisted cough); no routine chest physiotherapy in uncomplicated pneumonia",
+      "Positioning: sitting up; in one-sided disease, lying on the good side improves oxygenation (good lung down)",
+      "Swallowing assessment after aspiration; vaccination against pneumococcus and flu",
+      "Rehabilitation for older patients who lost function in hospital"
+     ],
+     "redflags": [
+      "Respiratory rate ≥ 30, SpO2 < 92% despite oxygen, low blood pressure, confusion: severe pneumonia, sepsis",
+      "Haemoptysis, weight loss or a pneumonia that does not clear in 6 weeks: X-ray again for cancer",
+      "Increasing pleuritic pain and fever: empyema"
+     ],
+     "prognosis": "Most healthy adults are better within 1 to 3 weeks, although tiredness can last a month or more. Mortality is low in the community but reaches 10 to 30% in older patients admitted with severe disease. The X-ray clears more slowly than the symptoms."
+    },
+    "case": "A 70-year-old woman has had a fever of 39 °C, chills and a cough with rusty sputum for three days, and pain on the right side of her chest when she breathes in. Her breathing rate is 26 and her SpO2 is 92%. Over the right lower back the percussion is dull and there are crackles and bronchial breathing."
+   },
+   "fr": {
+    "name": "Pneumopathie aiguë communautaire",
+    "aka": "Pneumonie, pneumonie franche lobaire aiguë",
+    "summary": "Une infection aiguë du parenchyme pulmonaire : les alvéoles se remplissent d'exsudat inflammatoire (condensation), souvent dans un seul lobe. Le pneumocoque (Streptococcus pneumoniae) est la cause la plus fréquente chez l'adulte ; viennent aussi les virus et les bactéries atypiques, et les pneumopathies nosocomiales ou d'inhalation chez les patients fragiles. Le traitement est antibiotique ; la kinésithérapie respiratoire systématique n'accélère pas la guérison, mais la mobilisation précoce raccourcit l'hospitalisation, et le désencombrement aide les patients qui n'arrivent pas à expectorer.",
+    "sections": {
+     "causes": [
+      "Pneumocoque, Haemophilus, Mycoplasma, Legionella, grippe et autres virus",
+      "Facteurs de risque : âge, tabac, BPCO, insuffisance cardiaque, diabète, alcool, immunodépression",
+      "Troubles de la déglutition (AVC, Parkinson, démence) : pneumopathie d'inhalation, souvent au lobe inférieur droit"
+     ],
+     "symptoms": [
+      "Fièvre, frissons, toux, expectoration purulente ou rouillée",
+      "Dyspnée, douleur thoracique de type pleural du côté atteint",
+      "Chez le sujet âgé souvent seulement une confusion, des chutes ou une perte d'appétit"
+     ],
+     "exam": [
+      "Polypnée, tachycardie, SpO2",
+      "En regard de la condensation : matité, crépitants, souffle tubaire, augmentation des vibrations vocales",
+      "Score CRB-65 / CURB-65 : confusion, urée, fréquence respiratoire ≥ 30, hypotension, âge ≥ 65 ans"
+     ],
+     "imaging": [
+      "Radiographie thoracique : condensation lobaire avec bronchogramme aérien",
+      "Échographie pulmonaire ; bilan sanguin (CRP, leucocytes), hémocultures dans les formes graves"
+     ],
+     "differential": [
+      "Bronchite aiguë (pas de condensation)",
+      "Embolie pulmonaire avec infarctus",
+      "Insuffisance cardiaque",
+      "Cancer bronchique derrière une pneumopathie qui ne guérit pas",
+      "Tuberculose"
+     ],
+     "treatment": [
+      "Antibiotiques (amoxicilline en première intention pour le pneumocoque), oxygène selon la cible, hydratation",
+      "Mobilisation précoce : 20 minutes au fauteuil dès le premier jour, puis la marche, raccourcissent le séjour",
+      "Désencombrement seulement si les sécrétions stagnent et que la toux est faible (cycle actif, PEP, AFE, toux assistée) ; pas de kinésithérapie respiratoire systématique dans la pneumopathie simple",
+      "Positionnement : assis ; dans une atteinte unilatérale, couché sur le côté sain améliore l'oxygénation (poumon sain en bas)",
+      "Bilan de déglutition après une inhalation ; vaccination contre le pneumocoque et la grippe",
+      "Rééducation des patients âgés qui ont perdu en autonomie à l'hôpital"
+     ],
+     "redflags": [
+      "Fréquence respiratoire ≥ 30, SpO2 < 92 % malgré l'oxygène, hypotension, confusion : pneumopathie grave, sepsis",
+      "Hémoptysie, amaigrissement ou pneumopathie qui ne guérit pas en 6 semaines : radiographie de contrôle pour un cancer",
+      "Douleur pleurale et fièvre croissantes : pleurésie purulente"
+     ],
+     "prognosis": "La plupart des adultes en bonne santé vont mieux en 1 à 3 semaines, même si la fatigue peut durer un mois ou plus. La mortalité est faible en ville mais atteint 10 à 30 % chez les patients âgés hospitalisés pour une forme grave. La radiographie se normalise plus lentement que les symptômes."
+    },
+    "case": "Une femme de 70 ans a depuis trois jours une fièvre à 39 °C, des frissons et une toux avec des crachats rouillés, et une douleur à droite du thorax quand elle inspire. Sa fréquence respiratoire est de 26 et sa SpO2 de 92 %. En bas et en arrière à droite, la percussion est mate et l'on entend des crépitants et un souffle tubaire."
+   }
+  },
+  {
+   "id": "pleural-effusion",
+   "level": 3,
+   "affected": [
+    "Inferior lobe of lung"
+   ],
+   "involved": [
+    "Diaphragm",
+    "Internal intercostal muscle",
+    "Middle lobe of lung"
+   ],
+   "marks": [],
+   "view": [
+    -0.45,
+    0.2,
+    0.87
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Roberts ME et al. British Thoracic Society Guideline for pleural disease. Thorax 2023;78(Suppl 3):s1-s42",
+    "Light RW et al. Pleural effusions: the diagnostic separation of transudates and exudates. Ann Intern Med 1972;77:507-513",
+    "Rahman NM et al. Intrapleural use of tissue plasminogen activator and DNase in pleural infection. N Engl J Med 2011;365:518-526",
+    "Valenza-Demet G et al. The effects of a physiotherapy programme on patients with a pleural effusion: a randomized controlled trial. Clin Rehabil 2014;28:1087-1095"
+   ],
+   "en": {
+    "name": "Pleural effusion",
+    "aka": "Pleurisy with effusion; empyema when infected",
+    "summary": "Fluid in the pleural space, between the lung and the chest wall, which compresses the lung base. It is either a transudate (heart failure, cirrhosis, kidney disease: the pleura is healthy) or an exudate (pneumonia, cancer, tuberculosis, pulmonary embolism: the pleura is inflamed), told apart by Light's criteria on the fluid. The cause is treated and large or infected effusions are drained. The classic French physiotherapy of pleurisy aims to re-expand the lung and prevent pleural thickening (pachypleurite) after infected or tuberculous effusions. The model has no pleura: the compressed lower lobe and the diaphragm are lit.",
+    "sections": {
+     "causes": [
+      "Transudate: heart failure (the commonest cause, often on both sides), cirrhosis, nephrotic syndrome",
+      "Exudate: parapneumonic effusion and empyema, cancer (lung, breast, mesothelioma, lymphoma), tuberculosis, pulmonary embolism, rheumatoid arthritis",
+      "After cardiac or abdominal surgery"
+     ],
+     "symptoms": [
+      "Breathlessness, depending on the volume and how fast it collects",
+      "Pleuritic chest pain early (often goes when fluid separates the pleura), dry cough",
+      "Fever in infection; weight loss in cancer"
+     ],
+     "exam": [
+      "On the affected side: reduced chest expansion, stony dullness on percussion, absent breath sounds and vocal fremitus, sometimes a pleural rub above the fluid",
+      "SpO2, breathing rate, posture (the patient may lean towards the effusion)",
+      "Thoracic and shoulder mobility on the side of a drain"
+     ],
+     "imaging": [
+      "Chest X-ray: blunted costophrenic angle, meniscus; ultrasound shows small effusions, septations and guides the needle",
+      "Pleural tap (thoracentesis): protein, LDH (Light criteria), pH, cells, cultures, cytology",
+      "CT with contrast if exudate or suspected cancer"
+     ],
+     "differential": [
+      "Lung collapse (atelectasis)",
+      "Consolidation (pneumonia)",
+      "Raised hemidiaphragm (phrenic nerve palsy)",
+      "Pleural thickening or mass"
+     ],
+     "treatment": [
+      "Treat the cause (diuretics in heart failure, antibiotics in infection); therapeutic tap or chest drain if large; empyema: drain, antibiotics, intrapleural tPA and DNase, surgery (VATS) if it fails",
+      "Physiotherapy: positioning lying on the healthy side to open the affected side, localised deep inspiratory exercises with lateral costal expansion (ventilation dirigée), incentive spirometry, thoracic mobility",
+      "Early mobilisation and walking, including with a chest drain",
+      "Shoulder and trunk mobility on the drain side, posture against a protective lean",
+      "In recurrent malignant effusion: pleurodesis or an indwelling pleural catheter; breathlessness management"
+     ],
+     "redflags": [
+      "Fever and worsening pain with an effusion: empyema, needs drainage",
+      "Rapidly reaccumulating bloody effusion, weight loss: cancer",
+      "Breathlessness and hypotension after a tap: re-expansion pulmonary oedema or pneumothorax"
+     ],
+     "prognosis": "The outcome depends on the cause: heart-failure effusions go with treatment; infected effusions drained in time heal, sometimes leaving pleural thickening; malignant effusions mean advanced cancer. One RCT found that a physiotherapy programme added to medical treatment reduced residual pleural thickening."
+    },
+    "case": "A 58-year-old man is recovering from a right lower lobe pneumonia, but after a week his fever has come back and he is more breathless. The lower right chest moves less, is stony dull to percussion and breath sounds are absent there. An ultrasound shows a septated fluid collection and a drain is placed; the next day he lies curled towards the right side, protecting his chest."
+   },
+   "fr": {
+    "name": "Épanchement pleural liquidien",
+    "aka": "Pleurésie ; pleurésie purulente (empyème) si infectée",
+    "summary": "Du liquide dans la cavité pleurale, entre le poumon et la paroi thoracique, qui comprime la base pulmonaire. C'est soit un transsudat (insuffisance cardiaque, cirrhose, insuffisance rénale : plèvre saine), soit un exsudat (pneumopathie, cancer, tuberculose, embolie pulmonaire : plèvre inflammatoire), distingués par les critères de Light sur le liquide. On traite la cause et l'on draine les épanchements abondants ou infectés. La kinésithérapie classique des pleurésies vise à réexpandre le poumon et à prévenir la pachypleurite (symphyse, séquelles pleurales) après les pleurésies infectées ou tuberculeuses. Le modèle n'a pas de plèvre : le lobe inférieur comprimé et le diaphragme sont éclairés.",
+    "sections": {
+     "causes": [
+      "Transsudat : insuffisance cardiaque (la cause la plus fréquente, souvent bilatérale), cirrhose, syndrome néphrotique",
+      "Exsudat : épanchement parapneumonique et pleurésie purulente, cancer (poumon, sein, mésothéliome, lymphome), tuberculose, embolie pulmonaire, polyarthrite rhumatoïde",
+      "Après une chirurgie cardiaque ou abdominale"
+     ],
+     "symptoms": [
+      "Dyspnée, selon le volume et la vitesse de constitution",
+      "Douleur thoracique pleurale au début (souvent atténuée quand le liquide sépare les feuillets), toux sèche",
+      "Fièvre en cas d'infection ; amaigrissement en cas de cancer"
+     ],
+     "exam": [
+      "Du côté atteint : diminution de l'ampliation thoracique, matité franche à la percussion, abolition du murmure vésiculaire et des vibrations vocales, parfois un frottement pleural au-dessus du liquide",
+      "SpO2, fréquence respiratoire, attitude (le patient peut s'incliner vers l'épanchement)",
+      "Mobilité thoracique et de l'épaule du côté d'un drain"
+     ],
+     "imaging": [
+      "Radiographie thoracique : comblement du cul-de-sac costodiaphragmatique, ligne de Damoiseau ; l'échographie voit les petits épanchements, les cloisons et guide la ponction",
+      "Ponction pleurale : protéines, LDH (critères de Light), pH, cellules, cultures, cytologie",
+      "Scanner injecté si exsudat ou suspicion de cancer"
+     ],
+     "differential": [
+      "Atélectasie",
+      "Condensation (pneumopathie)",
+      "Ascension d'une coupole (paralysie phrénique)",
+      "Épaississement pleural ou masse"
+     ],
+     "treatment": [
+      "Traiter la cause (diurétiques dans l'insuffisance cardiaque, antibiotiques dans l'infection) ; ponction évacuatrice ou drainage si abondant ; pleurésie purulente : drainage, antibiotiques, tPA et DNase intrapleuraux, chirurgie (thoracoscopie) en cas d'échec",
+      "Kinésithérapie : posture en décubitus latéral du côté sain pour ouvrir le côté atteint, exercices de ventilation dirigée localisée avec expansion costale latérale, spirométrie incitative, mobilité thoracique",
+      "Mobilisation précoce et marche, y compris avec un drain thoracique",
+      "Mobilité de l'épaule et du tronc du côté du drain, correction de l'attitude antalgique en inclinaison",
+      "Épanchement néoplasique récidivant : symphyse pleurale (talcage) ou cathéter pleural tunnelisé ; prise en charge de la dyspnée"
+     ],
+     "redflags": [
+      "Fièvre et douleur croissante avec un épanchement : pleurésie purulente, à drainer",
+      "Épanchement hémorragique qui se reconstitue vite, amaigrissement : cancer",
+      "Dyspnée et hypotension après une ponction : œdème pulmonaire de réexpansion ou pneumothorax"
+     ],
+     "prognosis": "L'évolution dépend de la cause : les épanchements de l'insuffisance cardiaque disparaissent sous traitement ; les pleurésies infectées drainées à temps guérissent, en laissant parfois un épaississement pleural ; un épanchement néoplasique signe un cancer avancé. Un essai randomisé a montré qu'un programme de kinésithérapie ajouté au traitement médical réduisait l'épaississement pleural résiduel."
+    },
+    "case": "Un homme de 58 ans se remet d'une pneumopathie du lobe inférieur droit, mais au bout d'une semaine la fièvre revient et il est plus essoufflé. La base droite bouge moins, elle est franchement mate à la percussion et le murmure vésiculaire y est aboli. L'échographie montre une collection cloisonnée et l'on pose un drain ; le lendemain il reste penché vers la droite, en protégeant son thorax."
+   }
+  },
+  {
+   "id": "pneumothorax",
+   "level": 3,
+   "affected": [
+    "Superior lobe of lung"
+   ],
+   "involved": [
+    "Middle lobe of lung",
+    "Inferior lobe of lung",
+    "Main bronchus proper"
+   ],
+   "marks": [],
+   "view": [
+    -0.45,
+    0.2,
+    0.87
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Roberts ME et al. British Thoracic Society Guideline for pleural disease. Thorax 2023;78(Suppl 3):s1-s42",
+    "Brown SGA et al. Conservative versus interventional treatment for spontaneous pneumothorax. N Engl J Med 2020;382:405-415",
+    "Tschopp JM et al. ERS task force statement: diagnosis and treatment of primary spontaneous pneumothorax. Eur Respir J 2015;46:321-335",
+    "MacDuff A et al. Management of spontaneous pneumothorax: British Thoracic Society pleural disease guideline 2010. Thorax 2010;65(Suppl 2):ii18-ii31"
+   ],
+   "en": {
+    "name": "Pneumothorax",
+    "aka": "Collapsed lung",
+    "summary": "Air in the pleural space, so that the lung collapses towards its hilum. A primary spontaneous pneumothorax affects tall, thin young men (often smokers) through small apical blebs; a secondary one complicates a lung disease (COPD, cystic fibrosis) and is more dangerous; others follow trauma or procedures. A tension pneumothorax, where air keeps entering and pushes the mediastinum across, is an emergency. For the physiotherapist it matters as a contraindication: no positive pressure (PEP, IPPB, CPAP, NIV, cough assist insufflation) with an undrained pneumothorax.",
+    "sections": {
+     "causes": [
+      "Primary: rupture of apical blebs in a young, tall, thin person; smoking (tobacco and cannabis) raises the risk many times",
+      "Secondary: COPD and emphysema, cystic fibrosis, pneumonia, lung cancer",
+      "Traumatic (rib fracture) and iatrogenic (central line, lung biopsy, positive pressure ventilation)"
+     ],
+     "symptoms": [
+      "Sudden one-sided chest pain, sharp and pleuritic, often at rest",
+      "Breathlessness, mild in a young healthy person, severe in someone with lung disease",
+      "Tension: rapidly worsening breathlessness, distress, collapse"
+     ],
+     "exam": [
+      "Reduced chest expansion, hyper-resonant percussion, absent breath sounds on the affected side",
+      "Tachycardia, SpO2",
+      "Tension: tracheal deviation away, hypotension, raised neck veins"
+     ],
+     "imaging": [
+      "Chest X-ray in expiration is not needed: standard PA film shows the visceral pleural line",
+      "Ultrasound: no lung sliding, lung point; CT in secondary or doubtful cases"
+     ],
+     "differential": [
+      "Pulmonary embolism",
+      "Myocardial infarction, pericarditis",
+      "Large bulla in emphysema (looks similar on X-ray: CT)",
+      "Rib fracture, musculoskeletal chest pain"
+     ],
+     "treatment": [
+      "Small, well-tolerated primary pneumothorax: observation, even for larger ones in selected patients (no worse than drainage)",
+      "Needle aspiration or ambulatory drainage device; chest drain if this fails, in secondary pneumothorax and in tension (after immediate decompression)",
+      "Surgery (VATS bullectomy and pleurectomy or abrasion) for recurrence, persistent air leak, both sides, or high-risk jobs (pilots, divers)",
+      "Physiotherapy with a drain: mobilisation and walking, breathing exercises, pain control, shoulder mobility on the drain side; no positive pressure techniques until drained",
+      "Stopping smoking; no flying until resolved on X-ray (about one week after), no diving for life unless both sides have had surgery"
+     ],
+     "redflags": [
+      "Breathlessness getting worse quickly, hypotension, tracheal shift: tension pneumothorax, emergency decompression",
+      "Breathlessness under positive pressure ventilation or NIV: stop and seek help",
+      "Pneumothorax in a patient with COPD or cystic fibrosis: always admitted"
+     ],
+     "prognosis": "Most primary pneumothoraces heal within days to weeks. About a third recur, mostly within the first year; smoking cessation and surgery reduce this. Secondary pneumothoraces carry a real mortality and recur more often."
+    },
+    "case": "A 21-year-old tall, thin man who smokes felt a sudden sharp pain in the right side of his chest while watching television, with mild breathlessness. His SpO2 is 96%. On the right, chest expansion is reduced, the percussion note is hyper-resonant and breath sounds are almost absent."
+   },
+   "fr": {
+    "name": "Pneumothorax",
+    "aka": "Décollement pleural",
+    "summary": "De l'air dans la cavité pleurale, si bien que le poumon se rétracte vers son hile. Le pneumothorax spontané primitif touche l'homme jeune, grand et mince (souvent fumeur), par rupture de petites bulles apicales (blebs) ; le pneumothorax secondaire complique une maladie pulmonaire (BPCO, mucoviscidose) et il est plus dangereux ; d'autres suivent un traumatisme ou un geste médical. Le pneumothorax compressif (suffocant), où l'air continue d'entrer et repousse le médiastin, est une urgence. Pour le kinésithérapeute, c'est une contre-indication majeure : pas de pression positive (PEP, relaxateur de pression, PPC, VNI, insufflation du cough assist) sur un pneumothorax non drainé.",
+    "sections": {
+     "causes": [
+      "Primitif : rupture de bulles apicales chez un sujet jeune, grand et mince ; le tabac (et le cannabis) multiplie le risque",
+      "Secondaire : BPCO et emphysème, mucoviscidose, pneumopathie, cancer bronchique",
+      "Traumatique (fracture de côte) et iatrogène (voie veineuse centrale, biopsie pulmonaire, ventilation en pression positive)"
+     ],
+     "symptoms": [
+      "Douleur thoracique unilatérale brutale, en coup de poignard, de type pleural, souvent au repos",
+      "Dyspnée, modérée chez le sujet jeune et sain, sévère en cas de maladie pulmonaire",
+      "Compressif : dyspnée qui s'aggrave vite, angoisse, collapsus"
+     ],
+     "exam": [
+      "Diminution de l'ampliation, tympanisme à la percussion, abolition du murmure vésiculaire du côté atteint",
+      "Tachycardie, SpO2",
+      "Compressif : déviation de la trachée du côté opposé, hypotension, turgescence jugulaire"
+     ],
+     "imaging": [
+      "Radiographie thoracique de face : ligne de la plèvre viscérale, sans besoin de cliché en expiration",
+      "Échographie : abolition du glissement pleural, point poumon ; scanner dans les formes secondaires ou douteuses"
+     ],
+     "differential": [
+      "Embolie pulmonaire",
+      "Infarctus du myocarde, péricardite",
+      "Grosse bulle d'emphysème (aspect proche à la radiographie : scanner)",
+      "Fracture de côte, douleur pariétale"
+     ],
+     "treatment": [
+      "Pneumothorax primitif petit et bien toléré : surveillance, même pour des pneumothorax plus grands chez certains patients (pas moins bien que le drainage)",
+      "Exsufflation à l'aiguille ou drain ambulatoire ; drain thoracique en cas d'échec, dans le pneumothorax secondaire et le compressif (après décompression immédiate)",
+      "Chirurgie (thoracoscopie avec bullectomie et pleurectomie ou abrasion) en cas de récidive, de bullage persistant, d'atteinte bilatérale ou de métier à risque (pilote, plongeur)",
+      "Kinésithérapie avec un drain : mobilisation et marche, exercices ventilatoires, gestion de la douleur, mobilité de l'épaule du côté du drain ; aucune technique en pression positive avant drainage",
+      "Arrêt du tabac ; pas d'avion avant guérison radiologique (environ une semaine après), pas de plongée à vie sauf chirurgie des deux côtés"
+     ],
+     "redflags": [
+      "Dyspnée qui s'aggrave vite, hypotension, déviation trachéale : pneumothorax compressif, exsufflation en urgence",
+      "Dyspnée sous ventilation en pression positive ou VNI : arrêter et appeler",
+      "Pneumothorax chez un patient BPCO ou atteint de mucoviscidose : toujours hospitalisé"
+     ],
+     "prognosis": "La plupart des pneumothorax primitifs guérissent en quelques jours à quelques semaines. Environ un tiers récidivent, surtout la première année ; l'arrêt du tabac et la chirurgie réduisent ce risque. Les pneumothorax secondaires ont une vraie mortalité et récidivent plus souvent."
+    },
+    "case": "Un homme de 21 ans, grand, mince et fumeur, a ressenti devant la télévision une douleur brutale en coup de poignard à droite du thorax, avec une gêne respiratoire modérée. Sa SpO2 est à 96 %. À droite, l'ampliation est diminuée, la percussion est tympanique et le murmure vésiculaire presque aboli."
+   }
+  },
+  {
+   "id": "restrictive-neuromuscular",
+   "level": 3,
+   "affected": [
+    "Diaphragm",
+    "External intercostal muscle@B",
+    "Internal intercostal muscle@B"
+   ],
+   "involved": [
+    "Rectus abdominis@B",
+    "External oblique@B",
+    "Internal oblique@B",
+    "Inferior lobe of lung@B"
+   ],
+   "marks": [],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "radius": 0.3,
+   "bones": "faint",
+   "refs": [
+    "Hull J et al. British Thoracic Society guideline for respiratory management of children with neuromuscular weakness. Thorax 2012;67(Suppl 1):i1-i40",
+    "Chatwin M et al. Airway clearance techniques in neuromuscular disorders: a state of the art review. Respir Med 2018;136:98-110",
+    "Bach JR, Saporito LR. Criteria for extubation and tracheostomy tube removal for patients with ventilatory failure: a different approach to weaning. Chest 1996;110:1566-1571",
+    "Bourke SC et al. Effects of non-invasive ventilation on survival and quality of life in patients with amyotrophic lateral sclerosis: a randomised controlled trial. Lancet Neurol 2006;5:140-147",
+    "Birnkrant DJ et al. Diagnosis and management of Duchenne muscular dystrophy, part 2: respiratory, cardiac, bone health, and orthopaedic management. Lancet Neurol 2018;17:347-361"
+   ],
+   "en": {
+    "name": "Restrictive respiratory failure in neuromuscular disease",
+    "aka": "Respiratory muscle weakness, neuromuscular restrictive syndrome",
+    "summary": "When the respiratory muscles weaken (Duchenne muscular dystrophy, ALS, spinal muscular atrophy, high spinal cord injury, myotonic dystrophy, post-polio), lung volumes fall (restrictive pattern: low vital capacity and total lung capacity, normal FEV1/FVC), the chest wall stiffens and the cough becomes too weak to clear secretions. Breathing fails first at night (hypoventilation in REM sleep), then by day; chest infections with sputum retention are the main cause of death. The physiotherapist measures the cough, keeps the lungs and chest wall supple (lung volume recruitment, air stacking) and assists the cough manually and with a mechanical insufflator-exsufflator (Cough Assist).",
+    "sections": {
+     "causes": [
+      "Myopathies: Duchenne and other dystrophies, myotonic dystrophy, Pompe disease",
+      "Motor neurone disease (ALS), spinal muscular atrophy, post-polio syndrome",
+      "Spinal cord injury above T6 (cough) or C3-C5 (diaphragm); severe scoliosis adds a chest wall restriction"
+     ],
+     "symptoms": [
+      "Breathless lying flat (orthopnoea) when the diaphragm is weak",
+      "Poor sleep, morning headaches, daytime sleepiness, poor concentration: nocturnal hypoventilation",
+      "Weak cough, chest infections that last, swallowing problems and choking"
+     ],
+     "exam": [
+      "Vital capacity sitting and lying (a fall of more than 20 to 25% lying down points to diaphragm weakness)",
+      "Peak cough flow: below 270 L/min cough assistance is needed, below 160 L/min the cough is ineffective",
+      "Maximal inspiratory and expiratory pressures, sniff nasal pressure",
+      "Paradoxical inward movement of the abdomen on breathing in (diaphragm palsy)",
+      "Overnight oximetry or capnography, morning blood gases"
+     ],
+     "imaging": [
+      "Chest X-ray in infections; scoliosis X-rays",
+      "Sleep study (polygraphy with capnography)"
+     ],
+     "differential": [
+      "Obesity hypoventilation",
+      "COPD or asthma",
+      "Heart failure (cardiomyopathy is common in muscular dystrophies)",
+      "Aspiration pneumonia from swallowing problems"
+     ],
+     "treatment": [
+      "Lung volume recruitment: air stacking with a bag and mask or mouthpiece, or with the ventilator, to keep the chest wall supple and raise cough flow",
+      "Manual assisted cough (thrust on the abdomen or lower chest timed with the cough), combined with insufflation",
+      "Mechanical insufflation-exsufflation (Cough Assist) daily when peak cough flow is low, and several times a day during infections",
+      "Non-invasive ventilation (VNI) at night when hypoventilation appears, then by day; it prolongs survival in ALS and Duchenne",
+      "Gentle airway clearance (AFE, positioning), oximetry-guided action plan for infections, vaccinations",
+      "Posture, seating and scoliosis management; tracheostomy ventilation discussed in advanced disease"
+     ],
+     "redflags": [
+      "SpO2 below 95% on air in a neuromuscular patient with a chest infection: secretions until proven otherwise, assist the cough, seek help",
+      "Morning headaches and sleepiness: hypoventilation, refer",
+      "Give oxygen only with ventilatory support (oxygen alone can raise CO2)"
+     ],
+     "prognosis": "Depends on the disease: in ALS, respiratory failure usually comes within a few years, and NIV adds months of life and improves quality of life; in Duchenne, NIV and cough assistance have pushed survival into the thirties and beyond. Planned respiratory care has changed these diseases more than any drug."
+    },
+    "case": "A 17-year-old boy with Duchenne muscular dystrophy, in a wheelchair since age 11, has morning headaches and falls asleep in class. His vital capacity is 35% of predicted sitting and lower lying down, and his peak cough flow is 150 L/min. He has a cold and his SpO2 is 93%."
+   },
+   "fr": {
+    "name": "Syndrome restrictif des maladies neuromusculaires",
+    "aka": "Insuffisance respiratoire restrictive, faiblesse des muscles respiratoires",
+    "summary": "Quand les muscles respiratoires s'affaiblissent (myopathie de Duchenne, SLA, amyotrophie spinale, tétraplégie haute, dystrophie myotonique de Steinert, syndrome post-polio), les volumes pulmonaires diminuent (syndrome restrictif : capacité vitale et capacité pulmonaire totale basses, VEMS/CVF normal), la paroi thoracique s'enraidit et la toux devient trop faible pour évacuer les sécrétions. La ventilation se dégrade d'abord la nuit (hypoventilation en sommeil paradoxal), puis le jour ; les infections avec encombrement sont la première cause de décès. Le kinésithérapeute mesure la toux, entretient la souplesse du poumon et du thorax (hyperinsufflations, air stacking) et aide la toux manuellement et avec un appareil d'insufflation-exsufflation mécanique (Cough Assist).",
+    "sections": {
+     "causes": [
+      "Myopathies : Duchenne et autres dystrophies musculaires, maladie de Steinert, maladie de Pompe",
+      "Maladie du motoneurone (SLA), amyotrophie spinale, syndrome post-polio",
+      "Lésion médullaire au-dessus de T6 (toux) ou de C3-C5 (diaphragme) ; une scoliose sévère ajoute une restriction pariétale"
+     ],
+     "symptoms": [
+      "Dyspnée en décubitus (orthopnée) quand le diaphragme est faible",
+      "Sommeil de mauvaise qualité, céphalées matinales, somnolence diurne, troubles de la concentration : hypoventilation nocturne",
+      "Toux faible, infections qui traînent, troubles de déglutition et fausses routes"
+     ],
+     "exam": [
+      "Capacité vitale assis et couché (une baisse de plus de 20 à 25 % en décubitus évoque une faiblesse diaphragmatique)",
+      "Débit expiratoire de pointe à la toux : sous 270 L/min une aide à la toux est nécessaire, sous 160 L/min la toux est inefficace",
+      "Pressions inspiratoire et expiratoire maximales, SNIP",
+      "Respiration paradoxale : le ventre rentre à l'inspiration (paralysie diaphragmatique)",
+      "Oxymétrie ou capnographie nocturne, gaz du sang du matin"
+     ],
+     "imaging": [
+      "Radiographie thoracique lors des infections ; radiographies de la scoliose",
+      "Polygraphie du sommeil avec capnographie"
+     ],
+     "differential": [
+      "Syndrome obésité-hypoventilation",
+      "BPCO ou asthme",
+      "Insuffisance cardiaque (la cardiomyopathie est fréquente dans les dystrophies)",
+      "Pneumopathie d'inhalation liée aux troubles de déglutition"
+     ],
+     "treatment": [
+      "Recrutement des volumes : empilement d'air (air stacking) au ballon et masque ou embout buccal, ou au ventilateur, pour garder un thorax souple et augmenter le débit de toux",
+      "Toux assistée manuellement (poussée abdominale ou thoracique basse synchronisée avec la toux), associée à l'insufflation",
+      "Insufflation-exsufflation mécanique (Cough Assist) quotidienne quand le débit de toux est bas, plusieurs fois par jour pendant les infections",
+      "Ventilation non invasive (VNI) nocturne dès l'hypoventilation, puis diurne ; elle prolonge la survie dans la SLA et la myopathie de Duchenne",
+      "Désencombrement doux (AFE, postures), plan d'action guidé par l'oxymétrie pour les infections, vaccinations",
+      "Posture, installation au fauteuil et prise en charge de la scoliose ; ventilation par trachéotomie discutée aux stades avancés"
+     ],
+     "redflags": [
+      "SpO2 inférieure à 95 % en air chez un patient neuromusculaire infecté : encombrement jusqu'à preuve du contraire, aider la toux, demander de l'aide",
+      "Céphalées matinales et somnolence : hypoventilation, adresser",
+      "Pas d'oxygène seul sans assistance ventilatoire (il peut aggraver l'hypercapnie)"
+     ],
+     "prognosis": "Dépend de la maladie : dans la SLA, l'insuffisance respiratoire survient en général en quelques années, et la VNI ajoute des mois de vie et améliore la qualité de vie ; dans la myopathie de Duchenne, la VNI et l'aide à la toux ont repoussé la survie au-delà de 30 ans. Une prise en charge respiratoire anticipée a plus changé ces maladies qu'aucun médicament."
+    },
+    "case": "Un garçon de 17 ans atteint d'une myopathie de Duchenne, en fauteuil roulant depuis l'âge de 11 ans, a des maux de tête le matin et s'endort en classe. Sa capacité vitale est à 35 % de la théorique assis, plus basse couché, et son débit de pointe à la toux est de 150 L/min. Il est enrhumé et sa SpO2 est à 93 %."
+   }
+  }
+ ],
+ "tests": [
+  {
+   "id": "spirometry",
+   "level": 1,
+   "tested": [
+    "Main bronchus proper",
+    "Main bronchus@L",
+    "Trachea",
+    "Apical segmental bronchial tree@B",
+    "Posterior segmental bronchial tree@B",
+    "Anterior segmental bronchial tree@B",
+    "Superior segmental bronchial tree@B",
+    "Anterior basal segmental bronchial tree@B",
+    "Lateral basal segmental bronchial tree@B",
+    "Medial basal segmental bronchial tree@B",
+    "Posterior basal segmental bronchial tree@B",
+    "Lateral segmental bronchial tree",
+    "Medial segmental bronchial tree",
+    "Superior lingular bronchial tree",
+    "Inferior lingular bronchial tree"
+   ],
+   "involved": [
+    "Diaphragm",
+    "Rectus abdominis@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "copd",
+    "asthma",
+    "cystic-fibrosis",
+    "restrictive-neuromuscular"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "Graham BL et al. Standardization of spirometry 2019 update: an official American Thoracic Society and European Respiratory Society technical statement. Am J Respir Crit Care Med 2019;200:e70-e88",
+    "Stanojevic S et al. ERS/ATS technical standard on interpretive strategies for routine lung function tests. Eur Respir J 2022;60:2101499",
+    "Global Initiative for Chronic Obstructive Lung Disease (GOLD). Global strategy for the diagnosis, management and prevention of COPD: 2025 report"
+   ],
+   "en": {
+    "name": "Spirometry (lung function tests)",
+    "aka": "Pulmonary function tests",
+    "purpose": "Airflow obstruction, reversibility and lung volumes",
+    "how": [
+     "Patient sitting upright, nose clip on, lips sealed around the mouthpiece",
+     "A full breath in, then a blast out as hard and fast as possible, continued for at least 6 seconds (FEV1, FVC, FEV1/FVC, flow-volume loop)",
+     "At least three acceptable, repeatable manoeuvres",
+     "Repeated 15 minutes after a bronchodilator (salbutamol 400 µg) to test reversibility; plethysmography (TLC) and diffusion (DLCO) in the laboratory"
+    ],
+    "positive": "Obstruction: FEV1/FVC below 0.70 (GOLD) or below the lower limit of normal; significant reversibility: FEV1 up by 12% and 200 mL (asthma); restriction suspected when FVC is low with a normal ratio, confirmed by a low total lung capacity",
+    "notes": [
+     "The reference test for diagnosing and grading COPD and asthma; peak flow alone cannot diagnose COPD",
+     "Effort-dependent: coaching matters; avoid within weeks of a pneumothorax, eye or chest surgery, or a heart attack",
+     "The model cannot show breathing: the airways and the lungs are lit"
+    ]
+   },
+   "fr": {
+    "name": "Spirométrie (épreuves fonctionnelles respiratoires, EFR)",
+    "aka": "EFR",
+    "purpose": "Trouble ventilatoire obstructif, réversibilité et volumes pulmonaires",
+    "how": [
+     "Patient assis bien droit, pince-nez, lèvres serrées autour de l'embout",
+     "Une inspiration complète, puis une expiration aussi forte et rapide que possible, prolongée au moins 6 secondes (VEMS, CVF, VEMS/CVF, courbe débit-volume)",
+     "Au moins trois manœuvres acceptables et reproductibles",
+     "Répétée 15 minutes après un bronchodilatateur (salbutamol 400 µg) pour tester la réversibilité ; pléthysmographie (CPT) et diffusion (DLCO) au laboratoire"
+    ],
+    "positive": "Obstruction : VEMS/CVF inférieur à 0,70 (GOLD) ou à la limite inférieure de la normale ; réversibilité significative : VEMS augmenté de 12 % et 200 mL (asthme) ; restriction suspectée quand la CVF est basse avec un rapport normal, confirmée par une capacité pulmonaire totale basse",
+    "notes": [
+     "L'examen de référence pour diagnostiquer et classer la BPCO et l'asthme ; le débit de pointe seul ne permet pas de diagnostiquer une BPCO",
+     "Dépend de l'effort : les consignes comptent ; à éviter dans les semaines suivant un pneumothorax, une chirurgie oculaire ou thoracique, ou un infarctus",
+     "Le modèle ne montre pas la respiration : les voies aériennes et les poumons sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "six-minute-walk",
+   "level": 1,
+   "tested": [
+    "Superior lobe of lung@B",
+    "Middle lobe of lung",
+    "Inferior lobe of lung@B"
+   ],
+   "involved": [
+    "Wall of ventricle"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "copd",
+    "heart-failure",
+    "pad",
+    "cystic-fibrosis",
+    "coronary-disease",
+    "stroke",
+    "multiple-sclerosis",
+    "parkinson"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "ATS Committee on Proficiency Standards for Clinical Pulmonary Function Laboratories. ATS statement: guidelines for the six-minute walk test. Am J Respir Crit Care Med 2002;166:111-117",
+    "Holland AE et al. An official European Respiratory Society/American Thoracic Society technical standard: field walking tests in chronic respiratory disease. Eur Respir J 2014;44:1428-1446",
+    "Enright PL, Sherrill DL. Reference equations for the six-minute walk in healthy adults. Am J Respir Crit Care Med 1998;158:1384-1387"
+   ],
+   "en": {
+    "name": "Six-minute walk test (6MWT)",
+    "aka": "",
+    "purpose": "Functional exercise capacity and exertional desaturation",
+    "how": [
+     "A flat, straight 30-metre corridor with cones at each end; rest 10 minutes before",
+     "The patient walks as far as possible in 6 minutes, may slow down or stop; standard encouragements each minute, no walking alongside",
+     "SpO2 and heart rate during the test, Borg dyspnoea and fatigue before and after",
+     "A practice test is advised (the second walk is about 25 m longer)"
+    ],
+    "positive": "A distance well below the predicted value (Enright equations, or about 400 to 700 m in healthy adults); a change of about 30 m is clinically meaningful in chronic respiratory disease; a fall in SpO2 of 4% or more or below 88% calls for oxygen assessment",
+    "notes": [
+     "Simple, reproducible and close to daily life; a distance below 350 m in COPD predicts a poor prognosis (BODE index)",
+     "Used before and after pulmonary and cardiac rehabilitation, in heart failure and in peripheral arterial disease (pain-free and maximal walking distance)",
+     "Stop for chest pain, severe breathlessness, leg cramps, staggering or pallor",
+     "A walking test: the model has no frames for it"
+    ]
+   },
+   "fr": {
+    "name": "Test de marche de 6 minutes (TM6)",
+    "aka": "TDM6",
+    "purpose": "Capacité fonctionnelle à l'effort et désaturation à l'effort",
+    "how": [
+     "Un couloir plat et droit de 30 mètres avec un plot à chaque extrémité ; 10 minutes de repos avant",
+     "Le patient marche le plus loin possible en 6 minutes, peut ralentir ou s'arrêter ; encouragements standardisés chaque minute, sans marcher à côté de lui",
+     "SpO2 et fréquence cardiaque pendant le test, Borg dyspnée et fatigue avant et après",
+     "Un test d'entraînement est conseillé (le second test est environ 25 m plus long)"
+    ],
+    "positive": "Une distance bien inférieure à la valeur théorique (équations d'Enright, ou environ 400 à 700 m chez l'adulte sain) ; une variation d'environ 30 m est cliniquement pertinente dans les maladies respiratoires chroniques ; une baisse de SpO2 de 4 % ou plus, ou sous 88 %, fait discuter l'oxygène",
+    "notes": [
+     "Simple, reproductible et proche de la vie quotidienne ; une distance inférieure à 350 m dans la BPCO est de mauvais pronostic (indice BODE)",
+     "Utilisé avant et après la réhabilitation respiratoire et la réadaptation cardiaque, dans l'insuffisance cardiaque et dans l'AOMI (distance sans douleur et distance maximale)",
+     "Arrêter en cas de douleur thoracique, de dyspnée intense, de crampes, de déséquilibre ou de pâleur",
+     "Un test de marche : le modèle ne l'anime pas"
+    ]
+   }
+  },
+  {
+   "id": "sit-to-stand-1min",
+   "level": 2,
+   "tested": [
+    "Rectus femoris@B",
+    "Vastus lateralis@B",
+    "Vastus medialis@B",
+    "Gluteus maximus@B"
+   ],
+   "involved": [
+    "Long head of biceps femoris@B",
+    "Soleus@B"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.L/flex": 90
+    },
+    {},
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.L/flex": 90
+    },
+    {}
+   ],
+   "conditions": [
+    "copd",
+    "heart-failure",
+    "cystic-fibrosis",
+    "sarcopenia"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "refs": [
+    "Crook S et al. A multicentre validation of the 1-min sit-to-stand test in patients with COPD. Eur Respir J 2017;49:1601871",
+    "Strassmann A et al. Population-based reference values for the 1-min sit-to-stand test. Int J Public Health 2013;58:949-953",
+    "Vaidya T et al. Is the 1-minute sit-to-stand test a good tool for the evaluation of the impact of pulmonary rehabilitation? Determination of the minimal important difference in COPD. Int J Chron Obstruct Pulmon Dis 2016;11:2609-2616"
+   ],
+   "en": {
+    "name": "1-minute sit-to-stand test (1STST)",
+    "aka": "",
+    "purpose": "Exercise capacity and leg muscle endurance when there is no corridor",
+    "how": [
+     "A chair about 46 cm high without armrests, against a wall",
+     "Arms crossed on the chest; the patient stands up fully and sits down again as many times as possible in 1 minute, at their own pace",
+     "SpO2 and heart rate during, Borg dyspnoea and leg fatigue before and after"
+    ],
+    "positive": "Fewer repetitions than the age and sex reference values (healthy adults about 50 to 20 from age 20 to 80); a change of about 3 repetitions is clinically meaningful in COPD; desaturation during the test",
+    "notes": [
+     "Correlates well with the 6-minute walk test and also shows exertional desaturation; quick, needs little space, usable at home or by teleconsultation",
+     "The model shows the movement with both legs; the trunk does not lean forward as it would in real life"
+    ]
+   },
+   "fr": {
+    "name": "Test de lever de chaise d'une minute (STS 1 min)",
+    "aka": "1-minute sit-to-stand test",
+    "purpose": "Capacité d'effort et endurance des membres inférieurs quand il n'y a pas de couloir",
+    "how": [
+     "Une chaise d'environ 46 cm de haut sans accoudoirs, contre un mur",
+     "Bras croisés sur la poitrine, le patient se lève complètement et se rassoit autant de fois que possible en 1 minute, à son rythme",
+     "SpO2 et fréquence cardiaque pendant le test, Borg dyspnée et fatigue des jambes avant et après"
+    ],
+    "positive": "Moins de répétitions que les normes selon l'âge et le sexe (environ 50 à 20 chez l'adulte sain de 20 à 80 ans) ; une variation d'environ 3 répétitions est cliniquement pertinente dans la BPCO ; une désaturation pendant le test",
+    "notes": [
+     "Bien corrélé au test de marche de 6 minutes, il montre aussi la désaturation à l'effort ; rapide, peu encombrant, utilisable à domicile ou en téléconsultation",
+     "Le modèle montre le mouvement avec les deux jambes ; le tronc ne se penche pas en avant comme dans la réalité"
+    ]
+   },
+   "radius": 0.75
+  },
+  {
+   "id": "auscultation",
+   "level": 1,
+   "tested": [
+    "Superior lobe of lung@B",
+    "Middle lobe of lung",
+    "Inferior lobe of lung@B"
+   ],
+   "involved": [
+    "Main bronchus proper",
+    "Main bronchus@L",
+    "Trachea"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "copd",
+    "asthma",
+    "pneumonia",
+    "pleural-effusion",
+    "pneumothorax",
+    "bronchiolitis",
+    "postop-pulmonary",
+    "heart-failure",
+    "cystic-fibrosis"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "Bohadana A, Izbicki G, Kraman SS. Fundamentals of lung auscultation. N Engl J Med 2014;370:744-751",
+    "Pasterkamp H et al. Towards the standardisation of lung sound nomenclature. Eur Respir J 2016;47:724-732"
+   ],
+   "en": {
+    "name": "Lung auscultation",
+    "aka": "",
+    "purpose": "Breath sounds and added sounds, to locate secretions, obstruction, consolidation or fluid",
+    "how": [
+     "Patient sitting, chest bare, quiet room; stethoscope diaphragm on the skin",
+     "Ask for slow, deep breaths through the open mouth",
+     "Compare symmetrical points side to side, from the apices to the bases, front, sides and back",
+     "Listen again after airway clearance or a cough to judge the effect"
+    ],
+    "positive": "Reduced breath sounds (hyperinflation, effusion, pneumothorax); crackles: fine late inspiratory (fibrosis, heart failure, atelectasis) or coarse (secretions); wheezes (narrowed airways) and rhonchi (low-pitched, secretions in large airways, change with cough); bronchial breathing over consolidation; pleural rub",
+    "notes": [
+     "The physiotherapist uses it to choose an airway clearance technique and check its result",
+     "Agreement between examiners is only moderate; lung ultrasound is more accurate for effusion, consolidation and pneumothorax",
+     "The model cannot make sounds: the lungs are lit"
+    ]
+   },
+   "fr": {
+    "name": "Auscultation pulmonaire",
+    "aka": "",
+    "purpose": "Bruits respiratoires et bruits surajoutés, pour localiser un encombrement, une obstruction, une condensation ou un épanchement",
+    "how": [
+     "Patient assis, thorax découvert, pièce calme ; membrane du stéthoscope sur la peau",
+     "Demander des respirations lentes et profondes bouche ouverte",
+     "Comparer des points symétriques droite-gauche, des sommets aux bases, en avant, sur les côtés et en arrière",
+     "Réausculter après le désencombrement ou une toux pour juger de l'effet"
+    ],
+    "positive": "Murmure vésiculaire diminué (distension, épanchement, pneumothorax) ; crépitants : fins téléinspiratoires (fibrose, insuffisance cardiaque, atélectasie) ou gros (sécrétions) ; sibilants (bronches rétrécies) et ronchi (graves, sécrétions dans les grosses bronches, modifiés par la toux) ; souffle tubaire sur une condensation ; frottement pleural",
+    "notes": [
+     "Le kinésithérapeute s'en sert pour choisir une technique de désencombrement et en vérifier le résultat",
+     "L'accord entre examinateurs n'est que moyen ; l'échographie pulmonaire est plus précise pour l'épanchement, la condensation et le pneumothorax",
+     "Le modèle ne fait pas de bruit : les poumons sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "mmrc",
+   "level": 1,
+   "tested": [
+    "Superior lobe of lung@B",
+    "Middle lobe of lung",
+    "Inferior lobe of lung@B"
+   ],
+   "involved": [
+    "Diaphragm"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "copd",
+    "cystic-fibrosis",
+    "restrictive-neuromuscular",
+    "heart-failure"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "Bestall JC et al. Usefulness of the Medical Research Council (MRC) dyspnoea scale as a measure of disability in patients with chronic obstructive pulmonary disease. Thorax 1999;54:581-586",
+    "Global Initiative for Chronic Obstructive Lung Disease (GOLD). Global strategy for the diagnosis, management and prevention of COPD: 2025 report",
+    "Celli BR et al. The body-mass index, airflow obstruction, dyspnea, and exercise capacity index in chronic obstructive pulmonary disease. N Engl J Med 2004;350:1005-1012"
+   ],
+   "en": {
+    "name": "mMRC dyspnoea scale",
+    "aka": "Modified Medical Research Council scale",
+    "purpose": "How much breathlessness limits daily activities",
+    "how": [
+     "The patient picks the sentence that fits best",
+     "Grade 0: breathless only with strenuous exercise; 1: when hurrying on the level or walking up a slight hill",
+     "2: walks slower than people of the same age on the level, or has to stop when walking at own pace",
+     "3: stops for breath after about 100 m or a few minutes on the level; 4: too breathless to leave the house, or breathless when dressing"
+    ],
+    "positive": "Grade 2 or more: a patient with more symptoms (GOLD group B or E) who should be offered pulmonary rehabilitation",
+    "notes": [
+     "Quick and part of the BODE index; it grades disability, not breathlessness during a given effort (use the Borg scale for that)",
+     "Often used with the CAT questionnaire (≥ 10 = more symptoms)",
+     "A questionnaire: nothing moves"
+    ]
+   },
+   "fr": {
+    "name": "Échelle de dyspnée mMRC",
+    "aka": "Échelle du Medical Research Council modifiée",
+    "purpose": "Le retentissement de la dyspnée sur les activités quotidiennes",
+    "how": [
+     "Le patient choisit la phrase qui lui correspond le mieux",
+     "Stade 0 : dyspnée seulement pour un effort intense ; 1 : en marchant vite sur terrain plat ou en montant une légère pente",
+     "2 : marche plus lentement que les gens de son âge sur terrain plat, ou doit s'arrêter en marchant à son pas",
+     "3 : s'arrête pour respirer après environ 100 m ou quelques minutes de marche sur terrain plat ; 4 : trop essoufflé pour quitter la maison, ou essoufflé en s'habillant"
+    ],
+    "positive": "Stade 2 ou plus : un patient plus symptomatique (groupe GOLD B ou E), à qui proposer une réhabilitation respiratoire",
+    "notes": [
+     "Rapide, elle entre dans l'indice BODE ; elle cote le handicap, pas la dyspnée pendant un effort donné (utiliser l'échelle de Borg pour cela)",
+     "Souvent associée au questionnaire CAT (≥ 10 = plus symptomatique)",
+     "Un questionnaire : rien ne bouge"
+    ]
+   }
+  },
+  {
+   "id": "peak-cough-flow",
+   "level": 3,
+   "tested": [
+    "Rectus abdominis@B",
+    "External oblique@B",
+    "Internal oblique@B",
+    "Diaphragm"
+   ],
+   "involved": [
+    "Trachea",
+    "Epiglottis"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "restrictive-neuromuscular",
+    "postop-pulmonary",
+    "als",
+    "duchenne",
+    "spinal-cord-injury",
+    "guillain-barre"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "Bach JR, Saporito LR. Criteria for extubation and tracheostomy tube removal for patients with ventilatory failure: a different approach to weaning. Chest 1996;110:1566-1571",
+    "Bianchi C, Baiardi P. Cough peak flows: standard values for children and adolescents. Am J Phys Med Rehabil 2008;87:461-467",
+    "Hull J et al. British Thoracic Society guideline for respiratory management of children with neuromuscular weakness. Thorax 2012;67(Suppl 1):i1-i40",
+    "Chatwin M et al. Airway clearance techniques in neuromuscular disorders: a state of the art review. Respir Med 2018;136:98-110"
+   ],
+   "en": {
+    "name": "Peak cough flow",
+    "aka": "Cough peak flow",
+    "purpose": "Strength of the cough (inspiratory, glottic and expiratory muscles)",
+    "how": [
+     "Patient sitting, a peak flow meter with a mouthpiece or a tight face mask",
+     "A deep breath in, then the strongest possible cough into the meter",
+     "Best of three; repeated after an insufflation (air stacking) or with a manual assisted cough to see how much help adds"
+    ],
+    "positive": "Below 270 L/min in an adult: the cough will fail during a chest infection, teach cough assistance; below 160 L/min: ineffective cough even when well, needs mechanical insufflation-exsufflation",
+    "notes": [
+     "Simple and repeatable; used with vital capacity and maximal respiratory pressures to plan NIV and cough assistance in neuromuscular disease and spinal cord injury",
+     "Children have their own reference values",
+     "The model cannot show the cough: the cough muscles are lit"
+    ]
+   },
+   "fr": {
+    "name": "Débit expiratoire de pointe à la toux (DEP toux)",
+    "aka": "Peak cough flow",
+    "purpose": "L'efficacité de la toux (muscles inspiratoires, fermeture glottique et muscles expiratoires)",
+    "how": [
+     "Patient assis, débitmètre de pointe avec embout buccal ou masque facial bien appliqué",
+     "Une inspiration profonde, puis la toux la plus forte possible dans l'appareil",
+     "Meilleur de trois essais ; répété après une insufflation (air stacking) ou avec une toux assistée manuellement pour mesurer l'apport de l'aide"
+    ],
+    "positive": "Inférieur à 270 L/min chez l'adulte : la toux sera insuffisante lors d'une infection, apprendre l'aide à la toux ; inférieur à 160 L/min : toux inefficace même à l'état de base, insufflation-exsufflation mécanique nécessaire",
+    "notes": [
+     "Simple et reproductible ; utilisé avec la capacité vitale et les pressions respiratoires maximales pour décider de la VNI et de l'aide à la toux dans les maladies neuromusculaires et les lésions médullaires",
+     "Les enfants ont leurs propres valeurs de référence",
+     "Le modèle ne montre pas la toux : les muscles de la toux sont éclairés"
+    ]
+   }
+  },
+  {
+   "id": "incentive-spirometry",
+   "level": 2,
+   "tested": [
+    "Diaphragm",
+    "Inferior lobe of lung@B"
+   ],
+   "involved": [
+    "External intercostal muscle@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "postop-pulmonary",
+    "cardiac-surgery",
+    "pleural-effusion"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "Restrepo RD et al. AARC clinical practice guideline: incentive spirometry: 2011. Respir Care 2011;56:1600-1604",
+    "do Nascimento Junior P et al. Incentive spirometry for prevention of postoperative pulmonary complications in upper abdominal surgery. Cochrane Database Syst Rev 2014;(2):CD006058",
+    "Eltorai AEM et al. Perspectives on incentive spirometry utility and patient protocols. Respir Care 2018;63:519-531"
+   ],
+   "en": {
+    "name": "Incentive spirometry",
+    "aka": "",
+    "purpose": "Slow deep inspiration to re-expand the lung bases, with a measure of the volume reached",
+    "how": [
+     "Patient sitting upright, breathes out normally, then seals the lips around the mouthpiece",
+     "Breathes in slowly and deeply, keeping the indicator in the target zone (volume-type devices are preferred), then holds the breath 3 to 5 seconds",
+     "About 10 breaths every waking hour, followed by a supported cough or huff",
+     "Set a target from the preoperative volume and record progress"
+    ],
+    "positive": "The volume reached gives a bedside measure of inspiratory capacity: a volume well below the preoperative one, or one that falls from day to day, flags a patient at risk of complications",
+    "notes": [
+     "Not recommended on its own for preventing complications: no proven benefit in upper abdominal or cardiac surgery; it is an adjunct to early mobilisation, deep breathing and coughing",
+     "Useful as visual feedback and to motivate exercises between physiotherapy sessions",
+     "A breathing exercise: the model has no frames for it"
+    ]
+   },
+   "fr": {
+    "name": "Spirométrie incitative",
+    "aka": "Inspirométrie incitative",
+    "purpose": "Inspiration lente et profonde pour réexpandre les bases pulmonaires, avec une mesure du volume atteint",
+    "how": [
+     "Patient assis bien droit, il expire normalement, puis serre les lèvres autour de l'embout",
+     "Il inspire lentement et profondément en gardant l'indicateur dans la zone cible (les appareils volumétriques sont préférés), puis tient 3 à 5 secondes en fin d'inspiration",
+     "Environ 10 inspirations par heure d'éveil, suivies d'une toux ou d'un huffing avec maintien de la cicatrice",
+     "Fixer un objectif à partir du volume préopératoire et noter les progrès"
+    ],
+    "positive": "Le volume atteint donne une mesure au lit de la capacité inspiratoire : un volume bien inférieur au volume préopératoire, ou qui baisse de jour en jour, signale un patient à risque de complications",
+    "notes": [
+     "Non recommandée seule pour prévenir les complications : pas de bénéfice démontré en chirurgie abdominale haute ou cardiaque ; c'est un complément au lever précoce, à la ventilation dirigée et à la toux",
+     "Utile comme rétrocontrôle visuel et pour motiver les exercices entre les séances",
+     "Un exercice ventilatoire : le modèle ne l'anime pas"
+    ]
+   }
+  },
+  {
+   "id": "respiratory-distress",
+   "level": 2,
+   "tested": [
+    "Sternocleidomastoid@B",
+    "Scalenus anterior@B",
+    "Scalenus medius@B",
+    "Diaphragm"
+   ],
+   "involved": [
+    "Internal intercostal muscle@B"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "bronchiolitis",
+    "asthma",
+    "copd",
+    "pneumonia",
+    "restrictive-neuromuscular"
+   ],
+   "view": [
+    0,
+    0.1,
+    1
+   ],
+   "bones": "faint",
+   "refs": [
+    "HAS. Prise en charge du premier épisode de bronchiolite aiguë chez le nourrisson de moins de 12 mois. Recommandation de bonne pratique, novembre 2019",
+    "Silverman WA, Andersen DH. A controlled clinical trial of effects of water mist on obstructive respiratory signs, death rate and necropsy findings among premature infants. Pediatrics 1956;17:1-10",
+    "Global Initiative for Asthma (GINA). Global strategy for asthma management and prevention, 2024 update"
+   ],
+   "en": {
+    "name": "Signs of respiratory distress",
+    "aka": "Work of breathing assessment; Silverman score in the newborn",
+    "purpose": "How hard the patient works to breathe, and whether they are tiring",
+    "how": [
+     "Look first, with the chest uncovered: count the breathing rate over a full minute, note SpO2, colour, alertness, ability to speak or feed",
+     "Signs of struggle: nasal flaring, recession above the sternum, between and below the ribs, neck muscles working, head bobbing in infants",
+     "Thoraco-abdominal paradox (the abdomen moves in while the chest moves out), expiratory grunting, pursed lips, tripod posture",
+     "In the newborn, the Silverman score (0 to 10) adds five of these signs"
+    ],
+    "positive": "Signs of struggle mean an increased load; signs of exhaustion (breathing rate slowing in a struggling patient, apnoeas, drowsiness, cyanosis, a silent chest, sweating, inability to speak) mean impending failure: call for help",
+    "notes": [
+     "Breathing rate is the earliest and most neglected vital sign; in infants it must be counted over 60 seconds",
+     "Paradoxical abdominal movement in a neuromuscular patient points to diaphragm weakness",
+     "The model cannot breathe: the accessory muscles and the diaphragm are lit"
+    ]
+   },
+   "fr": {
+    "name": "Signes de lutte respiratoire",
+    "aka": "Évaluation du travail respiratoire ; score de Silverman chez le nouveau-né",
+    "purpose": "L'importance du travail ventilatoire, et si le patient s'épuise",
+    "how": [
+     "Regarder d'abord, thorax découvert : compter la fréquence respiratoire sur une minute entière, noter SpO2, coloration, vigilance, capacité à parler ou à s'alimenter",
+     "Signes de lutte : battement des ailes du nez, tirage sus-sternal, intercostal et sous-costal, muscles du cou en action, balancement de la tête chez le nourrisson",
+     "Balancement thoraco-abdominal (le ventre rentre quand le thorax s'expand), geignement expiratoire, lèvres pincées, position du trépied",
+     "Chez le nouveau-né, le score de Silverman (0 à 10) additionne cinq de ces signes"
+    ],
+    "positive": "Les signes de lutte traduisent une charge accrue ; les signes d'épuisement (fréquence qui ralentit chez un patient qui lutte, apnées, somnolence, cyanose, silence auscultatoire, sueurs, impossibilité de parler) annoncent une défaillance : appeler à l'aide",
+    "notes": [
+     "La fréquence respiratoire est le signe vital le plus précoce et le plus négligé ; chez le nourrisson, elle se compte sur 60 secondes",
+     "Une respiration paradoxale abdominale chez un patient neuromusculaire évoque une faiblesse diaphragmatique",
+     "Le modèle ne respire pas : les muscles accessoires et le diaphragme sont éclairés"
+    ]
+   }
+  }
+ ]
+}

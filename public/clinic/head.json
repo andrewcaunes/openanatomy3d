@@ -1,0 +1,1012 @@
+{
+ "region": {
+  "id": "head",
+  "en": "Head & jaw",
+  "fr": "Tête et mâchoire",
+  "domain": "other",
+  "bones": "faint"
+ },
+ "conditions": [
+  {
+   "id": "tmd",
+   "level": 2,
+   "affected": [
+    "Articular disc of temporomandibular joint",
+    "Superficial part of masseter"
+   ],
+   "involved": [
+    "Deep part of masseter",
+    "Temporalis",
+    "Superior head of lateral pterygoid",
+    "Inferior head of lateral pterygoid",
+    "Medial pterygoid",
+    "Articular capsule of temporomandibular joint",
+    "Lateral temporomandibular ligament"
+   ],
+   "marks": [
+    "Condylar process of mandible",
+    "Coronoid process of mandible"
+   ],
+   "view": [
+    -1,
+    0.1,
+    0.3
+   ],
+   "radius": 0.12,
+   "refs": [
+    "Schiffman E et al. Diagnostic Criteria for Temporomandibular Disorders (DC/TMD) for clinical and research applications. J Oral Facial Pain Headache 2014;28:6-27",
+    "List T, Jensen RH. Temporomandibular disorders: old ideas and new concepts. Cephalalgia 2017;37:692-704",
+    "Armijo-Olivo S et al. Effectiveness of manual therapy and therapeutic exercise for temporomandibular disorders: systematic review and meta-analysis. Phys Ther 2016;96:9-25"
+   ],
+   "en": {
+    "name": "Temporomandibular disorder",
+    "aka": "TMD, TMJ dysfunction, myofascial pain of the jaw, disc displacement",
+    "summary": "An umbrella term for pain and dysfunction of the jaw muscles and the temporomandibular joint (TMJ): muscle pain (myalgia, the most common), joint pain, disc displacement (the disc slips in front of the condyle: a click when it reduces, a locked jaw when it does not) and joint degeneration. About 1 adult in 10 is affected, mostly women aged 20 to 40. The DC/TMD criteria guide the diagnosis. Most settle with simple care: education, self-management, exercise and manual therapy. The jaw does not move on the model.",
+    "sections": {
+     "causes": [
+      "Multifactorial: clenching and grinding (awake or asleep), nail biting, chewing gum",
+      "Stress, anxiety, poor sleep; other pain (headache, neck pain, fibromyalgia)",
+      "Trauma: a blow, whiplash, long mouth opening at the dentist or for intubation",
+      "Joint hypermobility; the bite (occlusion) plays only a small role"
+     ],
+     "symptoms": [
+      "Aching in front of the ear, in the temple or cheek, worse chewing or yawning",
+      "Clicking on opening and closing (disc displacement with reduction)",
+      "Locking: cannot open fully (closed lock) or cannot close after a wide yawn (open lock)",
+      "Headache in the temples, a feeling of fullness in the ear, neck pain"
+     ],
+     "exam": [
+      "Palpation of the masseter, temporalis and the lateral pole of the joint: does it reproduce the familiar pain?",
+      "Mouth opening (pain-free, maximum, assisted): normal at least 40 mm",
+      "Path of opening: S-shaped deviation back to the midline (disc that reduces) or deflection towards the affected side (disc that does not)",
+      "Clicks, crepitus; lateral and forward movements; neck screening; signs of bruxism (tooth wear, scalloped tongue)"
+     ],
+     "imaging": [
+      "Not needed in most cases",
+      "MRI to see the disc if locking persists or surgery is considered",
+      "Cone-beam CT for degenerative change"
+     ],
+     "differential": [
+      "Dental pain (pulpitis, abscess), ear infection, sinusitis",
+      "Trigeminal neuralgia",
+      "Giant cell arteritis (jaw pain on chewing after age 50)",
+      "Cervicogenic headache, migraine",
+      "Parotid disease; tumour (rare)"
+     ],
+     "treatment": [
+      "Explain and reassure; self-care: soft diet for a while, avoid wide opening and gum, heat",
+      "Habit awareness: lips together, teeth apart, tongue resting on the palate",
+      "Exercise: controlled opening with the tongue on the palate, stretching for a limited opening, coordination exercises for a deviation, neck and posture exercises",
+      "Manual therapy: massage and trigger point work of the masseter and temporalis, intraoral work on the pterygoids, joint mobilisation (distraction, lateral glides) for a closed lock, with cervical manual therapy",
+      "Stress management and sleep; cognitive behavioural therapy for chronic pain",
+      "Occlusal splint at night for grinding; short course of anti-inflammatories, low-dose tricyclics for chronic pain; rarely arthrocentesis or surgery"
+     ],
+     "redflags": [
+      "Jaw pain on chewing with a temporal headache after 50: giant cell arteritis (urgent blood tests)",
+      "Fever, swelling (infection)",
+      "Facial numbness, weight loss (tumour)",
+      "Bite suddenly wrong after trauma (fracture)"
+     ],
+     "prognosis": "Most improve within months with simple care; a minority become chronic, often together with other pain conditions."
+    },
+    "case": "A 26-year-old student in her exam period has had aching pain in front of her right ear and in her temple for three months, worse in the morning and when chewing. Her jaw clicks on opening. She opens 36 mm, with a deviation that comes back to the midline, and her partner hears her grinding her teeth at night."
+   },
+   "fr": {
+    "name": "Dysfonctionnement de l'appareil manducateur",
+    "aka": "DAM, SADAM (syndrome algo-dysfonctionnel de l'appareil manducateur), dysfonction temporo-mandibulaire",
+    "summary": "Un terme qui regroupe les douleurs et dysfonctions des muscles masticateurs et de l'articulation temporo-mandibulaire (ATM) : douleurs musculaires (myalgies, les plus fréquentes), arthralgies, luxation discale (le disque glisse en avant du condyle : claquement quand il se réduit, blocage quand il ne se réduit pas) et arthrose. Environ un adulte sur 10 est touché, surtout des femmes de 20 à 40 ans. Les critères DC/TMD guident le diagnostic. La plupart guérissent avec des soins simples : éducation, autogestion, exercices et thérapie manuelle. La mâchoire ne bouge pas sur le modèle.",
+    "sections": {
+     "causes": [
+      "Multifactoriel : serrement et grincement des dents (bruxisme d'éveil ou de sommeil), onychophagie, chewing-gum",
+      "Stress, anxiété, mauvais sommeil ; autres douleurs (céphalées, cervicalgies, fibromyalgie)",
+      "Traumatisme : coup, coup du lapin, ouverture buccale prolongée chez le dentiste ou pour une intubation",
+      "Hyperlaxité ; l'occlusion dentaire ne joue qu'un petit rôle"
+     ],
+     "symptoms": [
+      "Douleur devant l'oreille, à la tempe ou à la joue, aggravée par la mastication ou le bâillement",
+      "Claquement à l'ouverture et à la fermeture (luxation discale réductible)",
+      "Blocage : ne peut pas ouvrir complètement (blocage en fermeture) ou ne peut plus fermer après un grand bâillement (blocage en ouverture)",
+      "Céphalées temporales, sensation d'oreille bouchée, cervicalgies"
+     ],
+     "exam": [
+      "Palpation du masséter, du temporal et du pôle latéral de l'articulation : reproduit-elle la douleur habituelle ?",
+      "Ouverture buccale (sans douleur, maximale, assistée) : normale à au moins 40 mm",
+      "Trajet d'ouverture : déviation en baïonnette qui revient dans l'axe (disque réductible) ou déflexion vers le côté atteint (disque non réductible)",
+      "Claquements, crépitements ; diductions et propulsion ; dépistage cervical ; signes de bruxisme (usure dentaire, langue crénelée)"
+     ],
+     "imaging": [
+      "Inutile dans la plupart des cas",
+      "IRM pour voir le disque si le blocage persiste ou si une chirurgie est envisagée",
+      "Cone beam (CBCT) pour les lésions dégénératives"
+     ],
+     "differential": [
+      "Douleur dentaire (pulpite, abcès), otite, sinusite",
+      "Névralgie du trijumeau",
+      "Maladie de Horton (claudication de la mâchoire après 50 ans)",
+      "Céphalée cervicogénique, migraine",
+      "Atteinte de la parotide ; tumeur (rare)"
+     ],
+     "treatment": [
+      "Expliquer et rassurer ; autosoins : alimentation molle un temps, éviter les grandes ouvertures et le chewing-gum, chaleur",
+      "Prise de conscience des parafonctions : lèvres jointes, dents desserrées, langue au palais",
+      "Exercices : ouverture contrôlée langue au palais, étirements pour une ouverture limitée, exercices de coordination pour une déviation, exercices cervicaux et posturaux",
+      "Thérapie manuelle : massage et points gâchettes du masséter et du temporal, travail endobuccal des ptérygoïdiens, mobilisations articulaires (décoaptation, glissements latéraux) pour un blocage en fermeture, associées à la thérapie manuelle cervicale",
+      "Gestion du stress et du sommeil ; thérapie cognitivo-comportementale pour les douleurs chroniques",
+      "Gouttière occlusale nocturne pour le bruxisme ; anti-inflammatoires de courte durée, tricycliques à faible dose pour les douleurs chroniques ; rarement arthrocentèse ou chirurgie"
+     ],
+     "redflags": [
+      "Douleur de la mâchoire à la mastication avec céphalée temporale après 50 ans : maladie de Horton (bilan urgent)",
+      "Fièvre, tuméfaction (infection)",
+      "Engourdissement du visage, amaigrissement (tumeur)",
+      "Occlusion brutalement modifiée après un traumatisme (fracture)"
+     ],
+     "prognosis": "La plupart s'améliorent en quelques mois avec des soins simples ; une minorité deviennent chroniques, souvent avec d'autres douleurs."
+    },
+    "case": "Une étudiante de 26 ans, en période d'examens, a depuis trois mois une douleur sourde devant l'oreille droite et à la tempe, pire le matin et en mâchant. Sa mâchoire claque à l'ouverture. Elle ouvre à 36 mm, avec une déviation qui revient dans l'axe, et son compagnon l'entend grincer des dents la nuit."
+   },
+   "tests": [
+    "mouth-opening"
+   ]
+  },
+  {
+   "id": "bppv",
+   "level": 1,
+   "affected": [],
+   "involved": [
+    "Vestibular nerve",
+    "Vestibulocochlear nerve VIII",
+    "Cochlear nerve"
+   ],
+   "marks": [
+    "Mastoid process"
+   ],
+   "view": [
+    -1,
+    0.1,
+    0.3
+   ],
+   "radius": 0.13,
+   "bones": "faint",
+   "refs": [
+    "Bhattacharyya N et al. Clinical practice guideline: benign paroxysmal positional vertigo (update). Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47",
+    "von Brevern M et al. Benign paroxysmal positional vertigo: diagnostic criteria. J Vestib Res 2015;25:105-117",
+    "Epley JM. The canalith repositioning procedure: for treatment of benign paroxysmal positional vertigo. Otolaryngol Head Neck Surg 1992;107:399-404",
+    "Hilton MP, Pinder DK. The Epley (canalith repositioning) manoeuvre for benign paroxysmal positional vertigo. Cochrane Database Syst Rev 2014;12:CD003162"
+   ],
+   "en": {
+    "name": "Benign paroxysmal positional vertigo",
+    "aka": "BPPV, canalolithiasis, cupulolithiasis",
+    "summary": "The most common cause of vertigo. Otoconia (calcium carbonate crystals) come loose from the utricle and float into a semicircular canal, most often the posterior one (80 to 90%); when the head moves in the plane of that canal they drag the fluid and bend the cupula, causing brief spinning vertigo on lying down, rolling over in bed, looking up or bending. The Dix-Hallpike test diagnoses the posterior canal, the supine roll test the horizontal canal. A repositioning manoeuvre (Epley, or the Sémont manoeuvre classic in France) cures about 80% in 1 to 3 sessions. The model has no inner ear: the vestibular nerve and the eighth cranial nerve light up behind the temporal bone, and the head cannot move.",
+    "sections": {
+     "causes": [
+      "Mostly idiopathic, age 50 to 70, more women",
+      "Head injury (concussion); after vestibular neuritis or with Ménière disease",
+      "Prolonged bed rest, inner ear surgery",
+      "Associated with osteoporosis and low vitamin D"
+     ],
+     "symptoms": [
+      "Brief spinning vertigo (seconds, under a minute) triggered by a change of head position: lying down, turning over in bed, getting up, looking up, bending",
+      "Nausea",
+      "Unsteadiness between attacks, especially in older adults",
+      "No hearing loss, no neurological signs"
+     ],
+     "exam": [
+      "Dix-Hallpike: torsional, upbeating nystagmus after a short delay, lasting less than a minute and fading on repetition (posterior canal)",
+      "Supine roll test: horizontal nystagmus (horizontal canal)",
+      "Normal neurological examination; check the neck and vascular risk before the manoeuvres",
+      "Balance and fall risk in older adults"
+     ],
+     "imaging": [
+      "None if typical",
+      "MRI if the nystagmus is atypical (pure downbeat, no delay, does not fade), if there are neurological signs, or if manoeuvres fail (central positional vertigo)"
+     ],
+     "differential": [
+      "Central positional vertigo (cerebellar tumour or stroke, multiple sclerosis)",
+      "Vestibular migraine",
+      "Vestibular neuritis",
+      "Ménière disease (hearing loss, tinnitus, attacks lasting hours)",
+      "Orthostatic hypotension (light-headed on standing, not spinning)",
+      "Cervicogenic dizziness"
+     ],
+     "treatment": [
+      "Posterior canal: Epley canalith repositioning or Sémont liberatory manoeuvre, about equally effective; repeat if needed; restrictions after the manoeuvre are unnecessary",
+      "Horizontal canal: Lempert (barbecue roll) or Gufoni manoeuvre",
+      "Home self-treatment can be taught (self-Epley); Brandt-Daroff exercises are less effective",
+      "Vestibular rehabilitation for residual unsteadiness, especially in older adults; fall prevention",
+      "Vestibular suppressant drugs and betahistine are not recommended as treatment",
+      "Recurrence: treat again; vitamin D if low"
+     ],
+     "redflags": [
+      "Atypical nystagmus (pure vertical or downbeat, persistent, no delay, does not fade)",
+      "Headache, double vision, slurred speech, ataxia, weakness or numbness: central cause",
+      "Sudden hearing loss",
+      "Continuous vertigo lasting hours or days",
+      "Vertigo after neck trauma (vertebral artery dissection)"
+     ],
+     "prognosis": "Repositioning cures about 80% within 1 to 3 manoeuvres, and BPPV also settles by itself over weeks. It comes back in about 15% a year, up to about half within 5 years."
+    },
+    "case": "A 62-year-old woman has had, for 5 days, about 20 seconds of the room spinning every time she lies down in bed or rolls onto her right side, and when she looks up to hang the washing. She feels sick during the attacks. Her hearing is normal and she is well between episodes."
+   },
+   "fr": {
+    "name": "Vertige positionnel paroxystique bénin",
+    "aka": "VPPB, canalolithiase, cupulolithiase",
+    "summary": "La cause la plus fréquente de vertige. Des otoconies (cristaux de carbonate de calcium) se détachent de l'utricule et flottent dans un canal semi-circulaire, le plus souvent le postérieur (80 à 90 %) ; quand la tête bouge dans le plan de ce canal, elles entraînent le liquide et défléchissent la cupule : vertige rotatoire bref en se couchant, en se retournant dans le lit, en levant la tête ou en se penchant. La manœuvre de Dix-Hallpike diagnostique le canal postérieur, le test de Pagnini-McClure le canal horizontal. Une manœuvre libératoire (Epley, ou Sémont, classique en France) guérit environ 80 % des patients en 1 à 3 séances. Le modèle n'a pas d'oreille interne : le nerf vestibulaire et le nerf VIII s'allument derrière l'os temporal, et la tête ne peut pas bouger.",
+    "sections": {
+     "causes": [
+      "Le plus souvent idiopathique, entre 50 et 70 ans, plus de femmes",
+      "Traumatisme crânien (commotion) ; après une névrite vestibulaire ou avec une maladie de Ménière",
+      "Alitement prolongé, chirurgie de l'oreille interne",
+      "Associé à l'ostéoporose et au déficit en vitamine D"
+     ],
+     "symptoms": [
+      "Vertige rotatoire bref (quelques secondes, moins d'une minute) déclenché par un changement de position de la tête : se coucher, se retourner dans le lit, se lever, lever la tête, se pencher",
+      "Nausées",
+      "Instabilité entre les crises, surtout chez la personne âgée",
+      "Pas de baisse d'audition, pas de signe neurologique"
+     ],
+     "exam": [
+      "Dix-Hallpike : nystagmus torsionnel battant vers le haut après une courte latence, durant moins d'une minute et s'épuisant à la répétition (canal postérieur)",
+      "Test de Pagnini-McClure : nystagmus horizontal (canal horizontal)",
+      "Examen neurologique normal ; vérifier le rachis cervical et le risque vasculaire avant les manœuvres",
+      "Équilibre et risque de chute chez la personne âgée"
+     ],
+     "imaging": [
+      "Aucune si le tableau est typique",
+      "IRM si le nystagmus est atypique (vertical inférieur pur, sans latence, non épuisable), s'il y a des signes neurologiques ou si les manœuvres échouent (vertige positionnel central)"
+     ],
+     "differential": [
+      "Vertige positionnel central (tumeur ou AVC cérébelleux, sclérose en plaques)",
+      "Migraine vestibulaire",
+      "Névrite vestibulaire",
+      "Maladie de Ménière (surdité, acouphènes, crises de plusieurs heures)",
+      "Hypotension orthostatique (malaise au lever, sans rotation)",
+      "Vertige d'origine cervicale"
+     ],
+     "treatment": [
+      "Canal postérieur : manœuvre d'Epley ou manœuvre libératoire de Sémont, d'efficacité comparable ; à répéter si besoin ; les restrictions après la manœuvre sont inutiles",
+      "Canal horizontal : manœuvre de Lempert (barbecue) ou de Gufoni",
+      "L'auto-traitement à domicile peut s'apprendre (auto-Epley) ; les exercices de Brandt-Daroff sont moins efficaces",
+      "Rééducation vestibulaire pour l'instabilité résiduelle, surtout chez la personne âgée ; prévention des chutes",
+      "Les antivertigineux et la bétahistine ne sont pas recommandés comme traitement",
+      "Récidive : refaire la manœuvre ; vitamine D si déficit"
+     ],
+     "redflags": [
+      "Nystagmus atypique (vertical pur ou battant vers le bas, permanent, sans latence, non épuisable)",
+      "Céphalée, diplopie, dysarthrie, ataxie, faiblesse ou engourdissement : cause centrale",
+      "Surdité brutale",
+      "Vertige continu durant des heures ou des jours",
+      "Vertige après un traumatisme cervical (dissection de l'artère vertébrale)"
+     ],
+     "prognosis": "Les manœuvres guérissent environ 80 % des patients en 1 à 3 séances, et le VPPB guérit aussi seul en quelques semaines. Il récidive chez environ 15 % des patients par an, jusqu'à la moitié environ en 5 ans."
+    },
+    "case": "Une femme de 62 ans a, depuis 5 jours, environ 20 secondes de vertige rotatoire chaque fois qu'elle se couche ou se tourne sur le côté droit dans son lit, et quand elle lève la tête pour étendre le linge. Elle a des nausées pendant les crises. Son audition est normale et elle va bien entre les épisodes."
+   },
+   "tests": [
+    "dix-hallpike",
+    "supine-roll"
+   ]
+  },
+  {
+   "id": "vestibular-neuritis",
+   "level": 3,
+   "affected": [
+    "Vestibular nerve"
+   ],
+   "involved": [
+    "Vestibulocochlear nerve VIII",
+    "Oculomotor nerve III",
+    "Abducens nerve VI",
+    "Pons"
+   ],
+   "marks": [
+    "Mastoid process"
+   ],
+   "view": [
+    -1,
+    0.1,
+    0.3
+   ],
+   "radius": 0.13,
+   "bones": "faint",
+   "refs": [
+    "Strupp M et al. Methylprednisolone, valacyclovir, or the combination for vestibular neuritis. N Engl J Med 2004;351:354-361",
+    "Halmagyi GM, Curthoys IS. A clinical sign of canal paresis. Arch Neurol 1988;45:737-739",
+    "Kattah JC et al. HINTS to diagnose stroke in the acute vestibular syndrome: three-step bedside oculomotor examination more sensitive than early MRI diffusion-weighted imaging. Stroke 2009;40:3504-3510",
+    "Hall CD et al. Vestibular rehabilitation for peripheral vestibular hypofunction: an updated clinical practice guideline from the Academy of Neurologic Physical Therapy of the American Physical Therapy Association. J Neurol Phys Ther 2022;46:118-177",
+    "McDonnell MN, Hillier SL. Vestibular rehabilitation for unilateral peripheral vestibular dysfunction. Cochrane Database Syst Rev 2015;1:CD005397"
+   ],
+   "en": {
+    "name": "Vestibular neuritis",
+    "aka": "Acute unilateral vestibulopathy, vestibular neuronitis; labyrinthitis if hearing is lost",
+    "summary": "An acute inflammation of the vestibular nerve, probably viral, usually of its superior division. It causes severe continuous vertigo for days, with nausea, vomiting and unsteadiness, but no hearing loss and no neurological signs. The spontaneous nystagmus beats away from the affected side and the head impulse test is positive towards it. The key is to tell it from a stroke of the posterior circulation (HINTS examination). The brain compensates over weeks; early vestibular rehabilitation speeds recovery; corticosteroids improve the recovery of nerve function but their effect on symptoms is uncertain. The model lights the vestibular nerve and the brainstem pathway of the vestibulo-ocular reflex.",
+    "sections": {
+     "causes": [
+      "Probably a viral reactivation (herpes simplex), often after a cold",
+      "Adults aged 30 to 60"
+     ],
+     "symptoms": [
+      "Sudden constant spinning vertigo, worse with any head movement, severe for 1 to 3 days, then slowly better over weeks",
+      "Nausea, vomiting",
+      "Veering or falling towards the affected side; blurred vision when moving the head (oscillopsia)",
+      "No hearing loss (with hearing loss: labyrinthitis); no headache, double vision or slurred speech"
+     ],
+     "exam": [
+      "Spontaneous horizontal-torsional nystagmus in one direction, beating away from the affected side, stronger without fixation",
+      "Head impulse test: a catch-up saccade when the head is turned quickly towards the affected side",
+      "HINTS: positive head impulse, one-direction nystagmus and no skew deviation point to a peripheral cause; better than an early MRI to rule out stroke",
+      "Romberg and gait: veers to the affected side; hearing tests"
+     ],
+     "imaging": [
+      "MRI with diffusion if the HINTS is central, if there is any neurological sign, or with vascular risk factors",
+      "Video head impulse test and caloric tests confirm the deficit; audiometry"
+     ],
+     "differential": [
+      "Stroke of the cerebellum or brainstem (the dangerous one)",
+      "Vestibular migraine",
+      "Ménière disease; labyrinthitis",
+      "Multiple sclerosis",
+      "A first attack of BPPV (but brief and positional)"
+     ],
+     "treatment": [
+      "First 1 to 3 days: antiemetics and vestibular suppressants only, as they slow compensation; corticosteroids are sometimes given within 3 days",
+      "Early vestibular rehabilitation: gaze stabilisation (keep the eyes on a target while moving the head, faster and longer, on busier backgrounds), habituation to provoking movements",
+      "Balance and gait training: firm then foam surface, eyes closed, head turns while walking, a daily walking programme",
+      "Explain that moving helps the brain to compensate; avoid staying in bed; drive again once gaze is stable",
+      "Persistent dizziness: look for persistent postural-perceptual dizziness (PPPD) and anxiety; rehabilitation and cognitive behavioural therapy"
+     ],
+     "redflags": [
+      "A central HINTS pattern: normal head impulse, nystagmus that changes direction, skew deviation",
+      "Headache or neck pain (vertebral artery dissection)",
+      "Any neurological sign: double vision, slurred speech, difficulty swallowing, weakness, numbness, unable to stand or walk",
+      "Sudden deafness",
+      "Older adult with vascular risk factors"
+     ],
+     "prognosis": "The acute vertigo settles within days and most people compensate within 6 to 10 weeks. A third to a half keep some loss of canal function, and some develop chronic dizziness. It rarely recurs; BPPV follows in about 10 to 15%."
+    },
+    "case": "A 45-year-old man woke two days ago with the room spinning continuously; he is vomiting and cannot walk without veering to the right. He had a cold the week before. His hearing is normal, he has no headache and speaks and swallows normally. A horizontal nystagmus beats to the left, and when his head is turned quickly to the right his eyes slip and then jump back to the target."
+   },
+   "fr": {
+    "name": "Névrite vestibulaire",
+    "aka": "Déficit vestibulaire unilatéral aigu, neuronite vestibulaire ; labyrinthite si l'audition baisse",
+    "summary": "Une inflammation aiguë du nerf vestibulaire, probablement virale, en général de sa branche supérieure. Elle donne un grand vertige continu pendant plusieurs jours, avec nausées, vomissements et instabilité, mais sans baisse d'audition ni signe neurologique. Le nystagmus spontané bat du côté opposé à l'atteinte et le test d'impulsion céphalique est positif du côté atteint. L'essentiel est de la distinguer d'un AVC de la circulation postérieure (examen HINTS). Le cerveau compense en quelques semaines ; la rééducation vestibulaire précoce accélère la récupération ; les corticoïdes améliorent la récupération de la fonction du nerf mais leur effet sur les symptômes est incertain. Le modèle allume le nerf vestibulaire et la voie du réflexe vestibulo-oculaire dans le tronc cérébral.",
+    "sections": {
+     "causes": [
+      "Probablement une réactivation virale (herpès simplex), souvent après un rhume",
+      "Adultes de 30 à 60 ans"
+     ],
+     "symptoms": [
+      "Vertige rotatoire brutal et permanent, aggravé par tout mouvement de la tête, intense 1 à 3 jours puis s'améliorant lentement en quelques semaines",
+      "Nausées, vomissements",
+      "Déviation ou chute du côté atteint ; vision floue en bougeant la tête (oscillopsie)",
+      "Pas de baisse d'audition (si surdité : labyrinthite) ; pas de céphalée, de diplopie ni de dysarthrie"
+     ],
+     "exam": [
+      "Nystagmus spontané horizonto-rotatoire unidirectionnel, battant du côté sain, plus fort sans fixation",
+      "Test d'impulsion céphalique : saccade de rattrapage quand la tête est tournée vite vers le côté atteint",
+      "HINTS : impulsion céphalique positive, nystagmus unidirectionnel et absence de skew deviation orientent vers une cause périphérique ; plus fiable qu'une IRM précoce pour écarter un AVC",
+      "Romberg et marche : déviation du côté atteint ; audition"
+     ],
+     "imaging": [
+      "IRM avec diffusion si le HINTS est central, s'il y a un signe neurologique ou des facteurs de risque vasculaire",
+      "Le vidéo-test d'impulsion céphalique (vHIT) et l'épreuve calorique confirment le déficit ; audiométrie"
+     ],
+     "differential": [
+      "AVC du cervelet ou du tronc cérébral (le diagnostic dangereux)",
+      "Migraine vestibulaire",
+      "Maladie de Ménière ; labyrinthite",
+      "Sclérose en plaques",
+      "Une première crise de VPPB (mais brève et positionnelle)"
+     ],
+     "treatment": [
+      "Les 1 à 3 premiers jours : antiémétiques et antivertigineux seulement, car ils ralentissent la compensation ; corticoïdes parfois donnés dans les 3 premiers jours",
+      "Rééducation vestibulaire précoce : stabilisation du regard (fixer une cible en bougeant la tête, plus vite, plus longtemps, sur des fonds plus chargés), habituation aux mouvements déclenchants",
+      "Travail de l'équilibre et de la marche : sol ferme puis mousse, yeux fermés, rotations de tête en marchant, programme de marche quotidien",
+      "Expliquer que bouger aide le cerveau à compenser ; éviter de rester au lit ; reprendre la conduite quand le regard est stable",
+      "Vertiges persistants : rechercher un vertige postural-perceptif persistant (PPPD) et une anxiété ; rééducation et thérapie cognitivo-comportementale"
+     ],
+     "redflags": [
+      "Un HINTS central : impulsion céphalique normale, nystagmus qui change de sens, skew deviation",
+      "Céphalée ou cervicalgie (dissection de l'artère vertébrale)",
+      "Tout signe neurologique : diplopie, dysarthrie, troubles de la déglutition, faiblesse, engourdissement, impossibilité de tenir debout ou de marcher",
+      "Surdité brutale",
+      "Sujet âgé avec facteurs de risque vasculaire"
+     ],
+     "prognosis": "Le grand vertige disparaît en quelques jours et la plupart des patients compensent en 6 à 10 semaines. Un tiers à la moitié gardent un déficit canalaire, et certains développent des vertiges chroniques. Les récidives sont rares ; un VPPB survient ensuite chez 10 à 15 % environ."
+    },
+    "case": "Un homme de 45 ans s'est réveillé il y a deux jours avec un vertige rotatoire permanent ; il vomit et ne peut pas marcher sans dévier vers la droite. Il a eu un rhume la semaine précédente. Son audition est normale, il n'a pas de céphalée et parle et avale normalement. Un nystagmus horizontal bat vers la gauche, et quand on lui tourne vite la tête vers la droite, ses yeux décrochent puis reviennent sur la cible d'une saccade."
+   },
+   "tests": [
+    "head-impulse"
+   ]
+  },
+  {
+   "id": "concussion",
+   "level": 2,
+   "affected": [
+    "Corpus callosum"
+   ],
+   "involved": [
+    "White matter of cerebral hemisphere",
+    "Midbrain",
+    "Pons",
+    "Thalamus"
+   ],
+   "marks": [],
+   "view": [
+    -0.75,
+    0.3,
+    0.6
+   ],
+   "radius": 0.14,
+   "bones": "faint",
+   "refs": [
+    "Patricios JS et al. Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport, Amsterdam, October 2022. Br J Sports Med 2023;57:695-711",
+    "Echemendia RJ et al. Introducing the Sport Concussion Assessment Tool 6 (SCAT6). Br J Sports Med 2023;57:622-631",
+    "Leddy JJ et al. Early subthreshold aerobic exercise for sport-related concussion: a randomized clinical trial. JAMA Pediatr 2019;173:319-325",
+    "Stiell IG et al. The Canadian CT Head Rule for patients with minor head injury. Lancet 2001;357:1391-1396"
+   ],
+   "en": {
+    "name": "Sport-related concussion",
+    "aka": "Mild traumatic brain injury (mTBI)",
+    "summary": "A traumatic brain injury caused by a blow to the head, face or neck, or elsewhere on the body with a force transmitted to the head. The brain is shaken: its function is disturbed (headache, dizziness, fog, memory problems) but standard scans are normal. Loss of consciousness happens in fewer than 1 in 10. Remove the player from play ('if in doubt, sit them out'), assess with the SCAT6, then a short period of relative rest (24 to 48 hours) followed by early light aerobic exercise below the symptom threshold, and a graded return to learning, work and sport. Most recover within about a month. The model lights the brain structures most strained by shearing forces (corpus callosum, white matter, brainstem), but a concussion does not show on scans.",
+    "sections": {
+     "causes": [
+      "Contact and collision sports (rugby, football, ice hockey, boxing), horse riding, falls, road accidents",
+      "Risk: a previous concussion, female sex, younger age, a history of migraine or mental health problems"
+     ],
+     "symptoms": [
+      "Headache, pressure in the head, dizziness, nausea, balance problems, blurred vision",
+      "Sensitivity to light and noise; feeling slowed down or in a fog; poor concentration and memory",
+      "Fatigue, irritability, poor sleep",
+      "Observed signs: lying still, blank look, unsteady, confused, does not remember the event"
+     ],
+     "exam": [
+      "On the field: red flags and the cervical spine first; Maddocks questions",
+      "Off the field: SCAT6 (symptoms, cognition, balance, tandem gait, delayed recall)",
+      "Neck examination (associated whiplash); vestibular and oculomotor screening (pursuit, saccades, convergence, VOR)",
+      "Buffalo treadmill test to set the exercise threshold"
+     ],
+     "imaging": [
+      "CT only according to clinical rules (Canadian CT Head Rule) or with red flags",
+      "MRI if focal signs persist",
+      "Imaging is normal in a concussion"
+     ],
+     "differential": [
+      "More severe brain injury (bleeding, contusion)",
+      "Cervical spine injury; whiplash and cervicogenic headache",
+      "Post-traumatic BPPV or other vestibular injury",
+      "Migraine; heat illness, dehydration, low blood sugar",
+      "Depression or anxiety when symptoms persist"
+     ],
+     "treatment": [
+      "Remove from play at once; no return the same day; do not leave the person alone in the first hours",
+      "Relative rest for 24 to 48 hours: light daily activity, less screen time",
+      "Then early light aerobic exercise (walking, stationary bike) at a level that raises symptoms no more than mildly (2 points out of 10); sub-threshold aerobic training guided by a treadmill test",
+      "Graduated return to learning and work first, then return to sport in steps of at least 24 hours: symptom-limited activity, light then moderate aerobic exercise, individual sport-specific drills, non-contact training, full contact after medical clearance, then competition",
+      "Persistent symptoms: targeted treatment of the neck (manual therapy and exercise), vestibular rehabilitation (gaze stabilisation, treatment of BPPV), oculomotor exercises, psychological support; a multidisciplinary team beyond 4 weeks"
+     ],
+     "redflags": [
+      "Neck pain or tenderness, weakness or tingling in the arms or legs (spinal injury)",
+      "Double vision; severe or worsening headache; seizure",
+      "Loss of consciousness; deteriorating consciousness, increasing confusion or agitation",
+      "Repeated vomiting; one pupil larger",
+      "On anticoagulants, or aged over 65: emergency department and CT"
+     ],
+     "prognosis": "Most athletes recover within about 4 weeks (adults often sooner, children may take longer); a minority keep symptoms for longer. Returning too early raises the risk of a second, more severe injury."
+    },
+    "case": "A 19-year-old rugby player took a shoulder to the head in a tackle 2 days ago. He did not lose consciousness but looked dazed and could not remember the score. Since then he has a headache, feels 'in a fog', light hurts his eyes, and reading on his phone makes it worse. His neurological examination is normal and his neck does not hurt."
+   },
+   "fr": {
+    "name": "Commotion cérébrale du sportif",
+    "aka": "Traumatisme crânien léger (TCL)",
+    "summary": "Un traumatisme cérébral causé par un coup à la tête, au visage ou au cou, ou ailleurs sur le corps avec une force transmise à la tête. Le cerveau est secoué : son fonctionnement est perturbé (céphalée, vertiges, brouillard, troubles de mémoire) mais l'imagerie standard est normale. Une perte de connaissance survient dans moins d'un cas sur 10. Il faut sortir le joueur du jeu (« dans le doute, on sort »), l'évaluer avec le SCAT6, puis un court repos relatif (24 à 48 heures) suivi d'un exercice aérobie léger précoce sous le seuil des symptômes, et d'une reprise graduée des études, du travail et du sport. La plupart récupèrent en un mois environ. Le modèle allume les structures cérébrales les plus étirées par le cisaillement (corps calleux, substance blanche, tronc cérébral), mais une commotion ne se voit pas à l'imagerie.",
+    "sections": {
+     "causes": [
+      "Sports de contact et de collision (rugby, football, hockey sur glace, boxe), équitation, chutes, accidents de la route",
+      "Risque : commotion antérieure, sexe féminin, jeune âge, antécédent de migraine ou de troubles psychiques"
+     ],
+     "symptoms": [
+      "Céphalée, pression dans la tête, vertiges, nausées, troubles de l'équilibre, vision floue",
+      "Sensibilité à la lumière et au bruit ; impression d'être ralenti ou dans le brouillard ; difficultés de concentration et de mémoire",
+      "Fatigue, irritabilité, troubles du sommeil",
+      "Signes observés : immobile au sol, regard vide, instable, confus, ne se souvient pas de l'action"
+     ],
+     "exam": [
+      "Sur le terrain : drapeaux rouges et rachis cervical d'abord ; questions de Maddocks",
+      "Hors du terrain : SCAT6 (symptômes, cognition, équilibre, marche en tandem, rappel différé)",
+      "Examen cervical (coup du lapin associé) ; dépistage vestibulaire et oculomoteur (poursuite, saccades, convergence, RVO)",
+      "Test sur tapis de Buffalo pour fixer le seuil d'exercice"
+     ],
+     "imaging": [
+      "Scanner seulement selon les règles cliniques (Canadian CT Head Rule) ou en présence de drapeaux rouges",
+      "IRM si des signes focaux persistent",
+      "L'imagerie est normale dans une commotion"
+     ],
+     "differential": [
+      "Traumatisme crânien plus grave (hémorragie, contusion)",
+      "Lésion du rachis cervical ; coup du lapin et céphalée cervicogénique",
+      "VPPB post-traumatique ou autre atteinte vestibulaire",
+      "Migraine ; coup de chaleur, déshydratation, hypoglycémie",
+      "Dépression ou anxiété quand les symptômes persistent"
+     ],
+     "treatment": [
+      "Sortir du jeu immédiatement ; pas de reprise le jour même ; ne pas laisser la personne seule les premières heures",
+      "Repos relatif 24 à 48 heures : activité quotidienne légère, moins d'écrans",
+      "Puis exercice aérobie léger précoce (marche, vélo d'appartement) à un niveau qui n'augmente que peu les symptômes (2 points sur 10) ; entraînement aérobie sous le seuil guidé par un test sur tapis",
+      "Reprise graduée des études et du travail d'abord, puis retour au sport par paliers d'au moins 24 heures : activité limitée par les symptômes, aérobie léger puis modéré, exercices spécifiques individuels, entraînement sans contact, contact complet après accord médical, puis compétition",
+      "Symptômes persistants : traitement ciblé du rachis cervical (thérapie manuelle et exercices), rééducation vestibulaire (stabilisation du regard, traitement d'un VPPB), exercices oculomoteurs, soutien psychologique ; équipe pluridisciplinaire au-delà de 4 semaines"
+     ],
+     "redflags": [
+      "Douleur ou sensibilité cervicale, faiblesse ou fourmillements des bras ou des jambes (lésion médullaire)",
+      "Diplopie ; céphalée intense ou qui s'aggrave ; convulsion",
+      "Perte de connaissance ; conscience qui se dégrade, confusion ou agitation croissantes",
+      "Vomissements répétés ; une pupille plus grande",
+      "Sous anticoagulant, ou plus de 65 ans : urgences et scanner"
+     ],
+     "prognosis": "La plupart des sportifs récupèrent en 4 semaines environ (les adultes souvent plus vite, les enfants parfois plus lentement) ; une minorité gardent des symptômes plus longtemps. Reprendre trop tôt expose à une nouvelle lésion, plus grave."
+    },
+    "case": "Un rugbyman de 19 ans a pris un coup d'épaule dans la tête lors d'un plaquage il y a 2 jours. Il n'a pas perdu connaissance mais semblait hébété et ne se souvenait plus du score. Depuis, il a mal à la tête, se sent « dans le brouillard », la lumière lui fait mal aux yeux, et lire sur son téléphone aggrave tout. L'examen neurologique est normal et il n'a pas mal au cou."
+   },
+   "tests": [
+    "scat"
+   ]
+  },
+  {
+   "id": "tension-headache",
+   "level": 1,
+   "affected": [
+    "Temporalis@B",
+    "Frontalis@B",
+    "Occipitalis@B",
+    "Epicranial aponeurosis@B"
+   ],
+   "involved": [
+    "Descending part of trapezius",
+    "Sternocleidomastoid",
+    "Splenius capitis",
+    "Semispinalis capitis",
+    "Rectus capitis posterior major",
+    "Rectus capitis posterior minor",
+    "Obliquus capitis inferior"
+   ],
+   "marks": [
+    "External occipital protuberance",
+    "Mastoid process"
+   ],
+   "view": [
+    -0.7,
+    0.35,
+    -0.6
+   ],
+   "radius": 0.2,
+   "refs": [
+    "Headache Classification Committee of the International Headache Society. The International Classification of Headache Disorders, 3rd edition. Cephalalgia 2018;38:1-211",
+    "Bendtsen L et al. EFNS guideline on the treatment of tension-type headache: report of an EFNS task force. Eur J Neurol 2010;17:1318-1325",
+    "Castien RF et al. Effectiveness of manual therapy for chronic tension-type headache: a pragmatic, randomised, clinical trial. Cephalalgia 2011;31:133-143",
+    "Linde K et al. Acupuncture for the prevention of tension-type headache. Cochrane Database Syst Rev 2016;4:CD007587"
+   ],
+   "en": {
+    "name": "Tension-type headache",
+    "aka": "TTH; episodic or chronic tension-type headache",
+    "summary": "The most common headache: a bilateral, pressing or tightening pain (a band around the head), mild to moderate, not worsened by routine activity, without nausea (light or noise sensitivity, but not both). Episodic (fewer than 15 days a month) or chronic (15 days or more for over 3 months). The pericranial muscles are often tender; in chronic forms central sensitisation plays a large part. Simple painkillers treat the attacks (beware of medication-overuse headache); exercise, manual therapy, relaxation and stress management help, and amitriptyline or acupuncture prevent chronic forms.",
+    "sections": {
+     "causes": [
+      "Stress and mental tension, poor sleep, skipped meals, dehydration",
+      "Long sustained postures (screen work)",
+      "Anxiety, depression",
+      "Medication overuse: simple painkillers on 15 or more days a month (10 or more for triptans and combinations)"
+     ],
+     "symptoms": [
+      "Pressing, tight band across the forehead, temples, back of the head and neck",
+      "Lasts 30 minutes to 7 days; mild to moderate, can keep working",
+      "No nausea or vomiting; perhaps light or noise sensitivity but not both",
+      "Not worse climbing stairs"
+     ],
+     "exam": [
+      "Neurological examination normal",
+      "Manual palpation of the pericranial muscles (frontalis, temporalis, masseter, sternocleidomastoid, trapezius, suboccipitals): tenderness",
+      "Neck examination: range of motion, flexion-rotation test (C1-C2, for cervicogenic headache), craniocervical flexion test",
+      "Workstation and posture; headache diary; count the painkiller days"
+     ],
+     "imaging": [
+      "Not needed with typical features and a normal examination",
+      "MRI only with red flags (SNNOOP10)"
+     ],
+     "differential": [
+      "Migraine (one-sided, throbbing, nausea, worse with activity)",
+      "Cervicogenic headache (one-sided, provoked by neck movement)",
+      "Medication-overuse headache",
+      "Temporomandibular disorder",
+      "Giant cell arteritis (after 50)",
+      "Raised intracranial pressure, tumour; sinusitis; sleep apnoea (morning headache)"
+     ],
+     "treatment": [
+      "Explain it is benign; headache diary; limit painkillers to fewer than about 10 to 15 days a month",
+      "Attacks: paracetamol, ibuprofen or aspirin",
+      "Physiotherapy: neck and shoulder strength and endurance (deep neck flexors), general aerobic exercise, manual therapy (cervical mobilisation, soft tissue, trigger points), posture and workstation advice; a combined approach works best",
+      "Relaxation, EMG biofeedback, stress management, cognitive behavioural therapy; sleep hygiene; regular exercise",
+      "Chronic form: amitriptyline first (mirtazapine or venlafaxine next); acupuncture"
+     ],
+     "redflags": [
+      "Sudden thunderclap headache",
+      "A new headache after 50, or a progressive change in pattern",
+      "Fever, stiff neck, rash; neurological deficit, confusion, seizure",
+      "Worse lying down, coughing or straining (raised pressure); papilloedema",
+      "Pregnancy, cancer or immunosuppression; jaw claudication or scalp tenderness (giant cell arteritis)"
+     ],
+     "prognosis": "Episodic tension-type headache is benign and often improves; the chronic form is more persistent, especially with medication overuse, anxiety or poor sleep, but responds to combined treatment."
+    },
+    "case": "A 35-year-old accountant in tax season has had a pressing 'tight band' headache on both sides of her head most afternoons for two months. She keeps working, has no nausea, light does not bother her and climbing stairs does not make it worse. The back of her neck and her shoulders are tender, her neurological examination is normal, and she takes paracetamol about 3 days a week."
+   },
+   "fr": {
+    "name": "Céphalée de tension",
+    "aka": "Céphalée de tension épisodique ou chronique",
+    "summary": "La céphalée la plus fréquente : une douleur bilatérale, en pression ou en étau (un bandeau autour de la tête), légère à modérée, non aggravée par l'activité courante, sans nausée (gêne à la lumière ou au bruit, mais pas les deux). Épisodique (moins de 15 jours par mois) ou chronique (15 jours ou plus pendant plus de 3 mois). Les muscles péricrâniens sont souvent sensibles ; dans les formes chroniques, la sensibilisation centrale joue un grand rôle. Les antalgiques simples traitent les crises (attention à la céphalée par abus médicamenteux) ; l'exercice, la thérapie manuelle, la relaxation et la gestion du stress aident, et l'amitriptyline ou l'acupuncture préviennent les formes chroniques.",
+    "sections": {
+     "causes": [
+      "Stress et tension psychique, mauvais sommeil, repas sautés, déshydratation",
+      "Postures prolongées (travail sur écran)",
+      "Anxiété, dépression",
+      "Abus médicamenteux : antalgiques simples 15 jours ou plus par mois (10 ou plus pour les triptans et associations)"
+     ],
+     "symptoms": [
+      "Douleur en pression, en bandeau sur le front, les tempes, l'arrière de la tête et la nuque",
+      "Dure de 30 minutes à 7 jours ; légère à modérée, permet de travailler",
+      "Pas de nausée ni de vomissement ; parfois gêne à la lumière ou au bruit mais pas les deux",
+      "Non aggravée par la montée des escaliers"
+     ],
+     "exam": [
+      "Examen neurologique normal",
+      "Palpation manuelle des muscles péricrâniens (frontal, temporal, masséter, sterno-cléido-mastoïdien, trapèze, sous-occipitaux) : sensibilité",
+      "Examen cervical : mobilité, test de flexion-rotation (C1-C2, pour la céphalée cervicogénique), test de flexion cranio-cervicale",
+      "Poste de travail et posture ; agenda des céphalées ; compter les jours de prise d'antalgiques"
+     ],
+     "imaging": [
+      "Inutile si le tableau est typique et l'examen normal",
+      "IRM seulement en présence de drapeaux rouges (SNNOOP10)"
+     ],
+     "differential": [
+      "Migraine (unilatérale, pulsatile, nausées, aggravée par l'effort)",
+      "Céphalée cervicogénique (unilatérale, provoquée par les mouvements du cou)",
+      "Céphalée par abus médicamenteux",
+      "Dysfonctionnement de l'appareil manducateur",
+      "Maladie de Horton (après 50 ans)",
+      "Hypertension intracrânienne, tumeur ; sinusite ; apnées du sommeil (céphalée du matin)"
+     ],
+     "treatment": [
+      "Expliquer qu'elle est bénigne ; agenda des céphalées ; limiter les antalgiques à moins de 10 à 15 jours par mois environ",
+      "Crises : paracétamol, ibuprofène ou aspirine",
+      "Kinésithérapie : renforcement et endurance du cou et des épaules (fléchisseurs profonds), exercice aérobie général, thérapie manuelle (mobilisations cervicales, tissus mous, points gâchettes), conseils de posture et de poste de travail ; une approche combinée est la plus efficace",
+      "Relaxation, biofeedback EMG, gestion du stress, thérapie cognitivo-comportementale ; hygiène du sommeil ; activité physique régulière",
+      "Forme chronique : amitriptyline en premier (puis mirtazapine ou venlafaxine) ; acupuncture"
+     ],
+     "redflags": [
+      "Céphalée brutale « en coup de tonnerre »",
+      "Nouvelle céphalée après 50 ans, ou changement progressif du profil",
+      "Fièvre, raideur de nuque, purpura ; déficit neurologique, confusion, convulsion",
+      "Aggravée en position couchée, à la toux ou à l'effort de poussée (hypertension intracrânienne) ; œdème papillaire",
+      "Grossesse, cancer ou immunodépression ; claudication de la mâchoire ou sensibilité du cuir chevelu (maladie de Horton)"
+     ],
+     "prognosis": "La céphalée de tension épisodique est bénigne et s'améliore souvent ; la forme chronique est plus tenace, surtout avec un abus médicamenteux, une anxiété ou un mauvais sommeil, mais répond au traitement combiné."
+    },
+    "case": "Une comptable de 35 ans, en pleine période fiscale, a depuis deux mois presque tous les après-midi une céphalée en « bandeau serré » des deux côtés de la tête. Elle continue à travailler, n'a pas de nausée, la lumière ne la gêne pas et monter les escaliers ne l'aggrave pas. Sa nuque et ses épaules sont sensibles, l'examen neurologique est normal, et elle prend du paracétamol environ 3 jours par semaine."
+   }
+  }
+ ],
+ "tests": [
+  {
+   "id": "dix-hallpike",
+   "level": 1,
+   "tested": [
+    "Vestibulocochlear nerve VIII"
+   ],
+   "involved": [
+    "Vestibular nerve",
+    "Oculomotor nerve III"
+   ],
+   "marks": [
+    "Mastoid process"
+   ],
+   "frames": [],
+   "conditions": [
+    "bppv"
+   ],
+   "view": [
+    -1,
+    0.1,
+    0.3
+   ],
+   "refs": [
+    "Dix MR, Hallpike CS. The pathology, symptomatology and diagnosis of certain common disorders of the vestibular system. Proc R Soc Med 1952;45:341-354",
+    "Bhattacharyya N et al. Clinical practice guideline: benign paroxysmal positional vertigo (update). Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47",
+    "von Brevern M et al. Benign paroxysmal positional vertigo: diagnostic criteria. J Vestib Res 2015;25:105-117"
+   ],
+   "en": {
+    "name": "Dix-Hallpike test",
+    "aka": "Dix-Hallpike manoeuvre",
+    "purpose": "Posterior canal BPPV",
+    "how": [
+     "Patient sitting on the couch, legs out in front, head turned 45° to the side tested",
+     "The examiner holds the head and brings the patient quickly onto the back, the head hanging about 20° below the horizontal, still turned",
+     "Hold for at least 30 seconds watching the eyes (Frenzel or video goggles if available)",
+     "Sit the patient back up (the nystagmus may reverse), then test the other side"
+    ],
+    "positive": "After a delay of a few seconds, vertigo with a torsional, upbeating nystagmus (the top of the eye beats towards the lower ear) lasting less than a minute and fading with repetition: posterior canal BPPV of the lower ear",
+    "notes": [
+     "The bedside reference test; sensitivity about 80% and specificity about 75%",
+     "Check the neck first (extension and rotation); with a stiff neck or a vascular risk, use the side-lying test (the Sémont position)",
+     "Atypical nystagmus (pure downbeat, no delay, does not fade) suggests a central cause",
+     "The head cannot move and the body does not lie down on the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Manœuvre de Dix-Hallpike",
+    "aka": "Test de Dix et Hallpike",
+    "purpose": "VPPB du canal postérieur",
+    "how": [
+     "Patient assis sur la table, jambes allongées, tête tournée de 45° vers le côté testé",
+     "L'examinateur tient la tête et allonge rapidement le patient sur le dos, la tête en extension d'environ 20° sous l'horizontale, toujours tournée",
+     "Maintenir au moins 30 secondes en observant les yeux (lunettes de Frenzel ou vidéo si possible)",
+     "Rasseoir le patient (le nystagmus peut s'inverser), puis tester l'autre côté"
+    ],
+    "positive": "Après une latence de quelques secondes, vertige avec un nystagmus torsionnel battant vers le haut (le pôle supérieur de l'œil bat vers l'oreille du dessous), durant moins d'une minute et s'épuisant à la répétition : VPPB du canal postérieur de l'oreille du dessous",
+    "notes": [
+     "Le test de référence au lit du patient ; sensibilité d'environ 80 % et spécificité d'environ 75 %",
+     "Vérifier d'abord le cou (extension et rotation) ; si le cou est raide ou en cas de risque vasculaire, utiliser le test en décubitus latéral (la position de Sémont)",
+     "Un nystagmus atypique (vertical inférieur pur, sans latence, non épuisable) évoque une cause centrale",
+     "La tête ne bouge pas et le corps ne s'allonge pas sur le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "supine-roll",
+   "level": 3,
+   "tested": [
+    "Vestibulocochlear nerve VIII"
+   ],
+   "involved": [
+    "Vestibular nerve",
+    "Abducens nerve VI"
+   ],
+   "marks": [
+    "Mastoid process"
+   ],
+   "frames": [],
+   "conditions": [
+    "bppv"
+   ],
+   "view": [
+    -1,
+    0.1,
+    0.3
+   ],
+   "refs": [
+    "Bhattacharyya N et al. Clinical practice guideline: benign paroxysmal positional vertigo (update). Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47",
+    "von Brevern M et al. Benign paroxysmal positional vertigo: diagnostic criteria. J Vestib Res 2015;25:105-117"
+   ],
+   "en": {
+    "name": "Supine roll test",
+    "aka": "Pagnini-McClure manoeuvre",
+    "purpose": "Horizontal (lateral) canal BPPV",
+    "how": [
+     "Patient on the back, head flexed about 30° on a pillow",
+     "Turn the head quickly 90° to one side and watch the eyes for 30 to 60 seconds",
+     "Bring the head back to the middle, wait, then turn it to the other side"
+    ],
+    "positive": "A horizontal nystagmus on both sides: beating towards the ground (geotropic, canalolithiasis: the affected ear is the side with the stronger nystagmus) or away from it (apogeotropic, cupulolithiasis: the affected ear is the side with the weaker nystagmus)",
+    "notes": [
+     "Horizontal canal BPPV is about 10 to 15% of BPPV; do this test when the Dix-Hallpike is negative but the history is positional",
+     "Telling the side can be difficult",
+     "Not shown on the model (the head does not move)"
+    ]
+   },
+   "fr": {
+    "name": "Test de Pagnini-McClure",
+    "aka": "Test du roulis en décubitus (supine roll test)",
+    "purpose": "VPPB du canal horizontal (latéral)",
+    "how": [
+     "Patient sur le dos, tête fléchie d'environ 30° sur un oreiller",
+     "Tourner rapidement la tête de 90° d'un côté et observer les yeux 30 à 60 secondes",
+     "Ramener la tête au milieu, attendre, puis la tourner de l'autre côté"
+    ],
+    "positive": "Un nystagmus horizontal des deux côtés : battant vers le sol (géotropique, canalolithiase : l'oreille atteinte est du côté du nystagmus le plus fort) ou vers le haut (agéotropique, cupulolithiase : l'oreille atteinte est du côté du nystagmus le plus faible)",
+    "notes": [
+     "Le VPPB du canal horizontal représente environ 10 à 15 % des VPPB ; faire ce test quand le Dix-Hallpike est négatif mais que l'histoire est positionnelle",
+     "Le côté atteint peut être difficile à déterminer",
+     "Non montré sur le modèle (la tête ne bouge pas)"
+    ]
+   }
+  },
+  {
+   "id": "head-impulse",
+   "level": 2,
+   "tested": [
+    "Vestibular nerve"
+   ],
+   "involved": [
+    "Vestibulocochlear nerve VIII",
+    "Oculomotor nerve III",
+    "Abducens nerve VI",
+    "Pons"
+   ],
+   "marks": [
+    "Mastoid process"
+   ],
+   "frames": [],
+   "conditions": [
+    "vestibular-neuritis"
+   ],
+   "view": [
+    -1,
+    0.1,
+    0.3
+   ],
+   "refs": [
+    "Halmagyi GM, Curthoys IS. A clinical sign of canal paresis. Arch Neurol 1988;45:737-739",
+    "Kattah JC et al. HINTS to diagnose stroke in the acute vestibular syndrome: three-step bedside oculomotor examination more sensitive than early MRI diffusion-weighted imaging. Stroke 2009;40:3504-3510",
+    "Hall CD et al. Vestibular rehabilitation for peripheral vestibular hypofunction: an updated clinical practice guideline from the Academy of Neurologic Physical Therapy of the American Physical Therapy Association. J Neurol Phys Ther 2022;46:118-177"
+   ],
+   "en": {
+    "name": "Head impulse test",
+    "aka": "Halmagyi test, head thrust test; part of HINTS",
+    "purpose": "The vestibulo-ocular reflex of each horizontal canal: unilateral peripheral vestibular loss",
+    "how": [
+     "The patient keeps the eyes on the examiner's nose",
+     "The examiner holds the head, slightly flexed, and turns it in a small (10 to 20°), very fast, unpredictable movement to one side",
+     "Watch the eyes at the end of the movement; repeat several times to each side"
+    ],
+    "positive": "The eyes move with the head and then make a catch-up saccade back to the target: loss of the vestibulo-ocular reflex on the side the head was turned to",
+    "notes": [
+     "In an acute continuous vertigo, a positive test is reassuring (peripheral); a normal test with spontaneous nystagmus is a warning sign of stroke (HINTS)",
+     "Bedside saccades can be hidden (covert); the video head impulse test is more sensitive",
+     "Never on an unstable or painful neck",
+     "Not shown on the model (the head does not move)"
+    ]
+   },
+   "fr": {
+    "name": "Test d'impulsion céphalique",
+    "aka": "Test de Halmagyi, head impulse test ; fait partie du HINTS",
+    "purpose": "Le réflexe vestibulo-oculaire de chaque canal horizontal : déficit vestibulaire périphérique unilatéral",
+    "how": [
+     "Le patient fixe le nez de l'examinateur",
+     "L'examinateur tient la tête, légèrement fléchie, et la tourne d'un petit mouvement (10 à 20°), très rapide et imprévisible, d'un côté",
+     "Observer les yeux en fin de mouvement ; répéter plusieurs fois de chaque côté"
+    ],
+    "positive": "Les yeux partent avec la tête puis font une saccade de rattrapage vers la cible : perte du réflexe vestibulo-oculaire du côté vers lequel la tête a été tournée",
+    "notes": [
+     "Devant un vertige aigu continu, un test positif rassure (périphérique) ; un test normal avec un nystagmus spontané est un signe d'alarme d'AVC (HINTS)",
+     "Au lit du patient, les saccades peuvent être cachées (covert) ; le vidéo-test (vHIT) est plus sensible",
+     "Jamais sur un cou instable ou douloureux",
+     "Non montré sur le modèle (la tête ne bouge pas)"
+    ]
+   }
+  },
+  {
+   "id": "scat",
+   "level": 2,
+   "tested": [
+    "Corpus callosum"
+   ],
+   "involved": [
+    "White matter of cerebral hemisphere",
+    "Cerebellum"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "concussion"
+   ],
+   "view": [
+    -0.75,
+    0.3,
+    0.6
+   ],
+   "refs": [
+    "Echemendia RJ et al. Introducing the Sport Concussion Assessment Tool 6 (SCAT6). Br J Sports Med 2023;57:622-631",
+    "Patricios JS et al. Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport, Amsterdam, October 2022. Br J Sports Med 2023;57:695-711"
+   ],
+   "en": {
+    "name": "SCAT6 (Sport Concussion Assessment Tool, 6th edition)",
+    "aka": "SCAT6; Child SCAT6 for ages 8 to 12",
+    "purpose": "Standardised assessment of a suspected concussion by a health professional",
+    "how": [
+     "Immediate: red flags, observable signs, Glasgow Coma Scale, cervical spine; Maddocks questions on the field",
+     "Off the field, in a quiet place: symptom checklist (22 symptoms scored 0 to 6)",
+     "Cognitive screening: orientation, immediate recall of a word list, digits backwards, months in reverse order",
+     "Coordination and balance: modified Balance Error Scoring System (feet together, single-leg and tandem stance for 20 seconds, counting errors), tandem gait, with and without a dual task",
+     "Delayed recall of the word list; compare with the athlete's baseline if there is one"
+    ],
+    "positive": "Any red flag: emergency department; any sign or symptom: suspected concussion, removed from play; scores worse than baseline support the diagnosis",
+    "notes": [
+     "For athletes aged 13 and over, best within the first 72 hours",
+     "It does not make the diagnosis on its own and a normal SCAT does not rule out a concussion: clinical judgement and serial assessment",
+     "The SCOAT6 is the office tool for follow-up",
+     "Not shown on the model"
+    ]
+   },
+   "fr": {
+    "name": "SCAT6 (Sport Concussion Assessment Tool, 6e édition)",
+    "aka": "SCAT6 ; Child SCAT6 de 8 à 12 ans",
+    "purpose": "Évaluation standardisée d'une commotion suspectée par un professionnel de santé",
+    "how": [
+     "Immédiatement : drapeaux rouges, signes observables, score de Glasgow, rachis cervical ; questions de Maddocks sur le terrain",
+     "Hors du terrain, au calme : liste de symptômes (22 symptômes cotés de 0 à 6)",
+     "Dépistage cognitif : orientation, rappel immédiat d'une liste de mots, chiffres à l'envers, mois de l'année à rebours",
+     "Coordination et équilibre : Balance Error Scoring System modifié (pieds joints, unipodal et tandem pendant 20 secondes, en comptant les erreurs), marche en tandem, avec et sans double tâche",
+     "Rappel différé de la liste de mots ; comparer au bilan de référence du sportif s'il existe"
+    ],
+    "positive": "Tout drapeau rouge : urgences ; tout signe ou symptôme : commotion suspectée, sortie du jeu ; des scores moins bons que la référence soutiennent le diagnostic",
+    "notes": [
+     "Pour les sportifs de 13 ans et plus, idéalement dans les 72 premières heures",
+     "Il ne fait pas le diagnostic à lui seul et un SCAT normal n'élimine pas une commotion : jugement clinique et évaluations répétées",
+     "Le SCOAT6 est l'outil de suivi au cabinet",
+     "Non montré sur le modèle"
+    ]
+   }
+  },
+  {
+   "id": "mouth-opening",
+   "level": 2,
+   "tested": [
+    "Articular disc of temporomandibular joint"
+   ],
+   "involved": [
+    "Superficial part of masseter",
+    "Temporalis",
+    "Inferior head of lateral pterygoid",
+    "Medial pterygoid"
+   ],
+   "marks": [
+    "Condylar process of mandible",
+    "Mental protuberance"
+   ],
+   "frames": [],
+   "conditions": [
+    "tmd"
+   ],
+   "view": [
+    -1,
+    0.1,
+    0.3
+   ],
+   "refs": [
+    "Schiffman E et al. Diagnostic Criteria for Temporomandibular Disorders (DC/TMD) for clinical and research applications. J Oral Facial Pain Headache 2014;28:6-27",
+    "Zawawi KH, Al-Badawi EA, Lobo SL, Melis M, Mehta NR. An index for the measurement of normal maximum mouth opening. J Can Dent Assoc 2003;69:737-741"
+   ],
+   "en": {
+    "name": "Mouth opening measurement",
+    "aka": "Maximal interincisal opening; three-finger test",
+    "purpose": "Jaw range of motion and the path of opening in temporomandibular disorders",
+    "how": [
+     "Patient sitting upright, head neutral",
+     "Ask to open as wide as possible without pain, then as wide as possible despite pain; then the examiner gently assists",
+     "Measure the distance between the upper and lower incisor edges with a ruler (adding the vertical overlap of the teeth)",
+     "Watch the path: straight, S-shaped deviation returning to the midline, or deflection to one side; measure lateral movements and protrusion"
+    ],
+    "positive": "Less than 40 mm is limited (normal about 40 to 60 mm, about three fingers); limited opening (about 25 to 30 mm) with deflection to one side suggests a disc displacement without reduction on that side; reproduction of the familiar pain",
+    "notes": [
+     "A ruler measurement is reliable and quick; the DC/TMD uses 40 mm",
+     "Lateral movements under about 7 mm are also limited",
+     "The jaw cannot move on the model"
+    ]
+   },
+   "fr": {
+    "name": "Mesure de l'ouverture buccale",
+    "aka": "Ouverture interincisive maximale ; test des trois doigts",
+    "purpose": "L'amplitude de la mâchoire et le trajet d'ouverture dans les dysfonctionnements de l'appareil manducateur",
+    "how": [
+     "Patient assis droit, tête en position neutre",
+     "Demander d'ouvrir le plus possible sans douleur, puis le plus possible malgré la douleur ; puis l'examinateur assiste doucement",
+     "Mesurer la distance entre les bords des incisives supérieures et inférieures avec une réglette (en ajoutant le recouvrement vertical)",
+     "Observer le trajet : rectiligne, déviation en baïonnette qui revient dans l'axe, ou déflexion d'un côté ; mesurer les diductions et la propulsion"
+    ],
+    "positive": "Moins de 40 mm est limité (normale d'environ 40 à 60 mm, environ trois doigts) ; une ouverture limitée (25 à 30 mm environ) avec déflexion d'un côté évoque une luxation discale non réductible de ce côté ; reproduction de la douleur habituelle",
+    "notes": [
+     "La mesure à la réglette est fiable et rapide ; les DC/TMD utilisent 40 mm",
+     "Des diductions de moins de 7 mm environ sont aussi limitées",
+     "La mâchoire ne peut pas bouger sur le modèle"
+    ]
+   }
+  }
+ ]
+}

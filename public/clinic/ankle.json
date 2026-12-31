@@ -3,6 +3,7 @@
   "id": "ankle",
   "en": "Ankle & foot",
   "fr": "Cheville et pied",
+  "domain": "msk",
   "limb": {
    "follow": "foot.R",
    "radius": 0.17,
@@ -12,6 +13,7 @@
  "conditions": [
   {
    "id": "lateral-sprain",
+   "level": 1,
    "affected": [
     "Anterior talofibular ligament"
    ],
@@ -159,6 +161,7 @@
   },
   {
    "id": "high-sprain",
+   "level": 3,
    "affected": [
     "Anterior tibiofibular ligament"
    ],
@@ -300,6 +303,7 @@
   },
   {
    "id": "ankle-fracture",
+   "level": 1,
    "affected": [
     "Fibula"
    ],
@@ -438,6 +442,7 @@
   },
   {
    "id": "achilles-tendinopathy",
+   "level": 1,
    "affected": [
     "Calcaneal tendon"
    ],
@@ -575,6 +580,7 @@
   },
   {
    "id": "achilles-rupture",
+   "level": 2,
    "affected": [
     "Calcaneal tendon"
    ],
@@ -711,6 +717,7 @@
   },
   {
    "id": "plantar-heel-pain",
+   "level": 2,
    "affected": [],
    "involved": [
     "Flexor digitorum brevis",
@@ -843,6 +850,7 @@
   },
   {
    "id": "ptt-dysfunction",
+   "level": 3,
    "affected": [
     "Tibialis posterior"
    ],
@@ -972,13 +980,1008 @@
    },
    "tests": [
     "heel-raise",
-    "too-many-toes"
+    "too-many-toes",
+    "jack-test"
+   ]
+  },
+  {
+   "id": "sever",
+   "level": 2,
+   "affected": [
+    "Calcaneus"
+   ],
+   "involved": [
+    "Calcaneal tendon",
+    "Flexor digitorum brevis",
+    "Abductor hallucis"
+   ],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "view": [
+    0.6,
+    0.2,
+    -0.75
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": 15
+     },
+     {
+      "ankle.R/flex": -35
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Running and jumping: at each push-off the calf pulls on the back of the heel through the Achilles tendon, and the heel takes the impact on landing, irritating its growth cartilage.",
+    "fr": "Course et sauts : à chaque impulsion, le mollet tire sur l'arrière du talon par le tendon d'Achille, et le talon encaisse le choc à la réception, ce qui irrite son cartilage de croissance."
+   },
+   "refs": [
+    "Micheli LJ, Ireland ML. Prevention and management of calcaneal apophysitis in children: an overuse syndrome. J Pediatr Orthop 1987;7:34-38",
+    "Scharfbillig RW, Jones S, Scutter SD. Sever's disease: what does the literature really tell us? J Am Podiatr Med Assoc 2008;98:212-223",
+    "James AM, Williams CM, Haines TP. Effectiveness of interventions in reducing pain and maintaining physical activity in children and adolescents with calcaneal apophysitis (Sever's disease): a systematic review. J Foot Ankle Res 2013;6:16",
+    "Wiegerinck JI et al. Treatment of calcaneal apophysitis: wait and see versus orthotic device versus physical therapy: a pragmatic therapeutic randomized clinical trial. J Pediatr Orthop 2016;36:152-157"
+   ],
+   "en": {
+    "name": "Sever disease",
+    "aka": "Calcaneal apophysitis",
+    "summary": "The most common cause of heel pain in children: a traction and impact irritation of the growth cartilage (apophysis) at the back of the heel, where the Achilles tendon and the plantar fascia attach. It affects active children of about 8 to 14, boys more often, often both heels, during a growth spurt or a rise in sport. Like Osgood-Schlatter disease at the knee, it is benign and settles with growth; treatment is load management, heel cushioning and exercise.",
+    "sections": {
+     "causes": [
+      "Running and jumping sports (football, basketball, gymnastics), especially on hard ground or in studded boots",
+      "A growth spurt with a tight calf, a rise in training load, overweight"
+     ],
+     "symptoms": [
+      "Pain at the back and sides of the heel, during and after sport",
+      "Limping or walking on tiptoe after activity",
+      "No pain at rest or at night"
+     ],
+     "exam": [
+      "Pain when the back of the heel is squeezed from both sides (calcaneal squeeze test)",
+      "Tenderness at the back of the heel, below the Achilles tendon's insertion",
+      "Pain standing on tiptoe or on the heels; often a tight calf (less dorsiflexion with the knee straight)"
+     ],
+     "imaging": [
+      "Usually none: the diagnosis is clinical; a dense, fragmented apophysis on X-ray is normal at this age",
+      "X-ray or MRI if one-sided with night pain, swelling or fever (stress fracture, infection, tumour)"
+     ],
+     "differential": [
+      "Calcaneal stress fracture",
+      "Achilles insertion problems, retrocalcaneal bursitis",
+      "Plantar heel pain (older adolescents)",
+      "Osteomyelitis, bone cyst or tumour",
+      "Juvenile arthritis with enthesitis (several sites)"
+     ],
+     "treatment": [
+      "Education and reassurance; load management with pain as the guide (less jumping and running, not complete rest)",
+      "Heel cups or raises and well-cushioned shoes ease the pain; in one trial, waiting, a heel insert and physiotherapy all relieved it similarly",
+      "Physiotherapy: calf stretching, progressive calf and foot strengthening, then a gradual return to running and jumping",
+      "Ice and simple painkillers for flares; a short time in a walking boot only for severe cases"
+     ],
+     "redflags": [
+      "Night pain, fever, a red swollen heel: infection or tumour",
+      "Pain in several joints or tendon insertions, morning stiffness: juvenile arthritis",
+      "Pain after a fall from a height: calcaneal fracture"
+     ],
+     "prognosis": "It settles within weeks to months with load management and disappears when the apophysis fuses (around 14 to 16 years). It can return with growth spurts or busy seasons, without lasting consequences."
+    },
+    "case": "A 10-year-old boy who plays football on artificial grass has had pain at the back of both heels for six weeks; he limps after matches. Squeezing the back of his heels from both sides is painful, and his calves are tight. He has no pain at night and is otherwise well."
+   },
+   "fr": {
+    "name": "Maladie de Sever",
+    "aka": "Apophysite calcanéenne postérieure, talalgie de croissance",
+    "summary": "La cause la plus fréquente de talalgie chez l'enfant : une irritation, par traction et par chocs, du cartilage de croissance (apophyse) de l'arrière du talon, où s'insèrent le tendon d'Achille et l'aponévrose plantaire. Elle touche les enfants sportifs d'environ 8 à 14 ans, plus souvent les garçons, souvent les deux talons, lors d'une poussée de croissance ou d'une augmentation du sport. Comme la maladie d'Osgood-Schlatter au genou, elle est bénigne et guérit avec la croissance ; le traitement repose sur la gestion de la charge, l'amorti du talon et les exercices.",
+    "sections": {
+     "causes": [
+      "Sports de course et de saut (football, basket, gymnastique), surtout sur sol dur ou avec des crampons",
+      "Poussée de croissance avec un mollet raide, augmentation de la charge d'entraînement, surpoids"
+     ],
+     "symptoms": [
+      "Douleur de l'arrière et des côtés du talon, pendant et après le sport",
+      "Boiterie ou marche sur la pointe des pieds après l'activité",
+      "Pas de douleur au repos ni la nuit"
+     ],
+     "exam": [
+      "Douleur quand on comprime l'arrière du talon des deux côtés (test de compression du calcanéus)",
+      "Douleur à la palpation de l'arrière du talon, sous l'insertion du tendon d'Achille",
+      "Douleur sur la pointe des pieds ou sur les talons ; souvent un mollet raide (flexion dorsale diminuée genou tendu)"
+     ],
+     "imaging": [
+      "En général aucune : le diagnostic est clinique ; une apophyse dense et fragmentée à la radiographie est normale à cet âge",
+      "Radiographie ou IRM si unilatérale avec douleur nocturne, gonflement ou fièvre (fracture de fatigue, infection, tumeur)"
+     ],
+     "differential": [
+      "Fracture de fatigue du calcanéus",
+      "Atteinte de l'insertion du tendon d'Achille, bursite rétro-calcanéenne",
+      "Talalgie plantaire (grands adolescents)",
+      "Ostéomyélite, kyste ou tumeur osseuse",
+      "Arthrite juvénile avec enthésites (plusieurs sites)"
+     ],
+     "treatment": [
+      "Éducation et réassurance ; gestion de la charge guidée par la douleur (moins de sauts et de course, pas de repos complet)",
+      "Talonnettes ou coussinets et chaussures bien amortissantes soulagent ; dans un essai, l'attente, une talonnette et la kinésithérapie ont soulagé de façon comparable",
+      "Kinésithérapie : étirement du mollet, renforcement progressif du mollet et du pied, puis reprise progressive de la course et des sauts",
+      "Glace et antalgiques simples lors des poussées ; une botte de marche peu de temps seulement dans les formes sévères"
+     ],
+     "redflags": [
+      "Douleur nocturne, fièvre, talon rouge et gonflé : infection ou tumeur",
+      "Douleurs de plusieurs articulations ou insertions tendineuses, raideur matinale : arthrite juvénile",
+      "Douleur après une chute d'un lieu élevé : fracture du calcanéus"
+     ],
+     "prognosis": "Elle disparaît en quelques semaines à quelques mois avec la gestion de la charge, et définitivement à la fusion de l'apophyse (vers 14 à 16 ans). Elle peut revenir lors des poussées de croissance ou des saisons chargées, sans séquelle."
+    },
+    "case": "Un garçon de 10 ans qui joue au football sur terrain synthétique a mal à l'arrière des deux talons depuis six semaines ; il boite après les matchs. La compression de l'arrière des talons des deux côtés est douloureuse, et ses mollets sont raides. Il n'a pas mal la nuit et va bien par ailleurs."
+   },
+   "tests": [
+    "calcaneal-squeeze"
+   ]
+  },
+  {
+   "id": "hallux-valgus",
+   "level": 2,
+   "affected": [
+    "First metatarsal bone",
+    "Proximal phalanx of big toe"
+   ],
+   "involved": [
+    "Abductor hallucis",
+    "Oblique head of adductor hallucis",
+    "Transverse head of adductor hallucis",
+    "Sesamoid bone of foot",
+    "Extensor hallucis longus"
+   ],
+   "marks": [
+    "Head of first metatarsal"
+   ],
+   "view": [
+    0.55,
+    0.75,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": -30
+     },
+     {
+      "ankle.R/flex": -30
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Push-off in walking bends the big toe up and presses the bunion against the shoe. The model's toes cannot move.",
+    "fr": "Le déroulé du pas en fin d'appui relève le gros orteil et appuie l'oignon contre la chaussure. Les orteils du modèle ne bougent pas."
+   },
+   "refs": [
+    "Nix S, Smith M, Vicenzino B. Prevalence of hallux valgus in the general population: a systematic review and meta-analysis. J Foot Ankle Res 2010;3:21",
+    "Coughlin MJ, Jones CP. Hallux valgus: demographics, etiology, and radiographic assessment. Foot Ankle Int 2007;28:759-777",
+    "Torkki M et al. Surgery vs orthosis vs watchful waiting for hallux valgus: a randomized controlled trial. JAMA 2001;285:2474-2480",
+    "Ferrari J, Higgins JP, Prior TD. Interventions for treating hallux valgus (abductovalgus) and bunions. Cochrane Database Syst Rev 2004;(1):CD000964"
+   ],
+   "en": {
+    "name": "Hallux valgus",
+    "aka": "Bunion",
+    "summary": "The big toe drifts toward the second toe while the first metatarsal deviates the other way, so that its head sticks out on the inner side of the foot (the bunion). Very common, especially in women and with age (about a quarter of adults, more after 65), and often familial. The sesamoids slide outward, the abductor hallucis slips under the toe and loses its pull, and the adductor hallucis keeps pulling the toe out of line. It causes pain in shoes, pain under the other metatarsal heads (transfer metatarsalgia), lesser toe deformities and, in older people, a higher risk of falls.",
+    "sections": {
+     "causes": [
+      "Family history (strong), female sex, age",
+      "Narrow pointed shoes and high heels (they aggravate it more than cause it)",
+      "Flatfoot, ligament laxity, rheumatoid arthritis, neuromuscular disease"
+     ],
+     "symptoms": [
+      "A bump on the inner side of the big toe joint, red and painful in shoes (bursitis)",
+      "Pain and calluses under the second and third metatarsal heads",
+      "A second toe that rides over the big toe or claws; difficulty finding shoes"
+     ],
+     "exam": [
+      "Hallux valgus angle (Manchester scale) and whether the toe can be brought back into line by hand",
+      "Range and pain of the first MTP joint (stiffness suggests arthritis), sesamoid tenderness",
+      "Calluses, lesser toe deformities, flatfoot, hypermobility of the first ray",
+      "Sensation (the digital nerve can be irritated over the bump)"
+     ],
+     "imaging": [
+      "Standing X-rays: hallux valgus angle (normal under 15°) and intermetatarsal angle (normal under 9°), joint wear, position of the sesamoids",
+      "Used to plan surgery, not needed for conservative care"
+     ],
+     "differential": [
+      "Hallux rigidus (first MTP osteoarthritis: stiffness, a bump on top of the joint)",
+      "Gout (acute, red, hot first MTP joint)",
+      "Rheumatoid arthritis",
+      "Sesamoiditis, Morton's neuroma, metatarsal stress fracture"
+     ],
+     "treatment": [
+      "Conservative: wide, soft shoes with a deep toe box, no high heels; bunion pads, toe spacers, insoles for metatarsalgia; they ease symptoms but do not correct the deformity",
+      "Physiotherapy: abductor hallucis and intrinsic foot muscle exercises, first MTP mobilisation, balance and gait work in older people (fall prevention)",
+      "Surgery for lasting pain: osteotomy of the first metatarsal (such as scarf or chevron, including percutaneous techniques), sometimes of the phalanx; fusion for severe or arthritic cases",
+      "After surgery: a post-operative shoe with weight on the heel for about 6 weeks, then mobilisation of the toe, scar and swelling care, and gait retraining"
+     ],
+     "redflags": [
+      "Red, hot, very painful joint with fever: septic arthritis or gout",
+      "An ulcer over the bunion in a diabetic foot",
+      "Numbness or poor circulation of the foot (before surgery)"
+     ],
+     "prognosis": "The deformity tends to worsen slowly. Surgery relieves pain in most patients (about 85% are satisfied), with some recurrence and stiffness of the toe, and recovery takes 3 to 6 months. In a Finnish trial, surgery did better than insoles or waiting at one year."
+    },
+    "case": "A 62-year-old woman has a painful red bump on the inner side of her right big toe joint that rubs in her shoes. Her big toe drifts toward the second toe, which now rides over it, and she has a callus under the second metatarsal head. The joint moves freely and is not hot."
+   },
+   "fr": {
+    "name": "Hallux valgus",
+    "aka": "Oignon",
+    "summary": "Le gros orteil dévie vers le deuxième orteil tandis que le premier métatarsien dévie en sens inverse, si bien que sa tête fait saillie sur le bord médial du pied (l'oignon, ou exostose). Très fréquent, surtout chez la femme et avec l'âge (environ un adulte sur quatre, davantage après 65 ans), souvent familial. Les sésamoïdes glissent en dehors, l'abducteur de l'hallux passe sous l'orteil et perd son action, et l'adducteur de l'hallux continue de tirer l'orteil en dehors de l'axe. Il cause des douleurs dans la chaussure, des douleurs sous les autres têtes métatarsiennes (métatarsalgies de transfert), des déformations des orteils latéraux et, chez le sujet âgé, un risque de chute accru.",
+    "sections": {
+     "causes": [
+      "Antécédents familiaux (forts), sexe féminin, âge",
+      "Chaussures étroites et pointues, talons hauts (ils aggravent plus qu'ils ne causent)",
+      "Pied plat, hyperlaxité ligamentaire, polyarthrite rhumatoïde, maladie neuromusculaire"
+     ],
+     "symptoms": [
+      "Bosse sur la face médiale de l'articulation du gros orteil, rouge et douloureuse dans la chaussure (bursite)",
+      "Douleurs et durillons sous les deuxième et troisième têtes métatarsiennes",
+      "Deuxième orteil qui chevauche le gros orteil ou en griffe ; difficulté à se chausser"
+     ],
+     "exam": [
+      "Angle d'hallux valgus (échelle de Manchester) et réductibilité manuelle de la déviation",
+      "Amplitude et douleur de la métatarso-phalangienne du gros orteil (une raideur évoque une arthrose), douleur des sésamoïdes",
+      "Durillons, déformations des orteils latéraux, pied plat, hypermobilité du premier rayon",
+      "Sensibilité (le nerf digital peut être irrité sur l'exostose)"
+     ],
+     "imaging": [
+      "Radiographies en charge : angle d'hallux valgus (normal sous 15°) et angle intermétatarsien (normal sous 9°), arthrose, position des sésamoïdes",
+      "Utiles pour préparer la chirurgie, inutiles pour le traitement conservateur"
+     ],
+     "differential": [
+      "Hallux rigidus (arthrose métatarso-phalangienne : raideur, bosse dorsale)",
+      "Goutte (métatarso-phalangienne rouge et chaude, aiguë)",
+      "Polyarthrite rhumatoïde",
+      "Sésamoïdite, névrome de Morton, fracture de fatigue métatarsienne"
+     ],
+     "treatment": [
+      "Conservateur : chaussures larges et souples à l'avant-pied haut, pas de talons hauts ; protections de l'oignon, écarteurs d'orteils, semelles pour les métatarsalgies ; ils soulagent mais ne corrigent pas la déformation",
+      "Kinésithérapie : exercices de l'abducteur de l'hallux et des muscles intrinsèques du pied, mobilisation de la métatarso-phalangienne, équilibre et marche chez le sujet âgé (prévention des chutes)",
+      "Chirurgie pour une douleur persistante : ostéotomie du premier métatarsien (type scarf ou chevron, y compris par voie percutanée), parfois de la phalange ; arthrodèse pour les formes sévères ou arthrosiques",
+      "Après la chirurgie : chaussure postopératoire avec appui talonnier pendant environ 6 semaines, puis mobilisation de l'orteil, soins de la cicatrice et de l'œdème, rééducation de la marche"
+     ],
+     "redflags": [
+      "Articulation rouge, chaude, très douloureuse avec fièvre : arthrite septique ou goutte",
+      "Ulcère sur l'oignon chez un patient diabétique",
+      "Pied engourdi ou mal vascularisé (avant une chirurgie)"
+     ],
+     "prognosis": "La déformation tend à s'aggraver lentement. La chirurgie soulage la plupart des patients (environ 85 % sont satisfaits), avec quelques récidives et une raideur de l'orteil, et la récupération prend 3 à 6 mois. Dans un essai finlandais, la chirurgie a fait mieux que les orthèses ou l'abstention à un an."
+    },
+    "case": "Une femme de 62 ans a une bosse rouge et douloureuse sur la face médiale de l'articulation du gros orteil droit, qui frotte dans ses chaussures. Son gros orteil dévie vers le deuxième, qui le chevauche maintenant, et elle a un durillon sous la deuxième tête métatarsienne. L'articulation est mobile et n'est pas chaude."
+   },
+   "tests": [
+    "first-mtp-exam"
+   ]
+  },
+  {
+   "id": "morton-neuroma",
+   "level": 2,
+   "affected": [
+    "Common plantar digital branches of medial plantar nerve"
+   ],
+   "involved": [
+    "Common plantar digital branches of lateral plantar nerve",
+    "Deep transverse metatarsal ligament",
+    "Third metatarsal bone",
+    "Fourth metatarsal bone"
+   ],
+   "marks": [],
+   "view": [
+    0.35,
+    -0.6,
+    0.7
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": -35
+     },
+     {
+      "ankle.R/flex": -35
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Push-off and high heels load the forefoot and squeeze the nerve between the metatarsal heads, under the deep transverse metatarsal ligament.",
+    "fr": "L'impulsion et les talons hauts chargent l'avant-pied et compriment le nerf entre les têtes métatarsiennes, sous le ligament métatarsien transverse profond."
+   },
+   "refs": [
+    "Mulder JD. The causative mechanism in Morton's metatarsalgia. J Bone Joint Surg Br 1951;33-B:94-95",
+    "Pastides P et al. Morton's neuroma: a clinical versus radiological diagnosis. Foot Ankle Surg 2012;18:22-24",
+    "Mahadevan D et al. Diagnostic accuracy of clinical tests for Morton's neuroma compared with ultrasonography. J Foot Ankle Surg 2015;54:549-553",
+    "Thomson CE, Gibson JN, Martin D. Interventions for the treatment of Morton's neuroma. Cochrane Database Syst Rev 2004;(3):CD003118",
+    "Thomson CE et al. Methylprednisolone injections for the treatment of Morton neuroma: a patient-blinded randomized trial. J Bone Joint Surg Am 2013;95:790-798"
+   ],
+   "en": {
+    "name": "Morton's neuroma",
+    "aka": "Morton's metatarsalgia, interdigital neuroma",
+    "summary": "A thickening of a common plantar digital nerve, usually between the third and fourth metatarsal heads (sometimes the second and third), where it is squeezed under the deep transverse metatarsal ligament. It is a scarring of the nerve rather than a true tumour. Typical in women aged 40 to 60 who wear narrow or high-heeled shoes: a burning or electric pain in the forefoot shooting into two toes, relieved by taking the shoe off and rubbing the foot. (The nerve shown is the plantar digital nerve; the model has no separate neuroma.)",
+    "sections": {
+     "causes": [
+      "A narrow toe box and high heels, which squeeze and load the forefoot",
+      "Repeated forefoot loading (running, dancing); a flat or hypermobile forefoot",
+      "Intermetatarsal bursitis can contribute"
+     ],
+     "symptoms": [
+      "Burning, electric or sharp pain under the forefoot, shooting into the third and fourth toes",
+      "Numbness of the facing sides of these two toes",
+      "A feeling of walking on a pebble or a fold in the sock; relief when the shoe comes off and the foot is rubbed"
+     ],
+     "exam": [
+      "Tenderness between the metatarsal heads, not on them",
+      "Mulder click: squeezing the forefoot while pressing the web space reproduces the pain, with a click",
+      "Sensation of the web space; look for MTP joint pain or instability (plantar plate) and a metatarsal stress fracture"
+     ],
+     "imaging": [
+      "The diagnosis is mainly clinical; ultrasound or MRI confirm and measure it (pain-free neuromas are common on imaging)",
+      "X-rays to rule out a stress fracture or joint disease"
+     ],
+     "differential": [
+      "MTP joint synovitis or plantar plate tear (second toe)",
+      "Metatarsal stress fracture",
+      "Freiberg disease (osteonecrosis of the second metatarsal head)",
+      "Tarsal tunnel syndrome, S1 radiculopathy, peripheral neuropathy",
+      "Intermetatarsal bursitis"
+     ],
+     "treatment": [
+      "Shoes first: a wide toe box, low heels, and a metatarsal pad placed just behind the metatarsal heads to spread them",
+      "Physiotherapy: education, footwear and load advice, forefoot mobility and intrinsic foot muscle strengthening (little evidence)",
+      "Ultrasound-guided corticosteroid injection: relief in the short to medium term",
+      "Surgery if conservative care fails: excision of the nerve, or release of the transverse ligament; good results in most, leaving numbness between the toes"
+     ],
+     "redflags": [
+      "Numbness in several areas, in both feet, or weakness: neuropathy or radiculopathy",
+      "A numb diabetic foot with an ulcer",
+      "Swelling and pain with fever: infection"
+     ],
+     "prognosis": "Many improve with shoe changes, pads and injections. Surgery relieves symptoms in about three quarters or more but leaves numbness of the web space, and a painful stump neuroma can form."
+    },
+    "case": "A 52-year-old woman who wears narrow heeled shoes at work has burning pain under the front of her right foot, shooting into the third and fourth toes, whose facing sides feel numb. She feels she is walking on a pebble and has to take her shoe off and rub her foot. Pressing between the third and fourth metatarsal heads while squeezing the forefoot gives her pain and a click."
+   },
+   "fr": {
+    "name": "Névrome de Morton",
+    "aka": "Syndrome de Morton, métatarsalgie de Morton",
+    "summary": "Un épaississement d'un nerf digital plantaire commun, le plus souvent entre les troisième et quatrième têtes métatarsiennes (parfois entre la deuxième et la troisième), là où il est comprimé sous le ligament métatarsien transverse profond. C'est une fibrose du nerf plutôt qu'une vraie tumeur. Typique chez la femme de 40 à 60 ans qui porte des chaussures étroites ou à talons : une douleur de l'avant-pied en brûlure ou en décharge électrique irradiant dans deux orteils, soulagée en se déchaussant et en massant le pied. (Le nerf montré est le nerf digital plantaire ; le modèle n'a pas de névrome distinct.)",
+    "sections": {
+     "causes": [
+      "Chaussures étroites à l'avant et talons hauts, qui compriment et chargent l'avant-pied",
+      "Charges répétées sur l'avant-pied (course, danse) ; avant-pied plat ou hypermobile",
+      "Une bursite intermétatarsienne peut contribuer"
+     ],
+     "symptoms": [
+      "Douleur en brûlure, en décharge électrique ou aiguë sous l'avant-pied, irradiant vers les troisième et quatrième orteils",
+      "Engourdissement des faces adjacentes de ces deux orteils",
+      "Sensation de marcher sur un caillou ou sur un pli de chaussette ; soulagement en se déchaussant et en massant le pied"
+     ],
+     "exam": [
+      "Douleur à la palpation entre les têtes métatarsiennes, pas sur elles",
+      "Signe de Mulder : comprimer l'avant-pied en pressant l'espace intermétatarsien reproduit la douleur, avec un ressaut",
+      "Sensibilité de l'espace ; rechercher une douleur ou une instabilité métatarso-phalangienne (plaque plantaire) et une fracture de fatigue"
+     ],
+     "imaging": [
+      "Le diagnostic est surtout clinique ; l'échographie ou l'IRM le confirment et le mesurent (les névromes indolores sont fréquents en imagerie)",
+      "Radiographies pour éliminer une fracture de fatigue ou une atteinte articulaire"
+     ],
+     "differential": [
+      "Synovite métatarso-phalangienne ou rupture de la plaque plantaire (deuxième orteil)",
+      "Fracture de fatigue d'un métatarsien",
+      "Maladie de Freiberg (ostéonécrose de la deuxième tête métatarsienne)",
+      "Syndrome du canal tarsien, radiculopathie S1, polyneuropathie",
+      "Bursite intermétatarsienne"
+     ],
+     "treatment": [
+      "D'abord le chaussage : avant-pied large, talons bas, et un appui rétro-capital (barre placée juste en arrière des têtes métatarsiennes) pour les écarter",
+      "Kinésithérapie : éducation, conseils de chaussage et de charge, mobilité de l'avant-pied et renforcement des muscles intrinsèques du pied (peu de preuves)",
+      "Infiltration de corticoïdes sous échographie : soulagement à court et moyen terme",
+      "Chirurgie en cas d'échec : exérèse du névrome ou section du ligament transverse ; bons résultats dans la majorité, avec une insensibilité entre les orteils"
+     ],
+     "redflags": [
+      "Engourdissement de plusieurs territoires, des deux pieds, ou faiblesse : neuropathie ou radiculopathie",
+      "Pied diabétique insensible avec un ulcère",
+      "Gonflement et douleur avec fièvre : infection"
+     ],
+     "prognosis": "Beaucoup s'améliorent avec le changement de chaussures, les orthèses et les infiltrations. La chirurgie soulage environ trois quarts des patients ou plus mais laisse une insensibilité de l'espace, et un névrome du moignon douloureux peut se former."
+    },
+    "case": "Une femme de 52 ans qui porte des chaussures étroites à talons au travail a une douleur en brûlure sous l'avant du pied droit, irradiant vers les troisième et quatrième orteils, dont les faces adjacentes sont engourdies. Elle a l'impression de marcher sur un caillou et doit se déchausser pour masser son pied. La pression entre les troisième et quatrième têtes métatarsiennes, en comprimant l'avant-pied, déclenche la douleur et un ressaut."
+   },
+   "tests": [
+    "mulder-click"
+   ]
+  },
+  {
+   "id": "clubfoot",
+   "level": 3,
+   "affected": [
+    "Calcaneal tendon",
+    "Tibialis posterior"
+   ],
+   "involved": [
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius",
+    "Soleus",
+    "Plantar calcaneonavicular ligament",
+    "Tibionavicular ligament",
+    "Flexor digitorum longus",
+    "Flexor hallucis longus",
+    "Abductor hallucis"
+   ],
+   "marks": [
+    "Head of talus",
+    "Calcaneal tuberosity",
+    "Tuberosity of navicular"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {
+      "ankle.R/flex": -40,
+      "ankle.R/inv": 30
+     },
+     {
+      "ankle.R/flex": -40,
+      "ankle.R/inv": 30
+     },
+     {
+      "ankle.R/flex": -40,
+      "ankle.R/inv": 30
+     }
+    ],
+    "hot": [],
+    "en": "The deformity held: the foot points down (equinus) and turns in under the leg (varus); the forefoot also curls in (adduction) and the arch is high (cavus), which the model cannot show. Ponseti casting corrects the cavus first, then the adduction and varus together, and the equinus last.",
+    "fr": "La déformation maintenue : le pied pointe vers le bas (équin) et se tourne en dedans sous la jambe (varus) ; l'avant-pied se replie aussi en dedans (adduction) et la voûte est creuse (cavus), ce que le modèle ne peut pas montrer. Les plâtres de Ponseti corrigent d'abord le cavus, puis l'adduction et le varus ensemble, et l'équin en dernier."
+   },
+   "refs": [
+    "Dobbs MB, Gurnett CA. Update on clubfoot: etiology and treatment. Clin Orthop Relat Res 2009;467:1146-1153",
+    "Morcuende JA et al. Radical reduction in the rate of extensive corrective surgery for clubfoot using the Ponseti method. Pediatrics 2004;113:376-380",
+    "Dimeglio A et al. Classification of clubfoot. J Pediatr Orthop B 1995;4:129-136",
+    "Richards BS et al. A comparison of two nonoperative methods of idiopathic clubfoot correction: the Ponseti method and the French functional (physiotherapy) method. J Bone Joint Surg Am 2008;90:2313-2321",
+    "Bensahel H et al. Results of physical therapy for idiopathic clubfoot: a long-term follow-up study. J Pediatr Orthop 1990;10:189-192"
+   ],
+   "en": {
+    "name": "Congenital clubfoot",
+    "aka": "Talipes equinovarus, idiopathic clubfoot",
+    "summary": "A congenital deformity of the foot, present at birth: the foot points down (equinus), the heel turns in (varus), the forefoot curls in (adduction) and the arch is high (cavus). About 1 to 2 per 1,000 births, boys twice as often, both feet in half of cases. Most are idiopathic; some come with a neuromuscular or genetic condition. The Ponseti method (weekly casts, an Achilles tenotomy, then a foot abduction brace for several years) is the worldwide standard; the French functional method (daily physiotherapy manipulations, taping and splints) is an alternative with good results in experienced hands.",
+    "sections": {
+     "causes": [
+      "Idiopathic (most): genetic and environmental factors; family history, maternal smoking",
+      "Secondary: spina bifida, arthrogryposis, genetic syndromes",
+      "Not to be confused with positional clubfoot (from the position in the womb), which corrects fully by hand"
+     ],
+     "symptoms": [
+      "A rigid foot turned down and in from birth, often seen on the prenatal ultrasound",
+      "A smaller foot and calf on that side, deep creases on the inner sole and above the heel",
+      "Untreated: walking on the outer edge or the top of the foot"
+     ],
+     "exam": [
+      "Stiffness and severity: Pirani or Dimeglio scores, also used to follow treatment",
+      "Deep inner and back creases, an empty heel, the head of the talus felt on the outer side of the foot",
+      "Examine the hips (developmental dysplasia), the spine and the neurology (to find secondary forms)"
+     ],
+     "imaging": [
+      "Prenatal ultrasound often finds it; after birth the diagnosis is clinical",
+      "X-rays or ultrasound only for unclear cases or follow-up"
+     ],
+     "differential": [
+      "Positional clubfoot: supple, fully correctable",
+      "Metatarsus adductus (only the forefoot curls in, the heel is normal)",
+      "Neurogenic or syndromic clubfoot (spina bifida, arthrogryposis)",
+      "Congenital vertical talus (rocker-bottom foot)"
+     ],
+     "treatment": [
+      "Ponseti method from the first weeks: gentle manipulation and weekly long-leg casts (5 to 7) correct the cavus, then the adduction and varus, then the equinus, usually with a percutaneous Achilles tenotomy",
+      "Then a foot abduction brace (boots on a bar) 23 hours a day for 3 months, then at night until about 4 years: poor compliance is the main cause of relapse",
+      "French functional method: daily physiotherapy manipulation, stimulation of the fibular muscles, taping and splints for the first months, then less often until walking",
+      "Physiotherapy later on: calf stretching, strengthening of the evertors and dorsiflexors, gait follow-up; a relapse may need new casts or a tibialis anterior tendon transfer"
+     ],
+     "redflags": [
+      "Other malformations, neurological signs or a spinal anomaly: syndromic or neurogenic form",
+      "Pressure sores under a cast; cold, blue toes",
+      "Relapse (the equinus comes back, the foot turns in when walking) once the brace is abandoned"
+     ],
+     "prognosis": "With the Ponseti method, over 90% end up with a flat-standing, supple, painless foot without major surgery; the foot and calf stay a little smaller. Relapses occur mostly in the first years, often after the brace is stopped. The French method also gives good results but needs months of daily physiotherapy."
+    },
+    "case": "A newborn boy has a right foot that points down and turns in, the sole facing inward, with a deep crease across the inner side of the sole. The deformity cannot be corrected by hand. The prenatal ultrasound had shown it; his hips and spine are normal."
+   },
+   "fr": {
+    "name": "Pied bot varus équin congénital",
+    "aka": "PBVE, pied bot idiopathique",
+    "summary": "Une déformation congénitale du pied, présente dès la naissance : le pied pointe vers le bas (équin), le talon est tourné en dedans (varus), l'avant-pied est replié en dedans (adduction) et la voûte est creuse (cavus). Environ 1 à 2 naissances sur 1 000, deux fois plus de garçons, bilatéral dans la moitié des cas. La plupart sont idiopathiques ; certains accompagnent une maladie neuromusculaire ou génétique. La méthode de Ponseti (plâtres hebdomadaires, ténotomie d'Achille, puis attelle d'abduction pendant plusieurs années) est la référence mondiale ; la méthode fonctionnelle française (manipulations kinésithérapiques quotidiennes, strapping et attelles) est une alternative aux bons résultats entre des mains expérimentées.",
+    "sections": {
+     "causes": [
+      "Idiopathique (la plupart) : facteurs génétiques et environnementaux ; antécédents familiaux, tabagisme maternel",
+      "Secondaire : spina bifida, arthrogrypose, syndromes génétiques",
+      "À distinguer du pied bot postural (position dans l'utérus), entièrement réductible à la main"
+     ],
+     "symptoms": [
+      "Un pied raide tourné en bas et en dedans dès la naissance, souvent vu à l'échographie prénatale",
+      "Pied et mollet plus petits de ce côté, plis profonds à la face médiale de la plante et au-dessus du talon",
+      "Non traité : marche sur le bord latéral ou sur le dos du pied"
+     ],
+     "exam": [
+      "Raideur et sévérité : scores de Pirani ou de Dimeglio, utilisés aussi pour suivre le traitement",
+      "Plis médial et postérieur profonds, talon « vide », tête du talus palpable sur le bord latéral du pied",
+      "Examiner les hanches (dysplasie), le rachis et la neurologie (pour dépister les formes secondaires)"
+     ],
+     "imaging": [
+      "L'échographie prénatale le découvre souvent ; après la naissance, le diagnostic est clinique",
+      "Radiographies ou échographie seulement pour les cas douteux ou le suivi"
+     ],
+     "differential": [
+      "Pied bot postural : souple, entièrement réductible",
+      "Metatarsus adductus (seul l'avant-pied est en dedans, le talon est normal)",
+      "Pied bot neurologique ou syndromique (spina bifida, arthrogrypose)",
+      "Pied convexe congénital (astragale verticale)"
+     ],
+     "treatment": [
+      "Méthode de Ponseti dès les premières semaines : manipulations douces et plâtres cruro-pédieux hebdomadaires (5 à 7) qui corrigent le cavus, puis l'adduction et le varus, puis l'équin, en général avec une ténotomie percutanée du tendon d'Achille",
+      "Puis une attelle d'abduction (chaussures sur une barre) 23 heures sur 24 pendant 3 mois, puis la nuit jusqu'à 4 ans environ : la mauvaise observance est la première cause de récidive",
+      "Méthode fonctionnelle française : manipulations kinésithérapiques quotidiennes, stimulation des muscles fibulaires, strapping et attelles les premiers mois, puis plus espacées jusqu'à la marche",
+      "Kinésithérapie ensuite : étirement du mollet, renforcement des éverseurs et des releveurs, suivi de la marche ; une récidive peut nécessiter de nouveaux plâtres ou un transfert du tibial antérieur"
+     ],
+     "redflags": [
+      "Autres malformations, signes neurologiques ou anomalie du rachis : forme syndromique ou neurologique",
+      "Escarres sous un plâtre ; orteils froids et bleus",
+      "Récidive (l'équin revient, le pied part en dedans à la marche) quand l'attelle est abandonnée"
+     ],
+     "prognosis": "Avec la méthode de Ponseti, plus de 90 % obtiennent un pied plantigrade, souple et indolore sans chirurgie lourde ; le pied et le mollet restent un peu plus petits. Les récidives surviennent surtout les premières années, souvent après l'arrêt de l'attelle. La méthode française donne aussi de bons résultats mais demande des mois de kinésithérapie quotidienne."
+    },
+    "case": "Un nouveau-né garçon a un pied droit qui pointe vers le bas et se tourne en dedans, la plante regardant vers l'intérieur, avec un pli profond en travers du bord médial de la plante. La déformation n'est pas réductible à la main. L'échographie prénatale l'avait montrée ; les hanches et le rachis sont normaux."
+   },
+   "tests": []
+  },
+  {
+   "id": "lisfranc",
+   "level": 3,
+   "affected": [
+    "Cuneometatarsal interosseous ligaments",
+    "Dorsal tarsometatarsal ligaments"
+   ],
+   "involved": [
+    "Plantar tarsometatarsal ligaments",
+    "Second metatarsal bone",
+    "Medial cuneiform bone",
+    "Dorsalis pedis artery",
+    "Deep fibular nerve"
+   ],
+   "marks": [
+    "Tuberosity of navicular",
+    "Tuberosity of fifth metatarsal",
+    "Base of second metatarsal"
+   ],
+   "view": [
+    -0.3,
+    0.85,
+    0.45
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": -45
+     },
+     {
+      "ankle.R/flex": -45
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The foot pointed down and then loaded along its length (landing on the toes, a player falling onto the heel of a planted foot, a foot caught in a stirrup) bends and twists the midfoot.",
+    "fr": "Le pied en flexion plantaire puis chargé dans son axe (réception sur la pointe, un joueur qui tombe sur le talon d'un pied bloqué, un pied coincé dans un étrier) fléchit et tord le médio-pied."
+   },
+   "refs": [
+    "Myerson MS et al. Fracture dislocations of the tarsometatarsal joints: end results correlated with pathology and treatment. Foot Ankle 1986;6:225-242",
+    "Nunley JA, Vertullo CJ. Classification, investigation, and management of midfoot sprains: Lisfranc injuries in the athlete. Am J Sports Med 2002;30:871-878",
+    "Sherief TI, Mucci B, Greiss M. Lisfranc injury: how frequently does it get missed? And how can we reduce this? Injury 2007;38:856-860",
+    "Ly TV, Coetzee JC. Treatment of primarily ligamentous Lisfranc joint injuries: primary arthrodesis compared with open reduction and internal fixation. A prospective, randomized study. J Bone Joint Surg Am 2006;88:514-520"
+   ],
+   "en": {
+    "name": "Lisfranc injury",
+    "aka": "Tarsometatarsal joint injury, midfoot sprain",
+    "summary": "An injury of the tarsometatarsal (Lisfranc) joints, between the cuneiforms and cuboid and the bases of the five metatarsals. The key structure is the Lisfranc ligament, from the medial cuneiform to the base of the second metatarsal. It ranges from a sprain to a fracture-dislocation. Many are missed at first, because the X-ray can look normal and the injury is taken for an ankle sprain; missed unstable injuries lead to a painful, collapsing midfoot and arthritis.",
+    "sections": {
+     "causes": [
+      "Indirect: a load along a foot pointed down, with twisting (football, rugby, a missed step, a foot caught in a stirrup)",
+      "Direct crush (a heavy object, a car wheel); high-energy road accidents"
+     ],
+     "symptoms": [
+      "Pain and swelling across the midfoot; difficulty bearing weight, especially on tiptoe",
+      "A bruise on the sole of the midfoot (a strong clue)"
+     ],
+     "exam": [
+      "Tenderness over the tarsometatarsal joints, especially the base of the second metatarsal",
+      "Pain on (or unable to do) a single-leg heel raise, on twisting the forefoot, and on moving the second metatarsal head up and down (piano key test)",
+      "Check the dorsalis pedis pulse, the deep fibular nerve and the compartments of the foot"
+     ],
+     "imaging": [
+      "Weight-bearing X-rays of both feet to compare: widening between the bases of the first and second metatarsals, 'fleck sign' (a small avulsion of the Lisfranc ligament)",
+      "CT for fractures; MRI for purely ligament injuries"
+     ],
+     "differential": [
+      "Ankle sprain",
+      "Fracture of the base of the fifth metatarsal",
+      "Navicular or cuboid fracture",
+      "Metatarsal stress fracture",
+      "Midfoot arthritis"
+     ],
+     "treatment": [
+      "Stable sprains (no widening on weight-bearing views): boot or cast without weight bearing for about 6 weeks, then progressive loading",
+      "Unstable injuries: open reduction and internal fixation (screws, plates) or primary fusion of the inner joints",
+      "Physiotherapy after immobilisation: progressive weight bearing, ankle and foot mobility, strengthening of the calf and the intrinsic foot muscles, balance, gait retraining, then running; return to sport often takes 4 to 6 months or more",
+      "Arch-supporting insoles during the return to activity"
+     ],
+     "redflags": [
+      "Severe swelling and pain on stretching the toes: compartment syndrome of the foot",
+      "Loss of the dorsalis pedis pulse",
+      "A bruise on the sole after a 'sprain': think Lisfranc",
+      "Midfoot pain still present weeks after a 'sprain'"
+     ],
+     "prognosis": "Stable sprains treated well do well. Even after surgery many keep some midfoot pain, and post-traumatic arthritis is common after fracture-dislocations, sometimes needing a later fusion. Missed injuries do worst."
+    },
+    "case": "A 22-year-old rugby player had his right foot, pointed down in a ruck, landed on from behind. The middle of his foot is swollen, there is a bruise on the sole of the midfoot, and he cannot stand on tiptoe on that foot. The ankle ligaments are not tender."
+   },
+   "fr": {
+    "name": "Lésion de Lisfranc",
+    "aka": "Entorse ou fracture-luxation tarso-métatarsienne, entorse du médio-pied",
+    "summary": "Une lésion des articulations tarso-métatarsiennes (interligne de Lisfranc), entre les cunéiformes et le cuboïde et les bases des cinq métatarsiens. La structure clé est le ligament de Lisfranc, du cunéiforme médial à la base du deuxième métatarsien. Elle va de l'entorse à la fracture-luxation. Beaucoup sont méconnues au début, car la radiographie peut paraître normale et la lésion est prise pour une entorse de cheville ; les lésions instables méconnues mènent à un médio-pied douloureux qui s'affaisse et à l'arthrose.",
+    "sections": {
+     "causes": [
+      "Indirect : charge dans l'axe d'un pied en flexion plantaire, avec torsion (football, rugby, marche ratée, pied coincé dans un étrier)",
+      "Écrasement direct (objet lourd, roue de voiture) ; accidents de la route à haute énergie"
+     ],
+     "symptoms": [
+      "Douleur et gonflement du médio-pied ; appui difficile, surtout sur la pointe",
+      "Ecchymose plantaire du médio-pied (un signe très évocateur)"
+     ],
+     "exam": [
+      "Douleur à la palpation de l'interligne tarso-métatarsien, surtout de la base du deuxième métatarsien",
+      "Douleur (ou impossibilité) en montée sur pointe unipodale, en torsion de l'avant-pied, et en mobilisant la tête du deuxième métatarsien de haut en bas (test de la touche de piano)",
+      "Vérifier le pouls pédieux, le nerf fibulaire profond et les loges du pied"
+     ],
+     "imaging": [
+      "Radiographies en charge des deux pieds pour comparer : diastasis entre les bases des premier et deuxième métatarsiens, « fleck sign » (petit arrachement du ligament de Lisfranc)",
+      "Scanner pour les fractures ; IRM pour les lésions purement ligamentaires"
+     ],
+     "differential": [
+      "Entorse de la cheville",
+      "Fracture de la base du cinquième métatarsien",
+      "Fracture de l'os naviculaire ou du cuboïde",
+      "Fracture de fatigue d'un métatarsien",
+      "Arthrose du médio-pied"
+     ],
+     "treatment": [
+      "Entorses stables (pas de diastasis en charge) : botte ou plâtre sans appui pendant environ 6 semaines, puis reprise progressive de l'appui",
+      "Lésions instables : réduction et ostéosynthèse (vis, plaques) ou arthrodèse d'emblée des articulations médiales",
+      "Kinésithérapie après l'immobilisation : reprise progressive de l'appui, mobilité de la cheville et du pied, renforcement du mollet et des muscles intrinsèques du pied, proprioception, rééducation de la marche, puis course ; la reprise du sport demande souvent 4 à 6 mois ou plus",
+      "Semelles de soutien de la voûte pendant la reprise"
+     ],
+     "redflags": [
+      "Gonflement et douleur intenses à l'étirement des orteils : syndrome des loges du pied",
+      "Disparition du pouls pédieux",
+      "Ecchymose plantaire après une « entorse » : penser à Lisfranc",
+      "Douleur du médio-pied encore présente des semaines après une « entorse »"
+     ],
+     "prognosis": "Les entorses stables bien traitées évoluent bien. Même après chirurgie, beaucoup gardent des douleurs du médio-pied, et l'arthrose post-traumatique est fréquente après les fractures-luxations, avec parfois une arthrodèse secondaire. Les lésions méconnues ont le pire pronostic."
+    },
+    "case": "Un rugbyman de 22 ans a eu le pied droit, en flexion plantaire dans un regroupement, écrasé par un joueur tombé par-derrière. Le milieu de son pied est gonflé, il a une ecchymose sous la plante au niveau du médio-pied, et il ne peut pas monter sur la pointe de ce pied. Les ligaments de la cheville ne sont pas douloureux."
+   },
+   "tests": []
+  },
+  {
+   "id": "metatarsal-stress-fracture",
+   "level": 2,
+   "affected": [
+    "Second metatarsal bone"
+   ],
+   "involved": [
+    "Third metatarsal bone",
+    "Fifth metatarsal bone"
+   ],
+   "marks": [
+    "Tuberosity of fifth metatarsal"
+   ],
+   "view": [
+    -0.3,
+    0.85,
+    0.45
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": 15
+     },
+     {
+      "ankle.R/flex": -35
+     },
+     {
+      "ankle.R/flex": -35
+     },
+     {}
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Repeated push-off in running or marching loads the metatarsal shafts, the second most of all: the bone fails when it is loaded faster than it can remodel.",
+    "fr": "L'impulsion répétée de la course ou de la marche charge les diaphyses métatarsiennes, la deuxième surtout : l'os cède quand il est chargé plus vite qu'il ne se remodèle."
+   },
+   "refs": [
+    "Bennell KL, Brukner PD. Epidemiology and site specificity of stress fractures. Clin Sports Med 1997;16:179-196",
+    "Kaeding CC et al. Management and return to play of stress fractures. Clin J Sport Med 2005;15:442-447",
+    "Warden SJ, Davis IS, Fredericson M. Management and prevention of bone stress injuries in long-distance runners. J Orthop Sports Phys Ther 2014;44:749-765",
+    "Mountjoy M et al. IOC consensus statement on relative energy deficiency in sport (RED-S): 2018 update. Br J Sports Med 2018;52:687-697"
+   ],
+   "en": {
+    "name": "Metatarsal stress fracture",
+    "aka": "March fracture, fatigue fracture",
+    "summary": "A fracture from repeated loading that outpaces the bone's ability to remodel, most often in the neck or shaft of the second or third metatarsal: the 'march fracture' first described in soldiers. Common in runners, dancers and military recruits after a sudden rise in training. In women, look for low energy availability, menstrual disturbance (RED-S) and low bone density. Most heal with relative rest; fractures of the base of the fifth metatarsal (Jones zone) and of the base of the second in dancers are high-risk.",
+    "sections": {
+     "causes": [
+      "A sudden rise in running volume or intensity, new shoes or surfaces, long marches",
+      "Low energy availability, amenorrhoea, low vitamin D or calcium, osteoporosis (insufficiency fractures in older people)",
+      "Foot shape: a rigid high-arched foot, a short first metatarsal, load transferred after hallux valgus surgery"
+     ],
+     "symptoms": [
+      "Forefoot pain that starts during running, then comes on earlier, and finally on walking",
+      "Localised swelling on the top of the forefoot",
+      "Pain at night in advanced cases"
+     ],
+     "exam": [
+      "Point tenderness on the metatarsal shaft; after a few weeks, a thickened bone (callus)",
+      "Pain on hopping",
+      "Training history, diet, menstrual history, previous fractures"
+     ],
+     "imaging": [
+      "X-rays are often normal in the first 2 to 3 weeks, then show callus",
+      "MRI (or a bone scan) confirms it early and grades the bone stress injury"
+     ],
+     "differential": [
+      "Morton's neuroma",
+      "MTP joint synovitis or plantar plate tear",
+      "Freiberg disease",
+      "Extensor tendinopathy",
+      "Lisfranc injury (base of the second metatarsal)"
+     ],
+     "treatment": [
+      "Low-risk fractures (shafts of the second to fourth metatarsals): relative rest and pain-free activity, sometimes a stiff-soled shoe or a boot for a few weeks; cross-training (cycling, pool running) keeps fitness",
+      "Physiotherapy: graded return to running once walking and hopping are pain-free (often 6 to 8 weeks), with a gradual increase in load, work on running technique (cadence) and calf and foot strengthening",
+      "Find and correct the cause: training errors, footwear, energy availability and menstrual function (with a doctor and a dietitian), vitamin D",
+      "High-risk fractures (fifth metatarsal Jones zone, base of the second): no weight bearing, or screw fixation"
+     ],
+     "redflags": [
+      "Repeated stress fractures, amenorrhoea, weight loss: RED-S or an eating disorder, low bone density",
+      "Fracture at the junction of the base and shaft of the fifth metatarsal: high risk of non-union",
+      "Night pain without any rise in load: tumour"
+     ],
+     "prognosis": "Most low-risk metatarsal stress fractures heal in 6 to 8 weeks, with return to sport around 2 to 3 months. They often recur unless the cause is dealt with."
+    },
+    "case": "A 20-year-old military recruit, a month into basic training with long marches, has pain on the top of his right forefoot that started during marches and now comes on when walking. The forefoot is slightly swollen and pressing on the shaft of the second metatarsal is very painful. An X-ray taken straight away is normal."
+   },
+   "fr": {
+    "name": "Fracture de fatigue des métatarsiens",
+    "aka": "Fracture de Deutschländer, fracture de marche",
+    "summary": "Une fracture due à des contraintes répétées qui dépassent la capacité de remodelage de l'os, le plus souvent au col ou à la diaphyse du deuxième ou du troisième métatarsien : la « fracture de marche » décrite chez les soldats. Fréquente chez les coureurs, les danseurs et les jeunes recrues après une augmentation brutale de l'entraînement. Chez la femme, rechercher une faible disponibilité énergétique, des troubles du cycle (RED-S) et une faible densité osseuse. La plupart consolident avec un repos relatif ; les fractures de la base du cinquième métatarsien (zone de Jones) et de la base du deuxième chez la danseuse sont à haut risque.",
+    "sections": {
+     "causes": [
+      "Augmentation brutale du volume ou de l'intensité de course, nouvelles chaussures ou nouveaux sols, longues marches",
+      "Faible disponibilité énergétique, aménorrhée, carence en vitamine D ou en calcium, ostéoporose (fractures par insuffisance osseuse chez le sujet âgé)",
+      "Morphologie : pied creux rigide, premier métatarsien court, transfert de charge après chirurgie d'hallux valgus"
+     ],
+     "symptoms": [
+      "Douleur de l'avant-pied qui apparaît pendant la course, puis de plus en plus tôt, et enfin à la marche",
+      "Gonflement localisé du dos de l'avant-pied",
+      "Douleur nocturne dans les formes évoluées"
+     ],
+     "exam": [
+      "Douleur exquise à la palpation de la diaphyse métatarsienne ; après quelques semaines, un os épaissi (cal)",
+      "Douleur au saut unipodal",
+      "Histoire de l'entraînement, alimentation, cycle menstruel, fractures antérieures"
+     ],
+     "imaging": [
+      "Les radiographies sont souvent normales les 2 à 3 premières semaines, puis montrent le cal",
+      "L'IRM (ou la scintigraphie) confirme précocement et grade la lésion de stress osseux"
+     ],
+     "differential": [
+      "Névrome de Morton",
+      "Synovite métatarso-phalangienne ou rupture de la plaque plantaire",
+      "Maladie de Freiberg",
+      "Tendinopathie des extenseurs",
+      "Lésion de Lisfranc (base du deuxième métatarsien)"
+     ],
+     "treatment": [
+      "Fractures à faible risque (diaphyses des deuxième à quatrième métatarsiens) : repos relatif et activités indolores, parfois une chaussure à semelle rigide ou une botte quelques semaines ; entraînement croisé (vélo, course en piscine) pour garder la condition physique",
+      "Kinésithérapie : reprise progressive de la course quand la marche et les sauts sont indolores (souvent 6 à 8 semaines), avec une augmentation graduelle de la charge, un travail de la technique de course (cadence) et le renforcement du mollet et du pied",
+      "Trouver et corriger la cause : erreurs d'entraînement, chaussures, disponibilité énergétique et cycle menstruel (avec un médecin et un diététicien), vitamine D",
+      "Fractures à haut risque (zone de Jones du cinquième, base du deuxième) : décharge, ou vissage"
+     ],
+     "redflags": [
+      "Fractures de fatigue répétées, aménorrhée, amaigrissement : RED-S ou trouble du comportement alimentaire, faible densité osseuse",
+      "Fracture à la jonction base-diaphyse du cinquième métatarsien : risque élevé de pseudarthrose",
+      "Douleur nocturne sans augmentation de charge : tumeur"
+     ],
+     "prognosis": "La plupart des fractures de fatigue métatarsiennes à faible risque consolident en 6 à 8 semaines, avec une reprise du sport vers 2 à 3 mois. Elles récidivent souvent si la cause n'est pas corrigée."
+    },
+    "case": "Une jeune recrue militaire de 20 ans, en classes depuis un mois avec de longues marches, a mal sur le dos de l'avant-pied droit ; la douleur a commencé pendant les marches et apparaît maintenant à la marche simple. L'avant-pied est un peu gonflé et la palpation de la diaphyse du deuxième métatarsien est très douloureuse. La radiographie faite aussitôt est normale."
+   },
+   "tests": []
+  },
+  {
+   "id": "pes-planus-child",
+   "level": 2,
+   "affected": [],
+   "involved": [
+    "Tibialis posterior",
+    "Plantar calcaneonavicular ligament",
+    "Abductor hallucis",
+    "Calcaneal tendon"
+   ],
+   "marks": [
+    "Tuberosity of navicular",
+    "Head of talus",
+    "Calcaneal tuberosity"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {
+      "ankle.R/inv": -15
+     },
+     {
+      "ankle.R/inv": -15
+     },
+     {
+      "ankle.R/flex": -35,
+      "ankle.R/inv": 12
+     },
+     {
+      "ankle.R/flex": -35,
+      "ankle.R/inv": 12
+     },
+     {}
+    ],
+    "hot": [],
+    "en": "Standing, the heel rolls out (eversion) and the arch flattens; on tiptoe the heel swings in and the arch reappears: the flatfoot is flexible. The model cannot show the arch itself.",
+    "fr": "Debout, le talon bascule en dehors (éversion) et la voûte s'affaisse ; sur la pointe des pieds, le talon revient en dedans et la voûte réapparaît : le pied plat est souple. Le modèle ne peut pas montrer la voûte elle-même."
+   },
+   "refs": [
+    "Pfeiffer M et al. Prevalence of flat foot in preschool-aged children. Pediatrics 2006;118:634-639",
+    "Wenger DR et al. Corrective shoes and inserts as treatment for flexible flatfoot in infants and children. J Bone Joint Surg Am 1989;71:800-810",
+    "Mosca VS. Flexible flatfoot in children and adolescents. J Child Orthop 2010;4:107-121",
+    "Evans AM, Rome K. A Cochrane review of the evidence for non-surgical interventions for flexible pediatric flat feet. Eur J Phys Rehabil Med 2011;47:69-89"
+   ],
+   "en": {
+    "name": "Flexible flatfoot in children",
+    "aka": "Pes planus, pes planovalgus",
+    "summary": "A low or absent inner arch with the heel turned out when the child stands. It is normal in toddlers (fat pad, lax ligaments), and the arch develops through childhood, mostly by 6 to 10 years. Most flatfeet are flexible (the arch returns on tiptoe or when the big toe is lifted), painless and need no treatment: shoes and insoles do not change the natural course. A rigid or painful flatfoot is a different matter and must be investigated (tarsal coalition, neurological cause).",
+    "sections": {
+     "causes": [
+      "Normal in young children: lax ligaments, fat pad, immature muscles",
+      "When it persists: family history, generalised joint hypermobility, overweight",
+      "A tight calf (Achilles) goes with the painful flexible flatfoot",
+      "Rigid flatfoot: tarsal coalition, congenital vertical talus, neuromuscular disease"
+     ],
+     "symptoms": [
+      "Usually none: the parents worry about how it looks or about shoe wear",
+      "Sometimes tired, aching feet and legs after activity",
+      "Pain at the inner arch or the outer side of the hindfoot, or repeated sprains: look for a rigid flatfoot"
+     ],
+     "exam": [
+      "Standing: heel turned out from behind, low arch, too many toes visible",
+      "Tiptoe test: the heel swings in and the arch forms (flexible); Jack test: lifting the big toe raises the arch",
+      "Subtalar mobility, calf length (dorsiflexion with the knee straight), hypermobility (Beighton score), gait, shoe wear",
+      "Neurological examination and the spine if one-sided or rigid"
+     ],
+     "imaging": [
+      "Not needed for a painless flexible flatfoot",
+      "Standing X-rays, CT or MRI if rigid, painful or one-sided (tarsal coalition, accessory navicular)"
+     ],
+     "differential": [
+      "Tarsal coalition (rigid, painful, repeated sprains, adolescents)",
+      "Accessory navicular (a painful bump at the inner arch)",
+      "Congenital vertical talus",
+      "Neuromuscular flatfoot (cerebral palsy, myopathy)",
+      "Juvenile arthritis"
+     ],
+     "treatment": [
+      "Painless flexible flatfoot: reassure and explain; no special shoes or insoles (they do not build an arch); barefoot play and sport encouraged",
+      "Painful flexible flatfoot: calf stretching if tight, strengthening of the foot and leg (tiptoe walking, intrinsic foot exercises), balance; insoles can ease the pain but do not correct",
+      "Weight management if overweight",
+      "Surgery very rarely: for a painful flatfoot that fails conservative care (calcaneal lengthening, subtalar arthroereisis), or for a tarsal coalition"
+     ],
+     "redflags": [
+      "Rigid flatfoot (no arch on tiptoe or with the Jack test): tarsal coalition",
+      "One-sided flatfoot, night pain, a limp",
+      "Neurological signs, toe walking, frequent falls: neuromuscular disease"
+     ],
+     "prognosis": "The arch develops naturally in most children by about 8 to 10 years, and painless flexible flatfeet that persist into adulthood usually stay painless. Insoles and shoes do not change this course."
+    },
+    "case": "The parents of a 4-year-old boy are worried because his feet look flat and his heels turn out when he stands. He runs and plays without pain. When he stands on tiptoe his heels swing in and an arch appears; his father has flat feet too."
+   },
+   "fr": {
+    "name": "Pied plat valgus de l'enfant",
+    "aka": "Pied plat souple, pes planus",
+    "summary": "Une voûte plantaire médiale basse ou absente avec un talon en valgus quand l'enfant est debout. C'est normal chez le jeune enfant (coussinet graisseux, laxité ligamentaire), et la voûte se forme pendant l'enfance, surtout entre 6 et 10 ans. La plupart des pieds plats sont souples (la voûte réapparaît sur la pointe des pieds ou quand on relève le gros orteil), indolores et ne demandent aucun traitement : chaussures et semelles ne changent pas l'évolution naturelle. Un pied plat raide ou douloureux est une autre affaire et doit être exploré (synostose du tarse, cause neurologique).",
+    "sections": {
+     "causes": [
+      "Normal chez le jeune enfant : laxité ligamentaire, coussinet graisseux, muscles immatures",
+      "Quand il persiste : antécédents familiaux, hyperlaxité généralisée, surpoids",
+      "Un mollet raide (tendon d'Achille court) accompagne le pied plat souple douloureux",
+      "Pied plat raide : synostose du tarse, pied convexe congénital, maladie neuromusculaire"
+     ],
+     "symptoms": [
+      "Le plus souvent aucun : les parents s'inquiètent de l'aspect ou de l'usure des chaussures",
+      "Parfois une fatigue ou des douleurs des pieds et des jambes après l'effort",
+      "Douleur de l'arche médiale ou du bord latéral de l'arrière-pied, ou entorses à répétition : rechercher un pied plat raide"
+     ],
+     "exam": [
+      "Debout : talon en valgus vu de dos, voûte effondrée, « trop d'orteils » visibles",
+      "Test de la pointe des pieds : le talon revient en varus et la voûte se creuse (pied souple) ; test de Jack : relever le gros orteil creuse la voûte",
+      "Mobilité sous-talienne, longueur du mollet (flexion dorsale genou tendu), hyperlaxité (score de Beighton), marche, usure des chaussures",
+      "Examen neurologique et du rachis si unilatéral ou raide"
+     ],
+     "imaging": [
+      "Inutile pour un pied plat souple indolore",
+      "Radiographies en charge, scanner ou IRM si raide, douloureux ou unilatéral (synostose, os naviculaire accessoire)"
+     ],
+     "differential": [
+      "Synostose du tarse (raide, douloureux, entorses à répétition, adolescent)",
+      "Os naviculaire accessoire (bosse douloureuse de l'arche médiale)",
+      "Pied convexe congénital",
+      "Pied plat neurologique (paralysie cérébrale, myopathie)",
+      "Arthrite juvénile"
+     ],
+     "treatment": [
+      "Pied plat souple indolore : rassurer et expliquer ; pas de chaussures ni de semelles spéciales (elles ne creusent pas la voûte) ; jeux pieds nus et sport encouragés",
+      "Pied plat souple douloureux : étirement du mollet s'il est raide, renforcement du pied et de la jambe (marche sur la pointe des pieds, exercices des muscles intrinsèques), équilibre ; les semelles peuvent soulager mais ne corrigent pas",
+      "Prise en charge du surpoids",
+      "Chirurgie très rarement : pied plat douloureux résistant au traitement conservateur (allongement du calcanéus, arthroérèse sous-talienne), ou synostose du tarse"
+     ],
+     "redflags": [
+      "Pied plat raide (pas de voûte sur la pointe ni au test de Jack) : synostose du tarse",
+      "Pied plat unilatéral, douleur nocturne, boiterie",
+      "Signes neurologiques, marche sur la pointe, chutes fréquentes : maladie neuromusculaire"
+     ],
+     "prognosis": "La voûte se forme naturellement chez la plupart des enfants vers 8 à 10 ans, et les pieds plats souples indolores qui persistent à l'âge adulte restent en général indolores. Semelles et chaussures ne modifient pas cette évolution."
+    },
+    "case": "Les parents d'un garçon de 4 ans s'inquiètent car ses pieds paraissent plats et ses talons partent en dehors quand il est debout. Il court et joue sans douleur. Sur la pointe des pieds, ses talons reviennent en dedans et une voûte apparaît ; son père a aussi les pieds plats."
+   },
+   "tests": [
+    "heel-raise",
+    "jack-test"
    ]
   }
  ],
  "tests": [
   {
    "id": "ankle-drawer",
+   "level": 1,
    "tested": [
     "Anterior talofibular ligament"
    ],
@@ -1039,6 +2042,7 @@
   },
   {
    "id": "talar-tilt",
+   "level": 2,
    "tested": [
     "Calcaneofibular ligament"
    ],
@@ -1099,6 +2103,7 @@
   },
   {
    "id": "squeeze-test",
+   "level": 2,
    "tested": [
     "Interosseous membrane of leg",
     "Anterior tibiofibular ligament"
@@ -1160,6 +2165,7 @@
   },
   {
    "id": "external-rotation",
+   "level": 3,
    "tested": [
     "Anterior tibiofibular ligament"
    ],
@@ -1227,6 +2233,7 @@
   },
   {
    "id": "thompson",
+   "level": 1,
    "tested": [
     "Calcaneal tendon"
    ],
@@ -1292,6 +2299,7 @@
   },
   {
    "id": "matles",
+   "level": 2,
    "tested": [
     "Calcaneal tendon"
    ],
@@ -1353,6 +2361,7 @@
   },
   {
    "id": "heel-raise",
+   "level": 2,
    "tested": [
     "Tibialis posterior"
    ],
@@ -1372,7 +2381,8 @@
    ],
    "conditions": [
     "ptt-dysfunction",
-    "achilles-tendinopathy"
+    "achilles-tendinopathy",
+    "pes-planus-child"
    ],
    "view": [
     0.08,
@@ -1416,6 +2426,7 @@
   },
   {
    "id": "too-many-toes",
+   "level": 2,
    "tested": [
     "Tibialis posterior"
    ],
@@ -1475,6 +2486,7 @@
   },
   {
    "id": "ottawa",
+   "level": 1,
    "tested": [],
    "involved": [],
    "marks": [
@@ -1483,9 +2495,7 @@
     "Tuberosity of fifth metatarsal",
     "Tuberosity of navicular"
    ],
-   "frames": [
-    {}
-   ],
+   "frames": [],
    "conditions": [
     "ankle-fracture",
     "lateral-sprain",
@@ -1528,6 +2538,236 @@
     "notes": [
      "Sensibilité proche de 100 % : une règle négative évite sans risque la radiographie, et elles réduisent d'environ un tiers les radiographies de cheville",
      "Non fiables en cas d'intoxication, de traumatisme crânien, d'engourdissement ou d'autres lésions douloureuses"
+    ]
+   }
+  },
+  {
+   "id": "mulder-click",
+   "level": 2,
+   "tested": [
+    "Common plantar digital branches of medial plantar nerve"
+   ],
+   "involved": [
+    "Deep transverse metatarsal ligament",
+    "Common plantar digital branches of lateral plantar nerve"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "morton-neuroma"
+   ],
+   "view": [
+    0.35,
+    -0.6,
+    0.7
+   ],
+   "refs": [
+    "Mulder JD. The causative mechanism in Morton's metatarsalgia. J Bone Joint Surg Br 1951;33-B:94-95",
+    "Mahadevan D et al. Diagnostic accuracy of clinical tests for Morton's neuroma compared with ultrasonography. J Foot Ankle Surg 2015;54:549-553",
+    "Pastides P et al. Morton's neuroma: a clinical versus radiological diagnosis. Foot Ankle Surg 2012;18:22-24"
+   ],
+   "en": {
+    "name": "Mulder click test",
+    "aka": "Mulder sign, web space squeeze",
+    "purpose": "Morton's neuroma (interdigital nerve)",
+    "how": [
+     "Patient lying on the back, foot relaxed",
+     "One hand squeezes the forefoot from side to side, pressing the metatarsal heads together",
+     "The thumb and index finger of the other hand press the painful web space from below and above"
+    ],
+    "positive": "A click felt (sometimes heard) as the swollen nerve slips between the metatarsal heads, reproducing the patient's pain and tingling into the toes",
+    "notes": [
+     "Specific but only moderately sensitive (about 60% against ultrasound); pressing the web space between thumb and index finger is more sensitive (around 95%)",
+     "The model cannot squeeze the forefoot: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Mulder",
+    "aka": "Test de Mulder, compression de l'espace intermétatarsien",
+    "purpose": "Névrome de Morton (nerf digital plantaire)",
+    "how": [
+     "Patient sur le dos, pied détendu",
+     "Une main comprime l'avant-pied latéralement, en serrant les têtes métatarsiennes les unes contre les autres",
+     "Le pouce et l'index de l'autre main pincent l'espace douloureux par-dessous et par-dessus"
+    ],
+    "positive": "Un ressaut perçu (parfois entendu) quand le nerf épaissi glisse entre les têtes métatarsiennes, reproduisant la douleur et les fourmillements dans les orteils",
+    "notes": [
+     "Spécifique mais moyennement sensible (environ 60 % par rapport à l'échographie) ; le pincement de l'espace entre le pouce et l'index est plus sensible (environ 95 %)",
+     "Le modèle ne peut pas comprimer l'avant-pied : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "first-mtp-exam",
+   "level": 2,
+   "tested": [
+    "Articular capsules of metatarsophalangeal joints"
+   ],
+   "involved": [
+    "First metatarsal bone",
+    "Proximal phalanx of big toe",
+    "Sesamoid bone of foot",
+    "Abductor hallucis"
+   ],
+   "marks": [
+    "Head of first metatarsal"
+   ],
+   "frames": [],
+   "conditions": [
+    "hallux-valgus"
+   ],
+   "view": [
+    0.55,
+    0.75,
+    0.35
+   ],
+   "refs": [
+    "Garrow AP et al. The grading of hallux valgus: the Manchester Scale. J Am Podiatr Med Assoc 2001;91:74-78",
+    "Menz HB, Munteanu SE. Radiographic validation of the Manchester scale for the classification of hallux valgus deformity. Rheumatology 2005;44:1061-1066",
+    "Hopson MM, McPoil TG, Cornwall MW. Motion of the first metatarsophalangeal joint: reliability and validity of four measurement techniques. J Am Podiatr Med Assoc 1995;85:198-204"
+   ],
+   "en": {
+    "name": "First MTP joint examination",
+    "aka": "Hallux assessment, Manchester scale",
+    "purpose": "Hallux valgus and hallux rigidus: alignment, correctability, range of motion",
+    "how": [
+     "Standing: grade the drift of the big toe against the Manchester scale photographs (none, mild, moderate, severe)",
+     "Sitting: can the toe be brought back into line by hand? Look for a red bunion, sesamoid tenderness and a bony bump on top of the joint",
+     "Measure passive dorsiflexion of the big toe (about 60 to 65° is needed for a normal push-off) and grind the joint (pressure along the toe with rotation)"
+    ],
+    "positive": "A visible valgus that corrects by hand (supple) or not (fixed); dorsiflexion under about 40 to 50° with pain on grinding and a bump on top of the joint points to hallux rigidus",
+    "notes": [
+     "The Manchester scale is reliable and agrees well with the X-ray angle",
+     "The model cannot move the toes: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Examen de la métatarso-phalangienne du gros orteil",
+    "aka": "Bilan de l'hallux, échelle de Manchester",
+    "purpose": "Hallux valgus et hallux rigidus : axe, réductibilité, amplitudes",
+    "how": [
+     "Debout : coter la déviation du gros orteil d'après les photographies de l'échelle de Manchester (aucune, légère, modérée, sévère)",
+     "Assis : la déviation se réduit-elle à la main ? Rechercher un oignon rouge, une douleur des sésamoïdes et une bosse osseuse dorsale",
+     "Mesurer la flexion dorsale passive du gros orteil (environ 60 à 65° sont nécessaires pour un déroulé normal) et faire le test du « grind » (compression dans l'axe avec rotation)"
+    ],
+    "positive": "Un valgus visible réductible à la main (souple) ou non (fixé) ; une flexion dorsale inférieure à 40-50° avec une douleur au grind et une bosse dorsale oriente vers un hallux rigidus",
+    "notes": [
+     "L'échelle de Manchester est reproductible et concorde bien avec l'angle radiographique",
+     "Le modèle ne peut pas bouger les orteils : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "calcaneal-squeeze",
+   "level": 2,
+   "tested": [
+    "Calcaneus"
+   ],
+   "involved": [
+    "Calcaneal tendon"
+   ],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "frames": [],
+   "conditions": [
+    "sever"
+   ],
+   "view": [
+    0.6,
+    0.2,
+    -0.75
+   ],
+   "refs": [
+    "Micheli LJ, Ireland ML. Prevention and management of calcaneal apophysitis in children: an overuse syndrome. J Pediatr Orthop 1987;7:34-38",
+    "Scharfbillig RW, Jones S, Scutter SD. Sever's disease: what does the literature really tell us? J Am Podiatr Med Assoc 2008;98:212-223"
+   ],
+   "en": {
+    "name": "Calcaneal squeeze test",
+    "aka": "Heel squeeze test",
+    "purpose": "Calcaneal apophysitis (Sever) or calcaneal stress fracture",
+    "how": [
+     "Patient lying face down or sitting, foot relaxed",
+     "The examiner squeezes the back of the heel from both sides, between the palms or between thumb and fingers",
+     "Compare with the other heel"
+    ],
+    "positive": "The pain is reproduced at the back of the heel: in a child, calcaneal apophysitis; in an adult runner or recruit, a calcaneal stress fracture",
+    "notes": [
+     "A simple clinical sign without formal accuracy studies; the diagnosis rests on the whole picture",
+     "The model cannot squeeze the heel: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Test de compression du calcanéus",
+    "aka": "Squeeze test du talon",
+    "purpose": "Apophysite calcanéenne (Sever) ou fracture de fatigue du calcanéus",
+    "how": [
+     "Patient à plat ventre ou assis, pied détendu",
+     "L'examinateur comprime l'arrière du talon des deux côtés, entre les paumes ou entre le pouce et les doigts",
+     "Comparer avec l'autre talon"
+    ],
+    "positive": "La douleur est reproduite à l'arrière du talon : chez l'enfant, apophysite calcanéenne ; chez l'adulte coureur ou la jeune recrue, fracture de fatigue du calcanéus",
+    "notes": [
+     "Un signe clinique simple, sans étude formelle de sa précision ; le diagnostic repose sur l'ensemble du tableau",
+     "Le modèle ne peut pas comprimer le talon : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "jack-test",
+   "level": 2,
+   "tested": [],
+   "involved": [
+    "Flexor hallucis longus",
+    "Plantar calcaneonavicular ligament",
+    "Tibialis posterior"
+   ],
+   "marks": [
+    "Tuberosity of navicular",
+    "Head of talus"
+   ],
+   "frames": [],
+   "conditions": [
+    "pes-planus-child",
+    "ptt-dysfunction"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "refs": [
+    "Jack EA. Naviculo-cuneiform fusion in the treatment of flat foot. J Bone Joint Surg Br 1953;35-B:75-82",
+    "Mosca VS. Flexible flatfoot in children and adolescents. J Child Orthop 2010;4:107-121"
+   ],
+   "en": {
+    "name": "Jack test",
+    "aka": "Hubscher manoeuvre, standing windlass test",
+    "purpose": "Flexibility of a flatfoot",
+    "how": [
+     "Patient standing, weight on both feet",
+     "The examiner lifts the big toe up (dorsiflexion)",
+     "And watches the arch and the heel"
+    ],
+    "positive": "The arch does not form when the toe is lifted: rigid flatfoot (tarsal coalition) or advanced tibialis posterior dysfunction. In a flexible flatfoot, the arch rises, the heel swings in and the leg turns outward (windlass mechanism of the plantar fascia)",
+    "notes": [
+     "The plantar fascia, which does the work, is not in the model",
+     "The model cannot move the big toe: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Test de Jack",
+    "aka": "Manœuvre de Hubscher, test du treuil en charge",
+    "purpose": "Souplesse d'un pied plat",
+    "how": [
+     "Patient debout, en appui sur les deux pieds",
+     "L'examinateur relève le gros orteil (flexion dorsale)",
+     "Et observe la voûte et le talon"
+    ],
+    "positive": "La voûte ne se forme pas quand on relève l'orteil : pied plat raide (synostose du tarse) ou dysfonction évoluée du tibial postérieur. Dans un pied plat souple, la voûte se creuse, le talon revient en dedans et la jambe tourne en dehors (mécanisme du treuil de l'aponévrose plantaire)",
+    "notes": [
+     "L'aponévrose plantaire, qui fait le travail, n'est pas dans le modèle",
+     "Le modèle ne peut pas bouger le gros orteil : aucun mouvement n'est montré"
     ]
    }
   }

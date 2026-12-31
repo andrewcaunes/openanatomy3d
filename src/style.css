@@ -395,3 +395,19 @@ body.clinic-on .quiz-btn { background: linear-gradient(135deg, #36c3f0, #1f78d1)
 .clinic details ol { margin: 6px 0 2px; padding-left: 20px; }
 .clinic .replay { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 12px; margin: 8px 0 0; }
 .clinic .replay:hover { background: #222732; }
+.clinic .cregions .dom { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.clinic .cregions .dom > span { font-size: 10.5px; color: var(--muted); }
+.clinic .cregions .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.clinic .csearch { width: 100%; box-sizing: border-box; margin: 10px 0 2px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: #141820; color: var(--text); font-size: 12.5px; }
+.clinic .count { margin: 4px 0 6px; }
+.clinic details.cregion { border-top: 1px solid var(--line); padding: 7px 0; }
+.clinic details.cregion > summary { font-size: 13.5px; }
+.clinic details.cregion > summary small { color: var(--muted); font-weight: 400; font-size: 11px; margin-left: 8px; }
+.clinic details.cregion[open] > summary { margin-bottom: 7px; }
+.clinic .cregion .tlist { margin-bottom: 4px; }
+.clinic i.lv { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; flex: none; }
+.clinic i.lv1 { background: #4cc38a; }
+.clinic i.lv2 { background: #f0b443; }
+.clinic i.lv3 { background: #ef6a5a; }
+.clinic .lvrow { display: flex; align-items: center; gap: 4px; font-size: 11.5px; }
+.clinic .lvrow i.lv { margin-right: 2px; }

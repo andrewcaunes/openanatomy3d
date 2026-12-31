@@ -3,6 +3,7 @@
   "id": "shoulder",
   "en": "Shoulder",
   "fr": "Épaule",
+  "domain": "msk",
   "limb": {
    "segs": [
     "forearm.R",
@@ -15,6 +16,7 @@
  "conditions": [
   {
    "id": "subacromial-pain",
+   "level": 1,
    "affected": [
     "Supraspinatus"
    ],
@@ -185,11 +187,13 @@
     "jobe",
     "er-lag",
     "neer",
-    "hawkins"
+    "hawkins",
+    "scapular-assistance"
    ]
   },
   {
    "id": "cuff-tear",
+   "level": 1,
    "affected": [
     "Supraspinatus"
    ],
@@ -344,6 +348,7 @@
   },
   {
    "id": "frozen-shoulder",
+   "level": 1,
    "affected": [
     "Articular capsule of glenohumeral joint"
    ],
@@ -493,6 +498,7 @@
   },
   {
    "id": "anterior-dislocation",
+   "level": 1,
    "affected": [
     "Glenoid labrum",
     "Inferior glenohumeral ligament"
@@ -635,6 +641,7 @@
   },
   {
    "id": "calcific-tendinopathy",
+   "level": 2,
    "affected": [
     "Supraspinatus"
    ],
@@ -772,6 +779,7 @@
   },
   {
    "id": "ac-joint-injury",
+   "level": 2,
    "affected": [
     "Acromioclavicular ligament",
     "Articular capsule of acromioclavicular joint"
@@ -903,11 +911,613 @@
     "cross-body",
     "obrien"
    ]
+  },
+  {
+   "id": "biceps-slap",
+   "level": 2,
+   "affected": [
+    "Long head of biceps brachii",
+    "Glenoid labrum"
+   ],
+   "involved": [
+    "Transverse humeral ligament",
+    "Subscapularis",
+    "Short head of biceps brachii"
+   ],
+   "marks": [
+    "Intertubercular groove"
+   ],
+   "view": [
+    -0.5,
+    0.4,
+    0.77
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/abd": 90,
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": 85
+     },
+     {
+      "shoulder.R/abd": 90,
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": 85
+     },
+     {
+      "shoulder.R/flex": 110,
+      "shoulder.R/rot": -40,
+      "elbow.R/flex": 20
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2,
+     3
+    ],
+    "en": "Throwing: in late cocking the arm turns fully outward, which twists the biceps anchor off the top of the glenoid (the 'peel-back'); in the follow-through the biceps brakes the arm and pulls on its anchor.",
+    "fr": "Le lancer : en fin d'armé, le bras tourne au maximum vers l'extérieur, ce qui décolle l'ancrage du biceps du haut de la glène (« peel-back ») ; en fin de geste, le biceps freine le bras et tire sur son ancrage."
+   },
+   "refs": [
+    "Snyder SJ et al. SLAP lesions of the shoulder. Arthroscopy 1990;6:274-279",
+    "Burkhart SS, Morgan CD, Kibler WB. The disabled throwing shoulder: spectrum of pathology. Part I: pathoanatomy and biomechanics. Arthroscopy 2003;19:404-420",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978",
+    "Edwards SL et al. Nonoperative treatment of superior labrum anterior posterior tears: improvements in pain, function, and quality of life. Am J Sports Med 2010;38:1456-1461",
+    "Boileau P et al. Arthroscopic treatment of isolated type II SLAP lesions: biceps tenodesis as an alternative to reinsertion. Am J Sports Med 2009;37:929-936"
+   ],
+   "en": {
+    "name": "Long head of biceps tendinopathy and SLAP lesion",
+    "aka": "Bicipital tendinopathy, superior labrum anterior-posterior (SLAP) tear",
+    "summary": "The long head of the biceps runs in the groove between the two tubercles of the humerus, then enters the joint to attach to the top of the glenoid and its labrum. Its tendon can become painful (tendinopathy, usually alongside rotator cuff and subacromial problems), slip out of its groove (with a subscapularis tear) or rupture. The labrum at the biceps anchor can be torn from front to back: the SLAP lesion, seen in throwers and after falls or sudden pulls on the arm. Clinical tests are poor at telling these apart.",
+    "sections": {
+     "causes": [
+      "Repeated overhead work and throwing, usually with rotator cuff or subacromial problems",
+      "SLAP lesion: throwing (the twisting 'peel-back' in late cocking), a fall on the outstretched arm, a sudden pull on the arm (catching a heavy load)",
+      "Rupture of the long head: older people, after years of tendinopathy, often with a cuff tear"
+     ],
+     "symptoms": [
+      "Pain at the front of the shoulder along the groove, sometimes down the front of the arm",
+      "SLAP lesion: deep pain on throwing, clicking or catching, loss of throwing speed ('dead arm')",
+      "Rupture: a sudden snap, a bruise, and a bulge of the biceps lower down the arm ('Popeye sign'), often with little pain or weakness"
+     ],
+     "exam": [
+      "Tenderness in the bicipital groove, which moves as the arm is rotated",
+      "Speed test and Yergason test (resisted supination with the elbow bent) for the tendon",
+      "O'Brien test for the labrum; no single test is reliable for a SLAP lesion",
+      "Always examine the rotator cuff, especially subscapularis (lift-off, belly press), and the stability of the shoulder"
+     ],
+     "imaging": [
+      "Ultrasound: thickened tendon, fluid in its sheath, a tendon out of its groove or absent (rupture)",
+      "MR arthrography for the labrum; SLAP-like findings are also common in pain-free throwers and in older people"
+     ],
+     "differential": [
+      "Subacromial pain and rotator cuff tendinopathy",
+      "Subscapularis tear",
+      "Anterior shoulder instability",
+      "Acromioclavicular joint pain",
+      "Cervical radiculopathy (C5-C6)"
+     ],
+     "treatment": [
+      "Physiotherapy first: reduce the provoking load, then progressive strengthening of the cuff, the scapular muscles and the biceps",
+      "Throwers: stretch the back of the shoulder if internal rotation is lost (sleeper and cross-body stretches), work on the whole throwing chain (legs, trunk, scapula), then a graded throwing programme",
+      "Ultrasound-guided corticosteroid injection into the sheath for stubborn tendinopathy",
+      "Surgery if rehabilitation fails: biceps tenodesis or tenotomy (often preferred to a SLAP repair after 35-40 years), SLAP repair in young throwers",
+      "Rupture of the long head: usually no surgery; cramps and the cosmetic bulge are the main issues"
+     ],
+     "redflags": [
+      "A biceps bulge with a gap felt at the elbow crease: distal biceps rupture, which needs a surgical opinion within days",
+      "Shoulder pain with fever, night pain or weight loss",
+      "Weakness and pins and needles in the arm: radiculopathy or nerve injury"
+     ],
+     "prognosis": "Tendinopathy usually settles over a few months with load management and exercise. After a SLAP repair, return to the previous level is unreliable in overhead athletes (around two thirds or fewer); tenodesis relieves pain well. A rupture of the long head leaves a bulge but little loss of strength."
+    },
+    "case": "A 23-year-old handball player has had deep pain in his right shoulder for two months, worst at the moment he cocks his arm to shoot, with a click and a feeling that the arm goes 'dead'. His shooting speed has dropped. He has never felt the shoulder slip out, and pressing on the front of the shoulder, between the two bony bumps, hurts."
+   },
+   "fr": {
+    "name": "Pathologie du long biceps et lésion SLAP",
+    "aka": "Tendinopathie du long chef du biceps, lésion du labrum supérieur d'avant en arrière (SLAP)",
+    "summary": "Le long chef du biceps passe dans la coulisse entre les deux tubercules de l'humérus, puis entre dans l'articulation pour s'insérer en haut de la glène et sur son labrum. Son tendon peut devenir douloureux (tendinopathie, le plus souvent avec une atteinte de la coiffe et un conflit sous-acromial), se luxer hors de sa coulisse (avec une rupture du subscapulaire) ou se rompre. Le labrum peut être désinséré au niveau de l'ancrage du biceps, d'avant en arrière : c'est la lésion SLAP, rencontrée chez les lanceurs et après une chute ou une traction brutale sur le bras. Les tests cliniques distinguent mal ces lésions.",
+    "sections": {
+     "causes": [
+      "Travail au-dessus de la tête et lancers répétés, en général avec une atteinte de la coiffe ou un conflit sous-acromial",
+      "Lésion SLAP : lancer (torsion « peel-back » en fin d'armé), chute sur le bras tendu, traction brutale sur le bras (rattraper une charge lourde)",
+      "Rupture du long chef : sujet âgé, après des années de tendinopathie, souvent avec une rupture de la coiffe"
+     ],
+     "symptoms": [
+      "Douleur à l'avant de l'épaule le long de la coulisse, parfois à la face antérieure du bras",
+      "Lésion SLAP : douleur profonde au lancer, claquements ou accrochages, perte de vitesse de lancer (« bras mort »)",
+      "Rupture : claquement brutal, ecchymose et boule du biceps plus bas sur le bras (« signe de Popeye »), souvent peu de douleur ou de faiblesse"
+     ],
+     "exam": [
+      "Douleur à la palpation de la coulisse bicipitale, qui se déplace quand on tourne le bras",
+      "Test de Speed et test de Yergason (supination contrariée coude fléchi) pour le tendon",
+      "Test d'O'Brien pour le labrum ; aucun test isolé n'est fiable pour une lésion SLAP",
+      "Toujours examiner la coiffe, en particulier le subscapulaire (lift-off, belly press), et la stabilité de l'épaule"
+     ],
+     "imaging": [
+      "Échographie : tendon épaissi, liquide dans la gaine, tendon luxé hors de la coulisse ou absent (rupture)",
+      "Arthro-IRM pour le labrum ; des images de type SLAP sont fréquentes aussi chez les lanceurs sans douleur et chez les sujets âgés"
+     ],
+     "differential": [
+      "Conflit sous-acromial et tendinopathie de la coiffe",
+      "Rupture du subscapulaire",
+      "Instabilité antérieure de l'épaule",
+      "Douleur acromio-claviculaire",
+      "Névralgie cervico-brachiale (C5-C6)"
+     ],
+     "treatment": [
+      "Rééducation en première intention : réduire la charge qui provoque la douleur, puis renforcement progressif de la coiffe, des muscles scapulaires et du biceps",
+      "Lanceurs : étirer l'arrière de l'épaule en cas de déficit de rotation médiale (sleeper stretch, adduction horizontale), travailler toute la chaîne du lancer (membres inférieurs, tronc, scapula), puis programme de reprise progressive des lancers",
+      "Infiltration de corticoïdes dans la gaine sous échographie pour une tendinopathie rebelle",
+      "Chirurgie en cas d'échec de la rééducation : ténodèse ou ténotomie du long biceps (souvent préférée à la réparation du SLAP après 35-40 ans), réparation du SLAP chez le jeune lanceur",
+      "Rupture du long chef : le plus souvent pas de chirurgie ; les crampes et la boule inesthétique sont les principaux inconvénients"
+     ],
+     "redflags": [
+      "Boule du biceps avec une encoche palpable au pli du coude : rupture distale du biceps, avis chirurgical dans les jours qui suivent",
+      "Douleur d'épaule avec fièvre, douleurs nocturnes ou amaigrissement",
+      "Faiblesse et fourmillements du membre supérieur : radiculopathie ou lésion nerveuse"
+     ],
+     "prognosis": "La tendinopathie guérit le plus souvent en quelques mois avec la gestion de la charge et les exercices. Après réparation d'un SLAP, le retour au niveau antérieur est incertain chez les sportifs de lancer (environ deux tiers ou moins) ; la ténodèse soulage bien. La rupture du long chef laisse une boule mais peu de perte de force."
+    },
+    "case": "Un handballeur de 23 ans a depuis deux mois une douleur profonde de l'épaule droite, maximale au moment où il arme son bras pour tirer, avec un claquement et une sensation de « bras mort ». Ses tirs ont perdu en vitesse. Il n'a jamais senti l'épaule se déboîter, et la pression à l'avant de l'épaule, entre les deux reliefs osseux, est douloureuse."
+   },
+   "tests": [
+    "obrien",
+    "speed",
+    "scapular-retraction"
+   ]
+  },
+  {
+   "id": "clavicle-fracture",
+   "level": 2,
+   "affected": [
+    "Clavicle"
+   ],
+   "involved": [
+    "Sternocleidomastoid",
+    "Clavicular part of deltoid",
+    "Conoid ligament",
+    "Trapezoid ligament",
+    "Subclavian vein"
+   ],
+   "marks": [
+    "Sternal end of clavicle",
+    "Acromial end of clavicle",
+    "Coracoid process"
+   ],
+   "view": [
+    -0.3,
+    0.55,
+    0.8
+   ],
+   "radius": 0.2,
+   "move": {
+    "frames": [
+     {
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": -50
+     },
+     {
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": -50
+     },
+     {
+      "shoulder.R/flex": 60
+     },
+     {
+      "shoulder.R/flex": 90
+     },
+     {}
+    ],
+    "hot": [],
+    "en": "A sling for comfort for the first 1 to 3 weeks (forearm across the belly), then active movement of the arm as pain allows; heavy lifting and contact sport wait for the bone to heal.",
+    "fr": "Une écharpe pour le confort pendant 1 à 3 semaines (avant-bras contre le ventre), puis mobilisation active du bras selon la douleur ; port de charges lourdes et sports de contact attendent la consolidation."
+   },
+   "refs": [
+    "Robinson CM. Fractures of the clavicle in the adult: epidemiology and classification. J Bone Joint Surg Br 1998;80:476-484",
+    "Canadian Orthopaedic Trauma Society. Nonoperative treatment compared with plate fixation of displaced midshaft clavicular fractures: a multicenter, randomized clinical trial. J Bone Joint Surg Am 2007;89:1-10",
+    "Woltz S et al. Plate fixation versus nonoperative treatment for displaced midshaft clavicular fractures: a meta-analysis of randomized controlled trials. J Bone Joint Surg Am 2017;99:1051-1057",
+    "Lenza M et al. Surgical versus conservative interventions for treating fractures of the middle third of the clavicle. Cochrane Database Syst Rev 2019;1:CD009363"
+   ],
+   "en": {
+    "name": "Clavicle fracture",
+    "aka": "Broken collarbone",
+    "summary": "One of the most common fractures, especially in young men (cycling, sports) and in children. About 80% are in the middle third. When displaced, the inner fragment is pulled up by the sternocleidomastoid while the outer fragment drops under the weight of the arm. Most heal without surgery in a sling; plate fixation is discussed for clearly displaced or shortened fractures in active adults, because it lowers the risk of non-union. Rehabilitation restores the shoulder's movement and strength.",
+    "sections": {
+     "causes": [
+      "A fall onto the point of the shoulder (most often), more rarely on the outstretched hand; a direct blow",
+      "Cycling, skiing, horse riding, contact sports, road accidents; in the newborn, a difficult delivery"
+     ],
+     "symptoms": [
+      "Pain and a bump over the collarbone after the fall",
+      "The patient holds the arm against the body, the shoulder dropped and forward",
+      "Painful arm movement; a bruise"
+     ],
+     "exam": [
+      "Tenderness and deformity at the fracture, sometimes crepitus",
+      "Check the skin over the fragments: tented, white skin is about to break",
+      "Check the pulses, the brachial plexus (sensation and strength of the hand) and the breathing (pneumothorax)"
+     ],
+     "imaging": [
+      "X-rays: front view and a view tilted up 15-30°: displacement, shortening, comminution",
+      "CT for fractures of the inner end or complex ones"
+     ],
+     "differential": [
+      "Acromioclavicular dislocation (outer end)",
+      "Sternoclavicular dislocation (inner end; a backward dislocation is dangerous)",
+      "Proximal humerus fracture",
+      "Rotator cuff injury from the same fall"
+     ],
+     "treatment": [
+      "Most fractures: a sling for comfort for 1 to 3 weeks, pain relief, then early active movement as pain allows (a figure-of-eight bandage brings no advantage)",
+      "Physiotherapy: from the first days, elbow, wrist and hand movement and gentle shoulder movement; then active elevation, then strengthening of the cuff and scapular muscles once healing shows (about 6 weeks)",
+      "Return to non-contact sport around 6 to 8 weeks, to contact sport around 10 to 12 weeks once the bone has healed",
+      "Surgery (plate or nail) for open fractures or skin at risk, vascular or nerve injury, and discussed for displaced, shortened fractures in active adults: fewer non-unions and an earlier return, but more re-operations (plate removal)"
+     ],
+     "redflags": [
+      "White, tented skin over a fragment, or an open fracture",
+      "Cold or pulseless arm, weakness or numbness of the hand (subclavian vessels, brachial plexus)",
+      "Shortness of breath (pneumothorax)",
+      "Backward sternoclavicular dislocation: difficulty swallowing or breathing, an emergency"
+     ],
+     "prognosis": "Most heal in 6 to 12 weeks in adults and 3 to 6 weeks in children, with good function. Non-union occurs in about 15% of displaced midshaft fractures treated without surgery (far fewer with a plate), more often with shortening, comminution, older age or smoking. A bump often remains."
+    },
+    "case": "A 26-year-old man went over the handlebars of his mountain bike and landed on his right shoulder. He holds his right arm against his body with his left hand. There is a painful bump halfway along the bone at the front of the base of the neck; his hand feels and moves normally."
+   },
+   "fr": {
+    "name": "Fracture de la clavicule",
+    "aka": "Fracture de la clavicule moyenne",
+    "summary": "L'une des fractures les plus fréquentes, surtout chez l'homme jeune (vélo, sport) et chez l'enfant. Environ 80 % siègent au tiers moyen. Quand elle est déplacée, le fragment médial est attiré vers le haut par le sterno-cléido-mastoïdien et le fragment latéral tombe sous le poids du membre supérieur. La plupart consolident sans chirurgie avec une écharpe ; une ostéosynthèse par plaque se discute pour les fractures nettement déplacées ou raccourcies chez l'adulte actif, car elle diminue le risque de pseudarthrose. La rééducation rend à l'épaule sa mobilité et sa force.",
+    "sections": {
+     "causes": [
+      "Chute sur le moignon de l'épaule (le plus souvent), plus rarement sur la main tendue ; choc direct",
+      "Vélo, ski, équitation, sports de contact, accidents de la route ; chez le nouveau-né, accouchement difficile"
+     ],
+     "symptoms": [
+      "Douleur et bosse sur la clavicule après la chute",
+      "Attitude du traumatisé du membre supérieur : bras tenu contre le corps, épaule abaissée et en avant",
+      "Mouvements du bras douloureux ; ecchymose"
+     ],
+     "exam": [
+      "Douleur à la palpation et déformation du foyer, parfois crépitation",
+      "Vérifier la peau en regard des fragments : une peau tendue et blanche risque de s'ouvrir",
+      "Examiner les pouls, le plexus brachial (sensibilité et force de la main) et la respiration (pneumothorax)"
+     ],
+     "imaging": [
+      "Radiographies : face et incidence ascendante de 15 à 30° : déplacement, raccourcissement, comminution",
+      "Scanner pour les fractures de l'extrémité médiale ou complexes"
+     ],
+     "differential": [
+      "Luxation acromio-claviculaire (extrémité latérale)",
+      "Luxation sterno-claviculaire (extrémité médiale ; la luxation postérieure est dangereuse)",
+      "Fracture de l'extrémité supérieure de l'humérus",
+      "Lésion de la coiffe des rotateurs lors de la même chute"
+     ],
+     "treatment": [
+      "La plupart des fractures : écharpe pour le confort pendant 1 à 3 semaines, antalgiques, puis mobilisation active précoce selon la douleur (l'anneau claviculaire en huit n'apporte aucun avantage)",
+      "Kinésithérapie : dès les premiers jours, mobilité du coude, du poignet et de la main et mobilisation douce de l'épaule ; puis élévation active, puis renforcement de la coiffe et des muscles scapulaires quand la consolidation apparaît (vers 6 semaines)",
+      "Reprise des sports sans contact vers 6 à 8 semaines, des sports de contact vers 10 à 12 semaines une fois l'os consolidé",
+      "Chirurgie (plaque ou broche) pour les fractures ouvertes ou menaçant la peau, les lésions vasculaires ou nerveuses, et à discuter pour les fractures déplacées et raccourcies de l'adulte actif : moins de pseudarthroses et une reprise plus rapide, mais davantage de réinterventions (ablation du matériel)"
+     ],
+     "redflags": [
+      "Peau blanche et tendue sur un fragment, ou fracture ouverte",
+      "Bras froid ou sans pouls, faiblesse ou engourdissement de la main (vaisseaux subclaviers, plexus brachial)",
+      "Essoufflement (pneumothorax)",
+      "Luxation sterno-claviculaire postérieure : difficulté à avaler ou à respirer, une urgence"
+     ],
+     "prognosis": "La plupart consolident en 6 à 12 semaines chez l'adulte et en 3 à 6 semaines chez l'enfant, avec une bonne fonction. Une pseudarthrose survient dans environ 15 % des fractures déplacées du tiers moyen traitées sans chirurgie (beaucoup moins avec une plaque), plus souvent en cas de raccourcissement, de comminution, d'âge avancé ou de tabagisme. Une bosse persiste souvent."
+    },
+    "case": "Un homme de 26 ans passe par-dessus le guidon de son VTT et retombe sur l'épaule droite. Il tient son bras droit contre le corps avec sa main gauche. Il a une bosse douloureuse à mi-longueur de l'os, à l'avant de la base du cou ; la sensibilité et les mouvements de la main sont normaux."
+   },
+   "tests": []
+  },
+  {
+   "id": "proximal-humerus-fracture",
+   "level": 1,
+   "affected": [
+    "Humerus"
+   ],
+   "involved": [
+    "Axillary nerve",
+    "Supraspinatus",
+    "Subscapularis",
+    "Articular capsule of glenohumeral joint",
+    "Posterior circumflex humeral artery"
+   ],
+   "marks": [
+    "Head of humerus",
+    "Greater tubercle",
+    "Lesser tubercle"
+   ],
+   "view": [
+    -0.6,
+    0.3,
+    0.75
+   ],
+   "move": {
+    "frames": [
+     {
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": -50
+     },
+     {
+      "elbow.R/flex": 90,
+      "shoulder.R/rot": -50
+     },
+     {
+      "shoulder.R/abd": 45
+     },
+     {
+      "shoulder.R/flex": 90
+     },
+     {}
+    ],
+    "hot": [],
+    "en": "A sling for comfort, then early movement: pendulum exercises (trunk bent forward, not shown) and passive then active-assisted raising of the arm from the first week or two, always within pain.",
+    "fr": "Une écharpe pour le confort, puis une mobilisation précoce : pendulaires (tronc penché en avant, non montré) et élévation passive puis active aidée du bras dès la première ou la deuxième semaine, toujours sans douleur."
+   },
+   "refs": [
+    "Court-Brown CM, Garg A, McQueen MM. The epidemiology of proximal humeral fractures. Acta Orthop Scand 2001;72:365-371",
+    "Neer CS 2nd. Displaced proximal humeral fractures. I. Classification and evaluation. J Bone Joint Surg Am 1970;52:1077-1089",
+    "Rangan A et al. Surgical vs nonsurgical treatment of adults with displaced fractures of the proximal humerus: the PROFHER randomized clinical trial. JAMA 2015;313:1037-1047",
+    "Lefevre-Colau MM et al. Immediate mobilization compared with conventional immobilization for the impacted nonoperatively treated proximal humeral fracture: a randomized controlled trial. J Bone Joint Surg Am 2007;89:2582-2590",
+    "Handoll HH et al. Interventions for treating proximal humeral fractures in adults. Cochrane Database Syst Rev 2022;6:CD000434"
+   ],
+   "en": {
+    "name": "Proximal humerus fracture",
+    "aka": "Fracture of the upper end of the humerus, surgical neck fracture",
+    "summary": "A fracture of the top of the humerus: its surgical neck, the tubercles or the head. Very common in older people, mostly women with osteoporosis, after a simple fall: one of the most frequent fractures of old age with the hip and wrist. Most are impacted or barely displaced and are treated without surgery, with a short time in a sling and early rehabilitation; even for displaced fractures, surgery did no better than a sling in the PROFHER trial. Stiffness is the main enemy, and the fracture is a warning sign of osteoporosis.",
+    "sections": {
+     "causes": [
+      "A fall from standing height onto the outstretched arm or the side of the shoulder, in an older person with osteoporosis",
+      "In younger people: high-energy trauma, sometimes with a dislocation",
+      "Risk factors: osteoporosis, falls (balance, eyesight, medication), female sex"
+     ],
+     "symptoms": [
+      "Pain and swelling of the shoulder; the arm held against the body",
+      "A large bruise that spreads down the arm and onto the chest over the following days",
+      "Unable to lift the arm"
+     ],
+     "exam": [
+      "Look for the cause of the fall and the general condition (falls assessment)",
+      "Check the axillary nerve (sensation over the outer shoulder, the 'regimental badge' area) and the pulses",
+      "During rehabilitation: pain, passive and active range, strength, function (Constant score)"
+     ],
+     "imaging": [
+      "X-rays: front, scapular Y and axillary views; the Neer classification counts the displaced parts (head, shaft, greater and lesser tubercles)",
+      "CT for complex fractures and fracture-dislocations; a bone density scan afterwards"
+     ],
+     "differential": [
+      "Anterior shoulder dislocation (may coexist: fracture-dislocation)",
+      "Rotator cuff tear from the fall (a greater tubercle fracture can mimic it)",
+      "Pathological fracture through a tumour or metastasis",
+      "Clavicle fracture"
+     ],
+     "treatment": [
+      "Impacted or barely displaced fractures (most): a sling for comfort for 1 to 3 weeks; starting movement within the first week gives less pain and better function than 3 weeks of immobilisation",
+      "Physiotherapy in stages: elbow, wrist and hand from day 1, pendulum and passive movement (in water if possible), then active-assisted and active elevation and rotation from about 3 to 6 weeks, then strengthening of the cuff, deltoid and scapular muscles once the bone has healed (6 to 8 weeks), with daily-life goals (washing hair, reaching a shelf)",
+      "Displaced fractures: plate or nail in younger active people; in older people with complex fractures, a reverse shoulder prosthesis; the decision is shared with the patient",
+      "Prevent the next fracture: osteoporosis treatment, falls prevention and balance training"
+     ],
+     "redflags": [
+      "Numb outer shoulder and weak deltoid: axillary nerve injury",
+      "Cold, pale hand or an expanding swelling: axillary artery injury",
+      "Fracture after minimal trauma with night pain, weight loss or a history of cancer: pathological fracture",
+      "Fracture-dislocation: urgent reduction"
+     ],
+     "prognosis": "Most heal in 6 to 8 weeks; function keeps improving for up to a year, and many older patients keep some loss of elevation and rotation that rarely limits daily life. Avascular necrosis of the head and malunion are more likely in four-part and head-splitting fractures. After this fracture, the risk of a hip fracture rises."
+    },
+    "case": "A 78-year-old woman tripped on the pavement and fell on her right side. Her shoulder hurts, she cannot raise her arm, and two days later a large bruise has spread down to the elbow and onto the chest. She lives alone and has fallen twice this year."
+   },
+   "fr": {
+    "name": "Fracture de l'extrémité supérieure de l'humérus (FESH)",
+    "aka": "Fracture du col chirurgical de l'humérus",
+    "summary": "Une fracture du haut de l'humérus : col chirurgical, tubercules ou tête. Très fréquente chez le sujet âgé, surtout la femme ostéoporotique, après une simple chute : avec la hanche et le poignet, l'une des fractures les plus fréquentes du grand âge. La plupart sont engrenées ou peu déplacées et traitées orthopédiquement, avec une courte immobilisation en écharpe et une rééducation précoce ; même pour les fractures déplacées, la chirurgie n'a pas fait mieux que l'écharpe dans l'essai PROFHER. La raideur est l'ennemi principal, et cette fracture est un signal d'alarme d'ostéoporose.",
+    "sections": {
+     "causes": [
+      "Chute de sa hauteur sur le bras tendu ou sur le moignon de l'épaule, chez une personne âgée ostéoporotique",
+      "Chez le sujet jeune : traumatisme à haute énergie, parfois avec une luxation",
+      "Facteurs de risque : ostéoporose, chutes (équilibre, vue, médicaments), sexe féminin"
+     ],
+     "symptoms": [
+      "Douleur et gonflement de l'épaule ; attitude du traumatisé du membre supérieur",
+      "Une grande ecchymose qui descend sur le bras et sur le thorax les jours suivants (ecchymose de Hennequin)",
+      "Impossible de lever le bras"
+     ],
+     "exam": [
+      "Rechercher la cause de la chute et évaluer l'état général (bilan des chutes)",
+      "Examiner le nerf axillaire (sensibilité du moignon de l'épaule, zone « du galon ») et les pouls",
+      "En rééducation : douleur, amplitudes passives et actives, force, fonction (score de Constant)"
+     ],
+     "imaging": [
+      "Radiographies : face, profil de coiffe (Lamy) et incidence axillaire ; la classification de Neer compte les fragments déplacés (tête, diaphyse, tubercules majeur et mineur)",
+      "Scanner pour les fractures complexes et les fractures-luxations ; ostéodensitométrie ensuite"
+     ],
+     "differential": [
+      "Luxation antérieure de l'épaule (parfois associée : fracture-luxation)",
+      "Rupture de la coiffe lors de la chute (une fracture du tubercule majeur peut la simuler)",
+      "Fracture pathologique sur tumeur ou métastase",
+      "Fracture de la clavicule"
+     ],
+     "treatment": [
+      "Fractures engrenées ou peu déplacées (la majorité) : écharpe pour le confort pendant 1 à 3 semaines ; commencer la mobilisation dès la première semaine donne moins de douleur et une meilleure fonction que 3 semaines d'immobilisation",
+      "Kinésithérapie par étapes : coude, poignet et main dès J1, pendulaires et mobilisation passive (en balnéothérapie si possible), puis élévation et rotations actives aidées puis actives à partir de 3 à 6 semaines, puis renforcement de la coiffe, du deltoïde et des muscles scapulaires après consolidation (6 à 8 semaines), avec des objectifs de la vie quotidienne (se coiffer, atteindre une étagère)",
+      "Fractures déplacées : plaque ou clou chez le sujet jeune et actif ; chez le sujet âgé avec une fracture complexe, prothèse inversée d'épaule ; la décision est partagée avec le patient",
+      "Prévenir la fracture suivante : traitement de l'ostéoporose, prévention des chutes et travail de l'équilibre"
+     ],
+     "redflags": [
+      "Moignon de l'épaule insensible et deltoïde faible : atteinte du nerf axillaire",
+      "Main froide et pâle, ou hématome qui augmente : lésion de l'artère axillaire",
+      "Fracture pour un traumatisme minime avec douleurs nocturnes, amaigrissement ou antécédent de cancer : fracture pathologique",
+      "Fracture-luxation : réduction en urgence"
+     ],
+     "prognosis": "La plupart consolident en 6 à 8 semaines ; la fonction progresse jusqu'à un an, et beaucoup de patients âgés gardent une perte d'élévation et de rotation qui gêne rarement la vie quotidienne. La nécrose de la tête et le cal vicieux sont plus probables dans les fractures à quatre fragments et les fractures céphaliques. Après cette fracture, le risque de fracture de hanche augmente."
+    },
+    "case": "Une femme de 78 ans trébuche sur le trottoir et tombe sur le côté droit. Son épaule est douloureuse, elle ne peut pas lever le bras, et deux jours plus tard une grande ecchymose s'étend jusqu'au coude et sur le thorax. Elle vit seule et a chuté deux fois cette année."
+   },
+   "tests": []
+  },
+  {
+   "id": "scapular-dyskinesis",
+   "level": 3,
+   "affected": [
+    "Serratus anterior",
+    "Ascending part of trapezius"
+   ],
+   "involved": [
+    "Pectoralis minor",
+    "Transverse part of trapezius",
+    "Descending part of trapezius",
+    "Rhomboid major",
+    "Levator scapulae"
+   ],
+   "marks": [
+    "Medial border of scapula",
+    "Inferior angle of scapula",
+    "Coracoid process"
+   ],
+   "view": [
+    -0.3,
+    0.35,
+    -0.9
+   ],
+   "radius": 0.25,
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 90
+     },
+     {
+      "shoulder.R/flex": 150
+     },
+     {
+      "shoulder.R/flex": 90
+     },
+     {}
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Raising and lowering the arm forward: an abnormal scapular movement (the inner border lifting off the ribs, early shrugging, jerky motion) shows best as the arm comes back down. The model cannot move the scapula itself.",
+    "fr": "Élévation antérieure puis descente du bras : un mouvement anormal de la scapula (bord médial qui décolle des côtes, haussement précoce, mouvement saccadé) se voit surtout à la descente. Le modèle ne peut pas bouger la scapula seule."
+   },
+   "refs": [
+    "Kibler WB et al. Clinical implications of scapular dyskinesis in shoulder injury: the 2013 consensus statement from the Scapular Summit. Br J Sports Med 2013;47:877-885",
+    "McClure P et al. A clinical method for identifying scapular dyskinesis, part 1: reliability. J Athl Train 2009;44:160-164",
+    "Tate AR et al. A clinical method for identifying scapular dyskinesis, part 2: validity. J Athl Train 2009;44:165-173",
+    "Ludewig PM, Reynolds JF. The association of scapular kinematics and glenohumeral joint pathologies. J Orthop Sports Phys Ther 2009;39:90-104",
+    "Burkhart SS, Morgan CD, Kibler WB. The disabled throwing shoulder: spectrum of pathology. Part III: the SICK scapula, scapular dyskinesis, the kinetic chain, and rehabilitation. Arthroscopy 2003;19:641-661"
+   ],
+   "en": {
+    "name": "Scapular dyskinesis",
+    "aka": "Scapular dyskinesia, SICK scapula (in throwers)",
+    "summary": "An alteration in the position or movement of the shoulder blade. At rest it may sit tilted forward or rotated down, with its inner border or lower angle lifted off the ribs; during arm movement it may move early, too little or jerkily. It is common in people with shoulder pain (subacromial pain, instability, labral lesions) but also in many pain-free athletes: it is an impairment to look for and correct, not a diagnosis on its own. A weak or late serratus anterior and lower trapezius, a tight pectoralis minor and a stiff thoracic spine are the usual contributors. A nerve palsy must be ruled out.",
+    "sections": {
+     "causes": [
+      "Muscle imbalance: weak or late serratus anterior and lower trapezius, an overactive upper trapezius",
+      "Stiffness: tight pectoralis minor and posterior shoulder; a rounded, stiff thoracic spine",
+      "Pain itself (inhibition), fatigue, an old acromioclavicular injury or a malunited clavicle fracture",
+      "Nerve palsy: long thoracic nerve (serratus anterior) or spinal accessory nerve (trapezius)"
+     ],
+     "symptoms": [
+      "Shoulder pain on overhead activity; the scapula itself rarely hurts",
+      "A tired or weak feeling in the arm; sometimes clicking",
+      "The patient or others notice a shoulder blade that sticks out"
+     ],
+     "exam": [
+      "Watch from behind at rest and while raising and lowering both arms several times, ideally holding light weights: inner border or lower angle lifting, early shrugging, asymmetry",
+      "Scapular assistance and scapular retraction tests: do the symptoms or the strength change when the examiner corrects the scapula?",
+      "Pectoralis minor length, thoracic mobility, rotator cuff strength",
+      "Wall push-up: the whole inner border lifting suggests a serratus anterior palsy"
+     ],
+     "imaging": [
+      "None needed for the dyskinesis itself: imaging is for the shoulder problem it comes with",
+      "Electromyography if a nerve palsy is suspected"
+     ],
+     "differential": [
+      "Long thoracic nerve palsy (true winging, weak serratus anterior)",
+      "Spinal accessory nerve palsy (drooping shoulder, weak trapezius)",
+      "Snapping scapula (scapulothoracic bursitis)",
+      "Brachial plexus injury, cervical radiculopathy",
+      "Muscular dystrophy (facioscapulohumeral)"
+     ],
+     "treatment": [
+      "Treat it as part of the shoulder problem it accompanies: exercise is the core",
+      "Mobility first: pectoralis minor stretching, thoracic extension, posterior shoulder stretches",
+      "Motor control then strength of the serratus anterior and lower trapezius, from low-load positions (scapular setting, wall slides, low row, push-up plus, side-lying external rotation) up to elevation and sport-specific overhead positions",
+      "Throwers: work the whole kinetic chain (legs, hips, trunk); taping can serve as a short-term reminder"
+     ],
+     "redflags": [
+      "Sudden winging a few days after severe shoulder pain: Parsonage-Turner syndrome (neuralgic amyotrophy)",
+      "Winging after neck, armpit or chest surgery: accessory or long thoracic nerve injury",
+      "Progressive weakness of several muscles: neuromuscular disease"
+     ],
+     "prognosis": "Dyskinesis often improves with targeted exercise and the shoulder symptoms with it, although the pain can improve without a visible change in scapular motion. Winging from a nerve palsy recovers much more slowly, over months to two years."
+    },
+    "case": "A 30-year-old swimmer has pain at the front of his right shoulder on overhead strokes. From behind, as he lowers his arms from above his head, the inner border of his right shoulder blade lifts off the ribs and jerks; a wall push-up shows no winging. When the examiner helps the shoulder blade rotate upward, raising the arm no longer hurts."
+   },
+   "fr": {
+    "name": "Dyskinésie scapulaire",
+    "aka": "Dyskinésie de la scapula, SICK scapula (chez le lanceur)",
+    "summary": "Une modification de la position ou du mouvement de la scapula. Au repos, elle peut être basculée vers l'avant ou en sonnette médiale, avec son bord médial ou son angle inférieur décollé des côtes ; pendant le mouvement du bras, elle peut bouger trop tôt, trop peu ou de façon saccadée. Fréquente chez les patients douloureux de l'épaule (conflit sous-acromial, instabilité, lésions du labrum), elle l'est aussi chez beaucoup de sportifs sans douleur : c'est une déficience à rechercher et à corriger, pas un diagnostic à elle seule. Un dentelé antérieur et un trapèze inférieur faibles ou en retard, un petit pectoral raide et un rachis thoracique enraidi sont les facteurs habituels. Il faut éliminer une paralysie nerveuse.",
+    "sections": {
+     "causes": [
+      "Déséquilibre musculaire : dentelé antérieur et trapèze inférieur faibles ou en retard, trapèze supérieur hyperactif",
+      "Raideur : petit pectoral et arrière de l'épaule rétractés ; cyphose thoracique raide",
+      "La douleur elle-même (inhibition), la fatigue, une ancienne entorse acromio-claviculaire ou un cal vicieux de la clavicule",
+      "Paralysie nerveuse : nerf thoracique long (dentelé antérieur) ou nerf accessoire (trapèze)"
+     ],
+     "symptoms": [
+      "Douleur d'épaule dans les activités bras au-dessus de la tête ; la scapula elle-même fait rarement mal",
+      "Sensation de fatigue ou de faiblesse du bras ; parfois des claquements",
+      "Le patient ou son entourage remarque une omoplate qui « dépasse »"
+     ],
+     "exam": [
+      "Observer de dos au repos puis pendant plusieurs élévations et descentes des deux bras, idéalement avec de petites charges : décollement du bord médial ou de l'angle inférieur, haussement précoce, asymétrie",
+      "Tests d'assistance et de rétraction scapulaires : les symptômes ou la force changent-ils quand l'examinateur corrige la scapula ?",
+      "Longueur du petit pectoral, mobilité thoracique, force de la coiffe",
+      "Pompes contre un mur : un décollement de tout le bord médial évoque une paralysie du dentelé antérieur"
+     ],
+     "imaging": [
+      "Aucune pour la dyskinésie elle-même : l'imagerie concerne le problème d'épaule associé",
+      "Électromyogramme si une paralysie nerveuse est suspectée"
+     ],
+     "differential": [
+      "Paralysie du nerf thoracique long (scapula alata vraie, dentelé antérieur faible)",
+      "Paralysie du nerf accessoire (épaule tombante, trapèze faible)",
+      "Ressaut scapulo-thoracique (bursite)",
+      "Lésion du plexus brachial, névralgie cervico-brachiale",
+      "Myopathie (facio-scapulo-humérale)"
+     ],
+     "treatment": [
+      "La traiter dans le cadre du problème d'épaule qu'elle accompagne : les exercices sont la base",
+      "D'abord la mobilité : étirement du petit pectoral, extension thoracique, étirements de l'arrière de l'épaule",
+      "Puis contrôle moteur et renforcement du dentelé antérieur et du trapèze inférieur, des positions peu chargées (placement scapulaire, glissements au mur, rowing bas, pompes « plus », rotation latérale en décubitus latéral) jusqu'à l'élévation et aux positions bras en l'air spécifiques du sport",
+      "Lanceurs : travailler toute la chaîne cinétique (membres inférieurs, bassin, tronc) ; le strapping peut servir de rappel à court terme"
+     ],
+     "redflags": [
+      "Scapula alata brutale quelques jours après une douleur d'épaule intense : syndrome de Parsonage-Turner (névralgie amyotrophiante)",
+      "Scapula alata après une chirurgie du cou, de l'aisselle ou du thorax : lésion du nerf accessoire ou du nerf thoracique long",
+      "Faiblesse progressive de plusieurs muscles : maladie neuromusculaire"
+     ],
+     "prognosis": "La dyskinésie s'améliore souvent avec des exercices ciblés, et les symptômes d'épaule avec elle, même si la douleur peut diminuer sans changement visible du mouvement de la scapula. Une scapula alata d'origine nerveuse récupère bien plus lentement, en quelques mois à deux ans."
+    },
+    "case": "Un nageur de 30 ans a mal à l'avant de l'épaule droite lors des mouvements de bras au-dessus de la tête. De dos, quand il redescend les bras levés, le bord médial de sa scapula droite décolle des côtes et bouge par à-coups ; les pompes contre un mur ne montrent pas de décollement. Quand l'examinateur aide la scapula à tourner vers le haut, l'élévation du bras n'est plus douloureuse."
+   },
+   "tests": [
+    "scapular-assistance",
+    "scapular-retraction"
+   ]
   }
  ],
  "tests": [
   {
    "id": "jobe",
+   "level": 1,
    "tested": [
     "Supraspinatus"
    ],
@@ -971,6 +1581,7 @@
   },
   {
    "id": "drop-arm",
+   "level": 2,
    "tested": [
     "Supraspinatus"
    ],
@@ -1032,6 +1643,7 @@
   },
   {
    "id": "er-lag",
+   "level": 2,
    "tested": [
     "Infraspinatus muscle",
     "Teres minor"
@@ -1103,6 +1715,7 @@
   },
   {
    "id": "patte",
+   "level": 2,
    "tested": [
     "Infraspinatus muscle",
     "Teres minor"
@@ -1160,6 +1773,7 @@
   },
   {
    "id": "lift-off",
+   "level": 2,
    "tested": [
     "Subscapularis"
    ],
@@ -1220,6 +1834,7 @@
   },
   {
    "id": "belly-press",
+   "level": 2,
    "tested": [
     "Subscapularis"
    ],
@@ -1278,6 +1893,7 @@
   },
   {
    "id": "neer",
+   "level": 1,
    "tested": [
     "Supraspinatus"
    ],
@@ -1339,6 +1955,7 @@
   },
   {
    "id": "hawkins",
+   "level": 1,
    "tested": [
     "Supraspinatus"
    ],
@@ -1402,6 +2019,7 @@
   },
   {
    "id": "apprehension",
+   "level": 1,
    "tested": [
     "Inferior glenohumeral ligament",
     "Glenoid labrum"
@@ -1472,6 +2090,7 @@
   },
   {
    "id": "cross-body",
+   "level": 2,
    "tested": [
     "Acromioclavicular ligament"
    ],
@@ -1534,6 +2153,7 @@
   },
   {
    "id": "obrien",
+   "level": 2,
    "tested": [
     "Glenoid labrum"
    ],
@@ -1562,7 +2182,8 @@
     }
    ],
    "conditions": [
-    "ac-joint-injury"
+    "ac-joint-injury",
+    "biceps-slap"
    ],
    "refs": [
     "O'Brien SJ et al. The active compression test: a new and effective test for diagnosing labral tears and acromioclavicular joint abnormality. Am J Sports Med 1998;26:610-613",
@@ -1604,13 +2225,13 @@
   },
   {
    "id": "speed",
+   "level": 2,
    "tested": [
     "Long head of biceps brachii"
    ],
    "involved": [],
    "marks": [
-    "Lesser tubercle",
-    "Greater tubercle"
+    "Intertubercular groove"
    ],
    "frames": [
     {
@@ -1620,7 +2241,9 @@
      "shoulder.R/flex": 90
     }
    ],
-   "conditions": [],
+   "conditions": [
+    "biceps-slap"
+   ],
    "refs": [
     "Bennett WF. Specificity of the Speed's test: arthroscopic technique for evaluating the biceps tendon at the level of the bicipital groove. Arthroscopy 1998;14:789-796",
     "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
@@ -1656,6 +2279,138 @@
     0.2,
     0.6
    ]
+  },
+  {
+   "id": "scapular-assistance",
+   "level": 3,
+   "tested": [
+    "Serratus anterior",
+    "Ascending part of trapezius"
+   ],
+   "involved": [
+    "Supraspinatus",
+    "Subacromial bursa"
+   ],
+   "marks": [
+    "Inferior angle of scapula",
+    "Medial border of scapula"
+   ],
+   "frames": [
+    {},
+    {
+     "shoulder.R/abd": 60
+    },
+    {
+     "shoulder.R/abd": 120
+    },
+    {
+     "shoulder.R/abd": 160
+    }
+   ],
+   "conditions": [
+    "scapular-dyskinesis",
+    "subacromial-pain"
+   ],
+   "view": [
+    -0.3,
+    0.4,
+    -0.9
+   ],
+   "refs": [
+    "Kibler WB. The role of the scapula in athletic shoulder function. Am J Sports Med 1998;26:325-337",
+    "Rabin A et al. The intertester reliability of the Scapular Assistance Test. J Orthop Sports Phys Ther 2006;36:653-660",
+    "Kibler WB et al. Clinical implications of scapular dyskinesis in shoulder injury: the 2013 consensus statement from the Scapular Summit. Br J Sports Med 2013;47:877-885"
+   ],
+   "en": {
+    "name": "Scapular assistance test",
+    "aka": "SAT",
+    "purpose": "The scapula's part in pain on raising the arm",
+    "how": [
+     "Patient standing, the examiner behind",
+     "One hand steadies the top of the shoulder blade, the other pushes its lower angle up and outward (helping it rotate up and tilt back) as the patient raises the arm",
+     "Compare the pain with the same movement done without help"
+    ],
+    "positive": "The painful arc eases or disappears, or the arm rises higher, when the scapula is assisted",
+    "notes": [
+     "Moderate reliability; a positive test supports adding scapular exercises, it is not a diagnosis",
+     "The model cannot move the scapula: it shows the arm raised sideways"
+    ]
+   },
+   "fr": {
+    "name": "Test d'assistance scapulaire",
+    "aka": "Scapular assistance test (SAT)",
+    "purpose": "Rôle de la scapula dans la douleur à l'élévation du bras",
+    "how": [
+     "Patient debout, l'examinateur derrière lui",
+     "Une main stabilise le haut de la scapula, l'autre pousse son angle inférieur vers le haut et le dehors (elle l'aide à tourner vers le haut et à basculer en arrière) pendant que le patient lève le bras",
+     "Comparer la douleur avec le même mouvement fait sans aide"
+    ],
+    "positive": "L'arc douloureux diminue ou disparaît, ou le bras monte plus haut, quand la scapula est assistée",
+    "notes": [
+     "Reproductibilité moyenne ; un test positif justifie d'ajouter des exercices scapulaires, ce n'est pas un diagnostic",
+     "Le modèle ne peut pas bouger la scapula : il montre l'élévation latérale du bras"
+    ]
+   }
+  },
+  {
+   "id": "scapular-retraction",
+   "level": 3,
+   "tested": [
+    "Rhomboid major",
+    "Transverse part of trapezius"
+   ],
+   "involved": [
+    "Supraspinatus",
+    "Glenoid labrum"
+   ],
+   "marks": [
+    "Medial border of scapula"
+   ],
+   "frames": [],
+   "conditions": [
+    "scapular-dyskinesis",
+    "biceps-slap"
+   ],
+   "view": [
+    -0.3,
+    0.4,
+    -0.9
+   ],
+   "refs": [
+    "Kibler WB, Sciascia A, Dome D. Evaluation of apparent and absolute supraspinatus strength in patients with shoulder injury using the scapular retraction test. Am J Sports Med 2006;34:1643-1647",
+    "Tate AR et al. Effect of the Scapula Reposition Test on shoulder impingement symptoms and elevation strength in overhead athletes. J Orthop Sports Phys Ther 2008;38:4-11",
+    "Kibler WB et al. Clinical implications of scapular dyskinesis in shoulder injury: the 2013 consensus statement from the Scapular Summit. Br J Sports Med 2013;47:877-885"
+   ],
+   "en": {
+    "name": "Scapular retraction test",
+    "aka": "SRT, scapular reposition test",
+    "purpose": "The scapula's part in weakness or labral pain",
+    "how": [
+     "First, a supraspinatus strength test (Jobe position) or a labral test, done as usual",
+     "Then the examiner holds the shoulder blade back and slightly tilted (forearm along its inner border, hand over the top of the shoulder)",
+     "And repeats the same test"
+    ],
+    "positive": "Strength improves or the pain eases with the scapula held back: the scapula contributes; a labral pain that does not change suggests a true lesion",
+    "notes": [
+     "Useful to guide treatment rather than to make a diagnosis",
+     "The model cannot move the scapula alone, so no movement is shown (the arm is placed as for the Jobe test)"
+    ]
+   },
+   "fr": {
+    "name": "Test de rétraction scapulaire",
+    "aka": "Scapular retraction test (SRT), test de repositionnement de la scapula",
+    "purpose": "Rôle de la scapula dans une faiblesse ou une douleur du labrum",
+    "how": [
+     "D'abord un test de force du supra-épineux (position de Jobe) ou un test du labrum, réalisé normalement",
+     "Puis l'examinateur maintient la scapula en arrière et légèrement basculée (avant-bras le long de son bord médial, main sur le haut de l'épaule)",
+     "Et refait le même test"
+    ],
+    "positive": "La force augmente ou la douleur diminue avec la scapula maintenue en arrière : la scapula participe ; une douleur du labrum inchangée évoque une vraie lésion",
+    "notes": [
+     "Utile pour orienter le traitement plutôt que pour le diagnostic",
+     "Le modèle ne peut pas bouger la scapula seule : aucun mouvement n'est montré (le bras est placé comme pour le test de Jobe)"
+    ]
+   }
   }
  ]
 }

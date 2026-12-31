@@ -1,0 +1,3296 @@
+{
+ "region": {
+  "id": "hip",
+  "en": "Hip & thigh",
+  "fr": "Hanche et cuisse",
+  "domain": "msk",
+  "limb": {
+   "segs": [
+    "femur.R",
+    "leg.R"
+   ],
+   "tip": 0.15,
+   "follow": "femur.R",
+   "bones": "hip bone|sacrum|coccyx|femur|patella|tibia|fibula",
+   "pad": 0.1
+  }
+ },
+ "conditions": [
+  {
+   "id": "hip-oa",
+   "level": 1,
+   "affected": [
+    "Articular capsule of hip joint"
+   ],
+   "involved": [
+    "Acetabular labrum",
+    "Gluteus medius",
+    "Psoas major"
+   ],
+   "marks": [
+    "Head of femur",
+    "Acetabulum"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.17,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90,
+      "hip.R/rot": -15
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Bending the hip and turning it inward is the first movement to become stiff and painful (internal rotation in flexion): putting on socks, cutting the toenails and getting into a car become hard.",
+    "fr": "Fléchir la hanche et la tourner en dedans est le premier mouvement qui devient raide et douloureux (rotation médiale en flexion) : mettre ses chaussettes, se couper les ongles des pieds et monter en voiture deviennent difficiles."
+   },
+   "refs": [
+    "Bannuru RR et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage 2019;27:1578-1589",
+    "Kolasinski SL et al. 2019 American College of Rheumatology/Arthritis Foundation guideline for the management of osteoarthritis of the hand, hip, and knee. Arthritis Care Res 2020;72:149-162",
+    "Fransen M et al. Exercise for osteoarthritis of the hip. Cochrane Database Syst Rev 2014;(4):CD007912",
+    "Altman R et al. The American College of Rheumatology criteria for the classification and reporting of osteoarthritis of the hip. Arthritis Rheum 1991;34:505-514",
+    "Skou ST, Roos EM. Good Life with osteoArthritis in Denmark (GLA:D): evidence-based education and supervised neuromuscular exercise delivered by certified physiotherapists nationwide. BMC Musculoskelet Disord 2017;18:72",
+    "NICE guideline NG226. Osteoarthritis in over 16s: diagnosis and management. 2022"
+   ],
+   "en": {
+    "name": "Hip osteoarthritis",
+    "aka": "Coxarthrosis, degenerative hip disease",
+    "summary": "Wear and remodelling of the whole hip joint: the cartilage thins, the bone underneath thickens and grows osteophytes, and the capsule stiffens. The commonest cause of hip pain after 50 and a leading cause of disability. The diagnosis is clinical: activity-related groin pain, short morning stiffness and loss of internal rotation. Education and exercise come first; total hip replacement is very effective for end-stage disease. Cartilage is not in the model: the capsule stands for the joint.",
+    "sections": {
+     "causes": [
+      "Age, female sex, obesity, genetics",
+      "Hip shape: dysplasia, cam deformity (FAI), childhood Perthes disease or slipped epiphysis",
+      "Heavy manual work (farming, building), high-level impact sports",
+      "Secondary: inflammatory arthritis, avascular necrosis, old fracture"
+     ],
+     "symptoms": [
+      "Pain in the groin and the front of the thigh, sometimes felt only in the knee",
+      "Pain on walking and standing, eased by rest at first; night pain later",
+      "Morning stiffness under 30 minutes, stiffness after sitting",
+      "Trouble putting on socks and shoes, getting in and out of a car; a limp"
+     ],
+     "exam": [
+      "Antalgic gait, later a Trendelenburg or Duchenne limp",
+      "Painful, reduced internal rotation in flexion first, then loss of flexion and abduction (capsular pattern)",
+      "Flexion contracture (Thomas test), adductor contracture and apparent shortening",
+      "FABER and FADIR often painful; weak abductors and extensors",
+      "Function: walking speed, 30-second chair stand, timed up and go; HOOS or WOMAC, Lequesne index"
+     ],
+     "imaging": [
+      "Not needed for diagnosis in a typical patient over 45 (NICE)",
+      "Standing pelvic X-ray: joint space narrowing (superolateral first), osteophytes, sclerosis, cysts; Kellgren-Lawrence grade",
+      "X-ray changes match symptoms poorly; MRI only when in doubt (avascular necrosis, stress fracture)"
+     ],
+     "differential": [
+      "Lumbar radiculopathy (L3, L4) or referred back pain",
+      "Greater trochanteric pain syndrome (lateral pain, full range)",
+      "Femoroacetabular impingement or labral tear (younger patient)",
+      "Avascular necrosis of the femoral head",
+      "Stress or insufficiency fracture",
+      "Inflammatory or septic arthritis"
+     ],
+     "treatment": [
+      "Education and self-management: exercise does not \"wear out\" the joint, staying active is safe and helpful",
+      "Exercise therapy first: strengthening of abductors, extensors and quadriceps, range of motion, aerobic activity, neuromuscular programmes such as GLA:D; at least 12 supervised sessions, then a home programme",
+      "Weight loss when overweight; a walking stick in the opposite hand unloads the hip",
+      "Manual therapy only alongside exercise; aquatic exercise for those in more pain",
+      "Medication: paracetamol has little effect; short courses of oral NSAIDs; an image-guided corticosteroid injection gives a few weeks of relief; hyaluronic acid is not recommended",
+      "Total hip replacement when pain and function remain poor despite well-conducted conservative care"
+     ],
+     "redflags": [
+      "Hot, swollen, very painful hip with fever: septic arthritis",
+      "Rapid destruction over weeks, night pain, weight loss: cancer, rapidly destructive OA",
+      "Sudden severe pain after a fall: fracture",
+      "Long-term steroids or heavy alcohol use with severe pain: avascular necrosis"
+     ],
+     "prognosis": "Hip OA progresses slowly and not in everyone: many stay stable for years, some need a replacement within a few years. Exercise improves pain and function about as much as NSAIDs, but the benefit fades a few months after a supervised programme ends, so patients are helped to keep exercising."
+    },
+    "case": "A 67-year-old retired farmer has had pain in his right groin and the front of his thigh for a year, worse after long walks and when getting out of the car. The hip is stiff for about 15 minutes in the morning and he now struggles to put on his right sock. Turning the bent hip inward is markedly reduced and reproduces the groin pain."
+   },
+   "fr": {
+    "name": "Coxarthrose",
+    "aka": "Arthrose de hanche",
+    "summary": "Une usure et un remodelage de toute l'articulation de la hanche : le cartilage s'amincit, l'os sous-jacent se densifie et forme des ostéophytes, la capsule s'enraidit. La première cause de douleur de hanche après 50 ans et une cause majeure de handicap. Le diagnostic est clinique : douleur inguinale mécanique, raideur matinale brève et perte de la rotation médiale. L'éducation et l'exercice sont le premier traitement ; la prothèse totale de hanche est très efficace au stade évolué. Le cartilage n'est pas dans le modèle : la capsule représente l'articulation.",
+    "sections": {
+     "causes": [
+      "Âge, sexe féminin, obésité, génétique",
+      "Morphologie de la hanche : dysplasie, effet came (CFA), maladie de Legg-Calvé-Perthes ou épiphysiolyse dans l'enfance",
+      "Travail physique lourd (agriculture, bâtiment), sports à impacts de haut niveau",
+      "Secondaire : rhumatisme inflammatoire, ostéonécrose, fracture ancienne"
+     ],
+     "symptoms": [
+      "Douleur de l'aine et de la face antérieure de la cuisse, parfois ressentie seulement au genou",
+      "Douleur à la marche et en station debout, calmée par le repos au début ; douleurs nocturnes plus tard",
+      "Dérouillage matinal de moins de 30 minutes, raideur après la position assise",
+      "Difficulté à mettre chaussettes et chaussures, à monter et descendre de voiture ; boiterie"
+     ],
+     "exam": [
+      "Boiterie d'esquive, puis boiterie de Trendelenburg ou de Duchenne",
+      "Rotation médiale en flexion douloureuse et limitée d'abord, puis perte de flexion et d'abduction (schéma capsulaire)",
+      "Flessum (test de Thomas), adductum et raccourcissement apparent : attitude vicieuse en flexion, adduction, rotation latérale",
+      "FABER et FADIR souvent douloureux ; faiblesse des abducteurs et des extenseurs",
+      "Fonction : vitesse de marche, test de lever de chaise en 30 s, Timed Up and Go ; HOOS ou WOMAC, indice algofonctionnel de Lequesne"
+     ],
+     "imaging": [
+      "Inutile au diagnostic chez un patient typique de plus de 45 ans (NICE)",
+      "Radiographie du bassin debout : pincement de l'interligne (supéro-latéral d'abord), ostéophytes, condensation, géodes ; stade de Kellgren-Lawrence",
+      "Les images radiologiques sont mal corrélées aux symptômes ; IRM seulement en cas de doute (ostéonécrose, fracture de fatigue)"
+     ],
+     "differential": [
+      "Radiculalgie lombaire (L3, L4) ou douleur projetée lombaire",
+      "Syndrome douloureux du grand trochanter (douleur latérale, mobilité complète)",
+      "Conflit fémoro-acétabulaire ou lésion du labrum (patient plus jeune)",
+      "Ostéonécrose de la tête fémorale",
+      "Fracture de fatigue ou par insuffisance osseuse",
+      "Arthrite inflammatoire ou septique"
+     ],
+     "treatment": [
+      "Éducation et autogestion : l'exercice n'« use » pas l'articulation, rester actif est sans danger et bénéfique",
+      "Exercice thérapeutique en premier : renforcement des abducteurs, des extenseurs et du quadriceps, mobilité, activité aérobie, programmes neuromusculaires comme GLA:D ; au moins 12 séances supervisées puis un programme à domicile",
+      "Perte de poids en cas de surpoids ; une canne tenue du côté opposé décharge la hanche",
+      "Thérapie manuelle seulement associée à l'exercice ; balnéothérapie pour les plus douloureux",
+      "Médicaments : le paracétamol est peu efficace ; AINS oraux en cures courtes ; une infiltration de corticoïde guidée par l'imagerie soulage quelques semaines ; l'acide hyaluronique n'est pas recommandé",
+      "Prothèse totale de hanche quand la douleur et la gêne persistent malgré un traitement conservateur bien conduit"
+     ],
+     "redflags": [
+      "Hanche chaude, gonflée, très douloureuse avec fièvre : arthrite septique",
+      "Destruction rapide en quelques semaines, douleurs nocturnes, amaigrissement : cancer, coxarthrose destructrice rapide",
+      "Douleur brutale et intense après une chute : fracture",
+      "Corticothérapie prolongée ou alcoolisme avec douleur intense : ostéonécrose"
+     ],
+     "prognosis": "La coxarthrose évolue lentement et pas chez tout le monde : beaucoup restent stables des années, d'autres ont besoin d'une prothèse en quelques années. L'exercice améliore la douleur et la fonction à peu près autant que les AINS, mais le bénéfice s'estompe quelques mois après la fin d'un programme supervisé : on aide donc le patient à poursuivre ses exercices."
+    },
+    "case": "Un agriculteur retraité de 67 ans a mal à l'aine droite et à la face antérieure de la cuisse depuis un an, surtout après de longues marches et en sortant de voiture. La hanche est raide une quinzaine de minutes le matin et il a maintenant du mal à enfiler sa chaussette droite. La rotation médiale de la hanche fléchie est très limitée et reproduit la douleur de l'aine."
+   },
+   "tests": [
+    "faber",
+    "fadir",
+    "thomas",
+    "trendelenburg",
+    "log-roll",
+    "leg-length"
+   ]
+  },
+  {
+   "id": "hip-fracture",
+   "level": 1,
+   "affected": [
+    "Femur"
+   ],
+   "involved": [
+    "Articular capsule of hip joint",
+    "Medial circumflex femoral artery",
+    "Iliacus"
+   ],
+   "marks": [
+    "Head of femur",
+    "Greater trochanter",
+    "Lesser trochanter",
+    "Neck of femur"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.18,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/rot": 40,
+      "hip.R/abd": 5
+     },
+     {
+      "hip.R/rot": 40,
+      "hip.R/abd": 5
+     }
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The typical posture after a displaced fracture: the leg lies turned outward (external rotation) and shortened. The model shows the rotation; it cannot shorten the leg.",
+    "fr": "L'attitude typique après une fracture déplacée : le membre est en rotation latérale et raccourci. Le modèle montre la rotation ; il ne peut pas raccourcir le membre."
+   },
+   "refs": [
+    "Bhandari M, Swiontkowski M. Management of acute hip fracture. N Engl J Med 2017;377:2053-2062",
+    "NICE clinical guideline CG124. Hip fracture: management. 2011, updated 2023",
+    "Handoll HHG et al. Multidisciplinary rehabilitation for older people with hip fractures. Cochrane Database Syst Rev 2021;11:CD007125",
+    "HEALTH Investigators. Total hip arthroplasty or hemiarthroplasty for hip fracture. N Engl J Med 2019;381:2199-2208",
+    "Garden RS. Low-angle fixation in fractures of the femoral neck. J Bone Joint Surg Br 1961;43:647-663",
+    "Sherrington C et al. Exercise for preventing falls in older people living in the community. Cochrane Database Syst Rev 2019;1:CD012424"
+   ],
+   "en": {
+    "name": "Hip fracture in older adults",
+    "aka": "Fractured neck of femur, proximal femoral fracture",
+    "summary": "A fracture of the upper end of the femur, almost always after a simple fall from standing in an older person with osteoporosis. Intracapsular fractures of the femoral neck (Garden I to IV) threaten the blood supply of the head; extracapsular trochanteric and subtrochanteric fractures heal well but bleed more. Nearly all are operated on within 24 to 48 hours so that the patient can get up and bear weight at once. It is a turning point for many older people: rehabilitation aims to get them walking again and to prevent the next fall and fracture.",
+    "sections": {
+     "causes": [
+      "A fall from standing height, sideways onto the hip",
+      "Osteoporosis: women, age over 80, previous fragility fracture, steroids, low body weight",
+      "Fall risk: poor balance and strength, several medicines (sedatives), poor vision, dementia, home hazards",
+      "Young adults: high-energy trauma; runners and soldiers: stress fracture of the femoral neck"
+     ],
+     "symptoms": [
+      "Pain in the groin or hip after a fall, unable to stand or walk",
+      "Sometimes able to walk with an undisplaced (impacted) fracture, but the pain persists",
+      "Pain may be referred to the knee",
+      "Often a \"long lie\" on the floor: cold, dehydration, pressure sores, muscle breakdown"
+     ],
+     "exam": [
+      "Displaced fracture: leg shortened and turned outward",
+      "Pain on rolling the leg (log roll), unable to lift the straight leg",
+      "Look for the cause of the fall (syncope, stroke, infection) and other injuries (wrist, head)",
+      "Cognition (delirium is common), skin, nutrition, home situation"
+     ],
+     "imaging": [
+      "X-rays of the pelvis and of the hip, front and side",
+      "Normal X-rays but persistent pain: MRI (or CT) for an occult fracture",
+      "Classification: femoral neck (Garden I-II undisplaced, III-IV displaced), trochanteric, subtrochanteric"
+     ],
+     "differential": [
+      "Pubic ramus fracture",
+      "Acetabular fracture",
+      "Flare of hip OA, bruising over the greater trochanter",
+      "Periprosthetic fracture around a hip replacement",
+      "Pathological fracture (metastasis)"
+     ],
+     "treatment": [
+      "Surgery within 36 hours (24-48 h) once the patient is optimised; traction is no longer used",
+      "Undisplaced neck fracture: screw fixation; displaced neck fracture in an older patient: hemiarthroplasty, or total hip replacement for the fit and active; young patient: urgent reduction and screws",
+      "Trochanteric fracture: sliding hip screw (DHS) or intramedullary (gamma) nail; subtrochanteric: nail",
+      "Physiotherapy from day 1: out of bed, transfers, walking with a frame, full weight bearing as tolerated in almost all cases; breathing exercises, ankle pumps, prevention of pressure sores and deconditioning; dislocation precautions after an arthroplasty if the surgeon asks",
+      "Then progressive strength and balance training for at least 12 weeks: walking with a stick, stairs, getting up from the floor; orthogeriatric care, nutrition",
+      "Prevent the next one: falls assessment (timed up and go, single-leg stance, Tinetti), home safety, review of medicines, vitamin D and calcium, an osteoporosis drug"
+     ],
+     "redflags": [
+      "Delirium, chest infection, urinary retention, pressure sores",
+      "Calf swelling, breathlessness: DVT or pulmonary embolism",
+      "A fall with no clear cause: syncope, arrhythmia, stroke",
+      "A fracture without a real fall, or night pain: metastasis"
+     ],
+     "prognosis": "About a quarter of patients die within a year, and many do not regain their previous walking or independence; fear of falling is common. Early surgery, early mobilisation with full weight bearing and longer progressive exercise programmes improve walking and independence."
+    },
+    "case": "An 84-year-old woman who lives alone tripped on a rug and fell onto her right side. She could not get up and was found an hour later. In the emergency department her right leg lies shorter than the left and turned outward, and any movement of the hip is very painful."
+   },
+   "fr": {
+    "name": "Fracture de l'extrémité supérieure du fémur du sujet âgé",
+    "aka": "FESF, fracture du col du fémur, fracture trochantérienne",
+    "summary": "Une fracture de l'extrémité supérieure du fémur, presque toujours après une simple chute de sa hauteur chez une personne âgée ostéoporotique. Les fractures intracapsulaires du col (Garden I à IV) menacent la vascularisation de la tête ; les fractures extracapsulaires trochantériennes et sous-trochantériennes consolident bien mais saignent davantage. Presque toutes sont opérées dans les 24 à 48 heures pour que le patient se lève et prenne appui d'emblée. C'est un tournant pour beaucoup de personnes âgées : la rééducation vise la reprise de la marche et la prévention de la prochaine chute et de la prochaine fracture.",
+    "sections": {
+     "causes": [
+      "Chute de sa hauteur, sur le côté, sur la hanche",
+      "Ostéoporose : femme, plus de 80 ans, antécédent de fracture de fragilité, corticoïdes, faible poids",
+      "Risque de chute : troubles de l'équilibre, faiblesse, polymédication (psychotropes), mauvaise vue, troubles cognitifs, obstacles au domicile",
+      "Adulte jeune : traumatisme à haute énergie ; coureurs et militaires : fracture de fatigue du col"
+     ],
+     "symptoms": [
+      "Douleur de l'aine ou de la hanche après une chute, impossibilité de se relever ou de marcher",
+      "Marche parfois possible avec une fracture engrenée non déplacée, mais la douleur persiste",
+      "Douleur parfois projetée au genou",
+      "Souvent une station prolongée au sol : hypothermie, déshydratation, escarres, rhabdomyolyse"
+     ],
+     "exam": [
+      "Fracture déplacée : membre raccourci et en rotation latérale",
+      "Douleur à la rotation passive du membre (log roll), impossibilité de décoller le talon du lit",
+      "Rechercher la cause de la chute (malaise, AVC, infection) et d'autres lésions (poignet, tête)",
+      "Fonctions cognitives (confusion fréquente), peau, nutrition, conditions de vie"
+     ],
+     "imaging": [
+      "Radiographies du bassin et de la hanche de face et de profil",
+      "Radiographies normales mais douleur persistante : IRM (ou scanner) pour une fracture occulte",
+      "Classification : col (Garden I-II non déplacées, III-IV déplacées), trochantérienne, sous-trochantérienne"
+     ],
+     "differential": [
+      "Fracture des branches pubiennes",
+      "Fracture du cotyle (acétabulum)",
+      "Poussée de coxarthrose, contusion du grand trochanter",
+      "Fracture périprothétique sur prothèse de hanche",
+      "Fracture pathologique (métastase)"
+     ],
+     "treatment": [
+      "Chirurgie dans les 36 heures (24 à 48 h) après mise en condition du patient ; la traction n'est plus utilisée",
+      "Fracture du col non déplacée : vissage ; fracture du col déplacée du sujet âgé : prothèse intermédiaire (hémiarthroplastie), ou PTH chez le patient actif en bonne santé ; sujet jeune : réduction et vissage en urgence",
+      "Fracture trochantérienne : vis-plaque (DHS) ou clou centromédullaire (clou gamma) ; sous-trochantérienne : clou",
+      "Kinésithérapie dès J1 : lever, transferts, marche avec déambulateur, appui complet autorisé d'emblée dans presque tous les cas ; kinésithérapie respiratoire, exercices de pompe des chevilles, prévention des escarres et du déconditionnement ; précautions anti-luxation après prothèse si le chirurgien le demande",
+      "Puis renforcement et travail de l'équilibre progressifs pendant au moins 12 semaines : marche avec canne, escaliers, apprentissage du relevé du sol ; prise en charge orthogériatrique, nutrition",
+      "Prévenir la suivante : évaluation du risque de chute (Timed Up and Go, appui unipodal, Tinetti), aménagement du domicile, révision des traitements, vitamine D et calcium, traitement de l'ostéoporose"
+     ],
+     "redflags": [
+      "Confusion, infection pulmonaire, rétention urinaire, escarres",
+      "Mollet gonflé, essoufflement : thrombose veineuse ou embolie pulmonaire",
+      "Chute inexpliquée : malaise, trouble du rythme, AVC",
+      "Fracture sans vraie chute ou douleurs nocturnes : métastase"
+     ],
+     "prognosis": "Environ un quart des patients décèdent dans l'année, et beaucoup ne retrouvent pas leur niveau de marche ou d'autonomie antérieur ; la peur de tomber (syndrome post-chute) est fréquente. La chirurgie précoce, le lever précoce en appui complet et des programmes d'exercices progressifs prolongés améliorent la marche et l'autonomie."
+    },
+    "case": "Une femme de 84 ans qui vit seule s'est pris les pieds dans un tapis et est tombée sur le côté droit. Elle n'a pas pu se relever et a été retrouvée une heure plus tard. Aux urgences, son membre inférieur droit est plus court que le gauche et tourné en dehors, et le moindre mouvement de la hanche est très douloureux."
+   },
+   "tests": [
+    "log-roll",
+    "leg-length"
+   ]
+  },
+  {
+   "id": "tha-rehab",
+   "level": 1,
+   "affected": [
+    "Articular capsule of hip joint"
+   ],
+   "involved": [
+    "Gluteus medius",
+    "Gluteus minimus",
+    "Piriformis",
+    "Obturator internus",
+    "Gemellus superior",
+    "Gemellus inferior",
+    "Quadratus femoris",
+    "Sciatic nerve"
+   ],
+   "marks": [
+    "Head of femur",
+    "Acetabulum",
+    "Greater trochanter"
+   ],
+   "view": [
+    -0.75,
+    0.25,
+    -0.6
+   ],
+   "radius": 0.2,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 70,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 100,
+      "knee.R/flex": 90,
+      "hip.R/abd": -20,
+      "hip.R/rot": -30
+     },
+     {},
+     {
+      "hip.R/flex": -20,
+      "hip.R/rot": 35,
+      "hip.R/abd": -5
+     }
+    ],
+    "hot": [
+     2,
+     4
+    ],
+    "en": "The two dislocating positions. After a posterior approach: bending the hip beyond 90° while bringing the knee across and turning it in (flexion, adduction, internal rotation: a low chair, crossing the legs, reaching down to the feet). After an anterior approach: extending the hip while turning the leg out (extension, external rotation: pivoting outward on the operated leg, a long step backward).",
+    "fr": "Les deux positions luxantes. Après une voie postérieure : fléchir la hanche au-delà de 90° en ramenant le genou en dedans et en le tournant en dedans (flexion, adduction, rotation médiale : chaise basse, jambes croisées, se pencher vers ses pieds). Après une voie antérieure : étendre la hanche en tournant la jambe en dehors (extension, rotation latérale : pivoter vers l'extérieur sur la jambe opérée, grand pas en arrière)."
+   },
+   "refs": [
+    "Learmonth ID, Young C, Rorabeck C. The operation of the century: total hip replacement. Lancet 2007;370:1508-1519",
+    "Westby MD et al. Expert consensus on best practices for post-acute rehabilitation after total hip and knee arthroplasty: a Canada and United States Delphi study. Arthritis Care Res 2014;66:411-423",
+    "Smith TO et al. Assistive devices, hip precautions, environmental modifications and training to prevent dislocation and improve function after hip arthroplasty. Cochrane Database Syst Rev 2016;(7):CD010815",
+    "Peak EL et al. The role of patient restrictions in reducing the prevalence of early dislocation following total hip arthroplasty: a randomized, prospective study. J Bone Joint Surg Am 2005;87:247-253",
+    "Wainwright TW et al. Consensus statement for perioperative care in total hip replacement and total knee replacement surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations. Acta Orthop 2020;91:3-19",
+    "HAS. Critères de suivi en rééducation et d'orientation en ambulatoire ou en soins de suite ou de réadaptation après arthroplastie totale de hanche. 2008"
+   ],
+   "en": {
+    "name": "Rehabilitation after total hip replacement",
+    "aka": "Total hip arthroplasty (THA), hip prosthesis",
+    "summary": "A total hip replacement replaces the femoral head and the acetabulum with an implant, usually for end-stage osteoarthritis, sometimes for a hip fracture, avascular necrosis or dysplasia. It is one of the most successful operations in medicine. With enhanced recovery programmes, patients get up on the day of surgery or the next day with full weight bearing and often go home within a few days. The physiotherapist teaches safe movements according to the surgical approach, restores walking, strength and confidence, and watches for complications.",
+    "sections": {
+     "causes": [
+      "Indications: end-stage OA, displaced femoral neck fracture in an active patient, avascular necrosis, dysplasia, inflammatory arthritis",
+      "Posterior (posterolateral, Moore) approach: the short external rotators and the posterior capsule are cut, then repaired",
+      "Lateral transgluteal (Hardinge) approach: the front of gluteus medius and minimus is detached, then reattached",
+      "Anterior (Hueter, often mini-invasive) or anterolateral (Watson-Jones) approach: between the muscles, none detached"
+     ],
+     "symptoms": [
+      "Surgical pain, swelling and bruising of the thigh, fatigue in the first days",
+      "Weak abductors and quadriceps, a limp, fear of moving",
+      "The leg feels longer (often real by a few millimetres, or apparent from an old contracture)",
+      "The old arthritic pain goes quickly; pain beyond 3 months needs review"
+     ],
+     "exam": [
+      "Wound, swelling, calf (DVT), temperature",
+      "Sensation and dorsiflexion of the foot: the sciatic nerve (fibular part) can be stretched during surgery",
+      "Range of motion within the precautions, strength of abductors and quadriceps",
+      "Leg length (true and apparent), gait, transfers, stairs; timed up and go, Oxford hip score"
+     ],
+     "imaging": [
+      "Post-operative X-ray: implant position (cup inclination and anteversion), leg length, periprosthetic fracture",
+      "Follow-up X-rays: loosening, wear, heterotopic ossification"
+     ],
+     "differential": [
+      "Dislocation: sudden pain, short and rotated leg, cannot move",
+      "Prosthetic joint infection: wound oozing, fever, persistent pain",
+      "Periprosthetic fracture after a fall",
+      "Iliopsoas impingement on the cup (groin pain on active hip flexion)",
+      "Trochanteric pain or abductor tendon failure after a lateral approach",
+      "Pain referred from the spine"
+     ],
+     "treatment": [
+      "Day 0-1 (enhanced recovery): out of bed, transfers getting out on the operated side, walking with a frame then two crutches, full weight bearing as tolerated unless the surgeon restricts it (bone graft, osteotomy, fracture, revision); ice, ankle pumps, isometric quadriceps and gluteal contractions",
+      "Precautions by approach, usually for 6 weeks. Posterior: no hip flexion beyond 90°, no crossing the legs, no turning the knee in; raised toilet seat and chair, long-handled aids (reacher, sock aid, shoehorn), a pillow between the knees in bed. Anterior: avoid extension with external rotation. Lateral transgluteal: no resisted abduction (reattached gluteus medius). The evidence for strict precautions is weak and many teams have relaxed them",
+      "Stairs: up with the good leg first, down with the operated leg first, the crutch going with the operated leg (\"the good go up to heaven, the bad go down to hell\")",
+      "Weeks 2 to 6, usually at home or as an outpatient (inpatient rehabilitation for frail or isolated patients): gait re-education, weaning to one crutch held in the opposite hand then none, progressive strengthening of abductors and extensors, sit-to-stand, balance, stationary bike, aquatic therapy once the wound is healed",
+      "After 6 weeks: functional and endurance training, driving (about 6 weeks), return to work; low-impact sports (walking, swimming, cycling, golf, dancing) from about 3 months; high-impact and contact sports discouraged",
+      "For life: stay active, prevent falls, report any infection early"
+     ],
+     "redflags": [
+      "Sudden pain with a short, rotated leg after a movement: dislocation, emergency reduction",
+      "Fever, red or oozing wound, increasing pain: infection",
+      "Calf pain or swelling, breathlessness, chest pain: DVT, pulmonary embolism",
+      "Foot drop or numbness: sciatic or fibular nerve injury",
+      "Pain after a fall: periprosthetic fracture"
+     ],
+     "prognosis": "More than 90% of patients have much less pain and better function, and most implants still work after 20 to 25 years. Dislocation (about 1 to 3%), infection (about 1%), leg length difference and loosening are the main complications. Most patients walk without aids by about 6 weeks; abductor strength can take a year to recover."
+    },
+    "case": "A 72-year-old man is on day 1 after planned surgery for end-stage right hip osteoarthritis; a 12 cm scar runs over the back of the buttock. The surgeon allows full weight bearing and asks that he does not bend the hip beyond 90°, cross his legs or turn his knee in for six weeks. He asks how he should manage the stairs at home."
+   },
+   "fr": {
+    "name": "Rééducation après prothèse totale de hanche",
+    "aka": "PTH, arthroplastie totale de hanche",
+    "summary": "La prothèse totale de hanche remplace la tête fémorale et le cotyle par un implant, le plus souvent pour une coxarthrose évoluée, parfois pour une fracture du col, une ostéonécrose ou une dysplasie. C'est l'une des opérations les plus réussies de la médecine. Avec la réhabilitation améliorée après chirurgie (RAAC), le patient se lève le jour même ou le lendemain en appui complet et rentre souvent chez lui en quelques jours. Le kinésithérapeute enseigne les mouvements sûrs selon la voie d'abord, restaure la marche, la force et la confiance, et surveille les complications.",
+    "sections": {
+     "causes": [
+      "Indications : coxarthrose évoluée, fracture déplacée du col chez un patient actif, ostéonécrose, dysplasie, rhumatisme inflammatoire",
+      "Voie postérieure (postéro-latérale, de Moore) : les pelvi-trochantériens et la capsule postérieure sont sectionnés puis réparés",
+      "Voie latérale transglutéale (Hardinge, Thomine) : la partie antérieure des moyen et petit glutéaux est désinsérée puis réinsérée",
+      "Voie antérieure (Hueter, souvent mini-invasive) ou antéro-latérale (Watson-Jones) : entre les muscles, aucun n'est désinséré"
+     ],
+     "symptoms": [
+      "Douleur, gonflement et hématome de la cuisse, fatigue les premiers jours",
+      "Faiblesse des abducteurs et du quadriceps, boiterie, appréhension du mouvement",
+      "Impression de jambe plus longue (souvent réelle de quelques millimètres, ou apparente du fait d'une ancienne attitude vicieuse)",
+      "La douleur arthrosique disparaît vite ; une douleur au-delà de 3 mois doit être réévaluée"
+     ],
+     "exam": [
+      "Cicatrice, œdème, mollet (thrombose), température",
+      "Sensibilité et flexion dorsale du pied : le nerf sciatique (contingent fibulaire) peut être étiré pendant l'intervention",
+      "Mobilité dans le respect des précautions, force des abducteurs et du quadriceps",
+      "Longueur des membres (réelle et apparente), marche, transferts, escaliers ; Timed Up and Go, score d'Oxford"
+     ],
+     "imaging": [
+      "Radiographie postopératoire : position des implants (inclinaison et antéversion du cotyle), longueur, fracture périprothétique",
+      "Radiographies de suivi : descellement, usure, ossifications hétérotopiques"
+     ],
+     "differential": [
+      "Luxation : douleur brutale, membre raccourci et en rotation, impotence",
+      "Infection de prothèse : écoulement de la cicatrice, fièvre, douleur persistante",
+      "Fracture périprothétique après une chute",
+      "Conflit du psoas sur le cotyle (douleur de l'aine à la flexion active)",
+      "Douleur trochantérienne ou rupture des tendons glutéaux après voie latérale",
+      "Douleur projetée d'origine rachidienne"
+     ],
+     "treatment": [
+      "J0-J1 (RAAC) : lever, transferts en sortant du côté opéré, marche avec déambulateur puis deux cannes anglaises, appui complet selon la tolérance sauf restriction du chirurgien (greffe osseuse, ostéotomie, fracture, reprise) ; cryothérapie, pompe des chevilles, contractions isométriques du quadriceps et des fessiers",
+      "Précautions selon la voie d'abord, en général 6 semaines. Postérieure : pas de flexion au-delà de 90°, pas de jambes croisées, pas de rotation du genou en dedans ; rehausseur de WC et fauteuil haut, aides techniques à long manche (pince de préhension, enfile-bas, chausse-pied long), coussin entre les genoux au lit. Antérieure : éviter l'extension avec rotation latérale. Latérale transglutéale : pas d'abduction contre résistance (moyen glutéal réinséré). Les preuves en faveur de précautions strictes sont faibles et beaucoup d'équipes les ont assouplies",
+      "Escaliers : on monte avec la jambe saine en premier, on descend avec la jambe opérée en premier, la canne accompagnant la jambe opérée (« le bon monte au paradis, le mauvais descend en enfer »)",
+      "Semaines 2 à 6, le plus souvent en ambulatoire au cabinet ou à domicile (SSR pour les patients fragiles ou isolés) : rééducation de la marche, passage à une canne tenue du côté opposé puis sevrage, renforcement progressif des abducteurs et des extenseurs, assis-debout, équilibre, vélo d'appartement, balnéothérapie après cicatrisation",
+      "Après 6 semaines : travail fonctionnel et d'endurance, reprise de la conduite (vers 6 semaines), reprise du travail ; sports sans impacts (marche, natation, vélo, golf, danse) vers 3 mois ; sports à impacts et de contact déconseillés",
+      "À vie : rester actif, prévenir les chutes, signaler tôt toute infection"
+     ],
+     "redflags": [
+      "Douleur brutale avec membre court et en rotation après un mouvement : luxation, réduction en urgence",
+      "Fièvre, cicatrice rouge ou qui coule, douleur croissante : infection",
+      "Douleur ou gonflement du mollet, essoufflement, douleur thoracique : thrombose, embolie pulmonaire",
+      "Steppage ou engourdissement du pied : lésion du nerf sciatique ou fibulaire",
+      "Douleur après une chute : fracture périprothétique"
+     ],
+     "prognosis": "Plus de 90 % des patients ont beaucoup moins mal et une meilleure fonction, et la plupart des prothèses fonctionnent encore après 20 à 25 ans. La luxation (1 à 3 % environ), l'infection (1 % environ), l'inégalité de longueur et le descellement sont les principales complications. La plupart marchent sans aide vers 6 semaines ; la force des abducteurs peut mettre un an à revenir."
+    },
+    "case": "Un homme de 72 ans est à J1 d'une intervention programmée pour une coxarthrose droite évoluée ; une cicatrice de 12 cm passe à l'arrière de la fesse. Le chirurgien autorise l'appui complet et demande qu'il ne fléchisse pas la hanche au-delà de 90°, ne croise pas les jambes et ne tourne pas le genou en dedans pendant six semaines. Il demande comment il devra monter et descendre les escaliers chez lui."
+   },
+   "tests": [
+    "trendelenburg",
+    "resisted-hip-abduction",
+    "leg-length"
+   ]
+  },
+  {
+   "id": "fai",
+   "level": 2,
+   "affected": [
+    "Acetabular labrum"
+   ],
+   "involved": [
+    "Articular capsule of hip joint",
+    "Descending part of iliofemoral ligament",
+    "Psoas major",
+    "Rectus femoris"
+   ],
+   "marks": [
+    "Head of femur",
+    "Acetabulum",
+    "Neck of femur"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.17,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 100,
+      "knee.R/flex": 90,
+      "hip.R/abd": -15,
+      "hip.R/rot": -25
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Deep flexion with adduction and internal rotation (a deep squat, sitting low, the FADIR test) brings the femoral head-neck junction against the rim of the acetabulum and pinches the labrum.",
+    "fr": "La flexion profonde avec adduction et rotation médiale (squat profond, assise basse, test FADIR) amène la jonction tête-col du fémur contre le rebord du cotyle et pince le labrum."
+   },
+   "refs": [
+    "Griffin DR et al. The Warwick Agreement on femoroacetabular impingement syndrome (FAI syndrome): an international consensus statement. Br J Sports Med 2016;50:1169-1176",
+    "Reiman MP et al. Diagnostic accuracy of clinical tests for the diagnosis of hip femoroacetabular impingement/labral tear: a systematic review with meta-analysis. Br J Sports Med 2015;49:811",
+    "Griffin DR et al. Hip arthroscopy versus best conservative care for the treatment of femoroacetabular impingement syndrome (UK FASHIoN): a multicentre randomised controlled trial. Lancet 2018;391:2225-2235",
+    "Ganz R et al. Femoroacetabular impingement: a cause for osteoarthritis of the hip. Clin Orthop Relat Res 2003;(417):112-120",
+    "Kemp JL et al. Physiotherapist-led treatment for young to middle-aged active adults with hip-related pain: consensus recommendations from the International Hip-related Pain Research Network, Zurich 2018. Br J Sports Med 2020;54:504-511"
+   ],
+   "en": {
+    "name": "Femoroacetabular impingement syndrome",
+    "aka": "FAI syndrome, cam and pincer impingement, labral tear",
+    "summary": "A motion-related hip disorder of young active adults: an extra bump at the femoral head-neck junction (cam) or an acetabulum that covers too much (pincer) makes the femur abut on the acetabular rim in flexion and internal rotation. It causes groin pain and can damage the labrum and cartilage. The Warwick Agreement requires symptoms, clinical signs and imaging findings together: a cam shape alone, very common in athletes, is not a disease. Physiotherapy is the first line; arthroscopic surgery is an option when it fails. The femoral neck has no landmark in the model: the head is circled.",
+    "sections": {
+     "causes": [
+      "Cam morphology develops during adolescence with high-volume sport (football, ice hockey, basketball)",
+      "Pincer: deep or retroverted acetabulum, more common in women",
+      "Repeated deep flexion with rotation (martial arts, dance, goalkeeping)",
+      "Previous slipped capital femoral epiphysis or Perthes disease"
+     ],
+     "symptoms": [
+      "Groin pain, often shown by cupping the side of the hip with the hand (C sign)",
+      "Pain on deep squats, long sitting, getting in and out of a car, pivoting",
+      "Clicking, catching, locking or giving way (labral tear)",
+      "Reduced performance in sport"
+     ],
+     "exam": [
+      "Reduced internal rotation in flexion",
+      "FADIR (anterior impingement test) painful: sensitive, so a negative test helps rule out; not specific",
+      "FABER may be painful or limited",
+      "Hip muscle strength, trunk control and the lumbar spine; iHOT or HAGOS questionnaire"
+     ],
+     "imaging": [
+      "AP pelvis and lateral hip X-rays (Dunn view): alpha angle (cam), centre-edge angle and crossover sign (pincer); also look for dysplasia and OA",
+      "MR arthrography or MRI for labrum and cartilage",
+      "An intra-articular injection of local anaesthetic can confirm the hip as the source"
+     ],
+     "differential": [
+      "Adductor- or iliopsoas-related groin pain",
+      "Hip dysplasia (instability rather than impingement)",
+      "Early hip OA",
+      "Femoral neck stress fracture (runner, night pain)",
+      "Inguinal hernia, inguinal-related groin pain",
+      "Lumbar or sacroiliac referred pain"
+     ],
+     "treatment": [
+      "Education: modify the provoking positions (deep flexion with rotation) without stopping all activity",
+      "Physiotherapist-led exercise for at least 3 months: hip strengthening (abductors, external rotators, extensors), trunk and pelvic control, movement retraining, graded return to sport",
+      "Pain relief: NSAIDs; an intra-articular steroid injection for some",
+      "Hip arthroscopy (reshaping of the cam or rim, labral repair) if physiotherapy fails; it gave slightly better results than physiotherapy in the UK FASHIoN trial",
+      "After arthroscopy: protected weight bearing for a few weeks, no forced flexion or capsular stretching early, progressive rehabilitation, return to sport at about 3 to 6 months",
+      "Not for surgery: established OA"
+     ],
+     "redflags": [
+      "Night pain, pain on hopping in a runner: femoral neck stress fracture",
+      "Fever, very painful hip: septic arthritis",
+      "Child or adolescent with a limp: slipped capital femoral epiphysis, Perthes disease"
+     ],
+     "prognosis": "Most patients improve with exercise, surgery or both, although symptoms can come back. Cam morphology is linked with a higher risk of later hip OA, but it is not shown that surgery prevents it."
+    },
+    "case": "A 27-year-old amateur footballer has had deep pain in his right groin for 8 months, worse on long car journeys, deep squats in the gym and quick turns. He shows the pain by cupping the side of his hip between thumb and fingers. Bending the hip to 90° and turning it inward is limited and reproduces his pain; there is no tenderness at the pubis."
+   },
+   "fr": {
+    "name": "Conflit fémoro-acétabulaire",
+    "aka": "CFA, effet came, effet pince, lésion du labrum",
+    "summary": "Une pathologie mécanique de la hanche de l'adulte jeune et actif : une bosse à la jonction tête-col du fémur (effet came) ou un cotyle trop couvrant (effet pince) fait buter le fémur sur le rebord du cotyle en flexion et rotation médiale. Il donne des douleurs de l'aine et peut léser le labrum et le cartilage. Le consensus de Warwick exige à la fois des symptômes, des signes cliniques et des signes d'imagerie : une morphologie en came isolée, très fréquente chez les sportifs, n'est pas une maladie. La kinésithérapie est le premier traitement ; l'arthroscopie est une option en cas d'échec. Le col du fémur n'a pas de repère dans le modèle : la tête est entourée.",
+    "sections": {
+     "causes": [
+      "La morphologie en came se constitue à l'adolescence avec un sport intensif (football, hockey sur glace, basket)",
+      "Effet pince : cotyle profond ou rétroversé, plus fréquent chez la femme",
+      "Flexions profondes répétées avec rotation (arts martiaux, danse, gardien de but)",
+      "Antécédent d'épiphysiolyse fémorale supérieure ou de maladie de Legg-Calvé-Perthes"
+     ],
+     "symptoms": [
+      "Douleur de l'aine, souvent montrée en entourant le côté de la hanche avec la main (signe du C)",
+      "Douleur en squat profond, en position assise prolongée, pour monter ou descendre de voiture, en pivot",
+      "Claquements, accrochages, blocages ou dérobements (lésion du labrum)",
+      "Baisse des performances sportives"
+     ],
+     "exam": [
+      "Rotation médiale limitée en flexion",
+      "FADIR (test de conflit antérieur) douloureux : sensible, donc un test négatif aide à éliminer ; peu spécifique",
+      "FABER parfois douloureux ou limité",
+      "Force des muscles de la hanche, contrôle du tronc, rachis lombaire ; questionnaire iHOT ou HAGOS"
+     ],
+     "imaging": [
+      "Radiographies du bassin de face et profil de hanche (incidence de Dunn) : angle alpha (came), angle de couverture et signe du croisement (pince) ; rechercher aussi une dysplasie et une arthrose",
+      "Arthro-IRM ou IRM pour le labrum et le cartilage",
+      "Une injection intra-articulaire d'anesthésique local peut confirmer l'origine articulaire"
+     ],
+     "differential": [
+      "Douleur inguinale liée aux adducteurs ou au psoas",
+      "Dysplasie de hanche (instabilité plutôt que conflit)",
+      "Coxarthrose débutante",
+      "Fracture de fatigue du col (coureur, douleurs nocturnes)",
+      "Hernie inguinale, douleur inguinale d'origine pariétale",
+      "Douleur projetée lombaire ou sacro-iliaque"
+     ],
+     "treatment": [
+      "Éducation : adapter les positions provocantes (flexion profonde avec rotation) sans arrêter toute activité",
+      "Exercices dirigés par le kinésithérapeute pendant au moins 3 mois : renforcement de la hanche (abducteurs, rotateurs latéraux, extenseurs), contrôle du tronc et du bassin, rééducation du geste, reprise progressive du sport",
+      "Antalgie : AINS ; infiltration intra-articulaire de corticoïde chez certains",
+      "Arthroscopie de hanche (résection de la came ou du rebord, réparation du labrum) en cas d'échec ; un peu meilleure que la kinésithérapie dans l'essai UK FASHIoN",
+      "Après arthroscopie : appui protégé quelques semaines, pas de flexion forcée ni d'étirement capsulaire au début, rééducation progressive, reprise du sport vers 3 à 6 mois",
+      "Pas de chirurgie en cas d'arthrose installée"
+     ],
+     "redflags": [
+      "Douleurs nocturnes, douleur au saut unipodal chez un coureur : fracture de fatigue du col",
+      "Fièvre, hanche très douloureuse : arthrite septique",
+      "Enfant ou adolescent qui boite : épiphysiolyse fémorale supérieure, maladie de Legg-Calvé-Perthes"
+     ],
+     "prognosis": "La plupart des patients s'améliorent avec l'exercice, la chirurgie ou les deux, même si les symptômes peuvent revenir. La morphologie en came est associée à un risque plus élevé de coxarthrose, mais il n'est pas démontré que la chirurgie la prévienne."
+    },
+    "case": "Un footballeur amateur de 27 ans a une douleur profonde de l'aine droite depuis 8 mois, aggravée par les longs trajets en voiture, les squats profonds en salle et les changements de direction rapides. Il montre la douleur en entourant le côté de sa hanche entre le pouce et les doigts. La flexion à 90° avec rotation médiale de la hanche est limitée et reproduit la douleur ; le pubis n'est pas douloureux à la palpation."
+   },
+   "tests": [
+    "faber",
+    "fadir",
+    "drehmann"
+   ]
+  },
+  {
+   "id": "gtps",
+   "level": 2,
+   "affected": [
+    "Gluteus medius",
+    "Gluteus minimus"
+   ],
+   "involved": [
+    "Trochanteric bursa of gluteus maximus muscle",
+    "Iliotibial tract",
+    "Tensor fasciae latae",
+    "Gluteus maximus"
+   ],
+   "marks": [
+    "Greater trochanter"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "radius": 0.17,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/abd": -15
+     },
+     {
+      "hip.R/abd": -15
+     }
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Adduction presses the gluteal tendons onto the greater trochanter under the iliotibial tract: crossing the legs, standing 'hanging' on one hip, lying on the other side with the top knee dropped forward.",
+    "fr": "L'adduction comprime les tendons glutéaux sur le grand trochanter sous le tractus ilio-tibial : jambes croisées, station debout « hanchée » sur une jambe, couché sur l'autre côté avec le genou du dessus tombé en avant."
+   },
+   "refs": [
+    "Grimaldi A et al. Gluteal tendinopathy: a review of mechanisms, assessment and management. Sports Med 2015;45:1107-1119",
+    "Mellor R et al. Education plus exercise versus corticosteroid injection use versus a wait and see approach on global outcome and pain from gluteal tendinopathy: prospective, single blinded, randomised clinical trial. BMJ 2018;361:k1662",
+    "Grimaldi A et al. Utility of clinical tests to diagnose MRI-confirmed gluteal tendinopathy in patients presenting with lateral hip pain. Br J Sports Med 2017;51:519-524",
+    "Lequesne M et al. Gluteal tendinopathy in refractory greater trochanter pain syndrome: diagnostic value of two clinical tests. Arthritis Rheum 2008;59:241-246",
+    "Speers CJ, Bhogal GS. Greater trochanteric pain syndrome: a review of diagnosis and management in general practice. Br J Gen Pract 2017;67:479-480"
+   ],
+   "en": {
+    "name": "Greater trochanteric pain syndrome",
+    "aka": "Gluteal tendinopathy, lateral hip pain, \"trochanteric bursitis\"",
+    "summary": "Pain on the side of the hip over the greater trochanter, most often from tendinopathy of gluteus medius and minimus, with or without a secondary bursitis. Very common in women over 40, around the menopause. The tendons are squeezed onto the bone when the hip adducts, so lying on the side, standing on one leg, stairs and crossing the legs hurt. Education on load (avoiding compression) and progressive exercise give better results than a corticosteroid injection beyond the first weeks.",
+    "sections": {
+     "causes": [
+      "Women over 40, menopause, overweight",
+      "Tendon compression in hip adduction (crossed legs, standing with the hip pushed out) plus a sudden rise in load (long walks, hills, running)",
+      "Weak hip abductors, wide pelvis, leg length difference",
+      "Often with low back pain, knee OA or hip OA"
+     ],
+     "symptoms": [
+      "Pain on the side of the hip, may spread down the outer thigh toward the knee",
+      "Pain lying on the painful side, and on the other side when the top leg falls across",
+      "Pain on stairs, standing on one leg, after sitting cross-legged, at the start of walking"
+     ],
+     "exam": [
+      "Tenderness over the greater trochanter (sensitive, not specific)",
+      "Single-leg stance for 30 s reproduces the pain: the most useful single test",
+      "Pain on resisted abduction and on resisted external derotation; FABER and resisted FADER may hurt laterally",
+      "Trendelenburg sign or lateral pelvic shift; Ober test (tight lateral structures); hip range is full (unlike OA)"
+     ],
+     "imaging": [
+      "Not needed for diagnosis",
+      "Ultrasound or MRI: tendinosis or tears of gluteus medius and minimus, bursal fluid (also common without pain)",
+      "X-ray if hip OA is suspected"
+     ],
+     "differential": [
+      "Hip OA (groin pain, reduced internal rotation)",
+      "L5 radiculopathy or referred lumbar pain",
+      "Iliotibial band syndrome (pain at the knee)",
+      "Meralgia paresthetica (burning, numbness, no trochanteric tenderness)",
+      "Femoral neck stress fracture",
+      "Gluteus medius tendon tear (weakness, after a hip replacement)"
+     ],
+     "treatment": [
+      "Education: reduce tendon compression (do not cross the legs or hang on one hip, a pillow between the knees in side-lying, avoid low chairs) and manage load",
+      "Progressive exercise: isometric abduction for pain relief, then progressive abductor strengthening lying, standing and on one leg, toward function (stairs, walking, sport): 8 weeks in the LEAP trial",
+      "Weight loss if needed; a stick in the opposite hand for a short time",
+      "Corticosteroid injection: short-term relief but more relapses; shockwave therapy is an option; surgical repair for refractory tears",
+      "Avoid aggressive iliotibial tract stretching: it compresses the tendons"
+     ],
+     "redflags": [
+      "Night pain, weight loss, history of cancer: metastasis",
+      "Pain after a fall in an older patient: fracture",
+      "Fever, hot swelling: septic bursitis",
+      "Sudden weakness with a Trendelenburg gait after a hip replacement: tendon avulsion"
+     ],
+     "prognosis": "Often lasts months to years without treatment. With education and exercise, about three in four patients are much better at one year, more than after an injection or waiting."
+    },
+    "case": "A 54-year-old woman has had pain on the outside of her right hip for 6 months. It wakes her when she lies on that side, and climbing stairs and standing on her right leg to put on her trousers hurt. The bony point on the side of the hip is very tender, standing on the right leg for 30 seconds reproduces the pain, and hip rotation is full and painless."
+   },
+   "fr": {
+    "name": "Syndrome douloureux du grand trochanter",
+    "aka": "SDGT, tendinopathie des moyen et petit glutéaux (fessiers), « bursite trochantérienne »",
+    "summary": "Une douleur de la face latérale de la hanche, en regard du grand trochanter, le plus souvent due à une tendinopathie des moyen et petit glutéaux, avec ou sans bursite associée. Très fréquente chez la femme de plus de 40 ans, autour de la ménopause. Les tendons sont comprimés sur l'os quand la hanche est en adduction : se coucher sur le côté, l'appui unipodal, les escaliers et les jambes croisées font mal. L'éducation à la gestion des contraintes (éviter la compression) et l'exercice progressif font mieux qu'une infiltration de corticoïde au-delà des premières semaines.",
+    "sections": {
+     "causes": [
+      "Femme de plus de 40 ans, ménopause, surpoids",
+      "Compression tendineuse en adduction de hanche (jambes croisées, station hanchée) associée à une hausse brutale des contraintes (longues marches, côtes, course)",
+      "Faiblesse des abducteurs, bassin large, inégalité de longueur des membres",
+      "Souvent associé à une lombalgie, une gonarthrose ou une coxarthrose"
+     ],
+     "symptoms": [
+      "Douleur de la face latérale de la hanche, pouvant descendre sur la face latérale de la cuisse vers le genou",
+      "Douleur couché sur le côté douloureux, et sur l'autre côté quand la jambe du dessus tombe en avant",
+      "Douleur dans les escaliers, en appui unipodal, après la position assise jambes croisées, au démarrage de la marche"
+     ],
+     "exam": [
+      "Douleur à la palpation du grand trochanter (sensible, peu spécifique)",
+      "L'appui unipodal de 30 s reproduit la douleur : le test isolé le plus utile",
+      "Douleur à l'abduction contrariée et à la dérotation externe contrariée ; FABER et FADER contrarié parfois douloureux en latéral",
+      "Signe de Trendelenburg ou translation latérale du bassin ; test d'Ober (raideur latérale) ; mobilité de hanche complète (contrairement à la coxarthrose)"
+     ],
+     "imaging": [
+      "Inutile au diagnostic",
+      "Échographie ou IRM : tendinopathie ou rupture des moyen et petit glutéaux, épanchement de la bourse (fréquent aussi sans douleur)",
+      "Radiographie si une coxarthrose est suspectée"
+     ],
+     "differential": [
+      "Coxarthrose (douleur inguinale, rotation médiale limitée)",
+      "Radiculalgie L5 ou douleur projetée lombaire",
+      "Syndrome de la bandelette ilio-tibiale (douleur au genou)",
+      "Méralgie paresthésique (brûlure, engourdissement, pas de douleur trochantérienne à la palpation)",
+      "Fracture de fatigue du col fémoral",
+      "Rupture du tendon du moyen glutéal (faiblesse, après prothèse de hanche)"
+     ],
+     "treatment": [
+      "Éducation : réduire la compression tendineuse (ne pas croiser les jambes ni se hancher, coussin entre les genoux couché sur le côté, éviter les sièges bas) et gérer la charge",
+      "Exercice progressif : abduction isométrique à visée antalgique, puis renforcement progressif des abducteurs couché, debout puis en unipodal, jusqu'aux gestes fonctionnels (escaliers, marche, sport) : 8 semaines dans l'essai LEAP",
+      "Perte de poids si nécessaire ; canne du côté opposé pour une courte période",
+      "Infiltration de corticoïde : soulagement à court terme mais plus de rechutes ; ondes de choc possibles ; réparation chirurgicale des ruptures rebelles",
+      "Éviter les étirements agressifs du tractus ilio-tibial : ils compriment les tendons"
+     ],
+     "redflags": [
+      "Douleurs nocturnes, amaigrissement, antécédent de cancer : métastase",
+      "Douleur après une chute chez une personne âgée : fracture",
+      "Fièvre, tuméfaction chaude : bursite septique",
+      "Faiblesse brutale avec boiterie de Trendelenburg après une prothèse : désinsertion tendineuse"
+     ],
+     "prognosis": "Évolue souvent sur des mois, voire des années sans traitement. Avec éducation et exercice, environ trois patients sur quatre sont nettement améliorés à un an, plus qu'après une infiltration ou une simple surveillance."
+    },
+    "case": "Une femme de 54 ans a mal à la face latérale de la hanche droite depuis 6 mois. La douleur la réveille quand elle se couche de ce côté, et monter les escaliers ou tenir sur la jambe droite pour enfiler son pantalon fait mal. La saillie osseuse latérale de la hanche est très douloureuse à la palpation, l'appui sur la jambe droite pendant 30 secondes reproduit la douleur, et les rotations de hanche sont complètes et indolores."
+   },
+   "tests": [
+    "trendelenburg",
+    "single-leg-stance-30s",
+    "resisted-hip-abduction",
+    "resisted-derotation"
+   ]
+  },
+  {
+   "id": "groin-pain",
+   "level": 2,
+   "affected": [
+    "Adductor longus"
+   ],
+   "involved": [
+    "Pectineus",
+    "Gracilis",
+    "Adductor brevis",
+    "Psoas major",
+    "Rectus abdominis",
+    "Pubic symphysis"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)",
+    "Anterior superior iliac spine",
+    "Pubic tubercle"
+   ],
+   "view": [
+    0.45,
+    0.25,
+    0.85
+   ],
+   "radius": 0.2,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": -20,
+      "hip.R/abd": 25,
+      "knee.R/flex": 70
+     },
+     {
+      "hip.R/flex": 45,
+      "hip.R/abd": -10,
+      "knee.R/flex": 10
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Kicking: the leg swings back and out (stretching the adductors), then forward and across (a strong contraction of the adductors and hip flexors): the classic mechanism in football.",
+    "fr": "La frappe de balle : la jambe part en arrière et en dehors (étirement des adducteurs), puis en avant et en dedans (forte contraction des adducteurs et des fléchisseurs de hanche) : le mécanisme classique du football."
+   },
+   "refs": [
+    "Weir A et al. Doha agreement meeting on terminology and definitions in groin pain in athletes. Br J Sports Med 2015;49:768-774",
+    "Hölmich P et al. Effectiveness of active physical training as treatment for long-standing adductor-related groin pain in athletes: randomised trial. Lancet 1999;353:439-443",
+    "Harøy J et al. The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. Br J Sports Med 2019;53:150-157",
+    "Thorborg K et al. Clinical examination, diagnostic imaging, and testing of athletes with groin pain: an evidence-based approach to effective management. J Orthop Sports Phys Ther 2018;48:239-249"
+   ],
+   "en": {
+    "name": "Groin pain in athletes",
+    "aka": "Adductor-related groin pain, \"athletic pubalgia\", \"sports hernia\"",
+    "summary": "Long-standing groin pain is common in kicking and cutting sports (football, rugby, ice hockey). The Doha agreement replaced vague labels such as pubalgia or sports hernia with clinical entities defined by examination: adductor-related (the most common), iliopsoas-related, inguinal-related and pubic-related groin pain, plus hip-related groin pain. Active strengthening of the adductors and the trunk is the core of treatment and prevention.",
+    "sections": {
+     "causes": [
+      "Kicking, sprinting, cutting and changes of direction; a sudden rise in training load",
+      "Weak adductors (low squeeze strength), previous groin injury",
+      "Reduced hip range of motion (FAI), imbalance between adductors and abdominal muscles",
+      "Pre-season, hard pitches"
+     ],
+     "symptoms": [
+      "Gradual pain in the groin beside the pubic bone, sometimes along the adductors or into the lower abdomen",
+      "Pain on kicking, sprinting, turning, getting out of a car, sometimes coughing or sit-ups",
+      "Stiffness the morning after a match"
+     ],
+     "exam": [
+      "Adductor-related: tenderness at the adductor longus origin on the pubis and pain on resisted adduction or the squeeze test",
+      "Iliopsoas-related: tenderness of the iliopsoas, pain on resisted hip flexion and on the Thomas stretch",
+      "Inguinal-related: pain at the inguinal canal, worse with coughing or a resisted sit-up, no palpable hernia",
+      "Pubic-related: tenderness of the symphysis; hip-related: FADIR, reduced rotation",
+      "Measure squeeze strength (dynamometer or sphygmomanometer) and the HAGOS score"
+     ],
+     "imaging": [
+      "Clinical diagnosis first",
+      "MRI: adductor enthesopathy, pubic bone marrow oedema (also common in pain-free players), hip lesions",
+      "Ultrasound for a hernia; X-rays for the hip shape and the symphysis"
+     ],
+     "differential": [
+      "Hip-related pain (FAI, labral tear, early OA)",
+      "Inguinal or femoral hernia",
+      "Stress fracture of the pubic ramus or the femoral neck",
+      "Nerve entrapment (obturator, ilio-inguinal, genitofemoral)",
+      "Lumbar referred pain",
+      "Urological, gynaecological or digestive causes; in adolescents, apophysitis or avulsion"
+     ],
+     "treatment": [
+      "Load management: reduce kicking and sprinting volume while staying active",
+      "Active exercise programme (Hölmich): isometric then dynamic adductor strengthening, Copenhagen adduction exercise, trunk and pelvic stability, balance, over 8 to 12 weeks; better than passive treatment",
+      "Treat associated deficits: hip range, iliopsoas strength, running technique",
+      "Graded return to running, kicking and change of direction once squeeze strength is back to normal",
+      "Prevention: the Copenhagen adduction programme reduced groin problems by about 40% in football",
+      "Injections or surgery (inguinal repair, adductor tenotomy) only in refractory cases"
+     ],
+     "redflags": [
+      "Fever, very severe pain: osteomyelitis of the pubis or septic arthritis",
+      "Testicular pain or swelling",
+      "Night pain, pain on hopping: stress fracture",
+      "Bowel or urinary symptoms"
+     ],
+     "prognosis": "Adductor-related pain usually settles in 2 to 4 months with an active programme; long-standing or combined pain takes longer and tends to recur, so prevention exercises are kept up."
+    },
+    "case": "A 23-year-old footballer has had pain in his right groin, just beside the pubic bone, for six weeks. It began gradually in pre-season and is worse with long kicks and sprints. The tendon origin on the pubis is tender, and squeezing a fist between his knees with the hips bent reproduces the pain. The hip has a full, painless range of movement."
+   },
+   "fr": {
+    "name": "Pubalgie du sportif",
+    "aka": "Douleur inguinale du sportif, douleur liée aux adducteurs",
+    "summary": "La douleur inguinale chronique est fréquente dans les sports de frappe et de changements de direction (football, rugby, hockey sur glace). Le consensus de Doha a remplacé les termes flous de pubalgie ou de « hernie du sportif » par des entités définies par l'examen : douleur liée aux adducteurs (la plus fréquente), au psoas, au canal inguinal ou au pubis, et douleur d'origine coxo-fémorale. Le renforcement actif des adducteurs et du tronc est le cœur du traitement et de la prévention.",
+    "sections": {
+     "causes": [
+      "Frappes, sprints, changements de direction ; hausse brutale de la charge d'entraînement",
+      "Adducteurs faibles (force de serrage basse), antécédent de blessure de l'aine",
+      "Mobilité de hanche réduite (CFA), déséquilibre entre adducteurs et abdominaux",
+      "Pré-saison, terrains durs"
+     ],
+     "symptoms": [
+      "Douleur progressive de l'aine à côté du pubis, parfois le long des adducteurs ou vers le bas-ventre",
+      "Douleur à la frappe, au sprint, aux changements de direction, pour sortir de voiture, parfois à la toux ou aux abdominaux",
+      "Raideur le lendemain des matchs"
+     ],
+     "exam": [
+      "Liée aux adducteurs : douleur à la palpation de l'insertion pubienne du long adducteur et à l'adduction contrariée ou au test de serrage (squeeze test)",
+      "Liée au psoas : douleur à la palpation du psoas, à la flexion de hanche contrariée et à l'étirement de Thomas",
+      "Liée au canal inguinal : douleur du canal inguinal, majorée par la toux ou un redressement assis contrarié, sans hernie palpable",
+      "Liée au pubis : douleur de la symphyse ; d'origine coxo-fémorale : FADIR, rotations limitées",
+      "Mesurer la force de serrage (dynamomètre ou brassard à tension) et le score HAGOS"
+     ],
+     "imaging": [
+      "Diagnostic d'abord clinique",
+      "IRM : enthésopathie des adducteurs, œdème osseux du pubis (fréquent aussi chez les joueurs sans douleur), lésions de hanche",
+      "Échographie pour une hernie ; radiographies pour la morphologie de hanche et la symphyse"
+     ],
+     "differential": [
+      "Douleur d'origine coxo-fémorale (CFA, labrum, arthrose débutante)",
+      "Hernie inguinale ou crurale",
+      "Fracture de fatigue de la branche pubienne ou du col fémoral",
+      "Syndrome canalaire (nerfs obturateur, ilio-inguinal, génito-fémoral)",
+      "Douleur projetée lombaire",
+      "Causes urologiques, gynécologiques ou digestives ; chez l'adolescent, apophysite ou arrachement"
+     ],
+     "treatment": [
+      "Gestion de la charge : réduire le volume de frappes et de sprints en restant actif",
+      "Programme d'exercices actifs (Hölmich) : renforcement isométrique puis dynamique des adducteurs, exercice d'adduction de Copenhague, stabilité du tronc et du bassin, équilibre, sur 8 à 12 semaines ; meilleur qu'un traitement passif",
+      "Traiter les déficits associés : mobilité de hanche, force du psoas, technique de course",
+      "Reprise progressive de la course, des frappes et des changements de direction quand la force de serrage est revenue à la normale",
+      "Prévention : le programme d'adduction de Copenhague a réduit d'environ 40 % les douleurs de l'aine au football",
+      "Infiltrations ou chirurgie (réparation pariétale, ténotomie des adducteurs) seulement dans les formes rebelles"
+     ],
+     "redflags": [
+      "Fièvre, douleur très intense : ostéite pubienne infectieuse ou arthrite septique",
+      "Douleur ou gonflement testiculaire",
+      "Douleurs nocturnes, douleur au saut : fracture de fatigue",
+      "Troubles digestifs ou urinaires"
+     ],
+     "prognosis": "La douleur liée aux adducteurs cède en général en 2 à 4 mois avec un programme actif ; les formes anciennes ou combinées sont plus longues et récidivent volontiers : on poursuit les exercices de prévention."
+    },
+    "case": "Un footballeur de 23 ans a mal à l'aine droite, juste à côté du pubis, depuis six semaines. La douleur est apparue progressivement pendant la pré-saison et augmente avec les frappes longues et les sprints. L'insertion tendineuse sur le pubis est douloureuse à la palpation, et serrer un poing entre ses genoux, hanches fléchies, reproduit la douleur. La hanche a une mobilité complète et indolore."
+   },
+   "tests": [
+    "thomas",
+    "adductor-squeeze",
+    "resisted-adduction",
+    "ely"
+   ]
+  },
+  {
+   "id": "hamstring-strain",
+   "level": 1,
+   "affected": [
+    "Long head of biceps femoris"
+   ],
+   "involved": [
+    "Semitendinosus",
+    "Semimembranosus",
+    "Short head of biceps femoris",
+    "Sciatic nerve"
+   ],
+   "marks": [
+    "Ischial tuberosity",
+    "Linea aspera"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "radius": 0.25,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 70,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 75,
+      "knee.R/flex": 20
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Late swing of sprinting: the hip is bent and the knee straightens fast while the hamstrings brake the leg, stretched across both joints. Stretching injuries (dancers, high kicks) happen at extreme hip flexion with the knee straight.",
+    "fr": "Fin de phase oscillante du sprint : la hanche est fléchie et le genou s'étend vite pendant que les ischio-jambiers freinent la jambe, étirés sur les deux articulations. Les lésions par étirement (danse, high kicks) surviennent en flexion extrême de hanche, genou tendu."
+   },
+   "refs": [
+    "Askling CM et al. Acute first-time hamstring strains during high-speed running: a longitudinal study including clinical and magnetic resonance imaging findings. Am J Sports Med 2007;35:197-206",
+    "Askling CM, Tengvar M, Thorstensson A. Acute hamstring injuries in Swedish elite football: a prospective randomised controlled clinical trial comparing two rehabilitation protocols. Br J Sports Med 2013;47:953-959",
+    "van der Horst N et al. The preventive effect of the Nordic hamstring exercise on hamstring injuries in amateur soccer players: a randomized controlled trial. Am J Sports Med 2015;43:1316-1323",
+    "Pollock N et al. British athletics muscle injury classification: a new grading system. Br J Sports Med 2014;48:1347-1351",
+    "Mueller-Wohlfahrt HW et al. Terminology and classification of muscle injuries in sport: the Munich consensus statement. Br J Sports Med 2013;47:342-350",
+    "Ekstrand J, Hägglund M, Waldén M. Epidemiology of muscle injuries in professional football (soccer). Am J Sports Med 2011;39:1226-1232"
+   ],
+   "en": {
+    "name": "Hamstring strain",
+    "aka": "Hamstring muscle injury, pulled hamstring",
+    "summary": "The commonest muscle injury in sprinting sports, and the one that recurs most. Two types: sprinting injuries, usually in the long head of biceps femoris at the muscle-tendon junction, recover faster; stretching injuries (dance, splits, kicks) usually involve the proximal tendon of semimembranosus and take longer. Graded by MRI (British Athletics or Munich classification). Rehabilitation built on progressive lengthening (eccentric) loading and a return to high-speed running reduces re-injury; the Nordic hamstring exercise prevents it.",
+    "sections": {
+     "causes": [
+      "High-speed running in late swing (football, rugby, athletics)",
+      "Extreme stretch with hip flexion and knee extension (dance, martial arts, water skiing)",
+      "Previous hamstring injury (the strongest risk factor), age, low eccentric strength, fatigue, spikes in sprinting load"
+     ],
+     "symptoms": [
+      "Sudden sharp pain in the back of the thigh, sometimes a pop; the athlete pulls up",
+      "Pain on brisk walking, climbing, bending forward; bruising in the following days",
+      "Complete proximal tendon avulsion: a fall into the splits, large bruise down the thigh, pain sitting, weakness"
+     ],
+     "exam": [
+      "Point of maximal tenderness, its length, and its distance from the ischial tuberosity",
+      "Pain and weakness on resisted knee flexion (prone, knee at 15° and 90°) and hip extension",
+      "Range: passive straight leg raise, active knee extension test; Askling H-test before return",
+      "Palpate the proximal tendon: a gap means an avulsion, refer urgently"
+     ],
+     "imaging": [
+      "Usually clinical",
+      "MRI for elite athletes, suspected tendon involvement or avulsion: grade and tendon damage",
+      "Ultrasound as an alternative; X-ray in adolescents (ischial apophysis avulsion)"
+     ],
+     "differential": [
+      "Proximal hamstring avulsion (surgical)",
+      "Avulsion of the ischial apophysis in adolescents",
+      "Lumbar referred pain, neural sensitivity (slump test)",
+      "Proximal hamstring tendinopathy (gradual, pain sitting)",
+      "Adductor magnus strain, contusion"
+     ],
+     "treatment": [
+      "First days: relative rest, compression, walking as able; no stretching into pain",
+      "Early, pain-guided loading: isometrics, then progressive strengthening at longer muscle lengths; lengthening exercises (Askling L-protocol) returned players faster than conventional exercises",
+      "Progressive running programme up to maximal sprinting, plus trunk and lumbopelvic control",
+      "Return to sport when there is no pain on palpation, full range, strength close to the other side, and maximal sprints and sport-specific drills are done without apprehension",
+      "Prevention: the Nordic hamstring exercise (about halves new and recurrent injuries), regular sprint exposure, load management",
+      "Surgery: complete proximal avulsion (within a few weeks) or major tendon injuries"
+     ],
+     "redflags": [
+      "Large bruise, gap on palpation, weak knee flexion: tendon avulsion, refer",
+      "Adolescent: apophyseal avulsion fracture",
+      "Numbness or weakness in the foot: sciatic nerve irritation",
+      "Calf swelling after immobilisation: DVT"
+     ],
+     "prognosis": "Most sprint-type strains return to sport in 2 to 6 weeks; injuries involving the tendon and stretching injuries can take several months. Up to a third recur, often in the first weeks back, mainly after a too-early return."
+    },
+    "case": "A 21-year-old sprinter felt a sudden sharp pain in the back of his right thigh at 60 metres of a 100 m race and pulled up. The next day he walks with short steps; a point halfway up the back of the thigh, on the outer side, is tender, and resisted knee bending is painful and weak. There is no gap and he can sit."
+   },
+   "fr": {
+    "name": "Lésion musculaire des ischio-jambiers",
+    "aka": "Claquage, déchirure des ischio-jambiers",
+    "summary": "La lésion musculaire la plus fréquente des sports de sprint, et celle qui récidive le plus. Deux types : les lésions en sprint, en général sur le long chef du biceps fémoral à la jonction myo-tendineuse, guérissent plus vite ; les lésions en étirement (danse, grand écart, high kicks) touchent surtout le tendon proximal du semi-membraneux et sont plus longues. Classées par l'IRM (classifications British Athletics ou de Munich). Une rééducation fondée sur un renforcement progressif en course externe (excentrique) et la reprise de la course à haute vitesse réduit les récidives ; l'exercice nordique (Nordic hamstring) les prévient.",
+    "sections": {
+     "causes": [
+      "Course à haute vitesse en fin de phase oscillante (football, rugby, athlétisme)",
+      "Étirement extrême en flexion de hanche et extension du genou (danse, arts martiaux, ski nautique)",
+      "Antécédent de lésion (le premier facteur de risque), âge, faible force excentrique, fatigue, pics de charge en sprint"
+     ],
+     "symptoms": [
+      "Douleur brutale en coup de poignard à l'arrière de la cuisse, parfois un claquement ; l'athlète s'arrête",
+      "Douleur à la marche rapide, en montée, en se penchant en avant ; ecchymose les jours suivants",
+      "Désinsertion proximale complète : chute en grand écart, vaste ecchymose le long de la cuisse, douleur assis, faiblesse"
+     ],
+     "exam": [
+      "Point le plus douloureux, sa longueur et sa distance à la tubérosité ischiatique",
+      "Douleur et faiblesse à la flexion du genou contrariée (à plat ventre, genou à 15° et à 90°) et à l'extension de hanche",
+      "Amplitudes : élévation jambe tendue passive, test d'extension active du genou ; H-test d'Askling avant la reprise",
+      "Palper le tendon proximal : une encoche signe une désinsertion, à adresser en urgence"
+     ],
+     "imaging": [
+      "Diagnostic le plus souvent clinique",
+      "IRM chez le sportif de haut niveau, en cas de suspicion d'atteinte tendineuse ou de désinsertion : grade et lésion tendineuse",
+      "Échographie en alternative ; radiographie chez l'adolescent (arrachement de l'apophyse ischiatique)"
+     ],
+     "differential": [
+      "Désinsertion proximale des ischio-jambiers (chirurgicale)",
+      "Arrachement de l'apophyse ischiatique chez l'adolescent",
+      "Douleur projetée lombaire, mécanosensibilité neurale (slump test)",
+      "Tendinopathie proximale des ischio-jambiers (progressive, douleur assis)",
+      "Lésion du grand adducteur, contusion"
+     ],
+     "treatment": [
+      "Premiers jours : repos relatif, compression, marche selon la tolérance ; pas d'étirement dans la douleur",
+      "Mise en charge précoce guidée par la douleur : isométrique, puis renforcement progressif en position allongée du muscle ; les exercices en allongement (protocole L d'Askling) ont permis un retour plus rapide que les exercices classiques",
+      "Programme de course progressif jusqu'au sprint maximal, avec contrôle du tronc et lombo-pelvien",
+      "Reprise quand la palpation est indolore, les amplitudes complètes, la force proche du côté sain, et que sprints maximaux et exercices spécifiques se font sans appréhension",
+      "Prévention : exercice nordique (divise environ par deux les lésions et récidives), exposition régulière au sprint, gestion de la charge",
+      "Chirurgie : désinsertion proximale complète (dans les premières semaines) ou atteintes tendineuses majeures"
+     ],
+     "redflags": [
+      "Ecchymose étendue, encoche palpable, flexion du genou faible : désinsertion tendineuse, à adresser",
+      "Adolescent : fracture-arrachement apophysaire",
+      "Engourdissement ou faiblesse du pied : irritation du nerf sciatique",
+      "Mollet gonflé après immobilisation : thrombose veineuse"
+     ],
+     "prognosis": "La plupart des lésions en sprint permettent la reprise en 2 à 6 semaines ; les lésions tendineuses et en étirement peuvent demander plusieurs mois. Jusqu'à un tiers récidivent, souvent dans les premières semaines de reprise, surtout après un retour trop précoce."
+    },
+    "case": "Un sprinteur de 21 ans a ressenti une douleur brutale à l'arrière de la cuisse droite à 60 mètres d'un 100 m et s'est arrêté. Le lendemain il marche à petits pas ; un point situé à mi-hauteur de la face postérieure de la cuisse, en dehors, est douloureux, et la flexion contrariée du genou est douloureuse et faible. Il n'y a pas d'encoche et il peut s'asseoir."
+   },
+   "tests": [
+    "puranen-orava",
+    "bent-knee-stretch"
+   ]
+  },
+  {
+   "id": "quadriceps-contusion",
+   "level": 2,
+   "affected": [
+    "Vastus intermedius"
+   ],
+   "involved": [
+    "Rectus femoris",
+    "Vastus lateralis",
+    "Vastus medialis"
+   ],
+   "marks": [
+    "Anterior inferior iliac spine"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.22,
+   "move": {
+    "frames": [
+     {},
+     {
+      "knee.R/flex": 45
+     },
+     {
+      "knee.R/flex": 90
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Bending the knee stretches the bruised quadriceps: the knee flexion left at 24 hours grades the severity (over 90° mild, 45 to 90° moderate, under 45° severe).",
+    "fr": "Fléchir le genou étire le quadriceps contus : la flexion du genou restante à 24 heures donne la gravité (plus de 90° légère, 45 à 90° modérée, moins de 45° sévère)."
+   },
+   "refs": [
+    "Jackson DW, Feagin JA. Quadriceps contusions in young athletes: relation of severity of injury to treatment and prognosis. J Bone Joint Surg Am 1973;55:95-105",
+    "Ryan JB et al. Quadriceps contusions: West Point update. Am J Sports Med 1991;19:299-304",
+    "Aronen JG et al. Quadriceps contusions: clinical results of immediate immobilization in 120 degrees of knee flexion. Clin J Sport Med 2006;16:383-387",
+    "Kary JM. Diagnosis and management of quadriceps strains and contusions. Curr Rev Musculoskelet Med 2010;3:26-31"
+   ],
+   "en": {
+    "name": "Quadriceps contusion",
+    "aka": "Thigh contusion, \"dead leg\", corked thigh",
+    "summary": "A direct blow to the front or side of the thigh, usually an opponent's knee in contact sport, crushes the quadriceps against the femur, mostly vastus intermedius, and causes bleeding into the muscle. Severity is graded by the knee flexion left at 24 to 48 hours. The early aim is to limit the bleeding by holding the knee bent; the main complication is myositis ossificans (bone forming in the haematoma), and rarely a compartment syndrome.",
+    "sections": {
+     "causes": [
+      "Direct blow: knee, helmet, ball (rugby, football, martial arts, hockey)",
+      "More bleeding with anticoagulants, early massage or heat, carrying on playing",
+      "Myositis ossificans risk: severe contusion, knee flexion under 45°, re-injury, delayed treatment"
+     ],
+     "symptoms": [
+      "Pain and swelling of the thigh, often worsening over the next hours",
+      "Stiff knee, limp, difficulty on stairs",
+      "Bruising spreading towards the knee in the following days"
+     ],
+     "exam": [
+      "Tender, swollen, firm area; compare thigh circumference",
+      "Knee flexion range at 24-48 h: grade",
+      "Quadriceps contraction and straight leg raise",
+      "Tense, very painful thigh, pain on passive stretch: compartment syndrome"
+     ],
+     "imaging": [
+      "Usually not needed",
+      "Ultrasound to size the haematoma and guide aspiration if very large",
+      "X-ray or ultrasound after 2 to 4 weeks if pain and a hard mass persist: myositis ossificans"
+     ],
+     "differential": [
+      "Quadriceps (rectus femoris) strain: indirect mechanism, kicking or sprinting",
+      "Femoral fracture (high energy)",
+      "Compartment syndrome of the thigh",
+      "A growing mass without clear trauma: bone or soft-tissue tumour"
+     ],
+     "treatment": [
+      "First 24 h: the knee held bent at 120° (bandage or brace) limits bleeding and speeds recovery; ice, rest, compression; no heat, massage or alcohol",
+      "Then pain-free active knee flexion, quadriceps isometrics, crutches if needed",
+      "Progressive strengthening, cycling, then running and sport-specific work; return when knee flexion and strength are near normal",
+      "Thigh padding when returning to contact sport",
+      "Myositis ossificans: gentle progressive rehabilitation, no forceful stretching or massage; surgery very rarely, after the bone has matured"
+     ],
+     "redflags": [
+      "Increasing pain, tense thigh, pain on passive knee flexion, numbness: compartment syndrome, emergency",
+      "Hard mass and loss of knee flexion after 2-3 weeks: myositis ossificans",
+      "Mass without clear trauma: tumour"
+     ],
+     "prognosis": "Mild contusions return to sport in about 1 to 2 weeks, moderate ones in 2 to 4, severe ones in 4 to 8 weeks or more. Myositis ossificans affects up to about 1 in 5 severe contusions; it slows recovery but usually resolves."
+    },
+    "case": "A 19-year-old rugby player took an opponent's knee into the front of his right thigh in a tackle. He finished the match, but that evening the thigh was swollen and tight. The next morning he can bend the knee only to about 60°, the middle of the front of the thigh is firm and tender, and there was no sprint or kick at the time of the pain."
+   },
+   "fr": {
+    "name": "Contusion du quadriceps",
+    "aka": "« Béquille », coup de genou, hématome de la cuisse",
+    "summary": "Un choc direct sur la face antérieure ou latérale de la cuisse, le plus souvent le genou d'un adversaire dans un sport de contact, écrase le quadriceps contre le fémur, surtout le vaste intermédiaire, et provoque un saignement dans le muscle. La gravité se juge sur la flexion du genou restante à 24-48 heures. Le but initial est de limiter le saignement en maintenant le genou fléchi ; la principale complication est la myosite ossifiante (formation d'os dans l'hématome), plus rarement un syndrome des loges.",
+    "sections": {
+     "causes": [
+      "Choc direct : genou, casque, ballon (rugby, football, arts martiaux, hockey)",
+      "Saignement majoré par les anticoagulants, le massage ou la chaleur précoces, la poursuite du jeu",
+      "Risque de myosite ossifiante : contusion sévère, flexion du genou inférieure à 45°, nouveau choc, prise en charge tardive"
+     ],
+     "symptoms": [
+      "Douleur et gonflement de la cuisse, souvent croissants dans les heures qui suivent",
+      "Genou raide, boiterie, difficulté dans les escaliers",
+      "Ecchymose qui descend vers le genou les jours suivants"
+     ],
+     "exam": [
+      "Zone douloureuse, gonflée et ferme ; comparer le périmètre de cuisse",
+      "Amplitude de flexion du genou à 24-48 h : grade",
+      "Contraction du quadriceps et élévation jambe tendue",
+      "Cuisse tendue, très douloureuse, douleur à l'étirement passif : syndrome des loges"
+     ],
+     "imaging": [
+      "En général inutile",
+      "Échographie pour mesurer l'hématome et guider une ponction s'il est très volumineux",
+      "Radiographie ou échographie à 2-4 semaines si la douleur et une masse dure persistent : myosite ossifiante"
+     ],
+     "differential": [
+      "Lésion musculaire du droit fémoral : mécanisme indirect, frappe ou sprint",
+      "Fracture du fémur (haute énergie)",
+      "Syndrome des loges de la cuisse",
+      "Masse croissante sans traumatisme net : tumeur osseuse ou des parties molles"
+     ],
+     "treatment": [
+      "Premières 24 h : genou maintenu fléchi à 120° (bande ou attelle), ce qui limite le saignement et accélère la récupération ; glace, repos, compression ; ni chaleur, ni massage, ni alcool",
+      "Puis flexion active indolore du genou, isométrique du quadriceps, cannes si besoin",
+      "Renforcement progressif, vélo, puis course et travail spécifique ; reprise quand flexion et force sont presque normales",
+      "Protection de cuisse à la reprise du sport de contact",
+      "Myosite ossifiante : rééducation douce et progressive, pas d'étirements forcés ni de massages ; chirurgie très rare, après maturation de l'os"
+     ],
+     "redflags": [
+      "Douleur croissante, cuisse tendue, douleur à la flexion passive, engourdissement : syndrome des loges, urgence",
+      "Masse dure et perte de flexion après 2-3 semaines : myosite ossifiante",
+      "Masse sans traumatisme net : tumeur"
+     ],
+     "prognosis": "Les contusions légères permettent la reprise en 1 à 2 semaines environ, les modérées en 2 à 4, les sévères en 4 à 8 semaines ou plus. La myosite ossifiante touche jusqu'à environ une contusion sévère sur cinq ; elle ralentit la récupération mais régresse le plus souvent."
+    },
+    "case": "Un rugbyman de 19 ans a pris le genou d'un adversaire sur la face antérieure de la cuisse droite lors d'un plaquage. Il a fini le match, mais le soir la cuisse était gonflée et tendue. Le lendemain matin il ne fléchit le genou qu'à 60° environ, le milieu de la face antérieure de la cuisse est ferme et douloureux, et il n'y a eu ni sprint ni frappe au moment de la douleur."
+   },
+   "tests": [
+    "ely"
+   ]
+  },
+  {
+   "id": "ddh",
+   "level": 2,
+   "affected": [
+    "Articular capsule of hip joint"
+   ],
+   "involved": [
+    "Acetabular labrum",
+    "Ligament of head of femur",
+    "Transverse acetabular ligament",
+    "Psoas major",
+    "Adductor longus"
+   ],
+   "marks": [
+    "Acetabulum",
+    "Head of femur",
+    "Greater trochanter"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.17,
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 100
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 100,
+      "hip.R/abd": 30
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 100,
+      "hip.R/abd": 30
+     }
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Limited abduction of the bent hip, the most useful sign after the first weeks of life: the dislocated hip cannot open out as far as the other one. (The model is an adult.)",
+    "fr": "Limitation de l'abduction de la hanche fléchie, le signe le plus utile après les premières semaines de vie : la hanche luxée ne s'écarte pas autant que l'autre. (Le modèle est un adulte.)"
+   },
+   "refs": [
+    "Shaw BA, Segal LS; Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138:e20163107",
+    "Ortolani M. Un segno poco noto e sua importanza per la diagnosi precoce di prelussazione congenita dell'anca. Pediatria 1937;45:129-136",
+    "Barlow TG. Early diagnosis and treatment of congenital dislocation of the hip. J Bone Joint Surg Br 1962;44:292-301",
+    "Graf R. The diagnosis of congenital hip-joint dislocation by the ultrasonic compound treatment. Arch Orthop Trauma Surg 1980;97:117-133"
+   ],
+   "en": {
+    "name": "Developmental dysplasia of the hip",
+    "aka": "DDH, congenital dislocation of the hip",
+    "summary": "A spectrum from a shallow acetabulum (dysplasia), to an unstable hip that can be pushed out, to a dislocated hip. Screened at birth and during the first months by clinical examination (Ortolani and Barlow manoeuvres in the newborn, limited abduction later) and by ultrasound in babies at risk. Treated early in an abduction harness (Pavlik), it usually heals into a normal hip; missed, it leads to a limp and early osteoarthritis.",
+    "sections": {
+     "causes": [
+      "Girls (about 80%), first-born, breech presentation, family history",
+      "Tight swaddling with the legs straight and together",
+      "Other \"packaging\" problems: torticollis, metatarsus adductus",
+      "Neuromuscular conditions (teratologic dislocation)"
+     ],
+     "symptoms": [
+      "Newborn: usually nothing, found at the screening examination",
+      "Later: asymmetric thigh skin folds, one leg looks shorter, limited abduction at nappy changes",
+      "Walking child: late walking, limp, waddling gait if both hips; adults with residual dysplasia: groin pain and early OA"
+     ],
+     "exam": [
+      "Newborn to about 3 months: Ortolani (reduces a dislocated hip: clunk) and Barlow (dislocates an unstable hip)",
+      "After 3 months: limited abduction in flexion, Galeazzi sign (lower knee), asymmetric folds",
+      "Walking child: Trendelenburg gait, leg length difference, increased lumbar lordosis if bilateral",
+      "Examine the whole child: spine, feet, neck"
+     ],
+     "imaging": [
+      "Ultrasound before 4 to 6 months (Graf classification) for an abnormal examination or risk factors (breech, family history)",
+      "Pelvic X-ray after 4 to 6 months, once the femoral head ossifies",
+      "In France: a hip examination at each early check-up, and an ultrasound at about 1 month for risk factors or an abnormal examination"
+     ],
+     "differential": [
+      "Benign hip clicks (ligament clicks, no clunk)",
+      "Neuromuscular hip (cerebral palsy, spina bifida)",
+      "Congenital short femur",
+      "Septic arthritis of the newborn",
+      "Later: Perthes disease, coxa vara"
+     ],
+     "treatment": [
+      "Under 6 months: Pavlik harness (flexion and abduction) full time for 6 to 12 weeks with ultrasound follow-up; teach the parents how to care for the baby in it",
+      "Failure or later diagnosis: closed reduction under anaesthetic and a hip spica cast; after about 18 months often open reduction with a pelvic or femoral osteotomy",
+      "Physiotherapy after casting: range of motion, strength, gait re-education",
+      "Prevention: hip-healthy swaddling and babywearing with the legs free to bend and spread",
+      "Adolescents and adults with residual dysplasia: hip strengthening, avoid end-range loading; periacetabular osteotomy, later a hip replacement"
+     ],
+     "redflags": [
+      "Fever, irritable baby, will not move the leg: septic arthritis, emergency",
+      "Avascular necrosis of the femoral head after treatment (forced abduction)",
+      "Femoral nerve palsy in a Pavlik harness (no active knee extension)"
+     ],
+     "prognosis": "With early diagnosis and a harness, more than 90% of hips develop normally. Late diagnosis needs surgery and carries a higher risk of avascular necrosis and early OA; residual dysplasia is a leading cause of hip replacement before 50."
+    },
+    "case": "At the 1-month check, a first-born girl delivered by caesarean section for a breech presentation has asymmetric skin folds on the thighs. With her hips and knees bent, gently abducting the right thigh while lifting the greater trochanter produces a palpable clunk, and the right knee sits slightly lower than the left."
+   },
+   "fr": {
+    "name": "Dysplasie développementale de la hanche",
+    "aka": "Luxation congénitale de la hanche (LCH)",
+    "summary": "Un spectre allant du cotyle peu profond (dysplasie) à la hanche instable que l'on peut luxer, jusqu'à la hanche luxée. Dépistée à la naissance et pendant les premiers mois par l'examen clinique (manœuvres d'Ortolani et de Barlow chez le nouveau-né, limitation de l'abduction ensuite) et par l'échographie chez les nourrissons à risque. Traitée tôt par un harnais d'abduction (Pavlik), elle guérit le plus souvent avec une hanche normale ; méconnue, elle mène à une boiterie et à une coxarthrose précoce.",
+    "sections": {
+     "causes": [
+      "Fille (environ 80 %), premier enfant, présentation du siège, antécédent familial",
+      "Emmaillotage serré jambes tendues et serrées",
+      "Autres anomalies posturales : torticolis, metatarsus adductus",
+      "Maladies neuromusculaires (luxation tératologique)"
+     ],
+     "symptoms": [
+      "Nouveau-né : en général rien, découverte à l'examen de dépistage",
+      "Plus tard : plis cutanés asymétriques, une jambe qui paraît plus courte, abduction limitée au change",
+      "Enfant qui marche : marche tardive, boiterie, démarche dandinante si bilatérale ; adulte avec dysplasie résiduelle : douleur de l'aine et coxarthrose précoce"
+     ],
+     "exam": [
+      "De la naissance à environ 3 mois : Ortolani (réduit une hanche luxée : ressaut) et Barlow (luxe une hanche instable)",
+      "Après 3 mois : limitation de l'abduction en flexion, signe de Galeazzi (genou plus bas), asymétrie des plis",
+      "Enfant qui marche : boiterie de Trendelenburg, inégalité de longueur, hyperlordose lombaire si bilatérale",
+      "Examiner tout l'enfant : rachis, pieds, cou"
+     ],
+     "imaging": [
+      "Échographie avant 4 à 6 mois (classification de Graf) en cas d'examen anormal ou de facteurs de risque (siège, antécédent familial)",
+      "Radiographie du bassin après 4 à 6 mois, quand la tête fémorale s'ossifie",
+      "En France : examen des hanches à chaque consultation des premiers mois, et échographie vers 1 mois en cas de facteur de risque ou d'examen anormal"
+     ],
+     "differential": [
+      "Craquements bénins de hanche (ressauts ligamentaires, sans ressaut articulaire)",
+      "Hanche neurologique (paralysie cérébrale, spina bifida)",
+      "Fémur court congénital",
+      "Arthrite septique du nouveau-né",
+      "Plus tard : maladie de Legg-Calvé-Perthes, coxa vara"
+     ],
+     "treatment": [
+      "Avant 6 mois : harnais de Pavlik (flexion et abduction) en permanence 6 à 12 semaines avec surveillance échographique ; apprendre aux parents les soins avec le harnais",
+      "Échec ou diagnostic tardif : réduction orthopédique sous anesthésie et plâtre pelvi-pédieux ; après 18 mois environ, souvent réduction chirurgicale avec ostéotomie pelvienne ou fémorale",
+      "Kinésithérapie après le plâtre : mobilité, force, rééducation de la marche",
+      "Prévention : emmaillotage et portage respectant la hanche, jambes libres de se fléchir et de s'écarter",
+      "Adolescent et adulte avec dysplasie résiduelle : renforcement de la hanche, éviter les contraintes en fin d'amplitude ; ostéotomie péri-acétabulaire, plus tard prothèse"
+     ],
+     "redflags": [
+      "Fièvre, nourrisson irritable qui ne bouge plus la jambe : arthrite septique, urgence",
+      "Ostéonécrose de la tête fémorale après traitement (abduction forcée)",
+      "Paralysie fémorale dans le harnais de Pavlik (pas d'extension active du genou)"
+     ],
+     "prognosis": "Diagnostiquée tôt et traitée par harnais, plus de 90 % des hanches se développent normalement. Le diagnostic tardif impose la chirurgie et expose davantage à l'ostéonécrose et à la coxarthrose précoce ; la dysplasie résiduelle est une cause majeure de prothèse de hanche avant 50 ans."
+    },
+    "case": "À la visite du premier mois, une fille, premier enfant, née par césarienne pour une présentation du siège, a des plis cutanés asymétriques sur les cuisses. Hanches et genoux fléchis, l'abduction douce de la cuisse droite en soulevant le grand trochanter donne un ressaut palpable, et le genou droit est un peu plus bas que le gauche."
+   },
+   "tests": [
+    "trendelenburg",
+    "galeazzi",
+    "ortolani",
+    "barlow",
+    "leg-length"
+   ]
+  },
+  {
+   "id": "perthes",
+   "level": 3,
+   "affected": [
+    "Femur"
+   ],
+   "involved": [
+    "Articular capsule of hip joint",
+    "Medial circumflex femoral artery",
+    "Ligament of head of femur",
+    "Adductor longus"
+   ],
+   "marks": [
+    "Head of femur"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.17,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/abd": 20
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90,
+      "hip.R/rot": -10
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Abduction and internal rotation are the first movements lost and painful, as the softened femoral head irritates the joint and the hip stiffens.",
+    "fr": "L'abduction et la rotation médiale sont les premiers mouvements limités et douloureux, car la tête fémorale fragilisée irrite l'articulation et la hanche s'enraidit."
+   },
+   "refs": [
+    "Herring JA, Kim HT, Browne R. Legg-Calvé-Perthes disease. Part II: prospective multicenter study of the effect of treatment on outcome. J Bone Joint Surg Am 2004;86:2121-2134",
+    "Catterall A. The natural history of Perthes' disease. J Bone Joint Surg Br 1971;53:37-53",
+    "Stulberg SD, Cooperman DR, Wallensten R. The natural history of Legg-Calvé-Perthes disease. J Bone Joint Surg Am 1981;63:1095-1108",
+    "Perry DC, Hall AJ. The epidemiology and etiology of Perthes disease. Orthop Clin North Am 2011;42:279-283",
+    "Joseph B. Management of Perthes' disease. Indian J Orthop 2015;49:10-16"
+   ],
+   "en": {
+    "name": "Legg-Calvé-Perthes disease",
+    "aka": "Perthes disease, juvenile osteochondrosis of the femoral head",
+    "summary": "Avascular necrosis of the femoral head in a child, typically a boy aged 4 to 8. The epiphysis loses its blood supply, collapses and fragments, then slowly re-ossifies over 2 to 4 years. The danger is that the head heals flattened and poorly covered by the acetabulum, leading to early OA. It presents as a limp with little pain. Treatment aims to keep the head round and contained in the acetabulum while it heals: keeping the range of motion (above all abduction) and, in older children, surgery.",
+    "sections": {
+     "causes": [
+      "Cause unknown; boys 4 times more than girls, aged 4 to 8, often small and very active",
+      "Associations: low birth weight, passive smoking, social deprivation, clotting disorders",
+      "Both hips in about 10 to 15%"
+     ],
+     "symptoms": [
+      "A limp for weeks, often painless or with intermittent pain after activity",
+      "Pain in the groin, thigh or knee (referred)",
+      "The child is otherwise well, with no fever"
+     ],
+     "exam": [
+      "Antalgic or Trendelenburg gait",
+      "Reduced abduction and internal rotation; pain on log roll",
+      "Wasting of the thigh, sometimes slight shortening",
+      "Always examine the hip of a child with knee pain"
+     ],
+     "imaging": [
+      "AP and frog-leg lateral X-rays: dense, flattened, fragmented epiphysis; subchondral fracture (crescent sign)",
+      "MRI early, when X-rays are still normal",
+      "Classifications: Waldenström stages, Herring lateral pillar (prognosis), Stulberg (final shape)"
+     ],
+     "differential": [
+      "Transient synovitis (irritable hip): lasts days, often after a viral illness",
+      "Septic arthritis (fever, will not bear weight): emergency",
+      "Slipped capital femoral epiphysis (older, overweight child)",
+      "Both hips: multiple epiphyseal dysplasia, hypothyroidism, sickle cell disease",
+      "Juvenile idiopathic arthritis, tumour"
+     ],
+     "treatment": [
+      "Under 6 and mild forms: observation, fewer high-impact activities, physiotherapy to keep abduction and internal rotation, sometimes crutches in painful phases",
+      "Physiotherapy: daily range of motion (abduction, internal rotation), gentle strengthening of gluteals and quadriceps, swimming and cycling, gait re-education, keeping the child playing and at school",
+      "Loss of range: abduction casts or braces (less used today), adductor tenotomy",
+      "Older than 6 to 8 with lateral pillar B or C: surgical containment by femoral varus osteotomy or pelvic osteotomy",
+      "Follow-up to skeletal maturity; later impingement or OA may need surgery"
+     ],
+     "redflags": [
+      "Fever, inability to bear weight: septic arthritis",
+      "Night pain, weight loss, pallor: tumour, leukaemia",
+      "Both hips at the same stage: look for a skeletal dysplasia"
+     ],
+     "prognosis": "Children under 6 at onset usually do well. Onset after 8, girls, collapse of the lateral pillar and loss of containment predict a flattened head and a high risk of OA in mid-adulthood."
+    },
+    "case": "A 6-year-old boy has limped on his right leg for 5 weeks, with occasional pain in the right thigh and knee after playing football. He is well and has no fever. Abduction and internal rotation of the right hip are reduced, and the right thigh is slightly thinner than the left."
+   },
+   "fr": {
+    "name": "Ostéochondrite primitive de hanche",
+    "aka": "Maladie de Legg-Calvé-Perthes (LCP)",
+    "summary": "Une ostéonécrose de la tête fémorale de l'enfant, typiquement un garçon de 4 à 8 ans. L'épiphyse perd sa vascularisation, se tasse et se fragmente, puis se réossifie lentement en 2 à 4 ans. Le risque est une tête qui guérit aplatie et mal couverte par le cotyle, d'où une coxarthrose précoce. Elle se révèle par une boiterie peu douloureuse. Le traitement vise à garder la tête ronde et centrée dans le cotyle pendant la guérison : entretien des amplitudes (surtout l'abduction) et, chez l'enfant plus âgé, chirurgie.",
+    "sections": {
+     "causes": [
+      "Cause inconnue ; garçon 4 fois plus que fille, 4 à 8 ans, souvent petit et très actif",
+      "Associations : petit poids de naissance, tabagisme passif, précarité, troubles de la coagulation",
+      "Bilatérale dans 10 à 15 % des cas environ"
+     ],
+     "symptoms": [
+      "Boiterie depuis des semaines, souvent indolore ou avec des douleurs intermittentes après l'effort",
+      "Douleur de l'aine, de la cuisse ou du genou (projetée)",
+      "Enfant par ailleurs en bonne santé, sans fièvre"
+     ],
+     "exam": [
+      "Boiterie d'esquive ou de Trendelenburg",
+      "Limitation de l'abduction et de la rotation médiale ; douleur au log roll",
+      "Amyotrophie de la cuisse, parfois discret raccourcissement",
+      "Toujours examiner la hanche d'un enfant qui a mal au genou"
+     ],
+     "imaging": [
+      "Radiographies de face et en grenouille (Lauenstein) : épiphyse dense, aplatie, fragmentée ; fracture sous-chondrale (signe de la coquille d'œuf)",
+      "IRM précoce, quand les radiographies sont encore normales",
+      "Classifications : stades de Waldenström, pilier latéral de Herring (pronostic), Stulberg (forme finale)"
+     ],
+     "differential": [
+      "Synovite aiguë transitoire (rhume de hanche) : quelques jours, souvent après une virose",
+      "Arthrite septique (fièvre, refus d'appui) : urgence",
+      "Épiphysiolyse fémorale supérieure (enfant plus âgé, en surpoids)",
+      "Atteinte bilatérale : dysplasie poly-épiphysaire, hypothyroïdie, drépanocytose",
+      "Arthrite juvénile idiopathique, tumeur"
+     ],
+     "treatment": [
+      "Avant 6 ans et formes peu sévères : surveillance, moins d'activités à impacts, kinésithérapie pour entretenir abduction et rotation médiale, parfois cannes pendant les phases douloureuses",
+      "Kinésithérapie : mobilisation quotidienne (abduction, rotation médiale), renforcement doux des fessiers et du quadriceps, natation et vélo, rééducation de la marche, en maintenant le jeu et la scolarité",
+      "Perte d'amplitude : plâtres ou attelles d'abduction (moins utilisés aujourd'hui), ténotomie des adducteurs",
+      "Après 6 à 8 ans avec pilier latéral B ou C : recentrage chirurgical par ostéotomie fémorale de varisation ou ostéotomie pelvienne",
+      "Suivi jusqu'à la fin de la croissance ; un conflit ou une arthrose ultérieurs peuvent nécessiter une chirurgie"
+     ],
+     "redflags": [
+      "Fièvre, refus d'appui : arthrite septique",
+      "Douleurs nocturnes, amaigrissement, pâleur : tumeur, leucémie",
+      "Deux hanches au même stade : rechercher une dysplasie osseuse"
+     ],
+     "prognosis": "Les enfants de moins de 6 ans au début évoluent en général bien. Un début après 8 ans, le sexe féminin, l'effondrement du pilier latéral et la perte du centrage annoncent une tête aplatie et un risque élevé de coxarthrose vers 40-50 ans."
+    },
+    "case": "Un garçon de 6 ans boite de la jambe droite depuis 5 semaines, avec parfois des douleurs de la cuisse et du genou droits après avoir joué au football. Il est en bonne santé et sans fièvre. L'abduction et la rotation médiale de la hanche droite sont limitées, et la cuisse droite est un peu plus fine que la gauche."
+   },
+   "tests": [
+    "trendelenburg",
+    "log-roll"
+   ]
+  },
+  {
+   "id": "scfe",
+   "level": 3,
+   "affected": [
+    "Femur"
+   ],
+   "involved": [
+    "Articular capsule of hip joint",
+    "Medial circumflex femoral artery",
+    "Acetabular labrum"
+   ],
+   "marks": [
+    "Head of femur",
+    "Greater trochanter",
+    "Neck of femur"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "radius": 0.17,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 45,
+      "knee.R/flex": 60,
+      "hip.R/rot": 15
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90,
+      "hip.R/rot": 40,
+      "hip.R/abd": 15
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Drehmann sign: as the hip is bent, the thigh turns outward and abducts on its own, because the femoral head has slipped backward on the neck.",
+    "fr": "Signe de Drehmann : quand on fléchit la hanche, la cuisse part d'elle-même en rotation latérale et en abduction, parce que la tête fémorale a glissé en arrière sur le col."
+   },
+   "refs": [
+    "Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95:779-784",
+    "Loder RT et al. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75:1134-1140",
+    "Aronsson DD et al. Slipped capital femoral epiphysis: current concepts. J Am Acad Orthop Surg 2006;14:666-679",
+    "Matava MJ et al. Knee pain as the initial symptom of slipped capital femoral epiphysis: an analysis of initial presentation and treatment. J Pediatr Orthop 1999;19:455-460"
+   ],
+   "en": {
+    "name": "Slipped capital femoral epiphysis",
+    "aka": "SCFE, slipped upper femoral epiphysis",
+    "summary": "In an adolescent, the femoral head (epiphysis) slips backward and downward on the neck through the growth plate. The commonest hip disorder of adolescence, often in overweight children around puberty. It typically presents with a limp and pain in the groin, thigh or knee, and is often missed when only the knee hurts. It is an orthopaedic emergency: the hip must not be loaded and is pinned in situ to prevent further slip and avascular necrosis.",
+    "sections": {
+     "causes": [
+      "Age 10 to 16 (growth spurt), boys more than girls, obesity",
+      "Endocrine disorders (hypothyroidism, growth hormone treatment, renal failure, radiotherapy): suspect them if the child is young, thin or atypical",
+      "Both hips in about 20% at diagnosis, more later"
+     ],
+     "symptoms": [
+      "A limp and pain in the groin, thigh or only the knee for weeks (chronic, stable slip)",
+      "Sudden severe pain, unable to bear weight even with crutches (unstable slip)",
+      "The foot turned outward when walking"
+     ],
+     "exam": [
+      "Leg held in external rotation, sometimes shortened",
+      "Loss of internal rotation; Drehmann sign: obligatory external rotation when the hip is flexed",
+      "Trendelenburg or antalgic gait; stable or unstable (able to bear weight or not, Loder)"
+     ],
+     "imaging": [
+      "AP and frog-leg lateral X-rays of BOTH hips: the line along the upper neck (Klein line) no longer crosses the epiphysis, widened growth plate, posterior slip on the lateral view",
+      "MRI for a pre-slip with normal X-rays"
+     ],
+     "differential": [
+      "Perthes disease (younger child)",
+      "Septic arthritis, transient synovitis",
+      "Knee disorders (Osgood-Schlatter) when the knee hurts: examine the hip",
+      "Femoral neck stress fracture, avulsion of the anterior inferior iliac spine, FAI"
+     ],
+     "treatment": [
+      "Emergency: stop weight bearing (wheelchair, or crutches without loading) and refer the same day",
+      "Surgery: in situ screw fixation; pinning of the other hip is discussed; severe slips may need realignment (modified Dunn procedure)",
+      "After surgery: touch or partial weight bearing for 4 to 6 weeks as the surgeon decides, then progressive range of motion, gluteal and quadriceps strengthening, gait re-education",
+      "No running or contact sport until the surgeon allows it (often until the growth plate closes); weight management",
+      "Watch the other hip until skeletal maturity"
+     ],
+     "redflags": [
+      "Unable to bear weight: unstable slip, high risk of avascular necrosis",
+      "Pain in the other hip: bilateral slip",
+      "Child under 10 or thin: look for an endocrine cause",
+      "Increasing pain and stiffness after surgery: chondrolysis or avascular necrosis"
+     ],
+     "prognosis": "Stable slips pinned early do well. Unstable slips carry a risk of avascular necrosis of roughly 20 to 50%. The residual deformity causes cam-type impingement and early OA."
+    },
+    "case": "An overweight 13-year-old boy has had pain in his right knee and a limp for six weeks; knee X-rays were normal. He walks with the right foot turned out. When the examiner bends his right hip, the thigh swings outward by itself, and internal rotation is lost."
+   },
+   "fr": {
+    "name": "Épiphysiolyse fémorale supérieure",
+    "aka": "EFS, glissement de la tête fémorale",
+    "summary": "Chez l'adolescent, la tête fémorale (épiphyse) glisse en arrière et en bas sur le col, à travers le cartilage de croissance. La pathologie de hanche la plus fréquente de l'adolescent, souvent en surpoids, autour de la puberté. Elle se révèle par une boiterie et une douleur de l'aine, de la cuisse ou du genou, et est souvent méconnue quand seul le genou fait mal. C'est une urgence orthopédique : décharge stricte, puis vissage in situ pour éviter l'aggravation du glissement et l'ostéonécrose.",
+    "sections": {
+     "causes": [
+      "10 à 16 ans (pic de croissance), garçon plus que fille, obésité",
+      "Troubles endocriniens (hypothyroïdie, hormone de croissance, insuffisance rénale, radiothérapie) : à évoquer si l'enfant est jeune, mince ou atypique",
+      "Bilatérale dans environ 20 % des cas au diagnostic, davantage ensuite"
+     ],
+     "symptoms": [
+      "Boiterie et douleur de l'aine, de la cuisse ou seulement du genou depuis des semaines (forme chronique, stable)",
+      "Douleur brutale et intense, appui impossible même avec des cannes (forme instable)",
+      "Pied tourné en dehors à la marche"
+     ],
+     "exam": [
+      "Membre en rotation latérale, parfois raccourci",
+      "Perte de la rotation médiale ; signe de Drehmann : rotation latérale automatique quand on fléchit la hanche",
+      "Boiterie de Trendelenburg ou d'esquive ; stable ou instable (appui possible ou non, Loder)"
+     ],
+     "imaging": [
+      "Radiographies des DEUX hanches de face et en grenouille (Lauenstein) : la ligne de Klein, tangente au bord supérieur du col, ne coupe plus l'épiphyse, cartilage de croissance élargi, glissement postérieur de profil",
+      "IRM pour un pré-glissement à radiographies normales"
+     ],
+     "differential": [
+      "Maladie de Legg-Calvé-Perthes (enfant plus jeune)",
+      "Arthrite septique, synovite transitoire",
+      "Pathologie du genou (Osgood-Schlatter) quand le genou fait mal : examiner la hanche",
+      "Fracture de fatigue du col, arrachement de l'épine iliaque antéro-inférieure, CFA"
+     ],
+     "treatment": [
+      "Urgence : décharge immédiate (fauteuil roulant ou cannes sans appui) et avis orthopédique le jour même",
+      "Chirurgie : vissage in situ ; fixation préventive de l'autre hanche discutée ; les glissements sévères peuvent nécessiter une réorientation (intervention de Dunn modifiée)",
+      "Après l'intervention : appui contact ou partiel 4 à 6 semaines selon le chirurgien, puis récupération des amplitudes, renforcement des fessiers et du quadriceps, rééducation de la marche",
+      "Pas de course ni de sport de contact avant l'accord du chirurgien (souvent jusqu'à la fermeture du cartilage de croissance) ; prise en charge du poids",
+      "Surveiller l'autre hanche jusqu'à la fin de la croissance"
+     ],
+     "redflags": [
+      "Appui impossible : forme instable, risque élevé d'ostéonécrose",
+      "Douleur de l'autre hanche : atteinte bilatérale",
+      "Enfant de moins de 10 ans ou mince : rechercher une cause endocrinienne",
+      "Douleur et raideur croissantes après la chirurgie : chondrolyse ou ostéonécrose"
+     ],
+     "prognosis": "Les formes stables vissées tôt évoluent bien. Les formes instables exposent à un risque d'ostéonécrose d'environ 20 à 50 %. La déformation résiduelle crée un conflit de type came et une coxarthrose précoce."
+    },
+    "case": "Un garçon de 13 ans en surpoids a mal au genou droit et boite depuis six semaines ; les radiographies du genou étaient normales. Il marche le pied droit tourné en dehors. Quand l'examinateur fléchit sa hanche droite, la cuisse part d'elle-même en dehors, et la rotation médiale a disparu."
+   },
+   "tests": [
+    "log-roll",
+    "drehmann"
+   ]
+  },
+  {
+   "id": "piriformis-syndrome",
+   "level": 3,
+   "affected": [
+    "Piriformis"
+   ],
+   "involved": [
+    "Sciatic nerve",
+    "Gemellus superior",
+    "Obturator internus",
+    "Gemellus inferior",
+    "Quadratus femoris",
+    "Gluteus maximus"
+   ],
+   "marks": [
+    "Greater trochanter",
+    "Ischial tuberosity"
+   ],
+   "view": [
+    -0.6,
+    0.25,
+    -0.75
+   ],
+   "radius": 0.18,
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90,
+      "hip.R/abd": -15,
+      "hip.R/rot": -20
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90,
+      "hip.R/abd": -15,
+      "hip.R/rot": -20
+     }
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Sitting, then bending the hip, bringing the knee across and turning it in (flexion, adduction, internal rotation) stretches the piriformis over the sciatic nerve and brings on the buttock pain.",
+    "fr": "La position assise, puis la flexion de hanche avec le genou ramené en dedans et tourné en dedans (flexion, adduction, rotation médiale) étire le piriforme sur le nerf sciatique et déclenche la douleur fessière."
+   },
+   "refs": [
+    "Hopayian K et al. The clinical features of the piriformis syndrome: a systematic review. Eur Spine J 2010;19:2095-2109",
+    "Hopayian K, Danielyan A. Four symptoms define the piriformis syndrome: an updated systematic review of its clinical features. Eur J Orthop Surg Traumatol 2018;28:155-164",
+    "Fishman LM et al. Piriformis syndrome: diagnosis, treatment, and outcome: a 10-year study. Arch Phys Med Rehabil 2002;83:295-301",
+    "Martin HD et al. Deep gluteal syndrome. J Hip Preserv Surg 2015;2:99-107"
+   ],
+   "en": {
+    "name": "Piriformis syndrome",
+    "aka": "Deep gluteal syndrome",
+    "summary": "Buttock pain from compression or irritation of the sciatic nerve by the piriformis muscle, which it passes under (or sometimes through) at the greater sciatic notch. It belongs to the wider deep gluteal syndrome: the nerve can also be trapped by fibrous bands, the gemelli and obturator internus, or the hamstring origin. A diagnosis of exclusion, probably made too often: most buttock pain with leg pain comes from the lumbar spine. Pain sitting, tenderness at the sciatic notch and pain on the FAIR test are typical.",
+    "sections": {
+     "causes": [
+      "Long sitting on hard seats, a wallet in the back pocket, a fall on the buttock",
+      "Overuse in runners and cyclists, muscle hypertrophy",
+      "Anatomical variants: part of the sciatic nerve passing through the muscle (about 15%)",
+      "After hip surgery or a haematoma; more common in women"
+     ],
+     "symptoms": [
+      "Deep buttock pain, worse sitting (often cannot sit for more than 20 minutes)",
+      "Pain or tingling down the back of the thigh, sometimes below the knee",
+      "Little or no back pain"
+     ],
+     "exam": [
+      "Tenderness at the sciatic notch, beside the sacrum, reproducing the pain",
+      "FAIR test, resisted abduction and external rotation (Pace), passive internal rotation (Freiberg): buttock pain",
+      "The straight leg raise may hurt, but the neurological examination is usually normal",
+      "Always assess the lumbar spine and the sacroiliac joint"
+     ],
+     "imaging": [
+      "MRI of the lumbar spine to rule out a disc herniation",
+      "MRI or MR neurography of the pelvis: asymmetric piriformis, nerve signal, other causes (tumour, endometriosis, cysts)",
+      "Electromyography and nerve conduction sometimes"
+     ],
+     "differential": [
+      "L5 or S1 radiculopathy",
+      "Sacroiliac joint pain",
+      "Proximal hamstring tendinopathy (pain sitting at the ischial tuberosity)",
+      "Ischiofemoral impingement",
+      "Pudendal neuralgia (perineal pain sitting)",
+      "Tumour of the pelvis or of the nerve"
+     ],
+     "treatment": [
+      "Education, less sitting (cushion, breaks), no wallet in the back pocket",
+      "Physiotherapy: progressive strengthening of the hip abductors and external rotators, piriformis stretching in the FAIR position if tolerated, sciatic nerve sliders, soft-tissue techniques, graded return to running and cycling",
+      "Medication: NSAIDs, medicines for neuropathic pain",
+      "Image-guided injection into the piriformis (local anaesthetic, steroid or botulinum toxin)",
+      "Endoscopic release of the sciatic nerve for refractory deep gluteal syndrome"
+     ],
+     "redflags": [
+      "Progressive weakness, foot drop, sensory loss: nerve compression or radiculopathy, image it",
+      "Saddle anaesthesia, bladder or bowel disturbance: cauda equina syndrome",
+      "Night pain, weight loss: tumour",
+      "Fever after an injection: abscess"
+     ],
+     "prognosis": "Most patients improve with conservative treatment over weeks to months. When it does not improve, look again for a lumbar or other cause."
+    },
+    "case": "A 42-year-old taxi driver has had deep pain in her right buttock for 4 months, spreading to the back of the thigh. It is much worse after 20 minutes of sitting and eases when she walks. She has no back pain and the neurological examination is normal. Pressing deep in the buttock just outside the sacrum reproduces the pain, as does bending the hip and bringing the knee across and inward."
+   },
+   "fr": {
+    "name": "Syndrome du piriforme",
+    "aka": "Syndrome du pyramidal, syndrome fessier profond",
+    "summary": "Une douleur fessière due à la compression ou à l'irritation du nerf sciatique par le muscle piriforme, sous lequel (ou parfois à travers lequel) il passe à la grande incisure ischiatique. Il fait partie du syndrome fessier profond : le nerf peut aussi être pris par des brides fibreuses, les jumeaux et l'obturateur interne, ou l'origine des ischio-jambiers. Un diagnostic d'élimination, sans doute porté trop souvent : la plupart des douleurs fessières avec douleur de jambe viennent du rachis lombaire. Douleur en position assise, douleur à la palpation de l'incisure ischiatique et test FAIR douloureux sont typiques.",
+    "sections": {
+     "causes": [
+      "Position assise prolongée sur siège dur, portefeuille dans la poche arrière, chute sur la fesse",
+      "Surmenage chez le coureur et le cycliste, hypertrophie musculaire",
+      "Variantes anatomiques : une partie du nerf sciatique traversant le muscle (15 % environ)",
+      "Après une chirurgie de hanche ou un hématome ; plus fréquent chez la femme"
+     ],
+     "symptoms": [
+      "Douleur fessière profonde, aggravée en position assise (souvent pas plus de 20 minutes)",
+      "Douleur ou fourmillements à l'arrière de la cuisse, parfois sous le genou",
+      "Peu ou pas de douleur lombaire"
+     ],
+     "exam": [
+      "Douleur à la palpation de l'incisure ischiatique, en dehors du sacrum, reproduisant la douleur",
+      "Test FAIR, abduction et rotation latérale contrariées (Pace), rotation médiale passive (Freiberg) : douleur fessière",
+      "L'élévation jambe tendue peut être douloureuse, mais l'examen neurologique est en général normal",
+      "Toujours examiner le rachis lombaire et l'articulation sacro-iliaque"
+     ],
+     "imaging": [
+      "IRM lombaire pour éliminer une hernie discale",
+      "IRM ou neurographie IRM du bassin : asymétrie du piriforme, signal du nerf, autres causes (tumeur, endométriose, kystes)",
+      "Électromyogramme et vitesses de conduction parfois"
+     ],
+     "differential": [
+      "Radiculalgie L5 ou S1",
+      "Douleur sacro-iliaque",
+      "Tendinopathie proximale des ischio-jambiers (douleur assise sur l'ischion)",
+      "Conflit ischio-fémoral",
+      "Névralgie pudendale (douleur périnéale assise)",
+      "Tumeur du bassin ou du nerf"
+     ],
+     "treatment": [
+      "Éducation, moins de position assise (coussin, pauses), plus de portefeuille dans la poche arrière",
+      "Kinésithérapie : renforcement progressif des abducteurs et des rotateurs latéraux, étirement du piriforme en position FAIR si toléré, mobilisation neurodynamique du sciatique (glissements), techniques des tissus mous, reprise progressive de la course et du vélo",
+      "Médicaments : AINS, traitements des douleurs neuropathiques",
+      "Infiltration du piriforme guidée par l'imagerie (anesthésique local, corticoïde ou toxine botulique)",
+      "Libération endoscopique du nerf sciatique dans les syndromes fessiers profonds rebelles"
+     ],
+     "redflags": [
+      "Faiblesse progressive, steppage, déficit sensitif : compression nerveuse ou radiculopathie, imagerie",
+      "Anesthésie en selle, troubles urinaires ou anaux : syndrome de la queue de cheval",
+      "Douleurs nocturnes, amaigrissement : tumeur",
+      "Fièvre après une infiltration : abcès"
+     ],
+     "prognosis": "La plupart des patients s'améliorent avec un traitement conservateur en quelques semaines à quelques mois. En l'absence d'amélioration, rechercher à nouveau une cause lombaire ou autre."
+    },
+    "case": "Une chauffeuse de taxi de 42 ans a une douleur profonde de la fesse droite depuis 4 mois, irradiant à l'arrière de la cuisse. Elle est bien pire après 20 minutes assise et se calme à la marche. Elle n'a pas mal au dos et l'examen neurologique est normal. Appuyer profondément dans la fesse, juste en dehors du sacrum, reproduit la douleur, de même que fléchir la hanche en ramenant le genou en dedans."
+   },
+   "tests": [
+    "fair"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "faber",
+   "level": 1,
+   "tested": [
+    "Articular capsule of hip joint"
+   ],
+   "involved": [
+    "Acetabular labrum",
+    "Iliacus",
+    "Psoas major",
+    "Anterior sacro-iliac ligament",
+    "Adductor longus"
+   ],
+   "marks": [
+    "Anterior superior iliac spine",
+    "Head of femur"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90,
+     "hip.R/abd": 20,
+     "hip.R/rot": 30
+    },
+    {
+     "hip.R/flex": 40,
+     "knee.R/flex": 100,
+     "hip.R/abd": 45,
+     "hip.R/rot": 45
+    }
+   ],
+   "conditions": [
+    "hip-oa",
+    "fai",
+    "si-joint-pain"
+   ],
+   "refs": [
+    "Reiman MP et al. Diagnostic accuracy of clinical tests for the diagnosis of hip femoroacetabular impingement/labral tear: a systematic review with meta-analysis. Br J Sports Med 2015;49:811",
+    "Byrd JWT. Evaluation of the hip: history and physical examination. N Am J Sports Phys Ther 2007;2:231-240",
+    "Szadek KM et al. Diagnostic validity of criteria for sacroiliac joint pain: a systematic review. J Pain 2009;10:354-368",
+    "Martin RL, Sekiya JK. The interrater reliability of 4 clinical tests used to assess individuals with musculoskeletal hip pain. J Orthop Sports Phys Ther 2008;38:71-77"
+   ],
+   "view": [
+    -0.4,
+    0.35,
+    0.85
+   ],
+   "en": {
+    "name": "FABER test",
+    "aka": "Patrick test, figure-4 test",
+    "purpose": "Hip joint (intra-articular) pain and stiffness; sacroiliac pain",
+    "how": [
+     "Patient on the back; the foot of the tested leg is placed on the other knee, making a figure 4: flexion, abduction, external rotation",
+     "The examiner steadies the opposite anterior superior iliac spine and gently presses the bent knee down toward the table",
+     "Note whether it hurts and where, and how high the knee stays compared with the other side"
+    ],
+    "positive": "Groin pain (hip joint), pain at the back of the pelvis (sacroiliac joint), or a knee that stays higher than on the other side (stiff hip)",
+    "notes": [
+     "Fairly sensitive for intra-articular hip pain (OA, labral tear, FAI) but not specific: it mainly says where the pain comes from",
+     "Posterior pelvic pain points to the sacroiliac joint, but FABER alone is not accurate for it: use the cluster of provocation tests (thigh thrust, distraction, compression, sacral thrust)",
+     "The model shows the figure-4 position with the body standing"
+    ]
+   },
+   "fr": {
+    "name": "Test de FABER",
+    "aka": "Test de Patrick, test en « 4 »",
+    "purpose": "Douleur et raideur articulaires de hanche ; douleur sacro-iliaque",
+    "how": [
+     "Patient sur le dos ; le pied du membre testé est posé sur le genou opposé, en « 4 » : flexion, abduction, rotation latérale",
+     "L'examinateur fixe l'épine iliaque antéro-supérieure opposée et appuie doucement le genou fléchi vers la table",
+     "Noter si c'est douloureux et où, et la hauteur du genou par rapport à l'autre côté"
+    ],
+    "positive": "Douleur de l'aine (articulation de la hanche), douleur à l'arrière du bassin (articulation sacro-iliaque), ou genou qui reste plus haut que de l'autre côté (hanche raide)",
+    "notes": [
+     "Assez sensible pour une douleur intra-articulaire de hanche (arthrose, labrum, CFA) mais peu spécifique : il dit surtout d'où vient la douleur",
+     "Une douleur postérieure oriente vers la sacro-iliaque, mais le FABER seul est peu fiable : utiliser le groupement de tests de provocation (cisaillement de la cuisse, distraction, compression, poussée sacrée)",
+     "Le modèle montre la position en « 4 », le corps debout"
+    ]
+   }
+  },
+  {
+   "id": "fadir",
+   "level": 1,
+   "tested": [
+    "Acetabular labrum"
+   ],
+   "involved": [
+    "Articular capsule of hip joint",
+    "Descending part of iliofemoral ligament"
+   ],
+   "marks": [
+    "Head of femur",
+    "Acetabulum"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.R/abd": -15,
+     "hip.R/rot": -30
+    }
+   ],
+   "conditions": [
+    "fai",
+    "hip-oa"
+   ],
+   "refs": [
+    "Reiman MP et al. Diagnostic accuracy of clinical tests for the diagnosis of hip femoroacetabular impingement/labral tear: a systematic review with meta-analysis. Br J Sports Med 2015;49:811",
+    "Griffin DR et al. The Warwick Agreement on femoroacetabular impingement syndrome (FAI syndrome): an international consensus statement. Br J Sports Med 2016;50:1169-1176",
+    "Byrd JWT. Evaluation of the hip: history and physical examination. N Am J Sports Phys Ther 2007;2:231-240"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "en": {
+    "name": "FADIR test",
+    "aka": "Anterior impingement test, flexion-adduction-internal rotation test",
+    "purpose": "Femoroacetabular impingement and labral tear",
+    "how": [
+     "Patient on the back; the examiner bends the hip and knee to 90°",
+     "Then brings the knee across the body (adduction) and turns the leg inward (internal rotation) at the end of range"
+    ],
+    "positive": "Reproduces the patient's usual groin pain",
+    "notes": [
+     "Very sensitive (about 95%) but not specific for FAI syndrome and labral tears: a negative test helps rule them out, a positive one does not confirm them",
+     "Often painful in hip OA too",
+     "A variant in side-lying with resistance (resisted FADER) is used for gluteal tendinopathy"
+    ]
+   },
+   "fr": {
+    "name": "Test FADIR",
+    "aka": "Test de conflit antérieur, test flexion-adduction-rotation médiale",
+    "purpose": "Conflit fémoro-acétabulaire et lésion du labrum",
+    "how": [
+     "Patient sur le dos ; l'examinateur fléchit la hanche et le genou à 90°",
+     "Puis ramène le genou en dedans (adduction) et tourne la jambe en dedans (rotation médiale) en fin d'amplitude"
+    ],
+    "positive": "Reproduit la douleur habituelle de l'aine",
+    "notes": [
+     "Très sensible (95 % environ) mais peu spécifique du CFA et des lésions du labrum : un test négatif aide à les éliminer, un test positif ne les confirme pas",
+     "Souvent douloureux aussi dans la coxarthrose",
+     "Une variante en décubitus latéral contre résistance (FADER contrarié) sert pour la tendinopathie glutéale"
+    ]
+   }
+  },
+  {
+   "id": "thomas",
+   "level": 1,
+   "tested": [
+    "Psoas major",
+    "Iliacus",
+    "Rectus femoris"
+   ],
+   "involved": [
+    "Tensor fasciae latae",
+    "Articular capsule of hip joint"
+   ],
+   "marks": [
+    "Anterior superior iliac spine"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.L/flex": 120,
+     "knee.L/flex": 120,
+     "hip.R/flex": -10,
+     "knee.R/flex": 80
+    },
+    {
+     "hip.L/flex": 120,
+     "knee.L/flex": 120,
+     "hip.R/flex": 15,
+     "knee.R/flex": 45
+    }
+   ],
+   "conditions": [
+    "hip-oa",
+    "groin-pain"
+   ],
+   "refs": [
+    "Harvey D. Assessment of the flexibility of elite athletes using the modified Thomas test. Br J Sports Med 1998;32:68-70",
+    "Peeler J, Anderson JE. Reliability of the Thomas test for assessing range of motion about the hip. Phys Ther Sport 2007;8:14-21"
+   ],
+   "view": [
+    -0.95,
+    0.2,
+    0.2
+   ],
+   "en": {
+    "name": "Thomas test",
+    "aka": "Modified Thomas test",
+    "purpose": "Length of the hip flexors (iliopsoas, rectus femoris, tensor fasciae latae); hip flexion contracture",
+    "how": [
+     "Patient on the back at the end of the table (modified Thomas test)",
+     "The patient hugs the other knee to the chest to flatten the lumbar spine (the other hip fully bent)",
+     "Look at the tested side: the thigh should rest on the table, slightly below horizontal, with the knee bent about 80°"
+    ],
+    "positive": "The thigh lifts off the table: short iliopsoas or a hip flexion contracture; the knee straightens below about 80°: tight rectus femoris; the thigh drifts out into abduction: tight tensor fasciae latae",
+    "notes": [
+     "The classic test for the flexion contracture of hip OA, which an increased lumbar lordosis hides when the other hip is not bent",
+     "Reliability is moderate; measuring the angle with an inclinometer is better than judging by eye",
+     "In the model the other hip bends while the body stands; the left leg is hidden"
+    ]
+   },
+   "fr": {
+    "name": "Test de Thomas",
+    "aka": "Test de Thomas modifié",
+    "purpose": "Longueur des fléchisseurs de hanche (ilio-psoas, droit fémoral, tenseur du fascia lata) ; flessum de hanche",
+    "how": [
+     "Patient sur le dos, au bout de la table (test de Thomas modifié)",
+     "Le patient ramène l'autre genou contre la poitrine pour effacer la lordose lombaire (hanche opposée en flexion complète)",
+     "Observer le côté testé : la cuisse doit reposer sur la table, un peu sous l'horizontale, genou fléchi à 80° environ"
+    ],
+    "positive": "La cuisse se décolle de la table : ilio-psoas court ou flessum de hanche ; le genou s'étend sous 80° environ : droit fémoral raide ; la cuisse part en abduction : tenseur du fascia lata raide",
+    "notes": [
+     "Le test classique du flessum de la coxarthrose, masqué par une hyperlordose lombaire si l'autre hanche n'est pas fléchie",
+     "Reproductibilité moyenne ; mesurer l'angle à l'inclinomètre vaut mieux que l'estimer à l'œil",
+     "Dans le modèle, l'autre hanche se fléchit le corps debout ; la jambe gauche est masquée"
+    ]
+   }
+  },
+  {
+   "id": "trendelenburg",
+   "level": 1,
+   "tested": [
+    "Gluteus medius",
+    "Gluteus minimus"
+   ],
+   "involved": [
+    "Tensor fasciae latae",
+    "Superior gluteal nerve"
+   ],
+   "marks": [
+    "Iliac crest",
+    "Greater trochanter"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.L/flex": 30,
+     "knee.L/flex": 60
+    },
+    {
+     "hip.L/flex": 30,
+     "knee.L/flex": 60
+    }
+   ],
+   "conditions": [
+    "gtps",
+    "hip-oa",
+    "tha-rehab",
+    "ddh",
+    "perthes"
+   ],
+   "refs": [
+    "Hardcastle P, Nade S. The significance of the Trendelenburg test. J Bone Joint Surg Br 1985;67:741-746",
+    "Grimaldi A et al. Utility of clinical tests to diagnose MRI-confirmed gluteal tendinopathy in patients presenting with lateral hip pain. Br J Sports Med 2017;51:519-524"
+   ],
+   "view": [
+    0.05,
+    0.2,
+    -1
+   ],
+   "en": {
+    "name": "Trendelenburg sign",
+    "aka": "Trendelenburg test",
+    "purpose": "Hip abductors (gluteus medius and minimus) and the hip lever",
+    "how": [
+     "The patient stands on the tested leg and lifts the other foot by bending that hip and knee, for up to 30 seconds",
+     "The examiner watches the pelvis from behind, eyes or hands on the iliac crests"
+    ],
+    "positive": "The pelvis drops on the side of the lifted leg because the stance-side abductors cannot hold it level, or the patient leans the trunk over the stance hip to compensate (Duchenne sign)",
+    "notes": [
+     "Positive with weak or painful abductors (OA, gluteal tendinopathy, after a lateral approach), superior gluteal nerve palsy, dislocation (DDH) or a short femoral neck (coxa vara, Perthes)",
+     "Seen during walking it is the Trendelenburg gait",
+     "A sign, not a diagnosis",
+     "The model cannot tilt the pelvis or the trunk: it shows only the single-leg stance"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Trendelenburg",
+    "aka": "Test de Trendelenburg",
+    "purpose": "Abducteurs de hanche (moyen et petit glutéaux) et bras de levier de la hanche",
+    "how": [
+     "Le patient se tient sur la jambe testée et décolle l'autre pied en fléchissant hanche et genou, jusqu'à 30 secondes",
+     "L'examinateur observe le bassin par derrière, les yeux ou les mains sur les crêtes iliaques"
+    ],
+    "positive": "Le bassin s'abaisse du côté de la jambe levée car les abducteurs du côté d'appui ne le maintiennent pas horizontal, ou le patient penche le tronc au-dessus de la hanche d'appui pour compenser (signe de Duchenne de Boulogne)",
+    "notes": [
+     "Positif en cas d'abducteurs faibles ou douloureux (coxarthrose, tendinopathie glutéale, après voie latérale), de paralysie du nerf glutéal supérieur, de luxation (LCH) ou de col fémoral court (coxa vara, Perthes)",
+     "Observé à la marche, c'est la boiterie de Trendelenburg",
+     "Un signe, pas un diagnostic",
+     "Le modèle ne peut pas incliner le bassin ni le tronc : il montre seulement l'appui unipodal"
+    ]
+   }
+  },
+  {
+   "id": "log-roll",
+   "level": 2,
+   "tested": [
+    "Articular capsule of hip joint"
+   ],
+   "involved": [
+    "Acetabular labrum",
+    "Descending part of iliofemoral ligament"
+   ],
+   "marks": [
+    "Head of femur",
+    "Greater trochanter"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/rot": -35
+    },
+    {
+     "hip.R/rot": 40
+    }
+   ],
+   "conditions": [
+    "hip-oa",
+    "perthes",
+    "scfe",
+    "hip-fracture"
+   ],
+   "refs": [
+    "Byrd JWT. Evaluation of the hip: history and physical examination. N Am J Sports Phys Ther 2007;2:231-240",
+    "Martin RL, Sekiya JK. The interrater reliability of 4 clinical tests used to assess individuals with musculoskeletal hip pain. J Orthop Sports Phys Ther 2008;38:71-77"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "en": {
+    "name": "Log roll test",
+    "aka": "",
+    "purpose": "Intra-articular hip pain",
+    "how": [
+     "Patient on the back, leg straight and relaxed",
+     "The examiner rolls the whole thigh inward and outward with both hands, like rolling a log",
+     "Only the femoral head turns in the acetabulum: the muscles around the hip are hardly stretched"
+    ],
+    "positive": "Groin pain, guarding or less rotation than on the other side",
+    "notes": [
+     "The most specific test for a pain coming from inside the joint (synovitis, OA, fracture, epiphysis), and the safest first test in an acutely painful hip or a child",
+     "More external rotation than on the other side can suggest capsular laxity (iliofemoral ligament)",
+     "Low sensitivity; it says \"the hip joint\", not which disease"
+    ]
+   },
+   "fr": {
+    "name": "Test du log roll",
+    "aka": "Test du rouleau",
+    "purpose": "Douleur intra-articulaire de hanche",
+    "how": [
+     "Patient sur le dos, jambe tendue et relâchée",
+     "L'examinateur fait rouler toute la cuisse en dedans et en dehors avec les deux mains, comme on roule une bûche",
+     "Seule la tête fémorale tourne dans le cotyle : les muscles autour de la hanche sont à peine étirés"
+    ],
+    "positive": "Douleur de l'aine, défense ou rotation moindre que de l'autre côté",
+    "notes": [
+     "Le test le plus spécifique d'une douleur intra-articulaire (synovite, arthrose, fracture, épiphyse), et le premier test le plus sûr sur une hanche aiguë ou chez l'enfant",
+     "Une rotation latérale plus grande que de l'autre côté peut évoquer une laxité capsulaire (ligament ilio-fémoral)",
+     "Peu sensible ; il dit « l'articulation de la hanche », pas quelle maladie"
+    ]
+   }
+  },
+  {
+   "id": "single-leg-stance-30s",
+   "level": 2,
+   "tested": [
+    "Gluteus medius",
+    "Gluteus minimus"
+   ],
+   "involved": [
+    "Trochanteric bursa of gluteus maximus muscle",
+    "Iliotibial tract"
+   ],
+   "marks": [
+    "Greater trochanter"
+   ],
+   "frames": [
+    {},
+    {
+     "knee.L/flex": 90
+    },
+    {
+     "knee.L/flex": 90
+    }
+   ],
+   "conditions": [
+    "gtps"
+   ],
+   "refs": [
+    "Lequesne M et al. Gluteal tendinopathy in refractory greater trochanter pain syndrome: diagnostic value of two clinical tests. Arthritis Rheum 2008;59:241-246",
+    "Grimaldi A et al. Utility of clinical tests to diagnose MRI-confirmed gluteal tendinopathy in patients presenting with lateral hip pain. Br J Sports Med 2017;51:519-524"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "en": {
+    "name": "30-second single-leg stance test",
+    "aka": "Single-leg stance test (Lequesne)",
+    "purpose": "Gluteal tendinopathy (greater trochanteric pain syndrome)",
+    "how": [
+     "The patient stands on the painful leg, the other knee bent so the foot is off the ground, one finger on the wall for balance",
+     "Held for 30 seconds"
+    ],
+    "positive": "Pain on the side of the hip over the greater trochanter within 30 seconds",
+    "notes": [
+     "The most useful single clinical test for gluteal tendinopathy: very accurate in Lequesne's study, less in Grimaldi's, where it was best combined with palpation and resisted tests",
+     "Standing with the pelvis dropping (hip adduction) loads the tendons most",
+     "Balance in older adults is also judged on one leg (unable to stand 5 s: higher fall risk)"
+    ]
+   },
+   "fr": {
+    "name": "Test d'appui unipodal de 30 secondes",
+    "aka": "Test de Lequesne",
+    "purpose": "Tendinopathie glutéale (syndrome douloureux du grand trochanter)",
+    "how": [
+     "Le patient se tient sur la jambe douloureuse, l'autre genou fléchi pour décoller le pied, un doigt contre le mur pour l'équilibre",
+     "Position tenue 30 secondes"
+    ],
+    "positive": "Douleur de la face latérale de la hanche en regard du grand trochanter dans les 30 secondes",
+    "notes": [
+     "Le test clinique isolé le plus utile de la tendinopathie glutéale : très performant dans l'étude de Lequesne, moins dans celle de Grimaldi, où il valait surtout associé à la palpation et aux tests contrariés",
+     "L'appui avec bassin qui s'abaisse (adduction de hanche) charge le plus les tendons",
+     "L'appui unipodal sert aussi à évaluer l'équilibre de la personne âgée (moins de 5 s : risque de chute accru)"
+    ]
+   }
+  },
+  {
+   "id": "resisted-hip-abduction",
+   "level": 2,
+   "tested": [
+    "Gluteus medius",
+    "Gluteus minimus"
+   ],
+   "involved": [
+    "Tensor fasciae latae"
+   ],
+   "marks": [
+    "Greater trochanter"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/abd": 25
+    },
+    {
+     "hip.R/abd": 25
+    }
+   ],
+   "conditions": [
+    "gtps",
+    "tha-rehab"
+   ],
+   "refs": [
+    "Grimaldi A et al. Utility of clinical tests to diagnose MRI-confirmed gluteal tendinopathy in patients presenting with lateral hip pain. Br J Sports Med 2017;51:519-524",
+    "Grimaldi A et al. Gluteal tendinopathy: a review of mechanisms, assessment and management. Sports Med 2015;45:1107-1119"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "en": {
+    "name": "Resisted hip abduction",
+    "aka": "",
+    "purpose": "Pain and strength of the hip abductors",
+    "how": [
+     "Patient lying on the good side, the tested leg straight, hip in neutral or slight extension",
+     "The patient lifts the leg about 20 to 30° and holds it against the examiner's pressure at the ankle or above the knee",
+     "Strength can be measured with a hand-held dynamometer"
+    ],
+    "positive": "Lateral hip pain (gluteal tendinopathy), or weakness compared with the other side",
+    "notes": [
+     "Pain on resisted abduction adds to single-leg stance and palpation in the diagnosis of gluteal tendinopathy",
+     "Weak abductors are common in hip OA, after hip replacement and in patellofemoral pain; after a lateral transgluteal approach, resisted abduction is avoided for about 6 weeks",
+     "The leg lift looks like the Ober test, which is in the knee cards: there the leg is let down to test tightness"
+    ]
+   },
+   "fr": {
+    "name": "Abduction de hanche contrariée",
+    "aka": "",
+    "purpose": "Douleur et force des abducteurs de hanche",
+    "how": [
+     "Patient couché sur le côté sain, jambe testée tendue, hanche en position neutre ou en légère extension",
+     "Le patient lève la jambe de 20 à 30° environ et la maintient contre la pression de l'examinateur à la cheville ou au-dessus du genou",
+     "La force peut être mesurée au dynamomètre manuel"
+    ],
+    "positive": "Douleur latérale de hanche (tendinopathie glutéale), ou faiblesse par rapport à l'autre côté",
+    "notes": [
+     "Une douleur à l'abduction contrariée s'ajoute à l'appui unipodal et à la palpation dans le diagnostic de tendinopathie glutéale",
+     "La faiblesse des abducteurs est fréquente dans la coxarthrose, après prothèse de hanche et dans le syndrome fémoro-patellaire ; après voie latérale transglutéale, on évite l'abduction contrariée pendant 6 semaines environ",
+     "Le geste ressemble au test d'Ober (fiches du genou) : là on laisse descendre la jambe pour tester la raideur"
+    ]
+   }
+  },
+  {
+   "id": "resisted-derotation",
+   "level": 3,
+   "tested": [
+    "Gluteus medius",
+    "Gluteus minimus"
+   ],
+   "involved": [
+    "Piriformis"
+   ],
+   "marks": [
+    "Greater trochanter"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.R/rot": 35
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.R/rot": 0
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.R/rot": 0
+    }
+   ],
+   "conditions": [
+    "gtps"
+   ],
+   "refs": [
+    "Lequesne M et al. Gluteal tendinopathy in refractory greater trochanter pain syndrome: diagnostic value of two clinical tests. Arthritis Rheum 2008;59:241-246",
+    "Grimaldi A et al. Utility of clinical tests to diagnose MRI-confirmed gluteal tendinopathy in patients presenting with lateral hip pain. Br J Sports Med 2017;51:519-524"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "en": {
+    "name": "Resisted external derotation test",
+    "aka": "Lequesne derotation test",
+    "purpose": "Gluteal tendinopathy",
+    "how": [
+     "Patient on the back, hip and knee bent 90°, the hip turned outward as far as is comfortable",
+     "The patient brings the leg back to neutral (the foot moves outward, toward internal rotation) against the examiner's resistance at the ankle"
+    ],
+    "positive": "Reproduces the usual lateral hip pain",
+    "notes": [
+     "Described by Lequesne with the single-leg stance; useful but less accurate in later studies",
+     "In flexion the anterior fibres of gluteus medius and minimus become internal rotators, so the test loads them",
+     "Can also be done prone"
+    ]
+   },
+   "fr": {
+    "name": "Test de dérotation externe contrariée",
+    "aka": "Test de Lequesne",
+    "purpose": "Tendinopathie glutéale",
+    "how": [
+     "Patient sur le dos, hanche et genou fléchis à 90°, hanche en rotation latérale jusqu'au confort maximal",
+     "Le patient ramène la jambe en position neutre (le pied part en dehors, vers la rotation médiale) contre la résistance de l'examinateur à la cheville"
+    ],
+    "positive": "Reproduit la douleur latérale habituelle",
+    "notes": [
+     "Décrit par Lequesne avec l'appui unipodal ; utile mais moins performant dans les études suivantes",
+     "En flexion, les fibres antérieures des moyen et petit glutéaux deviennent rotatrices médiales : le test les sollicite",
+     "Peut aussi se faire à plat ventre"
+    ]
+   }
+  },
+  {
+   "id": "adductor-squeeze",
+   "level": 2,
+   "tested": [
+    "Adductor longus"
+   ],
+   "involved": [
+    "Adductor brevis",
+    "Gracilis",
+    "Pectineus",
+    "Pubic symphysis"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90,
+     "hip.R/abd": -5
+    }
+   ],
+   "conditions": [
+    "groin-pain"
+   ],
+   "refs": [
+    "Delahunt E et al. The thigh adductor squeeze test: 45° of hip flexion as the optimal test position for eliciting adductor muscle activity and maximum pressure values. Man Ther 2011;16:476-480",
+    "Verrall GM et al. Description of pain provocation tests used for the diagnosis of sports-related chronic groin pain: relationship of tests to defined clinical (pain and tenderness) and MRI (pubic bone marrow oedema) criteria. Scand J Med Sci Sports 2005;15:36-42",
+    "Thorborg K et al. Clinical examination, diagnostic imaging, and testing of athletes with groin pain: an evidence-based approach to effective management. J Orthop Sports Phys Ther 2018;48:239-249"
+   ],
+   "view": [
+    0.45,
+    0.25,
+    0.85
+   ],
+   "en": {
+    "name": "Adductor squeeze test",
+    "aka": "Groin squeeze test",
+    "purpose": "Adductor-related (and pubic-related) groin pain; adductor strength",
+    "how": [
+     "Patient on the back, hips bent 45° and knees about 90°, feet flat",
+     "The examiner's fist, a ball or a folded sphygmomanometer cuff is placed between the knees",
+     "The patient squeezes the knees together as hard as possible for a few seconds"
+    ],
+    "positive": "Groin pain at the adductor origin or the pubis; low squeeze force compared with normal values or earlier tests",
+    "notes": [
+     "45° of hip flexion gives the highest pressures and adductor activity; also done at 0° and 90°",
+     "Also a measure to follow: squeeze strength back to normal is part of the return-to-play decision",
+     "Not to be confused with the squeeze test of the ankle (syndesmosis)",
+     "The model shows one leg only"
+    ]
+   },
+   "fr": {
+    "name": "Test de serrage des adducteurs",
+    "aka": "Squeeze test des adducteurs",
+    "purpose": "Douleur inguinale liée aux adducteurs (et au pubis) ; force des adducteurs",
+    "how": [
+     "Patient sur le dos, hanches fléchies à 45° et genoux à 90° environ, pieds à plat",
+     "Le poing de l'examinateur, un ballon ou un brassard à tension plié est placé entre les genoux",
+     "Le patient serre les genoux le plus fort possible quelques secondes"
+    ],
+    "positive": "Douleur de l'aine à l'insertion des adducteurs ou au pubis ; force de serrage basse par rapport aux normes ou aux mesures précédentes",
+    "notes": [
+     "La flexion de hanche à 45° donne les pressions et l'activité des adducteurs les plus élevées ; aussi réalisé à 0° et à 90°",
+     "Sert aussi de mesure de suivi : une force de serrage revenue à la normale fait partie des critères de reprise",
+     "À ne pas confondre avec le squeeze test de la cheville (syndesmose)",
+     "Le modèle ne montre qu'une jambe"
+    ]
+   }
+  },
+  {
+   "id": "resisted-adduction",
+   "level": 2,
+   "tested": [
+    "Adductor longus"
+   ],
+   "involved": [
+    "Gracilis",
+    "Adductor magnus",
+    "Adductor brevis"
+   ],
+   "marks": [
+    "Symphyseal surface of pubis (pubic symphysis)"
+   ],
+   "frames": [
+    {
+     "hip.R/abd": 20
+    },
+    {
+     "hip.R/abd": 0
+    },
+    {
+     "hip.R/abd": 0
+    }
+   ],
+   "conditions": [
+    "groin-pain"
+   ],
+   "refs": [
+    "Weir A et al. Doha agreement meeting on terminology and definitions in groin pain in athletes. Br J Sports Med 2015;49:768-774",
+    "Hölmich P et al. Clinical examination of athletes with groin pain: an intraobserver and interobserver reliability study. Br J Sports Med 2004;38:446-451"
+   ],
+   "view": [
+    0.45,
+    0.25,
+    0.85
+   ],
+   "en": {
+    "name": "Resisted hip adduction test",
+    "aka": "Outer-range adduction test",
+    "purpose": "Adductor-related groin pain",
+    "how": [
+     "Patient on the back, legs straight, the tested leg slightly abducted (about 20 to 30°)",
+     "The patient pulls the leg in toward the other one against the examiner's hand on the inside of the ankle",
+     "Then palpate the adductor longus origin on the pubis"
+    ],
+    "positive": "The usual pain in the adductor region or at the pubis",
+    "notes": [
+     "With tenderness at the adductor origin, the defining test for adductor-related groin pain in the Doha agreement; good reliability (Hölmich)",
+     "Record the pain (0 to 10) and compare the force with the other side",
+     "Test also resisted hip flexion (iliopsoas-related) and a resisted sit-up (inguinal-related)"
+    ]
+   },
+   "fr": {
+    "name": "Adduction de hanche contrariée",
+    "aka": "Test d'adduction en course externe",
+    "purpose": "Douleur inguinale liée aux adducteurs",
+    "how": [
+     "Patient sur le dos, jambes tendues, la jambe testée en légère abduction (20 à 30° environ)",
+     "Le patient ramène la jambe vers l'autre contre la main de l'examinateur posée à la face médiale de la cheville",
+     "Puis palper l'insertion du long adducteur sur le pubis"
+    ],
+    "positive": "La douleur habituelle dans la région des adducteurs ou au pubis",
+    "notes": [
+     "Avec la douleur à la palpation de l'insertion des adducteurs, c'est le test qui définit la douleur liée aux adducteurs selon le consensus de Doha ; bonne reproductibilité (Hölmich)",
+     "Coter la douleur (0 à 10) et comparer la force avec l'autre côté",
+     "Tester aussi la flexion de hanche contrariée (psoas) et le redressement assis contrarié (canal inguinal)"
+    ]
+   }
+  },
+  {
+   "id": "puranen-orava",
+   "level": 3,
+   "tested": [
+    "Semimembranosus",
+    "Semitendinosus",
+    "Long head of biceps femoris"
+   ],
+   "involved": [
+    "Sciatic nerve"
+   ],
+   "marks": [
+    "Ischial tuberosity"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 60
+    },
+    {
+     "hip.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "hamstring-strain"
+   ],
+   "refs": [
+    "Puranen J, Orava S. The hamstring syndrome: a new diagnosis of gluteal sciatic pain. Am J Sports Med 1988;16:517-521",
+    "Cacchio A et al. Reliability and validity of three pain provocation tests used for the diagnosis of chronic proximal hamstring tendinopathy. Br J Sports Med 2012;46:883-887"
+   ],
+   "view": [
+    -0.6,
+    0.25,
+    -0.75
+   ],
+   "en": {
+    "name": "Puranen-Orava test",
+    "aka": "",
+    "purpose": "Proximal hamstring tendinopathy, hamstring origin",
+    "how": [
+     "The patient stands and puts the straight leg up on a support (hip bent about 90°, knee straight, heel on a table)",
+     "Then leans the trunk forward, keeping the back straight"
+    ],
+    "positive": "Pain at the ischial tuberosity, the hamstring origin",
+    "notes": [
+     "A pain provocation test for proximal hamstring tendinopathy and the \"hamstring syndrome\"; reasonably reliable in Cacchio's study",
+     "Too painful soon after an acute strain: used for chronic pain when sitting or running",
+     "The model shows the hip flexion with the knee straight, not the forward lean"
+    ]
+   },
+   "fr": {
+    "name": "Test de Puranen-Orava",
+    "aka": "",
+    "purpose": "Tendinopathie proximale des ischio-jambiers, insertion ischiatique",
+    "how": [
+     "Le patient debout pose la jambe tendue sur un support (hanche fléchie à 90° environ, genou tendu, talon sur une table)",
+     "Puis penche le tronc en avant en gardant le dos droit"
+    ],
+    "positive": "Douleur à la tubérosité ischiatique, à l'origine des ischio-jambiers",
+    "notes": [
+     "Test de provocation de la tendinopathie proximale des ischio-jambiers et du « syndrome des ischio-jambiers » ; reproductibilité correcte dans l'étude de Cacchio",
+     "Trop douloureux juste après une lésion aiguë : utilisé pour les douleurs chroniques assis ou en course",
+     "Le modèle montre la flexion de hanche genou tendu, pas l'antéflexion du tronc"
+    ]
+   }
+  },
+  {
+   "id": "bent-knee-stretch",
+   "level": 3,
+   "tested": [
+    "Semimembranosus",
+    "Semitendinosus",
+    "Long head of biceps femoris"
+   ],
+   "involved": [
+    "Short head of biceps femoris"
+   ],
+   "marks": [
+    "Ischial tuberosity"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 110,
+     "knee.R/flex": 130
+    },
+    {
+     "hip.R/flex": 110,
+     "knee.R/flex": 60
+    },
+    {
+     "hip.R/flex": 110,
+     "knee.R/flex": 30
+    }
+   ],
+   "conditions": [
+    "hamstring-strain"
+   ],
+   "refs": [
+    "Cacchio A et al. Reliability and validity of three pain provocation tests used for the diagnosis of chronic proximal hamstring tendinopathy. Br J Sports Med 2012;46:883-887",
+    "Askling CM et al. A new hamstring test to complement the common clinical examination before return to sport after injury. Knee Surg Sports Traumatol Arthrosc 2010;18:1798-1803"
+   ],
+   "view": [
+    -0.6,
+    0.25,
+    -0.75
+   ],
+   "en": {
+    "name": "Bent-knee stretch test",
+    "aka": "Modified bent-knee stretch",
+    "purpose": "Proximal hamstring tendinopathy; hamstring length after a strain",
+    "how": [
+     "Patient on the back; the examiner fully bends the hip and knee of the tested leg",
+     "Then slowly straightens the knee while keeping the hip bent (the modified version is done quickly)"
+    ],
+    "positive": "Pain at the hamstring origin (ischial tuberosity)",
+    "notes": [
+     "The most accurate of the three provocation tests in Cacchio's study, especially the modified (fast) version",
+     "Compare with the other side; after a strain the knee extension left also follows recovery",
+     "Before return to sport the Askling H-test (fast straight leg raise) checks for apprehension"
+    ]
+   },
+   "fr": {
+    "name": "Test d'étirement genou fléchi",
+    "aka": "Bent-knee stretch test (modifié)",
+    "purpose": "Tendinopathie proximale des ischio-jambiers ; longueur des ischio-jambiers après une lésion",
+    "how": [
+     "Patient sur le dos ; l'examinateur fléchit au maximum la hanche et le genou du membre testé",
+     "Puis étend lentement le genou en gardant la hanche fléchie (la version modifiée se fait rapidement)"
+    ],
+    "positive": "Douleur à l'origine des ischio-jambiers (tubérosité ischiatique)",
+    "notes": [
+     "Le plus performant des trois tests de provocation dans l'étude de Cacchio, surtout en version modifiée (rapide)",
+     "Comparer avec l'autre côté ; après une lésion, le déficit d'extension du genou sert aussi au suivi",
+     "Avant la reprise, le H-test d'Askling (élévation rapide jambe tendue) recherche une appréhension"
+    ]
+   }
+  },
+  {
+   "id": "galeazzi",
+   "level": 3,
+   "tested": [
+    "Femur"
+   ],
+   "involved": [
+    "Articular capsule of hip joint"
+   ],
+   "marks": [
+    "Head of femur",
+    "Apex of patella"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90,
+     "hip.L/flex": 45,
+     "knee.L/flex": 90
+    }
+   ],
+   "conditions": [
+    "ddh"
+   ],
+   "refs": [
+    "Shaw BA, Segal LS; Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138:e20163107"
+   ],
+   "view": [
+    -0.95,
+    0.2,
+    0.25
+   ],
+   "en": {
+    "name": "Galeazzi sign",
+    "aka": "Allis sign",
+    "purpose": "Shortening of the thigh: dislocated hip (DDH) or short femur",
+    "how": [
+     "Child on the back, both hips bent 45° and both knees bent 90°, feet flat side by side, ankles level",
+     "Look at the height of the two knees from the foot of the table and from the side"
+    ],
+    "positive": "One knee lower than the other: the thigh on that side is shorter (dislocated hip or short femur)",
+    "notes": [
+     "Useful after about 3 months, when Ortolani and Barlow have become negative; negative if both hips are dislocated",
+     "A short tibia also lowers the knee: look from the side to see whether the thigh or the leg is shorter",
+     "The model is an adult; the left leg is hidden"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Galeazzi",
+    "aka": "Signe d'Allis",
+    "purpose": "Raccourcissement de la cuisse : hanche luxée (LCH) ou fémur court",
+    "how": [
+     "Enfant sur le dos, les deux hanches fléchies à 45° et les deux genoux à 90°, pieds à plat côte à côte, chevilles alignées",
+     "Comparer la hauteur des deux genoux depuis le pied de la table et de profil"
+    ],
+    "positive": "Un genou plus bas que l'autre : la cuisse est plus courte de ce côté (hanche luxée ou fémur court)",
+    "notes": [
+     "Utile après 3 mois environ, quand l'Ortolani et le Barlow sont devenus négatifs ; négatif si les deux hanches sont luxées",
+     "Un tibia court abaisse aussi le genou : regarder de profil si c'est la cuisse ou la jambe qui est plus courte",
+     "Le modèle est un adulte ; la jambe gauche est masquée"
+    ]
+   }
+  },
+  {
+   "id": "ortolani",
+   "level": 2,
+   "tested": [
+    "Articular capsule of hip joint"
+   ],
+   "involved": [
+    "Acetabular labrum",
+    "Ligament of head of femur",
+    "Adductor longus"
+   ],
+   "marks": [
+    "Acetabulum",
+    "Greater trochanter"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 110
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 110,
+     "hip.R/abd": 30
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 110,
+     "hip.R/abd": 60
+    }
+   ],
+   "conditions": [
+    "ddh"
+   ],
+   "refs": [
+    "Ortolani M. Un segno poco noto e sua importanza per la diagnosi precoce di prelussazione congenita dell'anca. Pediatria 1937;45:129-136",
+    "Shaw BA, Segal LS; Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138:e20163107"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "en": {
+    "name": "Ortolani manoeuvre",
+    "aka": "",
+    "purpose": "Dislocated but reducible hip in the newborn (DDH)",
+    "how": [
+     "Calm baby on the back on a firm surface; one hip at a time, the pelvis steadied",
+     "Hip and knee bent; the thumb on the inner thigh, the index and middle fingers on the greater trochanter",
+     "The thigh is gently abducted while the fingers lift the greater trochanter forward"
+    ],
+    "positive": "A clunk is felt (not a click) as the dislocated femoral head slips back into the acetabulum",
+    "notes": [
+     "Specific for a dislocated, reducible hip; only in the first weeks of life, it becomes negative after about 3 months as the soft tissues tighten",
+     "Always gentle, never forced (risk of avascular necrosis)",
+     "Fine clicks without a feeling of movement are benign",
+     "The model is an adult"
+    ]
+   },
+   "fr": {
+    "name": "Manœuvre d'Ortolani",
+    "aka": "Signe du ressaut",
+    "purpose": "Hanche luxée réductible du nouveau-né (LCH)",
+    "how": [
+     "Nourrisson calme, sur le dos, sur un plan dur ; une hanche à la fois, le bassin stabilisé",
+     "Hanche et genou fléchis ; le pouce à la face médiale de la cuisse, l'index et le majeur sur le grand trochanter",
+     "La cuisse est doucement portée en abduction pendant que les doigts soulèvent le grand trochanter vers l'avant"
+    ],
+    "positive": "On sent un ressaut (pas un simple craquement) quand la tête fémorale luxée rentre dans le cotyle",
+    "notes": [
+     "Spécifique d'une hanche luxée réductible ; seulement les premières semaines de vie, il se négative vers 3 mois quand les parties molles se rétractent",
+     "Toujours doux, jamais forcé (risque d'ostéonécrose)",
+     "Les petits craquements sans sensation de mouvement sont bénins",
+     "Le modèle est un adulte"
+    ]
+   }
+  },
+  {
+   "id": "barlow",
+   "level": 2,
+   "tested": [
+    "Articular capsule of hip joint"
+   ],
+   "involved": [
+    "Acetabular labrum",
+    "Ligament of head of femur"
+   ],
+   "marks": [
+    "Acetabulum",
+    "Greater trochanter"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 110,
+     "hip.R/abd": 15
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 110,
+     "hip.R/abd": -10
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 110,
+     "hip.R/abd": -10
+    }
+   ],
+   "conditions": [
+    "ddh"
+   ],
+   "refs": [
+    "Barlow TG. Early diagnosis and treatment of congenital dislocation of the hip. J Bone Joint Surg Br 1962;44:292-301",
+    "Shaw BA, Segal LS; Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138:e20163107"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "en": {
+    "name": "Barlow manoeuvre",
+    "aka": "",
+    "purpose": "Unstable, dislocatable hip in the newborn (DDH)",
+    "how": [
+     "Same position as Ortolani: baby on the back, hip and knee bent",
+     "The examiner brings the thigh slightly into adduction and pushes gently backward along the femur, toward the table"
+    ],
+    "positive": "The femoral head is felt slipping out over the back of the acetabular rim (dislocatable hip); it goes back in with the Ortolani manoeuvre",
+    "notes": [
+     "Finds an unstable hip; many unstable hips stabilise by themselves in the first weeks, hence ultrasound follow-up",
+     "Done gently, with Ortolani",
+     "The model cannot show the backward push, only the adduction"
+    ]
+   },
+   "fr": {
+    "name": "Manœuvre de Barlow",
+    "aka": "",
+    "purpose": "Hanche instable, luxable, du nouveau-né (LCH)",
+    "how": [
+     "Même position que l'Ortolani : nourrisson sur le dos, hanche et genou fléchis",
+     "L'examinateur porte la cuisse en légère adduction et pousse doucement vers l'arrière dans l'axe du fémur, vers la table"
+    ],
+    "positive": "On sent la tête fémorale sortir par-dessus le rebord postérieur du cotyle (hanche luxable) ; elle rentre avec la manœuvre d'Ortolani",
+    "notes": [
+     "Détecte une hanche instable ; beaucoup se stabilisent seules les premières semaines, d'où la surveillance échographique",
+     "Réalisée doucement, avec l'Ortolani",
+     "Le modèle ne peut pas montrer la poussée postérieure, seulement l'adduction"
+    ]
+   }
+  },
+  {
+   "id": "fair",
+   "level": 3,
+   "tested": [
+    "Piriformis"
+   ],
+   "involved": [
+    "Sciatic nerve",
+    "Gemellus superior",
+    "Obturator internus"
+   ],
+   "marks": [
+    "Greater trochanter"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 60,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 60,
+     "knee.R/flex": 90,
+     "hip.R/abd": -20,
+     "hip.R/rot": -25
+    }
+   ],
+   "conditions": [
+    "piriformis-syndrome"
+   ],
+   "refs": [
+    "Fishman LM et al. Piriformis syndrome: diagnosis, treatment, and outcome: a 10-year study. Arch Phys Med Rehabil 2002;83:295-301",
+    "Hopayian K et al. The clinical features of the piriformis syndrome: a systematic review. Eur Spine J 2010;19:2095-2109"
+   ],
+   "view": [
+    -0.6,
+    0.25,
+    -0.75
+   ],
+   "en": {
+    "name": "FAIR test",
+    "aka": "Flexion-adduction-internal rotation test",
+    "purpose": "Piriformis syndrome (sciatic nerve under the piriformis)",
+    "how": [
+     "Patient lying on the good side, the tested leg on top, hip bent about 60° and knee bent 90°",
+     "The examiner steadies the pelvis and pushes the knee down toward the table (adduction) while lifting the foot (internal rotation)"
+    ],
+    "positive": "The deep buttock pain is reproduced, sometimes spreading down the leg",
+    "notes": [
+     "Fishman described it with a delay of the H-reflex in this position",
+     "Accuracy uncertain: small studies, and a positive test does not exclude a lumbar cause",
+     "Variants: Freiberg (passive internal rotation, hip extended), Pace (resisted abduction and external rotation sitting), Beatty (lifting the bent top knee in side-lying)"
+    ]
+   },
+   "fr": {
+    "name": "Test FAIR",
+    "aka": "Test flexion-adduction-rotation médiale",
+    "purpose": "Syndrome du piriforme (nerf sciatique sous le piriforme)",
+    "how": [
+     "Patient couché sur le côté sain, jambe testée au-dessus, hanche fléchie à 60° environ et genou à 90°",
+     "L'examinateur fixe le bassin et pousse le genou vers la table (adduction) en soulevant le pied (rotation médiale)"
+    ],
+    "positive": "La douleur fessière profonde est reproduite, parfois avec une irradiation dans la jambe",
+    "notes": [
+     "Fishman l'a décrit avec un allongement du réflexe H dans cette position",
+     "Valeur incertaine : petites études, et un test positif n'élimine pas une cause lombaire",
+     "Variantes : Freiberg (rotation médiale passive, hanche tendue), Pace (abduction et rotation latérale contrariées en position assise), Beatty (élévation du genou fléchi en décubitus latéral)"
+    ]
+   }
+  },
+  {
+   "id": "leg-length",
+   "level": 1,
+   "tested": [],
+   "involved": [
+    "Femur",
+    "Tibia"
+   ],
+   "marks": [
+    "Anterior superior iliac spine",
+    "Medial malleolus"
+   ],
+   "frames": [],
+   "conditions": [
+    "tha-rehab",
+    "hip-fracture",
+    "ddh",
+    "hip-oa"
+   ],
+   "refs": [
+    "Gurney B. Leg length discrepancy. Gait Posture 2002;15:195-206",
+    "Beattie P et al. Validity of derived measurements of leg-length differences obtained by use of a tape measure. Phys Ther 1990;70:150-157"
+   ],
+   "view": [
+    -0.3,
+    0.15,
+    0.95
+   ],
+   "en": {
+    "name": "Leg length measurement",
+    "aka": "True and apparent leg length",
+    "purpose": "Real (bone or joint) shortening or lengthening, and apparent difference from pelvic tilt",
+    "how": [
+     "Patient on the back, pelvis level, legs straight and parallel",
+     "True length: tape from the anterior superior iliac spine to the tip of the medial malleolus, on each side",
+     "Apparent length: from the umbilicus to the medial malleolus",
+     "Standing: blocks of known thickness under the short leg until the iliac crests are level"
+    ],
+    "positive": "A difference in true length is a real shortening (bone or joint); a difference in apparent length only comes from a tilted pelvis (adductor or abductor contracture, scoliosis)",
+    "notes": [
+     "A tape measure is accurate to about 1 cm; X-rays (or EOS imaging) are the reference",
+     "Real shortening after a hip fracture or in DDH; a leg that feels longer after a hip replacement is common in the first weeks (an old adduction contracture) and often settles",
+     "Differences under about 1 cm rarely matter",
+     "No movement to show: the landmarks are circled"
+    ]
+   },
+   "fr": {
+    "name": "Mesure de la longueur des membres inférieurs",
+    "aka": "Longueur réelle et apparente",
+    "purpose": "Raccourcissement ou allongement réel (osseux ou articulaire), et inégalité apparente par bascule du bassin",
+    "how": [
+     "Patient sur le dos, bassin horizontal, jambes tendues et parallèles",
+     "Longueur réelle : mètre ruban de l'épine iliaque antéro-supérieure à la pointe de la malléole médiale, de chaque côté",
+     "Longueur apparente : de l'ombilic à la malléole médiale",
+     "Debout : cales d'épaisseur connue sous la jambe courte jusqu'à ce que les crêtes iliaques soient horizontales"
+    ],
+    "positive": "Une différence de longueur réelle est une inégalité vraie (os ou articulation) ; une différence seulement apparente vient d'une bascule du bassin (attitude vicieuse en adduction ou abduction, scoliose)",
+    "notes": [
+     "Le mètre ruban est précis à 1 cm environ ; la radiographie (ou l'imagerie EOS) est la référence",
+     "Raccourcissement vrai après fracture de hanche ou dans la LCH ; l'impression de jambe plus longue après PTH est fréquente les premières semaines (ancien adductum) et s'estompe souvent",
+     "Une différence de moins de 1 cm environ a rarement de conséquence",
+     "Pas de mouvement à montrer : les repères sont entourés"
+    ]
+   }
+  },
+  {
+   "id": "drehmann",
+   "level": 3,
+   "tested": [
+    "Femur"
+   ],
+   "involved": [
+    "Articular capsule of hip joint",
+    "Acetabular labrum"
+   ],
+   "marks": [
+    "Head of femur",
+    "Greater trochanter"
+   ],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 60,
+     "hip.R/rot": 15
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.R/rot": 40,
+     "hip.R/abd": 15
+    }
+   ],
+   "conditions": [
+    "scfe",
+    "fai"
+   ],
+   "refs": [
+    "Kamegaya M et al. Drehmann sign and femoro-acetabular impingement in SCFE. J Pediatr Orthop 2011;31:853-857",
+    "Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95:779-784"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "en": {
+    "name": "Drehmann sign",
+    "aka": "",
+    "purpose": "Slipped capital femoral epiphysis; impingement of the femoral neck",
+    "how": [
+     "Patient on the back; the examiner passively bends the hip and knee, holding the leg at the heel and knee without guiding the rotation"
+    ],
+    "positive": "The thigh turns outward and abducts on its own as the hip bends (obligatory external rotation), and internal rotation in flexion is impossible",
+    "notes": [
+     "A classic sign of slipped capital femoral epiphysis; also seen with a cam deformity and in hip OA",
+     "Always examine the hip of an adolescent with knee pain",
+     "The same movement as on the slipped epiphysis card"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Drehmann",
+    "aka": "",
+    "purpose": "Épiphysiolyse fémorale supérieure ; conflit du col fémoral",
+    "how": [
+     "Patient sur le dos ; l'examinateur fléchit passivement la hanche et le genou en tenant la jambe au talon et au genou, sans guider la rotation"
+    ],
+    "positive": "La cuisse part d'elle-même en rotation latérale et en abduction pendant la flexion (rotation latérale automatique), et la rotation médiale en flexion est impossible",
+    "notes": [
+     "Signe classique de l'épiphysiolyse fémorale supérieure ; aussi retrouvé avec un effet came et dans la coxarthrose",
+     "Toujours examiner la hanche d'un adolescent qui a mal au genou",
+     "Le même mouvement que sur la fiche de l'épiphysiolyse"
+    ]
+   }
+  },
+  {
+   "id": "ely",
+   "level": 2,
+   "tested": [
+    "Rectus femoris"
+   ],
+   "involved": [
+    "Vastus intermedius",
+    "Psoas major"
+   ],
+   "marks": [
+    "Anterior superior iliac spine"
+   ],
+   "frames": [
+    {},
+    {
+     "knee.R/flex": 90
+    },
+    {
+     "knee.R/flex": 120,
+     "hip.R/flex": 15
+    }
+   ],
+   "conditions": [
+    "quadriceps-contusion",
+    "groin-pain"
+   ],
+   "refs": [
+    "Peeler JD, Anderson JE. Reliability of the Ely's test for assessing rectus femoris muscle flexibility and joint range of motion. J Orthop Res 2008;26:793-799",
+    "Marks MC et al. Clinical utility of the Duncan-Ely test for rectus femoris dysfunction during the swing phase of gait. Dev Med Child Neurol 2003;45:763-768"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "en": {
+    "name": "Ely test",
+    "aka": "Prone rectus femoris test, Duncan-Ely test",
+    "purpose": "Length of rectus femoris",
+    "how": [
+     "Patient prone, pelvis flat on the table",
+     "The examiner slowly bends the knee, bringing the heel toward the buttock"
+    ],
+    "positive": "The hip of the tested side bends (the buttock rises off the table) before the heel reaches the buttock, or the heel stays far from it: short rectus femoris",
+    "notes": [
+     "Rectus femoris is the only quadriceps muscle crossing the hip",
+     "After a quadriceps contusion or a rectus femoris strain, the prone knee flexion range grades the injury and follows recovery",
+     "The fast Duncan-Ely version tests spasticity in cerebral palsy",
+     "The model stands: it shows the knee bending and the hip flexing"
+    ]
+   },
+   "fr": {
+    "name": "Test d'Ely",
+    "aka": "Test du droit fémoral à plat ventre, test de Duncan-Ely",
+    "purpose": "Longueur du droit fémoral",
+    "how": [
+     "Patient à plat ventre, bassin bien à plat sur la table",
+     "L'examinateur fléchit lentement le genou en amenant le talon vers la fesse"
+    ],
+    "positive": "La hanche du côté testé se fléchit (la fesse se soulève de la table) avant que le talon touche la fesse, ou le talon reste loin : droit fémoral court",
+    "notes": [
+     "Le droit fémoral est le seul chef du quadriceps qui croise la hanche",
+     "Après une contusion du quadriceps ou une lésion du droit fémoral, la flexion du genou à plat ventre donne la gravité et sert au suivi",
+     "La version rapide de Duncan-Ely teste la spasticité dans la paralysie cérébrale",
+     "Le modèle est debout : il montre la flexion du genou et de la hanche"
+    ]
+   }
+  }
+ ]
+}

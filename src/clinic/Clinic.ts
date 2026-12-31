@@ -19,7 +19,21 @@ import type { QuizHost } from '../quiz/Quiz';
  */
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const REGION_FILES = ['shoulder', 'knee', 'ankle'];
+/** in the list's order: the musculoskeletal regions from head to foot, then the other domains */
+const REGION_FILES = ['shoulder', 'elbow', 'hand', 'neck', 'lumbar', 'hip', 'knee', 'ankle', 'brain', 'nerves', 'lungs', 'heart', 'pelvic', 'head', 'general'];
+const DOMAINS: [string, string][] = [
+  ['msk', 'Musculoskeletal'],
+  ['neuro', 'Neurology'],
+  ['cardioresp', 'Heart & lungs'],
+  ['other', 'More'],
+];
+/** cumulative, as in the anatomy games: Medium also asks the Easy ones */
+const LEVELS: [string, string][] = [
+  ['Easy', 'The frequent conditions and tests every student learns first'],
+  ['Medium', 'The standard physiotherapy syllabus'],
+  ['Hard', 'Everything, with the rarer and specialist conditions'],
+];
+const CFG_STORE = 'oa3d.clinic.cfg.v1';
 const OPAQUE = 255;
 const AFFECTED = '#ff4d3d';
 const AFFECTED_SOFT = '#ff9d90';
@@ -48,6 +62,11 @@ const BONE_SEG: Record<string, string> = {
   Calcaneus: 'foot',
   'Fifth metatarsal bone': 'foot',
   'Navicular bone of foot': 'foot',
+  'First metatarsal bone': 'foot',
+  'Second metatarsal bone': 'foot',
+  Scaphoid: 'hand',
+  Pisiform: 'hand',
+  Hamate: 'hand',
 };
 
 interface Text {
@@ -57,9 +76,17 @@ interface Text {
   sections: Record<string, string[] | string>;
   case: string;
 }
+/** a structure: its group name, on the right side (or midline); "name@L" the left one, "name@B" both */
+type Struct = string;
+/** the bones around: translucent (the brain in the skull), hidden, or only the limb's own (no ribs by the elbow) */
+type Bones = 'faint' | 'none' | 'limb';
 interface Condition {
   id: string;
   region: string;
+  /** 1 Easy, 2 Medium, 3 Hard */
+  level?: number;
+  radius?: number;
+  bones?: Bones;
   affected: string[];
   involved: string[];
   marks: string[];
@@ -81,6 +108,9 @@ interface TestText {
 interface Test {
   id: string;
   region: string;
+  level?: number;
+  radius?: number;
+  bones?: Bones;
   tested: string[];
   involved: string[];
   marks: string[];
@@ -101,6 +131,8 @@ interface Limb {
   radius?: number;
   /** also frame this far up the segment above (0.4: the lower part of the thigh) */
   above?: number;
+  /** and this much (m) around it all (the pelvis above the hip) */
+  pad?: number;
   bones: string;
   follow?: string;
 }
@@ -108,7 +140,10 @@ interface Region {
   id: string;
   en: string;
   fr: string;
+  domain?: string;
   limb?: Limb;
+  /** the nearby bones: translucent (the brain in the skull, the lungs in the ribs) or hidden */
+  bones?: Bones;
 }
 interface Landmark {
   name: string;
@@ -147,6 +182,7 @@ interface Scene {
   /** frame the whole movement: where the elbow and hand (knee and foot) go in these poses */
   frames?: Pose[];
   limb?: Limb;
+  bones?: Bones;
 }
 
 /** a rest-pose point carried by segment `seg` in the posed body (bones: dual quaternions) */
@@ -163,6 +199,8 @@ function posedPoint(bones: THREE.Vector4[], seg: number, p: THREE.Vector3): THRE
 const txt = (c: Condition): Text => (LANG === 'fr' && c.fr) || c.en;
 const ttx = (x: Test): TestText => (LANG === 'fr' && x.fr) || x.en;
 const lang = (o: { en: string; fr: string }) => (LANG === 'fr' ? o.fr : o.en);
+const lvl = (o: { level?: number }) => o.level ?? 2;
+const bare = (n: Struct) => n.split('@')[0];
 const shuffle = <T>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
 
 export class Clinic {
@@ -194,9 +232,29 @@ export class Clinic {
   private stageToken = 0;
   /** the camera follows this segment's pivot while a movement plays (knee) */
   private follow: { seg: number; pivot: THREE.Vector3; last: THREE.Vector3 } | null = null;
+  /** the list's filters: a region ('' all), a level (0 Easy .. 2 Hard), a search */
+  private cfg = { region: '', level: 0 };
+  private query = '';
+  private search = h('input.csearch', { type: 'search', placeholder: '', oninput: () => ((this.query = this.search.value), this.drawList()) }) as HTMLInputElement;
+  private listBox = h('div.cbody');
 
   constructor(private host: QuizHost) {
     window.addEventListener('keydown', this.onKey, true);
+    try {
+      const c = JSON.parse(localStorage.getItem(CFG_STORE) ?? '{}');
+      if (typeof c.region === 'string') this.cfg.region = c.region;
+      if ([0, 1, 2].includes(c.level)) this.cfg.level = c.level;
+    } catch {
+      /* first visit */
+    }
+  }
+
+  private saveCfg() {
+    try {
+      localStorage.setItem(CFG_STORE, JSON.stringify(this.cfg));
+    } catch {
+      /* private mode */
+    }
   }
 
   private onKey = (e: KeyboardEvent) => {
@@ -343,7 +401,14 @@ export class Clinic {
         for (const c of d.conditions) this.conditions.push({ ...c, region: d.region.id });
         for (const x of d.tests ?? []) this.tests.push({ ...x, region: d.region.id });
       }
+      // a condition's tests: its own list and every test that names it (tests serve several regions)
+      for (const x of this.tests)
+        for (const id of x.conditions) {
+          const c = this.conditions.find((v) => v.id === id);
+          if (c && !(c.tests ??= []).includes(x.id)) c.tests.push(x.id);
+        }
       if (!this.conditions.length) this.loading = null;   // offline at first open: try again next time
+      else if (this.cfg.region && !this.regions.some((r) => r.id === this.cfg.region)) this.cfg.region = '';
     })();
     return this.loading;
   }
@@ -360,10 +425,13 @@ export class Clinic {
   }
 
   /** the parts of the listed groups on the right side (the cards show the right shoulder, knee...) */
-  private partsOf(m: AnatomyModel, groups: string[]): number[] {
+  private partsOf(m: AnatomyModel, groups: Struct[]): number[] {
     const want = new Set(groups.map((g) => g.toLowerCase()));
     const out: number[] = [];
-    m.parts.forEach((p, i) => want.has(p.group.toLowerCase()) && (!p.side || p.side === 'right') && out.push(i));
+    m.parts.forEach((p, i) => {
+      const g = p.group.toLowerCase();
+      if (want.has(`${g}@b`) || (!p.side && (want.has(g) || want.has(`${g}@l`))) || want.has(p.side === 'left' ? `${g}@l` : g)) out.push(i);
+    });
     return out;
   }
 
@@ -406,29 +474,37 @@ export class Clinic {
       const fa = seg(s.limb.segs[0]),
         ha = seg(s.limb.segs[1]);
       const tip = s.limb.tip ?? 0;
-      const box = new THREE.Box3().setFromPoints(pts);
+      const box = new THREE.Box3();
       const bones = identityBones();
+      // the structures go where their segment takes them (a test of the wrist lifts the hand to the face)
+      const carry = pts.map((p) => this.carrier(rig, [ha, fa, rig.segments[fa].parent ?? 0], p));
       for (const f of [{}, ...s.frames]) {
         computeBones(rig, f, bones);
+        pts.forEach((p, k) => box.expandByPoint(posedPoint(bones, carry[k], p)));
         const el = posedPoint(bones, fa, new THREE.Vector3(...rig.segments[fa].pivot));
         const wr = posedPoint(bones, ha, new THREE.Vector3(...rig.segments[ha].pivot));
         box.expandByPoint(el).expandByPoint(wr).expandByPoint(wr.clone().add(wr.clone().sub(el).setLength(tip)));
         const up = rig.segments[fa].parent;
         if (s.limb.above && up != null) box.expandByPoint(el.clone().lerp(posedPoint(bones, up, new THREE.Vector3(...rig.segments[up].pivot)), s.limb.above));
       }
+      box.expandByScalar(s.limb.pad ?? 0);
       center = box.getCenter(new THREE.Vector3());
-      radius = Math.max(0.2, box.getSize(new THREE.Vector3()).length() / 2);
+      radius = Math.max(0.2, box.getSize(new THREE.Vector3()).length() / 2) * 1.12;   // a margin: the camera looks down on it
     }
-    const R = 0.16;
-    const limbBone = s.limb ? new RegExp(s.limb.bones, 'i') : null;
+    const R = s.frames?.length ? 0.3 : Math.max(0.16, s.radius * 0.7);
+    const limbBone = s.limb?.bones ? new RegExp(s.limb.bones, 'i') : null;
+    // a lesion of the left side (a left hemisphere stroke) or of both (the lungs) shows the left half too
+    const left = [...s.red, ...s.amber].some((n) => /@[lb]$/i.test(n));
+    const boneAlpha = s.bones === 'none' ? 0 : s.bones === 'faint' ? 60 : OPAQUE;
+    const near = (d: number, r: number) => s.bones !== 'limb' && d < R + r * 0.5;
     m.alpha.fill(0);
     m.clearTint();
     m.setSelection([]);
     m.parts.forEach((p, i) => {
-      if (p.side === 'left') return;   // the cards show the right side; the left would hide its inner face
+      if (p.side === 'left' && !left) return;   // the cards show the right side; the left would hide its inner face
       const d = Math.hypot(p.c[0] - tc.x, p.c[1] - tc.y, p.c[2] - tc.z);
       // the bones are the map (wider for a test: where the limb goes), the limb's bones too
-      if (p.sys === 'skeletal' && (d < (s.frames ? 0.3 : R) + p.r * 0.5 || (p.side === 'right' && limbBone?.test(p.name)))) m.alpha[i] = OPAQUE;
+      if (p.sys === 'skeletal' && (near(d, p.r) || (p.side !== 'left' && limbBone?.test(p.name)))) m.alpha[i] = boneAlpha;
       // the muscles around: faint context (in the games, plain and clickable)
       else if (p.sys === 'muscular' && d < R * 0.6 + p.r * 0.25) m.alpha[i] = s.hide ? m.defaultAlpha(i) : 22;
     });
@@ -451,6 +527,28 @@ export class Clinic {
     this.host.refresh();
   }
 
+  /**
+   * The segment of a limb chain (distal first) that carries a rest-pose point: the first whose
+   * bone, from its pivot towards the next one, passes close to it; 0 (the trunk) for none.
+   */
+  private carrier(rig: NonNullable<AnatomyModel['manifest']['rig']>, chain: number[], p: THREE.Vector3): number {
+    const piv = (k: number) => new THREE.Vector3(...rig.segments[k].pivot);
+    for (let i = 0; i < chain.length; i++) {
+      const k = chain[i];
+      if (k <= 0) continue;
+      const a = piv(k);
+      // towards the next pivot down the chain; the last segment carries on in its parent's direction
+      const b = i > 0 ? piv(chain[i - 1]) : a.clone().add(a.clone().sub(piv(chain[i + 1] ?? 0)));
+      const axis = b.clone().sub(a);
+      const len = axis.length();
+      axis.normalize();
+      const v = p.clone().sub(a);
+      const t = v.dot(axis);
+      if (t > -0.03 && t < len + 0.05 && v.addScaledVector(axis, -t).length() < 0.13) return k;
+    }
+    return 0;
+  }
+
   private segOf(l: Landmark): number {
     const rig = this.host.model()?.manifest.rig;
     const s = BONE_SEG[l.bone];
@@ -459,15 +557,29 @@ export class Clinic {
   }
 
   private conditionScene(c: Condition, hide = false): Scene {
-    return { red: c.affected, amber: c.involved, marks: c.marks, view: c.view, radius: 0.15, hide, limb: this.limbOf(c.region) };
+    return { red: c.affected, amber: c.involved, marks: c.marks, view: c.view, radius: c.radius ?? 0.15, hide, limb: this.limbOf(c.region), bones: c.bones ?? this.regionOf(c.region)?.bones };
   }
 
   private testScene(x: Test, hide = false): Scene {
-    return { red: x.tested, amber: x.involved, marks: x.marks, view: x.view ?? [-0.6, 0.25, 0.75], radius: 0.36, hide, frames: x.frames, limb: this.limbOf(x.region) };
+    return {
+      red: x.tested,
+      amber: x.involved,
+      marks: x.marks,
+      view: x.view ?? [-0.6, 0.25, 0.75],
+      radius: x.radius ?? (x.frames.length ? 0.36 : 0.15),
+      hide,
+      frames: x.frames,
+      limb: this.limbOf(x.region),
+      bones: x.bones ?? this.regionOf(x.region)?.bones,
+    };
+  }
+
+  private regionOf(id: string): Region | undefined {
+    return this.regions.find((r) => r.id === id);
   }
 
   private limbOf(region: string): Limb | undefined {
-    return this.regions.find((r) => r.id === region)?.limb;
+    return this.regionOf(region)?.limb;
   }
 
   private setMarks(marks: Mark[]) {
@@ -563,7 +675,7 @@ export class Clinic {
     this.render();
     this.el.scrollTop = 0;
     this.stage(this.testScene(x));
-    this.timers.push(window.setTimeout(() => this.state === 'test' && this.curTest === x && this.play(x.frames), 700));
+    if (x.frames.length) this.timers.push(window.setTimeout(() => this.state === 'test' && this.curTest === x && this.play(x.frames), 700));
   }
 
   private back() {
@@ -588,13 +700,32 @@ export class Clinic {
   // ---------------------------------------------------------------------------------------------
   // Case game
 
+  /** the conditions and tests the list's filters keep (region and level; not the search) */
+  private inFilter<T extends { region: string; level?: number }>(l: T[]): T[] {
+    return l.filter((x) => (!this.cfg.region || x.region === this.cfg.region) && lvl(x) <= this.cfg.level + 1);
+  }
+
+  /** the tests the body can do: those with a movement */
+  private quizTests() {
+    return this.inFilter(this.tests).filter((x) => x.frames.length);
+  }
+
   private newCase() {
-    const pool = this.conditions;
+    let pool = this.inFilter(this.conditions);
+    if (pool.length < 2) pool = this.conditions.filter((x) => !this.cfg.region || x.region === this.cfg.region);
     if (pool.length < 2) return;
     let c = pool[Math.floor(Math.random() * pool.length)];
     if (this.case && pool.length > 2) while (c === this.case.c) c = pool[Math.floor(Math.random() * pool.length)];
     // the other options from the same region first: a knee story with shoulder answers is too easy
-    const others = [...shuffle(pool.filter((x) => x !== c && x.region === c.region)), ...shuffle(pool.filter((x) => x.region !== c.region))].slice(0, 3);
+    const all = this.conditions;
+    const others = [
+      ...shuffle(pool.filter((x) => x !== c && x.region === c.region)),
+      ...shuffle(all.filter((x) => x !== c && x.region === c.region && !pool.includes(x))),
+      ...shuffle(all.filter((x) => x.region !== c.region && this.regionOf(x.region)?.domain === this.regionOf(c.region)?.domain)),
+      ...shuffle(all.filter((x) => x.region !== c.region)),
+    ]
+      .filter((x, k, a) => a.indexOf(x) === k)
+      .slice(0, 3);
     this.reset();
     this.case = { c, options: shuffle([c, ...others]), step: 'diagnosis', clicks: 0 };
     this.state = 'case';
@@ -643,13 +774,19 @@ export class Clinic {
   // Name-the-test game
 
   private newTestQuiz() {
-    const pool = this.tests;
+    let pool = this.quizTests();
+    if (pool.length < 2) pool = this.tests.filter((x) => x.frames.length && (!this.cfg.region || x.region === this.cfg.region));
     if (pool.length < 2) return;
     let x = pool[Math.floor(Math.random() * pool.length)];
     if (this.tq && pool.length > 2) while (x === this.tq.t) x = pool[Math.floor(Math.random() * pool.length)];
     // distractors: tests of the same structures first, they are the instructive confusions
+    const all = this.tests.filter((o) => o.frames.length);
     const same = shuffle(pool.filter((o) => o !== x && o.tested.some((g) => x.tested.includes(g))));
-    const rest = [...shuffle(pool.filter((o) => o !== x && !same.includes(o) && o.region === x.region)), ...shuffle(pool.filter((o) => o.region !== x.region && !same.includes(o)))];
+    const rest = [
+      ...shuffle(pool.filter((o) => o !== x && !same.includes(o) && o.region === x.region)),
+      ...shuffle(all.filter((o) => o !== x && !same.includes(o) && o.region === x.region && !pool.includes(o))),
+      ...shuffle(all.filter((o) => o.region !== x.region && !same.includes(o))),
+    ];
     this.reset();
     this.tq = { t: x, options: shuffle([x, ...[...same.slice(0, 2), ...rest].slice(0, 3)]) };
     this.state = 'tquiz';
@@ -690,35 +827,76 @@ export class Clinic {
 
   private renderList(): (Node | null)[] {
     if (!this.conditions.length) return [h('h3', {}, t('🩺 Clinic')), h('div.sub', {}, this.loading ? t('Loading…') : t('The pathology cards could not be loaded (offline?).'))];
-    const out: (Node | null)[] = [
+    const seg = h('div.seg');
+    const drawSeg = () =>
+      seg.replaceChildren(
+        ...LEVELS.map(([l, tip], k) => h('button', { class: this.cfg.level === k ? 'on' : '', title: t(tip), onclick: () => ((this.cfg.level = k), this.saveCfg(), drawSeg(), this.drawList()) }, t(l))),
+      );
+    drawSeg();
+    const chips = h('div.cregions');
+    const drawChips = () => {
+      const chip = (id: string, label: string) => h('button', { class: this.cfg.region === id ? 'on' : '', onclick: () => ((this.cfg.region = id), this.saveCfg(), drawChips(), this.drawList()) }, label);
+      chips.replaceChildren(
+        h('div.chips', {}, chip('', t('All'))),
+        ...DOMAINS.filter(([d]) => this.regions.some((r) => (r.domain ?? 'msk') === d)).map(([d, label]) =>
+          h('div.dom', {}, h('span', {}, t(label)), h('div.chips', {}, this.regions.filter((r) => (r.domain ?? 'msk') === d).map((r) => chip(r.id, lang(r))))),
+        ),
+      );
+    };
+    drawChips();
+    this.search.placeholder = t('Search a condition or a test…');
+    this.drawList();
+    return [
       h('h3', {}, t('🩺 Clinic')),
       h('div.help', {}, t('Common conditions and the clinical tests that find them, shown on the body.')),
+      h('div.lbl', {}, t('Level')),
+      seg,
+      h('div.lbl', {}, t('Region')),
+      chips,
+      this.search,
+      this.listBox,
+      h('div.stat', {}, t('Educational summaries for students, not medical advice.')),
+    ];
+  }
+
+  /** the games and the cards the filters keep; redrawn alone while typing in the search */
+  private drawList() {
+    const q = this.query.trim().toLowerCase();
+    const hit = (...xs: (string | undefined)[]) => !q || xs.some((x) => x?.toLowerCase().includes(q));
+    const conds = this.inFilter(this.conditions).filter((c) => hit(txt(c).name, txt(c).aka, c.en.name, c.en.aka));
+    const tests = this.inFilter(this.tests).filter((x) => hit(ttx(x).name, ttx(x).aka, x.en.name, x.en.aka));
+    const dot = (o: { level?: number }) => h(`i.lv.lv${lvl(o)}`, { title: t(LEVELS[lvl(o) - 1][0]) });
+    const cbtn = (c: Condition) => h('button', { onclick: () => this.openCard(c) }, h('b', {}, dot(c), txt(c).name), txt(c).aka ? h('small', {}, txt(c).aka) : null);
+    const tbtn = (x: Test) => h('button', { onclick: () => this.openTest(x), title: ttx(x).purpose }, dot(x), ttx(x).name);
+    const nq = this.quizTests().length;
+    const out: (Node | null)[] = [
       h(
         'div.games',
         {},
-        h('button.primary', { onclick: () => this.newCase() }, t('🎲 Case quiz')),
-        this.tests.length > 1 ? h('button.primary', { onclick: () => this.newTestQuiz() }, t('🎲 Name the test')) : null,
+        h('button.primary', { onclick: () => this.newCase(), title: t('Cases from the region and level chosen above') }, t('🎲 Case quiz')),
+        nq > 1 ? h('button.primary', { onclick: () => this.newTestQuiz(), title: t('Tests from the region and level chosen above') }, t('🎲 Name the test')) : null,
       ),
+      h('div.sub.count', {}, t('{c} conditions · {t} tests', { c: conds.length, t: tests.length })),
     ];
+    const one = this.cfg.region || q;
     for (const r of this.regions) {
-      out.push(h('div.lbl', {}, t('{region} · conditions', { region: lang(r) })));
+      const cs = conds.filter((c) => c.region === r.id);
+      const ts = tests.filter((x) => x.region === r.id);
+      if (!cs.length && !ts.length) continue;
+      const body = [
+        cs.length ? h('div.clist', {}, cs.map(cbtn)) : null,
+        ts.length ? h('div.lbl', {}, t('Clinical tests')) : null,
+        ts.length ? h('div.tlist', {}, ts.map(tbtn)) : null,
+      ];
+      // one region (or a search): open; the whole body: one closed section per region
       out.push(
-        h(
-          'div.clist',
-          {},
-          this.conditions
-            .filter((c) => c.region === r.id)
-            .map((c) => h('button', { onclick: () => this.openCard(c) }, h('b', {}, txt(c).name), txt(c).aka ? h('small', {}, txt(c).aka) : null)),
-        ),
+        one
+          ? h('div.cregion', {}, this.cfg.region ? null : h('div.lbl', {}, lang(r)), ...body)
+          : h('details.cregion', {}, h('summary', {}, lang(r), h('small', {}, t('{c} conditions · {t} tests', { c: cs.length, t: ts.length }))), ...body),
       );
-      const ts = this.tests.filter((x) => x.region === r.id);
-      if (ts.length) {
-        out.push(h('div.lbl', {}, t('{region} · clinical tests', { region: lang(r) })));
-        out.push(h('div.tlist', {}, ts.map((x) => h('button', { onclick: () => this.openTest(x), title: ttx(x).purpose }, ttx(x).name))));
-      }
     }
-    out.push(h('div.stat', {}, t('Educational summaries for students, not medical advice.')));
-    return out;
+    if (!conds.length && !tests.length) out.push(h('div.sub', {}, t('Nothing found.')));
+    this.listBox.replaceChildren(...out.filter((n): n is Node => !!n));
   }
 
   private legend(red: number, amber: number, marks: number, redLabel: string) {
@@ -745,6 +923,7 @@ export class Clinic {
       h('button.link.backlink', { onclick: () => this.back() }, t('← All conditions')),
       h('h3', {}, x.name),
       x.aka ? h('div.sub', {}, x.aka) : null,
+      h('div.sub.lvrow', {}, h(`i.lv.lv${lvl(c)}`), t(LEVELS[lvl(c) - 1][0]), ' · ', lang(this.regionOf(c.region) ?? { en: '', fr: '' })),
       this.legend(red.length, this.partsOf(m, c.involved).length, c.marks.length, t('affected')),
       h('p.summary', {}, x.summary),
       c.move
@@ -788,7 +967,7 @@ export class Clinic {
       h('button.link.backlink', { onclick: () => this.back() }, this.from ? t('← {name}', { name: txt(this.from).name }) : t('← All conditions')),
       h('h3', {}, x.name),
       x.aka ? h('div.sub', {}, x.aka) : null,
-      h('div.move', {}, h('div.mrow', {}, h('button.primary', { onclick: () => (this.playing ? (this.stopMove(), this.render()) : this.play(v.frames)) }, this.playing ? t('■ Stop') : t('▶ Show the test')))),
+      v.frames.length ? h('div.move', {}, h('div.mrow', {}, h('button.primary', { onclick: () => (this.playing ? (this.stopMove(), this.render()) : this.play(v.frames)) }, this.playing ? t('■ Stop') : t('▶ Show the test')))) : null,
       ...this.testBody(v),
       conds.length ? h('div.lbl', {}, t('Used for')) : null,
       conds.length ? h('div.tlist', {}, conds.map((c) => h('button', { onclick: () => this.openCard(c) }, txt(c).name))) : null,
@@ -819,7 +998,7 @@ export class Clinic {
           h('div.v', {}, right ? (cs.found === false ? t('Right diagnosis, but not the structure') : t('✓ Right')) : t('✗ Not quite')),
           h('div.name', {}, txt(cs.c).name),
           !right && cs.picked ? h('div.given', {}, t('Your answer: {name}', { name: txt(cs.picked).name })) : null,
-          cs.c.affected.length ? h('div.note', {}, t('Injured: {names}', { names: cs.c.affected.map((n) => tn(n)).join(', ') })) : null,
+          cs.c.affected.length ? h('div.note', {}, t('Injured: {names}', { names: [...new Set(cs.c.affected.map((n) => tn(bare(n))))].join(', ') })) : null,
         ),
       );
       out.push(h('div.qbtns', {}, h('button', { onclick: () => this.openCard(cs.c) }, t('Open the card')), h('button.primary', { onclick: () => this.newCase() }, t('Next case'))));

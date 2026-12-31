@@ -3,6 +3,7 @@
   "id": "knee",
   "en": "Knee",
   "fr": "Genou",
+  "domain": "msk",
   "limb": {
    "segs": [
     "leg.R",
@@ -17,6 +18,7 @@
  "conditions": [
   {
    "id": "acl-tear",
+   "level": 1,
    "affected": [
     "Anterior cruciate ligament"
    ],
@@ -158,11 +160,13 @@
    "tests": [
     "lachman",
     "anterior-drawer",
-    "pivot-shift"
+    "pivot-shift",
+    "ottawa-knee"
    ]
   },
   {
    "id": "meniscus-tear",
+   "level": 1,
    "affected": [
     "Medial meniscus"
    ],
@@ -306,6 +310,7 @@
   },
   {
    "id": "mcl-sprain",
+   "level": 2,
    "affected": [
     "Superficial part of tibial collateral ligament",
     "Deep part of tibial collateral ligament"
@@ -438,6 +443,7 @@
   },
   {
    "id": "patellofemoral-pain",
+   "level": 1,
    "affected": [],
    "involved": [
     "Medial patellar retinaculum",
@@ -576,6 +582,7 @@
   },
   {
    "id": "patellar-tendinopathy",
+   "level": 2,
    "affected": [],
    "involved": [
     "Infrapatellar fat pad",
@@ -703,6 +710,7 @@
   },
   {
    "id": "itb-syndrome",
+   "level": 2,
    "affected": [
     "Iliotibial tract"
    ],
@@ -835,6 +843,7 @@
   },
   {
    "id": "knee-oa",
+   "level": 1,
    "affected": [],
    "involved": [
     "Medial meniscus",
@@ -973,11 +982,859 @@
     "case": "Une enseignante retraitée de 64 ans, en surpoids, a mal à la face interne du genou droit depuis deux ans, surtout après la marche et dans les escaliers. Le matin, le genou est raide une dizaine de minutes. Il craque, et elle a maintenant du mal à se lever des chaises basses."
    },
    "tests": []
+  },
+  {
+   "id": "pcl-tear",
+   "level": 2,
+   "affected": [
+    "Posterior cruciate ligament"
+   ],
+   "involved": [
+    "Popliteus",
+    "Arcuate popliteal ligament",
+    "Posterior meniscotibial ligament of medial meniscus"
+   ],
+   "marks": [
+    "Tibial tuberosity",
+    "Intercondylar eminence"
+   ],
+   "view": [
+    -1,
+    0.12,
+    0.2
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 80,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 80,
+      "knee.R/flex": 90
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The dashboard injury: sitting, hip and knee bent, the shin hits the dashboard and the tibia is driven backward under the femur. A fall onto the bent knee with the foot pointed does the same. The model cannot show the tibia sliding back.",
+    "fr": "Le syndrome du tableau de bord : assis, hanche et genou fléchis, le tibia heurte le tableau de bord et recule sous le fémur. Une chute sur le genou fléchi, pied en flexion plantaire, fait de même. Le modèle ne peut pas montrer le recul du tibia."
+   },
+   "refs": [
+    "Kopkow C et al. Physical examination tests for the diagnosis of posterior cruciate ligament rupture: a systematic review. J Orthop Sports Phys Ther 2013;43:804-813",
+    "Rubinstein RA et al. The accuracy of the clinical examination in the setting of posterior cruciate ligament injuries. Am J Sports Med 1994;22:550-557",
+    "Shelbourne KD, Davis TJ, Patel DV. The natural history of acute, isolated, nonoperatively treated posterior cruciate ligament injuries: a prospective study. Am J Sports Med 1999;27:276-283",
+    "Logerstedt DS et al. Knee stability and movement coordination impairments: knee ligament sprain revision 2017. J Orthop Sports Phys Ther 2017;47:A1-A47"
+   ],
+   "en": {
+    "name": "Posterior cruciate ligament (PCL) tear",
+    "aka": "PCL rupture, dashboard injury",
+    "summary": "The PCL stops the tibia sliding backward under the femur. It tears much less often than the ACL, from a blow on the front of the upper shin with the knee bent (dashboard injury, a fall onto the bent knee) or from forced hyperextension. An isolated tear often causes surprisingly little: mild swelling, a knee that feels unsure on stairs or when slowing down. Combined injuries (posterolateral corner, other ligaments, knee dislocation) are more serious.",
+    "sections": {
+     "causes": [
+      "Dashboard injury in a car accident; a fall onto the bent knee with the foot pointed (football, rugby, skiing)",
+      "Forced hyperextension; part of a multi-ligament injury or a knee dislocation"
+     ],
+     "symptoms": [
+      "Pain at the back of the knee, mild swelling; the player often carries on",
+      "Later: insecurity going down stairs or slopes and when decelerating; pain at the front of the knee (patellofemoral overload)",
+      "A bruise or graze on the front of the upper shin"
+     ],
+     "exam": [
+      "Posterior sag: from the side, hip 45° and knee 90°, the tibia sags back and the step of the tibial tuberosity disappears",
+      "Posterior drawer (the most accurate), quadriceps active test",
+      "Always test the posterolateral corner (dial test, varus stress) and the other ligaments; check the pulses and the fibular nerve"
+     ],
+     "imaging": [
+      "MRI confirms an acute tear (an old tear may look continuous)",
+      "Stress X-rays measure the backward shift (over 10-12 mm suggests a combined injury)",
+      "X-ray: a bony avulsion of the PCL's tibial attachment, which is fixed surgically"
+     ],
+     "differential": [
+      "ACL tear (a sagging tibia can give a false-positive anterior drawer)",
+      "Posterolateral corner injury",
+      "Knee dislocation",
+      "Tibial plateau fracture",
+      "Meniscus tear"
+     ],
+     "treatment": [
+      "Isolated tears (grade I-II and many grade III): rehabilitation without surgery; a dynamic brace that pushes the tibia forward is often used for grade III",
+      "Physiotherapy: control the swelling, regain movement, strengthen the quadriceps first (it pulls the tibia forward); avoid isolated hamstring curls early on, as they pull the tibia back",
+      "Progress to closed-chain strengthening, balance, running and agility; return to sport often within 2 to 4 months for an isolated tear",
+      "Surgery (reconstruction) for combined injuries, bony avulsions and chronic instability that stays troublesome"
+     ],
+     "redflags": [
+      "Knee dislocation (several ligaments): check the pulses and the ankle-brachial index; a popliteal artery injury threatens the limb",
+      "Foot drop or numbness on top of the foot: fibular nerve injury",
+      "Bony tenderness, unable to bear weight: fracture (Ottawa knee rules)"
+     ],
+     "prognosis": "Isolated PCL tears do well with rehabilitation and most athletes return to sport, but the knee may stay lax, and patellofemoral and medial osteoarthritis are more likely in the long term. Combined injuries have a poorer outlook."
+    },
+    "case": "A 35-year-old driver hit the dashboard with his right knee in a car accident. The next day there is a bruise below the kneecap, mild swelling and pain at the back of the knee. Lying with the hip and knee bent, the top of his right shin sits lower than the left one."
+   },
+   "fr": {
+    "name": "Rupture du ligament croisé postérieur (LCP)",
+    "aka": "Rupture du LCP, syndrome du tableau de bord",
+    "summary": "Le LCP empêche le tibia de reculer sous le fémur. Il se rompt bien moins souvent que le LCA, par un choc sur l'avant du haut du tibia genou fléchi (tableau de bord, chute sur le genou fléchi) ou par une hyperextension forcée. Une rupture isolée donne souvent étonnamment peu de signes : un léger épanchement, un genou peu sûr dans les escaliers ou lors des décélérations. Les lésions associées (point d'angle postéro-latéral, autres ligaments, luxation du genou) sont plus graves.",
+    "sections": {
+     "causes": [
+      "Choc contre le tableau de bord lors d'un accident de voiture ; chute sur le genou fléchi, pied en flexion plantaire (football, rugby, ski)",
+      "Hyperextension forcée ; lésion de plusieurs ligaments ou luxation du genou"
+     ],
+     "symptoms": [
+      "Douleur de la face postérieure du genou, épanchement modéré ; le joueur continue souvent",
+      "Plus tard : insécurité à la descente des escaliers ou des pentes et lors des décélérations ; douleurs antérieures (surcharge fémoro-patellaire)",
+      "Ecchymose ou dermabrasion sur l'avant du haut du tibia"
+     ],
+     "exam": [
+      "Avalement de la tubérosité tibiale : de profil, hanche à 45° et genou à 90°, le tibia recule et le relief de la tubérosité tibiale disparaît",
+      "Tiroir postérieur (le plus fiable), test actif du quadriceps",
+      "Toujours tester le point d'angle postéro-latéral (dial test, varus forcé) et les autres ligaments ; vérifier les pouls et le nerf fibulaire"
+     ],
+     "imaging": [
+      "L'IRM confirme une rupture récente (une rupture ancienne peut paraître continue)",
+      "Les radiographies dynamiques mesurent le tiroir postérieur (plus de 10-12 mm évoque une lésion associée)",
+      "Radiographie : arrachement osseux de l'insertion tibiale du LCP, fixé chirurgicalement"
+     ],
+     "differential": [
+      "Rupture du LCA (un tibia qui s'affaisse peut donner un faux tiroir antérieur)",
+      "Lésion du point d'angle postéro-latéral",
+      "Luxation du genou",
+      "Fracture des plateaux tibiaux",
+      "Lésion méniscale"
+     ],
+     "treatment": [
+      "Ruptures isolées (grades I-II et beaucoup de grade III) : rééducation sans chirurgie ; une attelle dynamique qui pousse le tibia vers l'avant est souvent utilisée pour le grade III",
+      "Kinésithérapie : contrôler l'épanchement, récupérer les amplitudes, renforcer d'abord le quadriceps (il tire le tibia vers l'avant) ; éviter au début le renforcement isolé des ischio-jambiers, qui tire le tibia en arrière",
+      "Puis renforcement en chaîne fermée, proprioception, course et agilité ; reprise du sport souvent en 2 à 4 mois pour une rupture isolée",
+      "Chirurgie (ligamentoplastie) pour les lésions associées, les arrachements osseux et l'instabilité chronique gênante"
+     ],
+     "redflags": [
+      "Luxation du genou (plusieurs ligaments) : vérifier les pouls et l'index de pression systolique ; une lésion de l'artère poplitée menace le membre",
+      "Steppage ou engourdissement du dos du pied : lésion du nerf fibulaire",
+      "Douleur osseuse, appui impossible : fracture (règles d'Ottawa du genou)"
+     ],
+     "prognosis": "Les ruptures isolées du LCP évoluent bien avec la rééducation et la plupart des sportifs reprennent, mais le genou peut rester laxe, et l'arthrose fémoro-patellaire et médiale est plus probable à long terme. Les lésions associées ont un moins bon pronostic."
+    },
+    "case": "Un conducteur de 35 ans a heurté le tableau de bord avec son genou droit lors d'un accident de voiture. Le lendemain, il a une ecchymose sous la patella, un léger épanchement et une douleur à l'arrière du genou. Allongé, hanche et genou fléchis, le haut de son tibia droit est plus bas que le gauche."
+   },
+   "tests": [
+    "posterior-drawer",
+    "dial",
+    "quadriceps-active",
+    "ottawa-knee"
+   ]
+  },
+  {
+   "id": "lcl-plc",
+   "level": 3,
+   "affected": [
+    "Fibular collateral ligament",
+    "Popliteofibular ligament"
+   ],
+   "involved": [
+    "Popliteus",
+    "Arcuate popliteal ligament",
+    "Long head of biceps femoris",
+    "Iliotibial tract",
+    "Common fibular nerve"
+   ],
+   "marks": [
+    "Head of fibula",
+    "Lateral epicondyle of femur"
+   ],
+   "view": [
+    -1,
+    0.12,
+    0.2
+   ],
+   "refs": [
+    "LaPrade RF, Wentorf F. Diagnosis and treatment of posterolateral knee injuries. Clin Orthop Relat Res 2002;(402):110-121",
+    "Ranawat A et al. Posterolateral corner injury of the knee: evaluation and management. J Am Acad Orthop Surg 2008;16:506-518",
+    "Chahla J et al. Posterolateral corner of the knee: current concepts. Arch Bone Jt Surg 2016;4:97-103",
+    "Cooper DE. Tests for posterolateral instability of the knee in relation to tibial external rotation. J Bone Joint Surg Am 1991;73:30-36",
+    "Logerstedt DS et al. Knee stability and movement coordination impairments: knee ligament sprain revision 2017. J Orthop Sports Phys Ther 2017;47:A1-A47"
+   ],
+   "en": {
+    "name": "Lateral collateral ligament and posterolateral corner injury",
+    "aka": "LCL sprain, PLC injury, fibular collateral ligament tear",
+    "summary": "The posterolateral corner (PLC) is the group of structures at the outer back of the knee: the lateral (fibular) collateral ligament, the popliteus tendon and the popliteofibular ligament, with the capsule, the biceps femoris and the iliotibial band. Together they resist varus (the knee opening on the outside) and outward rotation of the tibia. Isolated LCL sprains are uncommon; PLC injuries usually come with an ACL or PCL tear, are often missed, and are a frequent cause of cruciate graft failure. The common fibular nerve, which winds round the head of the fibula, is often injured too.",
+    "sections": {
+     "causes": [
+      "A blow to the inner side of the knee (varus), often with hyperextension: contact sports, falls, road accidents",
+      "Non-contact hyperextension and twisting injuries; part of a knee dislocation"
+     ],
+     "symptoms": [
+      "Pain and swelling at the outer side and back of the knee",
+      "Instability with the knee straight: it buckles backward or outward (a varus thrust when walking in chronic cases)",
+      "Numbness on top of the foot or a dropped foot if the fibular nerve is injured"
+     ],
+     "exam": [
+      "Tenderness at the head of the fibula and along the LCL (felt best with the leg crossed in a figure-of-four)",
+      "Varus stress at 0° and 30°: opening at 30° only suggests an isolated LCL injury, at 0° as well a combined cruciate injury",
+      "Dial test: more outward rotation of the foot at 30° (PLC), at 30° and 90° (PLC and PCL)",
+      "Reverse pivot shift and external rotation recurvatum test; check the cruciates and the fibular nerve"
+     ],
+     "imaging": [
+      "X-rays: avulsion from the head of the fibula (arcuate sign), Segond fracture; varus stress X-rays",
+      "MRI shows the LCL, the popliteus and the associated cruciate injuries"
+     ],
+     "differential": [
+      "Iliotibial band syndrome (overuse, no instability)",
+      "Lateral meniscus tear",
+      "Biceps femoris tendon injury",
+      "Tibial plateau or fibular head fracture",
+      "Proximal tibiofibular joint instability"
+     ],
+     "treatment": [
+      "Isolated grade I-II LCL sprain: no surgery; hinged brace, early movement and progressive strengthening; return to sport in about 4 to 8 weeks",
+      "Grade III and combined PLC injuries: early surgical repair or anatomical reconstruction (best within about 3 weeks), usually together with the cruciate reconstruction",
+      "After surgery: protected weight bearing in a brace for about 6 weeks, avoiding varus, outward rotation of the tibia and isolated hamstring work early, then progressive strengthening and return to sport around 9 to 12 months",
+      "Fibular nerve palsy: an ankle-foot orthosis for the foot drop, and follow-up of recovery"
+     ],
+     "redflags": [
+      "Knee dislocation: check the pulses and the ankle-brachial index (popliteal artery)",
+      "Foot drop: common fibular nerve injury",
+      "Tense, very painful calf: compartment syndrome"
+     ],
+     "prognosis": "Isolated LCL sprains heal well. Missed or untreated grade III PLC injuries leave varus and rotational instability, overload the cruciate grafts (a leading cause of their failure) and favour wear of the lateral compartment. A fibular nerve palsy often recovers only partly."
+    },
+    "case": "A 27-year-old rugby player was hit on the inner side of his straight right knee during a tackle. The outer side and back of the knee hurt, he feels the knee bend backward and outward when he stands on it, and the skin on top of his foot is numb."
+   },
+   "fr": {
+    "name": "Lésion du ligament collatéral latéral et du point d'angle postéro-latéral",
+    "aka": "Entorse du LCL, lésion du PAPL, rupture du ligament collatéral fibulaire",
+    "summary": "Le point d'angle postéro-latéral (PAPL) regroupe les structures de la face postéro-latérale du genou : le ligament collatéral latéral (fibulaire), le tendon du poplité et le ligament poplité-fibulaire, avec la capsule, le biceps fémoral et la bandelette ilio-tibiale. Ensemble, ils s'opposent au varus (bâillement externe) et à la rotation latérale du tibia. Les entorses isolées du LCL sont rares ; les lésions du PAPL accompagnent le plus souvent une rupture du LCA ou du LCP, sont souvent méconnues et sont une cause fréquente d'échec des ligamentoplasties des croisés. Le nerf fibulaire commun, qui contourne le col de la fibula, est souvent atteint aussi.",
+    "sections": {
+     "causes": [
+      "Choc sur la face médiale du genou (varus), souvent avec une hyperextension : sports de contact, chutes, accidents de la route",
+      "Hyperextension et torsion sans contact ; luxation du genou"
+     ],
+     "symptoms": [
+      "Douleur et gonflement de la face latérale et postérieure du genou",
+      "Instabilité genou tendu : il part en arrière ou en dehors (varus thrust à la marche dans les formes chroniques)",
+      "Engourdissement du dos du pied ou steppage si le nerf fibulaire est atteint"
+     ],
+     "exam": [
+      "Douleur à la palpation de la tête de la fibula et le long du LCL (mieux senti jambe croisée en « 4 »)",
+      "Varus forcé à 0° et à 30° : un bâillement à 30° seulement évoque une lésion isolée du LCL, aussi à 0° une lésion associée des croisés",
+      "Dial test : rotation latérale du pied augmentée à 30° (PAPL), à 30° et à 90° (PAPL et LCP)",
+      "Pivot shift inversé et test de recurvatum en rotation latérale ; examiner les croisés et le nerf fibulaire"
+     ],
+     "imaging": [
+      "Radiographies : arrachement de la tête de la fibula (signe de l'arc), fracture de Segond ; clichés dynamiques en varus",
+      "L'IRM montre le LCL, le poplité et les lésions associées des croisés"
+     ],
+     "differential": [
+      "Syndrome de la bandelette ilio-tibiale (surmenage, pas d'instabilité)",
+      "Lésion du ménisque latéral",
+      "Lésion du tendon du biceps fémoral",
+      "Fracture des plateaux tibiaux ou de la tête de la fibula",
+      "Instabilité tibio-fibulaire proximale"
+     ],
+     "treatment": [
+      "Entorse isolée du LCL de grade I-II : pas de chirurgie ; attelle articulée, mobilisation précoce et renforcement progressif ; reprise du sport en 4 à 8 semaines environ",
+      "Grade III et lésions associées du PAPL : réparation ou reconstruction anatomique précoce (idéalement dans les 3 semaines), en général avec la ligamentoplastie du croisé",
+      "Après la chirurgie : appui protégé en attelle environ 6 semaines, en évitant au début le varus, la rotation latérale du tibia et le travail isolé des ischio-jambiers, puis renforcement progressif et reprise du sport vers 9 à 12 mois",
+      "Paralysie du nerf fibulaire : orthèse anti-équin (releveur) et surveillance de la récupération"
+     ],
+     "redflags": [
+      "Luxation du genou : vérifier les pouls et l'index de pression systolique (artère poplitée)",
+      "Steppage : lésion du nerf fibulaire commun",
+      "Mollet tendu et très douloureux : syndrome des loges"
+     ],
+     "prognosis": "Les entorses isolées du LCL guérissent bien. Les lésions de grade III du PAPL méconnues ou non traitées laissent une instabilité en varus et en rotation, surchargent les greffes des croisés (une cause majeure d'échec) et favorisent l'usure du compartiment latéral. La paralysie du nerf fibulaire ne récupère souvent que partiellement."
+    },
+    "case": "Un rugbyman de 27 ans a reçu un choc sur la face médiale de son genou droit tendu lors d'un plaquage. La face latérale et l'arrière du genou sont douloureux, il sent le genou partir en arrière et en dehors quand il s'appuie dessus, et la peau du dos de son pied est engourdie."
+   },
+   "tests": [
+    "varus-stress",
+    "dial",
+    "reverse-pivot-shift"
+   ]
+  },
+  {
+   "id": "patellar-dislocation",
+   "level": 2,
+   "affected": [
+    "Medial patellar retinaculum"
+   ],
+   "involved": [
+    "Vastus medialis",
+    "Lateral patellar retinaculum",
+    "Articular capsule of knee joint"
+   ],
+   "marks": [
+    "Patellar surface of femur",
+    "Lateral condyle of femur",
+    "Apex of patella",
+    "Adductor tubercle"
+   ],
+   "view": [
+    -0.2,
+    0.25,
+    0.95
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 20,
+      "knee.R/flex": 20
+     },
+     {
+      "hip.R/flex": 20,
+      "knee.R/flex": 30,
+      "hip.R/rot": -25,
+      "hip.R/abd": -10
+     },
+     {
+      "hip.R/flex": 20,
+      "knee.R/flex": 30,
+      "hip.R/rot": -25,
+      "hip.R/abd": -10
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Pivoting on a slightly bent knee: the thigh turns in over the planted foot, the knee caves in, and the quadriceps pulls the kneecap out over the outer edge of the femoral groove. The model's kneecap does not move.",
+    "fr": "Pivot sur un genou légèrement fléchi : la cuisse tourne en dedans au-dessus du pied bloqué, le genou part en valgus, et le quadriceps tire la patella en dehors par-dessus le bord latéral de la trochlée. La patella du modèle ne bouge pas."
+   },
+   "refs": [
+    "Fithian DC et al. Epidemiology and natural history of acute patellar dislocation. Am J Sports Med 2004;32:1114-1121",
+    "Stefancin JJ, Parker RD. First-time traumatic patellar dislocation: a systematic review. Clin Orthop Relat Res 2007;455:93-101",
+    "Dejour H et al. Factors of patellar instability: an anatomic radiographic study. Knee Surg Sports Traumatol Arthrosc 1994;2:19-26",
+    "Smith TO et al. Surgical versus non-surgical interventions for treating patellar dislocation. Cochrane Database Syst Rev 2015;(2):CD008106",
+    "Smith TO et al. The reliability and validity of the clinical assessment of patellar instability: a systematic review. Physiotherapy 2012;98:182-190"
+   ],
+   "en": {
+    "name": "Lateral patellar dislocation",
+    "aka": "Dislocated kneecap, patellar instability",
+    "summary": "The kneecap slips out of its groove on the femur, almost always to the outside, usually while twisting on a slightly bent knee. It mostly affects adolescents and young adults, girls more often. The medial patellofemoral ligament (MPFL), the main restraint, tears almost every time. The kneecap often goes back by itself when the knee is straightened. Recurrence is common when the knee has anatomical risk factors: a shallow groove (trochlear dysplasia), a high kneecap (patella alta), a tibial tuberosity placed too far out.",
+    "sections": {
+     "causes": [
+      "Pivoting on a planted foot with the knee slightly bent and caving in (dance, gymnastics, football, handball); more rarely a direct blow",
+      "Risk factors: trochlear dysplasia, patella alta, increased TT-TG distance, generalised laxity, knock knees, increased femoral anteversion, a previous dislocation"
+     ],
+     "symptoms": [
+      "Sudden pain, the knee gives way; the patient may see the kneecap on the outer side of the knee",
+      "Large swelling within hours (bleeding into the joint)",
+      "Later: apprehension when twisting, episodes of giving way"
+     ],
+     "exam": [
+      "If still dislocated: an obvious deformity; it reduces as the knee is gently straightened",
+      "Tenderness along the inner border of the kneecap and at the MPFL's attachment on the femur; effusion",
+      "Patellar apprehension test, patellar glide and tilt, J-sign (the kneecap jumps outward as the knee straightens)",
+      "Leg alignment and rotation, hypermobility (Beighton score); Clarke's grind test is unreliable and painful, it does not help"
+     ],
+     "imaging": [
+      "X-rays (front, true side, skyline): bone or cartilage fragments, trochlear dysplasia, kneecap height",
+      "MRI: MPFL tear, bone bruises of the inner kneecap and the outer femoral condyle, cartilage lesions; CT or MRI measures the TT-TG distance"
+     ],
+     "differential": [
+      "ACL tear (similar story, a pop, blood in the joint)",
+      "Osteochondral fracture",
+      "Meniscus tear",
+      "Patellofemoral pain without instability"
+     ],
+     "treatment": [
+      "First dislocation without a loose fragment: no surgery; a short time in a brace for comfort, then early movement",
+      "Physiotherapy: control the swelling, regain full movement, strengthen the quadriceps (including vastus medialis) and the hip abductors and external rotators, control of the knee in single-leg tasks, balance, then return to sport (often 6 to 12 weeks)",
+      "Surgery for a bone or cartilage fragment, or for repeated dislocations: MPFL reconstruction, with a tibial tuberosity transfer or a trochleoplasty when the anatomy requires it",
+      "Surgery after a first dislocation lowers the re-dislocation rate a little but does not clearly improve function"
+     ],
+     "redflags": [
+      "Locked knee or a large loose fragment on X-ray: surgical opinion",
+      "Unable to straighten the knee after reduction",
+      "Signs of nerve or vessel injury (rare)"
+     ],
+     "prognosis": "After a first dislocation, about one in three dislocate again, more in young patients with trochlear dysplasia or patella alta. Repeated instability damages the cartilage and raises the risk of patellofemoral osteoarthritis."
+    },
+    "case": "A 15-year-old girl was dancing when she spun on her right leg with the knee slightly bent. She felt the knee 'go out' and saw a bump on its outer side, which went back when she straightened the knee. The knee is now very swollen, the inner border of the kneecap is tender, and she will not let anyone push the kneecap outward."
+   },
+   "fr": {
+    "name": "Luxation latérale de la patella",
+    "aka": "Luxation de la rotule, instabilité patellaire",
+    "summary": "La patella sort de la trochlée fémorale, presque toujours en dehors, le plus souvent lors d'une torsion sur un genou légèrement fléchi. Elle touche surtout l'adolescent et l'adulte jeune, plus souvent les filles. Le ligament fémoro-patellaire médial (LFPM), principal frein, se rompt presque à chaque fois. La patella se réduit souvent seule quand le genou est remis en extension. Les récidives sont fréquentes quand il existe des facteurs anatomiques : trochlée peu profonde (dysplasie de la trochlée), patella haute, tubérosité tibiale trop latérale.",
+    "sections": {
+     "causes": [
+      "Pivot sur un pied bloqué, genou légèrement fléchi et en valgus (danse, gymnastique, football, handball) ; plus rarement un choc direct",
+      "Facteurs de risque : dysplasie de la trochlée, patella haute, distance TA-GT augmentée, hyperlaxité, genu valgum, antéversion fémorale augmentée, luxation antérieure"
+     ],
+     "symptoms": [
+      "Douleur brutale, dérobement du genou ; le patient peut voir la patella sur la face latérale du genou",
+      "Gros gonflement en quelques heures (hémarthrose)",
+      "Plus tard : appréhension lors des pivots, épisodes de dérobement"
+     ],
+     "exam": [
+      "Si elle est encore luxée : déformation évidente ; elle se réduit en remettant doucement le genou en extension",
+      "Douleur le long du bord médial de la patella et à l'insertion fémorale du LFPM ; épanchement",
+      "Test d'appréhension patellaire, mobilité et bascule de la patella, signe du J (la patella saute en dehors en fin d'extension)",
+      "Axes et rotations des membres inférieurs, hyperlaxité (score de Beighton) ; le signe du rabot (test de Clarke) est peu fiable et douloureux, il n'aide pas"
+     ],
+     "imaging": [
+      "Radiographies (face, profil strict, défilé fémoro-patellaire) : fragments ostéochondraux, dysplasie de la trochlée, hauteur de la patella",
+      "IRM : rupture du LFPM, contusions osseuses de la patella médiale et du condyle latéral, lésions cartilagineuses ; le scanner ou l'IRM mesurent la distance TA-GT"
+     ],
+     "differential": [
+      "Rupture du LCA (même histoire, craquement, hémarthrose)",
+      "Fracture ostéochondrale",
+      "Lésion méniscale",
+      "Syndrome fémoro-patellaire sans instabilité"
+     ],
+     "treatment": [
+      "Première luxation sans fragment libre : pas de chirurgie ; courte immobilisation en attelle pour le confort, puis mobilisation précoce",
+      "Kinésithérapie : contrôler l'épanchement, récupérer toutes les amplitudes, renforcer le quadriceps (y compris le vaste médial) et les abducteurs et rotateurs latéraux de hanche, contrôle du genou en appui unipodal, proprioception, puis reprise du sport (souvent 6 à 12 semaines)",
+      "Chirurgie pour un fragment ostéochondral, ou pour des luxations récidivantes : reconstruction du LFPM, avec transposition de la tubérosité tibiale ou trochléoplastie si l'anatomie l'exige",
+      "Opérer après une première luxation diminue un peu les récidives mais n'améliore pas clairement la fonction"
+     ],
+     "redflags": [
+      "Genou bloqué ou gros fragment libre à la radiographie : avis chirurgical",
+      "Extension impossible après la réduction",
+      "Signes de lésion nerveuse ou vasculaire (rares)"
+     ],
+     "prognosis": "Après une première luxation, environ un patient sur trois récidive, davantage chez les jeunes avec une dysplasie de la trochlée ou une patella haute. L'instabilité répétée abîme le cartilage et augmente le risque d'arthrose fémoro-patellaire."
+    },
+    "case": "Une adolescente de 15 ans dansait quand elle a pivoté sur sa jambe droite, genou légèrement fléchi. Elle a senti le genou « se déboîter » et a vu une bosse sur sa face latérale, qui a disparu quand elle a tendu le genou. Le genou est maintenant très gonflé, le bord médial de la patella est douloureux, et elle refuse qu'on pousse la patella vers l'extérieur."
+   },
+   "tests": [
+    "patellar-apprehension"
+   ]
+  },
+  {
+   "id": "tka-rehab",
+   "level": 1,
+   "affected": [],
+   "involved": [
+    "Articular capsule of knee joint",
+    "Medial patellar retinaculum",
+    "Rectus femoris",
+    "Vastus medialis",
+    "Vastus lateralis",
+    "Vastus intermedius"
+   ],
+   "marks": [
+    "Medial condyle of femur",
+    "Lateral condyle of femur",
+    "Medial condyle of tibia",
+    "Lateral condyle of tibia"
+   ],
+   "view": [
+    -0.4,
+    0.15,
+    0.9
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 60
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 110
+     },
+     {}
+    ],
+    "hot": [
+     3
+    ],
+    "en": "Regaining knee bending, sitting: at least 90° on leaving hospital, then 110° or more to climb stairs and rise from a low chair; full extension is the other early goal. The prosthesis replaces the circled joint surfaces.",
+    "fr": "Récupérer la flexion, assis : au moins 90° à la sortie, puis 110° ou plus pour monter les escaliers et se lever d'une chaise basse ; l'extension complète est l'autre objectif précoce. La prothèse remplace les surfaces articulaires cerclées."
+   },
+   "refs": [
+    "Haute Autorité de Santé. Critères de suivi en rééducation et d'orientation en ambulatoire ou en soins de suite ou de réadaptation après arthroplastie totale du genou. HAS 2008",
+    "Artz N et al. Effectiveness of physiotherapy exercise following total knee replacement: systematic review and meta-analysis. BMC Musculoskelet Disord 2015;16:15",
+    "Bade MJ, Stevens-Lapsley JE. Early high-intensity rehabilitation following total knee arthroplasty improves outcomes. J Orthop Sports Phys Ther 2011;41:932-941",
+    "Harvey LA et al. Continuous passive motion following total knee arthroplasty in people with arthritis. Cochrane Database Syst Rev 2014;(2):CD004260",
+    "Beswick AD et al. What proportion of patients report long-term pain after total hip or knee replacement for osteoarthritis? A systematic review of prospective studies in unselected patients. BMJ Open 2012;2:e000435",
+    "Evans JT et al. How long does a knee replacement last? A systematic review and meta-analysis of case series and national registry reports with more than 15 years of follow-up. Lancet 2019;393:655-663"
+   ],
+   "en": {
+    "name": "Total knee arthroplasty (rehabilitation)",
+    "aka": "Total knee replacement, TKA, TKR",
+    "summary": "The worn joint surfaces of the femur and tibia, and often the back of the kneecap, are replaced by a metal and polyethylene prosthesis, for end-stage knee osteoarthritis that no longer responds to conservative treatment. The menisci and the ACL are removed (and the PCL in posterior-stabilised designs). Rehabilitation is daily physiotherapy work: it starts on the day of or after surgery and aims for full extension, at least 90 to 110° of flexion, quadriceps strength and independent walking. In France, most patients go home with outpatient physiotherapy; inpatient rehabilitation is kept for those who need it.",
+    "sections": {
+     "causes": [
+      "End-stage knee osteoarthritis (the great majority), rheumatoid arthritis, post-traumatic arthritis, osteonecrosis",
+      "Indication: pain and loss of function despite well-conducted conservative treatment (exercise, weight loss, painkillers), with joint damage on X-ray"
+     ],
+     "symptoms": [
+      "After surgery: pain and a swollen, warm knee for weeks to months (normal)",
+      "Stiffness, especially in bending; quadriceps inhibition (hard to lift the straight leg, extension lag)",
+      "Fatigue, fear of moving"
+     ],
+     "exam": [
+      "Wound, swelling (circumference), warmth; the calf (deep vein thrombosis)",
+      "Active and passive range with a goniometer: extension deficit and flexion; mobility of the kneecap",
+      "Quadriceps activation (straight leg raise, extension lag) and strength; walking, stairs, Timed Up and Go",
+      "Pain, function scores (KOOS, Oxford knee score), balance and fall risk"
+     ],
+     "imaging": [
+      "X-rays after surgery check the implant's position; later X-rays if pain, loosening or infection is suspected",
+      "Not needed for the rehabilitation itself"
+     ],
+     "differential": [
+      "Normal post-operative course versus stiffness (arthrofibrosis)",
+      "Infection of the prosthesis",
+      "Deep vein thrombosis",
+      "Complex regional pain syndrome",
+      "Pain referred from the hip or the spine"
+     ],
+     "treatment": [
+      "Before surgery (prehabilitation): education, quadriceps strengthening, learning to use walking aids",
+      "First days: get up and walk early with a frame or crutches (full weight bearing as tolerated in most cases), ice and elevation, quadriceps setting and straight leg raises, active-assisted bending; continuous passive motion adds little",
+      "Weeks 2 to 6: regain extension (0°) and flexion (90°, then 110° and more), kneecap mobility, scar care, progressive strengthening of the quadriceps and hip muscles (high-intensity progressive strengthening is safe and effective), walking, stairs, balance",
+      "Months 2 to 6: functional and endurance training (cycling, walking), return to low-impact activities (walking, swimming, cycling, golf); high-impact sports are discouraged",
+      "Medical: multimodal pain relief, thromboprophylaxis; manipulation under anaesthesia if flexion stays under about 90° at 6 to 12 weeks"
+     ],
+     "redflags": [
+      "Fever, increasing pain and redness, a discharging wound: infection of the prosthesis, urgent",
+      "Swollen painful calf, breathlessness or chest pain: deep vein thrombosis or pulmonary embolism",
+      "Sudden inability to straighten the knee actively: rupture of the extensor mechanism",
+      "Disproportionate pain with changes in colour and temperature: complex regional pain syndrome"
+     ],
+     "prognosis": "Most patients gain substantial pain relief and function, mostly in the first 3 to 6 months with further progress up to a year. About 10 to 20% remain dissatisfied or have long-term pain. Around 80% of knee prostheses still last after 25 years."
+    },
+    "case": "A 71-year-old woman operated on 4 days ago for end-stage arthritis of her right knee has a long vertical scar at the front of the knee. The knee is swollen and warm, she cannot lift her straight leg off the bed without the knee bending, and it bends to 75°. She has no fever and her calf is soft."
+   },
+   "fr": {
+    "name": "Prothèse totale de genou (rééducation)",
+    "aka": "PTG, arthroplastie totale du genou",
+    "summary": "Les surfaces articulaires usées du fémur et du tibia, et souvent la face postérieure de la patella, sont remplacées par une prothèse en métal et en polyéthylène, pour une gonarthrose évoluée qui ne répond plus au traitement conservateur. Les ménisques et le LCA sont retirés (et le LCP dans les prothèses postéro-stabilisées). La rééducation est le travail quotidien du kiné : elle commence le jour même ou le lendemain de l'intervention et vise l'extension complète, au moins 90 à 110° de flexion, la force du quadriceps et une marche autonome. En France, la plupart des patients rentrent à domicile avec une kinésithérapie en ville ; le SSR est réservé à ceux qui en ont besoin.",
+    "sections": {
+     "causes": [
+      "Gonarthrose évoluée (la grande majorité), polyarthrite rhumatoïde, arthrose post-traumatique, ostéonécrose",
+      "Indication : douleur et perte de fonction malgré un traitement conservateur bien conduit (exercice, perte de poids, antalgiques), avec des lésions radiographiques"
+     ],
+     "symptoms": [
+      "Après l'intervention : douleur et genou gonflé et chaud pendant des semaines à des mois (normal)",
+      "Raideur, surtout en flexion ; sidération du quadriceps (difficulté à lever la jambe tendue, flessum actif)",
+      "Fatigue, peur de bouger"
+     ],
+     "exam": [
+      "Cicatrice, épanchement (périmètre), chaleur ; le mollet (thrombose veineuse profonde)",
+      "Amplitudes actives et passives au goniomètre : flessum et flexion ; mobilité de la patella",
+      "Activation du quadriceps (élévation jambe tendue, flessum actif) et force ; marche, escaliers, Timed Up and Go",
+      "Douleur, scores fonctionnels (KOOS, Oxford knee score), équilibre et risque de chute"
+     ],
+     "imaging": [
+      "Les radiographies postopératoires contrôlent la position des implants ; d'autres si douleur, descellement ou infection suspectés",
+      "Inutiles pour la rééducation elle-même"
+     ],
+     "differential": [
+      "Suites normales ou raideur (arthrofibrose)",
+      "Infection de la prothèse",
+      "Thrombose veineuse profonde",
+      "Syndrome douloureux régional complexe",
+      "Douleur projetée de la hanche ou du rachis"
+     ],
+     "treatment": [
+      "Avant l'intervention (préhabilitation) : éducation, renforcement du quadriceps, apprentissage des aides techniques",
+      "Premiers jours : lever et marche précoces avec déambulateur ou cannes (appui complet selon tolérance dans la plupart des cas), glace et surélévation, contractions statiques du quadriceps et élévations jambe tendue, flexion active aidée ; l'arthromoteur apporte peu",
+      "Semaines 2 à 6 : récupérer l'extension (0°) et la flexion (90°, puis 110° et plus), mobilité de la patella, soins de la cicatrice, renforcement progressif du quadriceps et des muscles de hanche (le renforcement progressif intensif est sûr et efficace), marche, escaliers, équilibre",
+      "Mois 2 à 6 : travail fonctionnel et d'endurance (vélo, marche), reprise des activités à faible impact (marche, natation, vélo, golf) ; les sports à impact sont déconseillés",
+      "Médical : analgésie multimodale, prévention thrombo-embolique ; mobilisation sous anesthésie si la flexion reste sous 90° environ à 6-12 semaines"
+     ],
+     "redflags": [
+      "Fièvre, douleur et rougeur croissantes, cicatrice qui coule : infection de prothèse, urgence",
+      "Mollet gonflé et douloureux, essoufflement ou douleur thoracique : thrombose veineuse ou embolie pulmonaire",
+      "Impossibilité brutale d'étendre activement le genou : rupture de l'appareil extenseur",
+      "Douleur disproportionnée avec changements de couleur et de température : syndrome douloureux régional complexe"
+     ],
+     "prognosis": "La plupart des patients sont nettement soulagés et retrouvent une bonne fonction, surtout dans les 3 à 6 premiers mois, avec des progrès jusqu'à un an. Environ 10 à 20 % restent insatisfaits ou gardent des douleurs. Environ 80 % des prothèses de genou sont encore en place après 25 ans."
+    },
+    "case": "Une femme de 71 ans, opérée il y a 4 jours pour une arthrose évoluée du genou droit, a une longue cicatrice verticale à l'avant du genou. Le genou est gonflé et chaud, elle ne peut pas décoller la jambe tendue du lit sans que le genou se plie, et la flexion atteint 75°. Elle n'a pas de fièvre et son mollet est souple."
+   },
+   "tests": []
+  },
+  {
+   "id": "osgood-schlatter",
+   "level": 2,
+   "affected": [],
+   "involved": [
+    "Rectus femoris",
+    "Vastus medialis",
+    "Vastus lateralis",
+    "Vastus intermedius",
+    "Infrapatellar fat pad",
+    "Deep infrapatellar bursa"
+   ],
+   "marks": [
+    "Tibial tuberosity",
+    "Apex of patella"
+   ],
+   "view": [
+    -0.7,
+    0.12,
+    0.7
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 30,
+      "knee.R/flex": 40
+     },
+     {
+      "hip.R/flex": 60,
+      "knee.R/flex": 90
+     },
+     {
+      "hip.R/flex": 60,
+      "knee.R/flex": 90
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Jumping, squatting and kneeling load the tibial tuberosity, where the patellar tendon pulls on the growth cartilage. (The model has no patellar tendon: it runs from the apex of the patella to the tibial tuberosity, both circled.)",
+    "fr": "Les sauts, l'accroupissement et la position à genoux chargent la tubérosité tibiale, où le tendon patellaire tire sur le cartilage de croissance. (Le modèle n'a pas de tendon patellaire : il va de la pointe de la patella à la tubérosité tibiale, toutes deux cerclées.)"
+   },
+   "refs": [
+    "Gholve PA et al. Osgood Schlatter syndrome. Curr Opin Pediatr 2007;19:44-50",
+    "Vaishya R et al. Apophysitis of the tibial tuberosity (Osgood-Schlatter disease): a review. Cureus 2016;8:e780",
+    "de Lucena GL, dos Santos Gomes C, Guerra RO. Prevalence and associated factors of Osgood-Schlatter syndrome in a population-based sample of Brazilian adolescents. Am J Sports Med 2011;39:415-420",
+    "Rathleff MS et al. Activity modification and knee strengthening for Osgood-Schlatter disease: a prospective cohort study. Orthop J Sports Med 2020;8:2325967120911106"
+   ],
+   "en": {
+    "name": "Osgood-Schlatter disease",
+    "aka": "Tibial tuberosity apophysitis, traction apophysitis",
+    "summary": "A painful traction injury of the growth cartilage (apophysis) of the tibial tuberosity, where the patellar tendon attaches, in active adolescents during the growth spurt (about 10 to 15 years, a little earlier in girls). The repeated pull of the quadriceps through the tendon irritates and partly lifts the apophysis, and a bony bump forms. It is benign and self-limiting, settling when growth ends; treatment is load management and exercise, not stopping all sport.",
+    "sections": {
+     "causes": [
+      "The growth spurt: bone grows faster than the muscle and tendon lengthen",
+      "Running and jumping sports (football, basketball, volleyball, gymnastics), a high training load",
+      "Often both knees (in about a quarter to a third)"
+     ],
+     "symptoms": [
+      "Pain and a tender bump at the tibial tuberosity, just below the kneecap",
+      "Pain during and after sport, on jumping, stairs and squatting, and when kneeling",
+      "Sometimes swelling; no locking or giving way"
+     ],
+     "exam": [
+      "Tender, sometimes swollen and prominent tibial tuberosity",
+      "Pain on resisted knee extension and on a single-leg squat",
+      "Often tight quadriceps (heel-to-buttock distance) and hamstrings",
+      "Examine the hip: a slipped capital femoral epiphysis can refer pain to the knee"
+     ],
+     "imaging": [
+      "Usually none: the diagnosis is clinical",
+      "X-ray if the pain is one-sided and unusual, at rest or at night, to rule out a tumour, an infection or an avulsion fracture; ultrasound shows the tendon and the apophysis"
+     ],
+     "differential": [
+      "Sinding-Larsen-Johansson disease (lower pole of the kneecap)",
+      "Patellar tendinopathy",
+      "Patellofemoral pain",
+      "Avulsion fracture of the tibial tuberosity",
+      "Slipped capital femoral epiphysis (pain referred to the knee)",
+      "Bone tumour or infection"
+     ],
+     "treatment": [
+      "Education: benign and self-limiting; activity kept within tolerable pain (pain monitoring)",
+      "Temporarily reduce jumping and running volume rather than stopping all sport; ice and simple painkillers for flares",
+      "Exercise: strengthening of the quadriceps, hip and calf, starting with isometric holds, flexibility of the quadriceps and hamstrings, then a gradual return of jumps and sprints",
+      "A patellar strap or a knee pad for kneeling; surgery (removal of a separate bone fragment) only rarely, in adults with persisting pain"
+     ],
+     "redflags": [
+      "Pain at rest or at night, fever, weight loss: tumour or infection",
+      "Sudden pain on jumping and unable to straighten the knee: avulsion fracture of the tibial tuberosity",
+      "A limp, or knee pain with reduced hip internal rotation: slipped capital femoral epiphysis"
+     ],
+     "prognosis": "It settles when the growth plate closes, usually within 12 to 24 months. With activity modification and strengthening most adolescents return to sport within a few months, though some still have pain at a year. The bump remains; a few adults keep pain from a separate bone fragment."
+    },
+    "case": "A 13-year-old boy who plays football four times a week has had pain just below both kneecaps for three months, worse on jumping, climbing stairs and kneeling. There is a tender bony bump below his right kneecap. He has grown 8 cm this year."
+   },
+   "fr": {
+    "name": "Maladie d'Osgood-Schlatter",
+    "aka": "Apophysite de la tubérosité tibiale antérieure, apophysite de traction",
+    "summary": "Une souffrance douloureuse, par traction, du cartilage de croissance (apophyse) de la tubérosité tibiale, où s'insère le tendon patellaire, chez l'adolescent sportif en période de croissance rapide (environ 10 à 15 ans, un peu plus tôt chez les filles). Les tractions répétées du quadriceps par le tendon irritent et soulèvent en partie l'apophyse, et une bosse osseuse se forme. Elle est bénigne et guérit spontanément à la fin de la croissance ; le traitement repose sur la gestion de la charge et les exercices, pas sur l'arrêt de tout sport.",
+    "sections": {
+     "causes": [
+      "La poussée de croissance : l'os grandit plus vite que les muscles et les tendons ne s'allongent",
+      "Sports de course et de saut (football, basket, volley, gymnastique), charge d'entraînement élevée",
+      "Souvent bilatérale (dans un quart à un tiers des cas environ)"
+     ],
+     "symptoms": [
+      "Douleur et bosse sensible sur la tubérosité tibiale, juste sous la patella",
+      "Douleur pendant et après le sport, aux sauts, dans les escaliers et en position accroupie, et à genoux",
+      "Parfois un gonflement ; ni blocage ni dérobement"
+     ],
+     "exam": [
+      "Tubérosité tibiale douloureuse, parfois gonflée et saillante",
+      "Douleur à l'extension contrariée du genou et au squat unipodal",
+      "Souvent un quadriceps (distance talon-fesse) et des ischio-jambiers raides",
+      "Examiner la hanche : une épiphysiolyse fémorale supérieure peut donner une douleur projetée au genou"
+     ],
+     "imaging": [
+      "En général aucune : le diagnostic est clinique",
+      "Radiographie si la douleur est unilatérale et atypique, au repos ou la nuit, pour éliminer une tumeur, une infection ou une fracture-arrachement ; l'échographie montre le tendon et l'apophyse"
+     ],
+     "differential": [
+      "Maladie de Sinding-Larsen-Johansson (pointe de la patella)",
+      "Tendinopathie patellaire",
+      "Syndrome fémoro-patellaire",
+      "Fracture-arrachement de la tubérosité tibiale",
+      "Épiphysiolyse fémorale supérieure (douleur projetée au genou)",
+      "Tumeur osseuse ou infection"
+     ],
+     "treatment": [
+      "Éducation : bénigne et spontanément résolutive ; activité maintenue sous une douleur tolérable (surveillance de la douleur)",
+      "Réduire temporairement le volume de sauts et de course plutôt qu'arrêter tout sport ; glace et antalgiques simples lors des poussées",
+      "Exercices : renforcement du quadriceps, de la hanche et du mollet, en commençant par des contractions isométriques, souplesse du quadriceps et des ischio-jambiers, puis reprise progressive des sauts et des sprints",
+      "Sangle sous-patellaire ou genouillère pour se mettre à genoux ; chirurgie (ablation d'un fragment osseux séparé) rarement, chez l'adulte qui garde des douleurs"
+     ],
+     "redflags": [
+      "Douleur au repos ou nocturne, fièvre, amaigrissement : tumeur ou infection",
+      "Douleur brutale lors d'un saut et extension du genou impossible : fracture-arrachement de la tubérosité tibiale",
+      "Boiterie, ou douleur du genou avec une rotation médiale de hanche diminuée : épiphysiolyse fémorale supérieure"
+     ],
+     "prognosis": "Elle disparaît à la fermeture du cartilage de croissance, en général en 12 à 24 mois. Avec l'adaptation des activités et le renforcement, la plupart des adolescents reprennent le sport en quelques mois, même si certains ont encore mal à un an. La bosse persiste ; quelques adultes gardent des douleurs dues à un fragment osseux séparé."
+    },
+    "case": "Un garçon de 13 ans qui joue au football quatre fois par semaine a mal juste sous les deux patellas depuis trois mois, davantage aux sauts, dans les escaliers et à genoux. Il a une bosse osseuse douloureuse sous la patella droite. Il a grandi de 8 cm cette année."
+   },
+   "tests": []
+  },
+  {
+   "id": "tibial-plateau-fracture",
+   "level": 3,
+   "affected": [
+    "Tibia"
+   ],
+   "involved": [
+    "Lateral meniscus",
+    "Superficial part of tibial collateral ligament",
+    "Common fibular nerve",
+    "Popliteal artery"
+   ],
+   "marks": [
+    "Lateral condyle of tibia",
+    "Medial condyle of tibia",
+    "Head of fibula"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "refs": [
+    "Schatzker J, McBroom R, Bruce D. The tibial plateau fracture: the Toronto experience 1968-1975. Clin Orthop Relat Res 1979;(138):94-104",
+    "Prat-Fabregat S, Camacho-Carrasco P. Treatment strategy for tibial plateau fractures: an update. EFORT Open Rev 2016;1:225-232",
+    "Stiell IG et al. Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 1996;275:611-615",
+    "Iliopoulos E, Galanis N. Physiotherapy after tibial plateau fracture fixation: a systematic review of the literature. SAGE Open Med 2020;8:2050312120965316"
+   ],
+   "en": {
+    "name": "Tibial plateau fracture",
+    "aka": "Fracture of the tibial condyles",
+    "summary": "A fracture of the top of the tibia that runs into the knee joint. In young adults it follows high-energy trauma (a pedestrian hit by a car, a fall from a height, skiing); in older people with osteoporosis a simple fall can push the plateau down. The lateral plateau is involved most often: a valgus force drives the femoral condyle into it. The joint surface must heal level, so displaced fractures are fixed surgically, and full weight bearing is usually delayed for 6 to 12 weeks. Meniscus and ligament injuries are common.",
+    "sections": {
+     "causes": [
+      "Valgus or axial force on the knee: a car bumper hitting the outer side of the knee, a fall from a height, skiing",
+      "In older people: a low-energy fall on osteoporotic bone (depression fractures)"
+     ],
+     "symptoms": [
+      "Pain and rapid swelling (blood in the joint); unable to bear weight",
+      "Deformity in severe fractures (knee in valgus)",
+      "Bruising, sometimes blisters on the skin"
+     ],
+     "exam": [
+      "Ottawa knee rules: an X-ray is needed",
+      "Nerves and vessels: pulses, fibular nerve (lifting the foot, sensation on its top)",
+      "Watch the compartments of the leg: swelling and pain on passive stretching of the toes (compartment syndrome)",
+      "Ligaments and menisci are examined once the fracture is stable (MCL, ACL, menisci often injured)"
+     ],
+     "imaging": [
+      "X-rays front and side; Schatzker classification (from type I, a split, to type VI, separated from the shaft)",
+      "CT to plan surgery (depression, fragments); MRI for the menisci and ligaments"
+     ],
+     "differential": [
+      "ACL or meniscus tear with a bone bruise",
+      "Distal femur or patella fracture",
+      "Knee dislocation",
+      "Insufficiency fracture in osteoporosis"
+     ],
+     "treatment": [
+      "Undisplaced stable fractures: brace, early knee movement, no or touch weight bearing for about 6 weeks",
+      "Displaced fractures: surgery (plate and screws, bone graft under a depressed area; an external fixator first if the skin and soft tissues are bad)",
+      "Physiotherapy: early knee movement from the first days (aiming at 90° by about 4 to 6 weeks), quadriceps activation, ankle and hip exercises, crutch walking without full weight; full weight bearing usually built up from 6 to 12 weeks as healing allows",
+      "Then strengthening, gait retraining, balance and return to work or sport over 6 to 12 months; thromboprophylaxis"
+     ],
+     "redflags": [
+      "Tense, very painful leg, pain on passive stretching of the toes: compartment syndrome, an emergency",
+      "Absent foot pulses: popliteal artery injury (high-energy fracture, fracture-dislocation)",
+      "Foot drop: fibular nerve injury",
+      "Open fracture, skin necrosis"
+     ],
+     "prognosis": "Most regain a functional knee, but stiffness and persisting pain are common, and post-traumatic osteoarthritis develops in a sizeable minority, more after high-energy fractures, a residual step in the joint or malalignment. Severe cases may later need a knee replacement."
+    },
+    "case": "A 45-year-old pedestrian was hit by a car bumper on the outer side of his right knee. The knee swelled within an hour, he cannot take a single step, and pressing on the outer side of the top of the shin is very painful. The foot pulses are present."
+   },
+   "fr": {
+    "name": "Fracture des plateaux tibiaux",
+    "aka": "Fracture des condyles tibiaux",
+    "summary": "Une fracture du haut du tibia qui atteint l'articulation du genou. Chez l'adulte jeune, elle suit un traumatisme à haute énergie (piéton renversé, chute d'un lieu élevé, ski) ; chez le sujet âgé ostéoporotique, une simple chute peut enfoncer le plateau. Le plateau latéral est le plus souvent atteint : un valgus forcé enfonce le condyle fémoral dans le plateau. La surface articulaire doit consolider sans marche d'escalier : les fractures déplacées sont opérées, et l'appui complet est en général différé de 6 à 12 semaines. Les lésions méniscales et ligamentaires associées sont fréquentes.",
+    "sections": {
+     "causes": [
+      "Valgus ou compression axiale du genou : pare-chocs sur la face latérale du genou, chute d'un lieu élevé, ski",
+      "Chez le sujet âgé : chute à faible énergie sur un os ostéoporotique (fractures-enfoncements)"
+     ],
+     "symptoms": [
+      "Douleur et gonflement rapide (hémarthrose) ; appui impossible",
+      "Déformation dans les fractures graves (genou en valgus)",
+      "Ecchymoses, parfois des phlyctènes"
+     ],
+     "exam": [
+      "Règles d'Ottawa du genou : une radiographie est nécessaire",
+      "Nerfs et vaisseaux : pouls, nerf fibulaire (relever le pied, sensibilité du dos du pied)",
+      "Surveiller les loges de la jambe : tension et douleur à l'étirement passif des orteils (syndrome des loges)",
+      "Ligaments et ménisques examinés une fois la fracture stable (LCM, LCA, ménisques souvent atteints)"
+     ],
+     "imaging": [
+      "Radiographies de face et de profil ; classification de Schatzker (du type I, la séparation, au type VI, détaché de la diaphyse)",
+      "Scanner pour préparer la chirurgie (enfoncement, fragments) ; IRM pour les ménisques et les ligaments"
+     ],
+     "differential": [
+      "Rupture du LCA ou lésion méniscale avec contusion osseuse",
+      "Fracture de l'extrémité inférieure du fémur ou de la patella",
+      "Luxation du genou",
+      "Fracture par insuffisance osseuse"
+     ],
+     "treatment": [
+      "Fractures non déplacées stables : attelle, mobilisation précoce du genou, pas d'appui ou appui contact pendant environ 6 semaines",
+      "Fractures déplacées : chirurgie (plaque et vis, greffe osseuse sous une zone enfoncée ; fixateur externe d'abord si la peau et les parties molles sont en mauvais état)",
+      "Kinésithérapie : mobilisation précoce du genou dès les premiers jours (objectif 90° vers 4 à 6 semaines), activation du quadriceps, exercices de cheville et de hanche, marche avec cannes sans appui complet ; reprise progressive de l'appui complet en général entre 6 et 12 semaines selon la consolidation",
+      "Puis renforcement, rééducation de la marche, proprioception et reprise du travail ou du sport en 6 à 12 mois ; prévention thrombo-embolique"
+     ],
+     "redflags": [
+      "Jambe tendue et très douloureuse, douleur à l'étirement passif des orteils : syndrome des loges, une urgence",
+      "Pouls du pied absents : lésion de l'artère poplitée (fracture à haute énergie, fracture-luxation)",
+      "Steppage : lésion du nerf fibulaire",
+      "Fracture ouverte, nécrose cutanée"
+     ],
+     "prognosis": "La plupart retrouvent un genou fonctionnel, mais raideur et douleurs persistantes sont fréquentes, et une arthrose post-traumatique survient chez une minorité importante, davantage après une fracture à haute énergie, une marche d'escalier articulaire résiduelle ou un défaut d'axe. Les cas graves peuvent nécessiter plus tard une prothèse."
+    },
+    "case": "Un piéton de 45 ans a été heurté par un pare-chocs sur la face latérale du genou droit. Le genou a gonflé en une heure, il ne peut pas faire un seul pas, et la palpation du haut du tibia, côté latéral, est très douloureuse. Les pouls du pied sont présents."
+   },
+   "tests": [
+    "ottawa-knee"
+   ]
   }
  ],
  "tests": [
   {
    "id": "lachman",
+   "level": 1,
    "tested": [
     "Anterior cruciate ligament"
    ],
@@ -1036,6 +1893,7 @@
   },
   {
    "id": "anterior-drawer",
+   "level": 1,
    "tested": [
     "Anterior cruciate ligament"
    ],
@@ -1097,6 +1955,7 @@
   },
   {
    "id": "pivot-shift",
+   "level": 2,
    "tested": [
     "Anterior cruciate ligament"
    ],
@@ -1166,6 +2025,7 @@
   },
   {
    "id": "posterior-drawer",
+   "level": 2,
    "tested": [
     "Posterior cruciate ligament"
    ],
@@ -1181,7 +2041,9 @@
      "knee.R/flex": 90
     }
    ],
-   "conditions": [],
+   "conditions": [
+    "pcl-tear"
+   ],
    "refs": [
     "Rubinstein RA et al. The accuracy of the clinical examination in the setting of posterior cruciate ligament injuries. Am J Sports Med 1994;22:550-557"
    ],
@@ -1223,6 +2085,7 @@
   },
   {
    "id": "valgus-stress",
+   "level": 1,
    "tested": [
     "Superficial part of tibial collateral ligament",
     "Deep part of tibial collateral ligament"
@@ -1285,6 +2148,7 @@
   },
   {
    "id": "varus-stress",
+   "level": 2,
    "tested": [
     "Fibular collateral ligament"
    ],
@@ -1304,7 +2168,9 @@
      "knee.R/flex": 30
     }
    ],
-   "conditions": [],
+   "conditions": [
+    "lcl-plc"
+   ],
    "refs": [
     "Logerstedt DS et al. Knee stability and movement coordination impairments: knee ligament sprain revision 2017. J Orthop Sports Phys Ther 2017;47:A1-A47"
    ],
@@ -1342,6 +2208,7 @@
   },
   {
    "id": "mcmurray",
+   "level": 1,
    "tested": [
     "Medial meniscus",
     "Lateral meniscus"
@@ -1407,6 +2274,7 @@
   },
   {
    "id": "thessaly",
+   "level": 2,
    "tested": [
     "Medial meniscus",
     "Lateral meniscus"
@@ -1467,6 +2335,7 @@
   },
   {
    "id": "patellar-apprehension",
+   "level": 2,
    "tested": [
     "Medial patellar retinaculum"
    ],
@@ -1482,7 +2351,9 @@
      "knee.R/flex": 30
     }
    ],
-   "conditions": [],
+   "conditions": [
+    "patellar-dislocation"
+   ],
    "refs": [
     "Smith TO et al. The reliability and validity of the clinical assessment of patellar instability: a systematic review. Physiotherapy 2012;98:182-190"
    ],
@@ -1522,6 +2393,7 @@
   },
   {
    "id": "ober",
+   "level": 2,
    "tested": [
     "Iliotibial tract"
    ],
@@ -1586,6 +2458,7 @@
   },
   {
    "id": "noble",
+   "level": 3,
    "tested": [
     "Iliotibial tract"
    ],
@@ -1644,6 +2517,280 @@
     "positive": "La douleur habituelle sous le pouce vers 30° de flexion",
     "notes": [
      "Là où le tractus croise l'épicondyle : cela reproduit la douleur de la course"
+    ]
+   }
+  },
+  {
+   "id": "dial",
+   "level": 3,
+   "tested": [
+    "Popliteofibular ligament",
+    "Fibular collateral ligament",
+    "Popliteus"
+   ],
+   "involved": [
+    "Posterior cruciate ligament",
+    "Arcuate popliteal ligament"
+   ],
+   "marks": [
+    "Head of fibula",
+    "Tibial tuberosity"
+   ],
+   "frames": [
+    {
+     "knee.R/flex": 30
+    },
+    {
+     "knee.R/flex": 30
+    },
+    {
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "lcl-plc",
+    "pcl-tear"
+   ],
+   "view": [
+    -0.6,
+    0.3,
+    -0.75
+   ],
+   "refs": [
+    "Cooper DE. Tests for posterolateral instability of the knee in relation to tibial external rotation. J Bone Joint Surg Am 1991;73:30-36",
+    "LaPrade RF, Wentorf F. Diagnosis and treatment of posterolateral knee injuries. Clin Orthop Relat Res 2002;(402):110-121",
+    "Ranawat A et al. Posterolateral corner injury of the knee: evaluation and management. J Am Acad Orthop Surg 2008;16:506-518"
+   ],
+   "en": {
+    "name": "Dial test",
+    "aka": "Tibial external rotation test",
+    "purpose": "Posterolateral corner (and PCL)",
+    "how": [
+     "Patient lying face down (or on the back), knees together",
+     "Knees bent 30°: the examiner turns both feet outward as far as they go and compares the angle between foot and thigh on each side",
+     "Then the same with the knees bent 90°"
+    ],
+    "positive": "At least 10° more outward rotation than on the other side: at 30° only, posterolateral corner; at 30° and 90°, posterolateral corner and PCL",
+    "notes": [
+     "A 10 to 15° difference between sides is the usual threshold; a medial (MCL) injury can also increase the rotation",
+     "The model cannot turn the leg outward under the thigh: it shows the two knee angles"
+    ]
+   },
+   "fr": {
+    "name": "Dial test",
+    "aka": "Test de rotation latérale du tibia",
+    "purpose": "Point d'angle postéro-latéral (et LCP)",
+    "how": [
+     "Patient à plat ventre (ou sur le dos), genoux joints",
+     "Genoux fléchis à 30° : l'examinateur tourne les deux pieds vers l'extérieur au maximum et compare l'angle pied-cuisse de chaque côté",
+     "Puis de même genoux fléchis à 90°"
+    ],
+    "positive": "Au moins 10° de rotation latérale de plus que de l'autre côté : à 30° seulement, point d'angle postéro-latéral ; à 30° et à 90°, point d'angle postéro-latéral et LCP",
+    "notes": [
+     "Une différence de 10 à 15° entre les côtés est le seuil habituel ; une lésion médiale (LCM) peut aussi augmenter la rotation",
+     "Le modèle ne peut pas tourner la jambe sous la cuisse : il montre les deux angles du genou"
+    ]
+   }
+  },
+  {
+   "id": "reverse-pivot-shift",
+   "level": 3,
+   "tested": [
+    "Popliteofibular ligament",
+    "Fibular collateral ligament"
+   ],
+   "involved": [
+    "Posterior cruciate ligament",
+    "Popliteus",
+    "Iliotibial tract"
+   ],
+   "marks": [
+    "Lateral condyle of tibia",
+    "Head of fibula"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90,
+     "hip.R/rot": 15
+    },
+    {
+     "hip.R/flex": 40,
+     "knee.R/flex": 45,
+     "hip.R/rot": 15
+    },
+    {
+     "hip.R/flex": 30,
+     "knee.R/flex": 10,
+     "hip.R/rot": 15
+    }
+   ],
+   "conditions": [
+    "lcl-plc"
+   ],
+   "view": [
+    -1,
+    0.12,
+    0.2
+   ],
+   "refs": [
+    "Jakob RP, Hassler H, Staeubli HU. Observations on rotatory instability of the lateral compartment of the knee: experimental studies on the functional anatomy and the pathomechanism of the true and the reversed pivot shift sign. Acta Orthop Scand Suppl 1981;191:1-32",
+    "LaPrade RF, Wentorf F. Diagnosis and treatment of posterolateral knee injuries. Clin Orthop Relat Res 2002;(402):110-121"
+   ],
+   "en": {
+    "name": "Reverse pivot shift test",
+    "aka": "Jakob test",
+    "purpose": "Posterolateral rotatory instability (posterolateral corner)",
+    "how": [
+     "Patient on the back, relaxed; the examiner holds the leg with the knee bent about 90°",
+     "The foot is turned outward and a valgus push is applied at the knee",
+     "The knee is slowly straightened"
+    ],
+    "positive": "Around 20 to 30° from full extension, the outer tibial plateau, which had slipped backward, jumps forward into place with a clunk",
+    "notes": [
+     "Specific but not very sensitive; positive in some normal lax knees, so compare with the other side",
+     "The model shows the knee straightening with the thigh turned out; it cannot show the tibia reducing"
+    ]
+   },
+   "fr": {
+    "name": "Pivot shift inversé",
+    "aka": "Test de Jakob",
+    "purpose": "Instabilité rotatoire postéro-latérale (point d'angle postéro-latéral)",
+    "how": [
+     "Patient sur le dos, détendu ; l'examinateur tient la jambe genou fléchi à 90° environ",
+     "Le pied est tourné vers l'extérieur et une poussée en valgus est appliquée au genou",
+     "Le genou est lentement étendu"
+    ],
+    "positive": "Vers 20 à 30° de l'extension complète, le plateau tibial latéral, subluxé en arrière, se réduit brusquement vers l'avant avec un ressaut",
+    "notes": [
+     "Spécifique mais peu sensible ; positif chez certains genoux laxes normaux, donc comparer avec l'autre côté",
+     "Le modèle montre l'extension du genou cuisse tournée en dehors ; il ne peut pas montrer la réduction du tibia"
+    ]
+   }
+  },
+  {
+   "id": "quadriceps-active",
+   "level": 3,
+   "tested": [
+    "Posterior cruciate ligament"
+   ],
+   "involved": [
+    "Rectus femoris",
+    "Vastus intermedius"
+   ],
+   "marks": [
+    "Tibial tuberosity"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 85
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "pcl-tear"
+   ],
+   "view": [
+    -1,
+    0.15,
+    0.15
+   ],
+   "refs": [
+    "Daniel DM et al. Use of the quadriceps active test to diagnose posterior cruciate-ligament disruption and measure posterior laxity of the knee. J Bone Joint Surg Am 1988;70:386-391",
+    "Kopkow C et al. Physical examination tests for the diagnosis of posterior cruciate ligament rupture: a systematic review. J Orthop Sports Phys Ther 2013;43:804-813",
+    "Rubinstein RA et al. The accuracy of the clinical examination in the setting of posterior cruciate ligament injuries. Am J Sports Med 1994;22:550-557"
+   ],
+   "en": {
+    "name": "Quadriceps active test",
+    "aka": "Daniel test",
+    "purpose": "Posterior cruciate ligament",
+    "how": [
+     "Patient on the back, hip 45°, knee 90°, foot flat and held on the table by the examiner",
+     "Look from the side: with a PCL tear, the tibia sags back",
+     "The patient gently tries to slide the foot down the table, contracting the quadriceps, without lifting it"
+    ],
+    "positive": "The tibia moves forward from its sagged position (2 mm or more) as the quadriceps contracts: PCL tear",
+    "notes": [
+     "Very specific; useful when the posterior drawer is hard to read, and it avoids mistaking a sagged tibia for a positive anterior drawer",
+     "The model shows only the position and a small contraction: the tibia cannot glide"
+    ]
+   },
+   "fr": {
+    "name": "Test actif du quadriceps",
+    "aka": "Test de Daniel",
+    "purpose": "Ligament croisé postérieur",
+    "how": [
+     "Patient sur le dos, hanche à 45°, genou à 90°, pied à plat maintenu sur la table par l'examinateur",
+     "Regarder de profil : en cas de rupture du LCP, le tibia s'affaisse en arrière",
+     "Le patient essaie doucement de faire glisser le pied vers le bout de la table en contractant le quadriceps, sans le soulever"
+    ],
+    "positive": "Le tibia avance depuis sa position affaissée (2 mm ou plus) quand le quadriceps se contracte : rupture du LCP",
+    "notes": [
+     "Très spécifique ; utile quand le tiroir postérieur est difficile à interpréter, et il évite de prendre un tibia affaissé pour un tiroir antérieur",
+     "Le modèle ne montre que la position et une petite contraction : le tibia ne peut pas glisser"
+    ]
+   }
+  },
+  {
+   "id": "ottawa-knee",
+   "level": 1,
+   "tested": [],
+   "involved": [],
+   "marks": [
+    "Head of fibula",
+    "Apex of patella"
+   ],
+   "frames": [],
+   "conditions": [
+    "tibial-plateau-fracture",
+    "acl-tear",
+    "pcl-tear"
+   ],
+   "view": [
+    -0.55,
+    0.2,
+    0.8
+   ],
+   "refs": [
+    "Stiell IG et al. Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 1996;275:611-615",
+    "Bachmann LM et al. The accuracy of the Ottawa knee rule to rule out knee fractures: a systematic review. Ann Intern Med 2004;140:121-124"
+   ],
+   "en": {
+    "name": "Ottawa knee rules",
+    "aka": "",
+    "purpose": "Who needs an X-ray after an acute knee injury",
+    "how": [
+     "Ask the age, and whether the patient could take 4 steps right after the injury",
+     "Press on the head of the fibula and on the kneecap",
+     "Ask the patient to bend the knee, then to take 4 steps"
+    ],
+    "positive": "X-ray if any one is present: age 55 or over; tenderness at the head of the fibula; isolated tenderness of the kneecap (no other bone of the knee tender); unable to bend the knee to 90°; unable to take 4 steps both right after the injury and when examined",
+    "notes": [
+     "Sensitivity close to 100% for fractures: a negative rule safely avoids an X-ray",
+     "Not reliable with intoxication, altered consciousness or several injuries"
+    ]
+   },
+   "fr": {
+    "name": "Règles d'Ottawa du genou",
+    "aka": "",
+    "purpose": "Qui a besoin d'une radiographie après un traumatisme aigu du genou",
+    "how": [
+     "Demander l'âge, et si le patient a pu faire 4 pas juste après l'accident",
+     "Palper la tête de la fibula et la patella",
+     "Demander au patient de fléchir le genou, puis de faire 4 pas"
+    ],
+    "positive": "Radiographie si l'un des critères est présent : âge de 55 ans ou plus ; douleur à la palpation de la tête de la fibula ; douleur isolée de la patella (aucun autre os du genou douloureux) ; flexion impossible jusqu'à 90° ; impossible de faire 4 pas juste après l'accident et à l'examen",
+    "notes": [
+     "Sensibilité proche de 100 % pour les fractures : une règle négative évite sans risque la radiographie",
+     "Non fiables en cas d'intoxication, de trouble de la conscience ou de lésions multiples"
     ]
    }
   }

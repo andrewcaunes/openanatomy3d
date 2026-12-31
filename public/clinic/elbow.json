@@ -1,0 +1,2103 @@
+{
+ "region": {
+  "id": "elbow",
+  "en": "Elbow",
+  "fr": "Coude",
+  "domain": "msk",
+  "limb": {
+   "segs": [
+    "forearm.R",
+    "hand.R"
+   ],
+   "tip": 0.08,
+   "above": 0.4,
+   "follow": "forearm.R",
+   "bones": "humerus|radius|ulna|carpal|finger|thumb|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate"
+  },
+  "bones": "limb"
+ },
+ "conditions": [
+  {
+   "id": "lateral-epicondylalgia",
+   "level": 1,
+   "affected": [
+    "Extensor carpi radialis brevis"
+   ],
+   "involved": [
+    "Extensor carpi radialis longus",
+    "Extensor digitorum",
+    "Radial collateral ligament",
+    "Annular ligament of radius"
+   ],
+   "marks": [
+    "Lateral epicondyle of humerus",
+    "Head of radius"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "wrist.R/flex": -45
+     },
+     {
+      "wrist.R/flex": -45
+     },
+     {
+      "wrist.R/flex": 70
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2,
+     3
+    ],
+    "en": "Lifting the hand against resistance (wrist extension, as when gripping and lifting with the palm down) loads the extensor carpi radialis brevis at its origin on the lateral epicondyle; stretching it (wrist flexion with the elbow straight) hurts too. The model cannot turn the forearm palm down (pronation).",
+    "fr": "Relever la main contre résistance (extension du poignet, comme pour saisir et soulever paume vers le bas) met en charge le court extenseur radial du carpe à son insertion sur l'épicondyle latéral ; l'étirer (flexion du poignet coude tendu) est douloureux aussi. Le modèle ne peut pas tourner l'avant-bras paume vers le bas (pronation)."
+   },
+   "refs": [
+    "Lucado AM et al. Lateral elbow pain and muscle function impairments: clinical practice guidelines. J Orthop Sports Phys Ther 2022;52:CPG1-CPG111",
+    "Bisset L et al. Mobilisation with movement and exercise, corticosteroid injection, or wait and see for tennis elbow: randomised trial. BMJ 2006;333:939",
+    "Coombes BK, Bisset L, Brooks P, Khan A, Vicenzino B. Effect of corticosteroid injection, physiotherapy, or both on clinical outcomes in patients with unilateral lateral epicondylalgia: a randomized controlled trial. JAMA 2013;309:461-469",
+    "Coombes BK, Bisset L, Vicenzino B. Efficacy and safety of corticosteroid injections and other injections for management of tendinopathy: a systematic review of randomised controlled trials. Lancet 2010;376:1751-1767",
+    "Shiri R et al. Prevalence and determinants of lateral and medial epicondylitis: a population study. Am J Epidemiol 2006;164:1065-1074"
+   ],
+   "en": {
+    "name": "Lateral epicondylalgia",
+    "aka": "Tennis elbow, lateral elbow tendinopathy (formerly 'epicondylitis')",
+    "summary": "A tendinopathy of the common extensor origin on the lateral epicondyle, mainly the extensor carpi radialis brevis (ECRB). It is a degenerative, failed-healing process rather than an inflammation. It affects 1 to 3% of adults, mostly between 35 and 55, usually in the dominant arm, and far more often from manual work than from tennis. It usually gets better on its own within a year, and education with progressive loading is the core of treatment.",
+    "sections": {
+     "causes": [
+      "Repeated or forceful gripping and wrist extension: manual work, tools, computer mouse, racket sports with poor technique",
+      "Age 35 to 55, smoking, obesity, a sudden increase in load",
+      "Associated factors: neck or upper back problems, central pain sensitisation in long-standing cases"
+     ],
+     "symptoms": [
+      "Pain on the outside of the elbow, sometimes spreading down the back of the forearm",
+      "Worse on gripping, lifting a cup or a kettle with the palm down, shaking hands, turning a key",
+      "Grip feels weak; little or no night pain, no pins and needles"
+     ],
+     "exam": [
+      "Tenderness on or just in front of the lateral epicondyle (ECRB origin)",
+      "Pain on resisted wrist extension (Cozen) or resisted middle-finger extension (Maudsley), and on passive stretch (Mill)",
+      "Pain-free grip strength with the elbow straight, compared with the other side and with the elbow bent: the best measure to follow",
+      "Screen the neck (C6-C7), the radial tunnel and elbow stability"
+     ],
+     "imaging": [
+      "Not needed for the diagnosis",
+      "Ultrasound (thickened, hypoechoic tendon, tears, new vessels) or MRI only if the diagnosis is unclear or before surgery",
+      "X-ray if trauma, locking, or to look for arthritis"
+     ],
+     "differential": [
+      "Radial tunnel syndrome (posterior interosseous nerve): pain 4 to 5 cm lower, over the supinator",
+      "Cervical radiculopathy C6-C7",
+      "Radiocapitellar arthritis, synovial plica, osteochondritis dissecans of the capitulum (adolescent)",
+      "Posterolateral rotatory instability (after a dislocation or repeated injections)"
+     ],
+     "treatment": [
+      "Education: a self-limiting tendon problem, adjust load (not complete rest), grip with the palm up, larger tool handles",
+      "Progressive loading of the wrist extensors: isometrics if very painful, then slow isotonic (concentric and eccentric) exercise, then grip and functional strength",
+      "Mobilisation with movement (Mulligan lateral glide) and manual therapy for short-term pain relief; treat the neck and upper back if involved",
+      "Counterforce brace or wrist splint for short-term relief; shockwave or laser have weak evidence",
+      "Corticosteroid injection: quick relief at 6 weeks but worse results and more recurrences at 1 year; PRP: uncertain",
+      "Surgery (release or debridement of the ECRB) only after 6 to 12 months of well-conducted treatment"
+     ],
+     "redflags": [
+      "Elbow swelling, locking or loss of movement: joint problem, not a tendinopathy",
+      "Pins and needles, weakness of finger or wrist extension: nerve (radial tunnel, C7)",
+      "Hot swollen joint, fever, history of cancer",
+      "Trauma with immediate pain and bruising"
+     ],
+     "prognosis": "Most people recover within 6 to 12 months whatever the treatment (80 to 90% at 1 year), but symptoms can recur and a minority last for years, especially with heavy manual work, high pain at the start or after corticosteroid injection."
+    },
+    "case": "A 46-year-old plasterer has had pain on the outside of his right elbow for 3 months. It hurts when he lifts a full bucket or a coffee cup, and when he shakes hands. There is no swelling, the elbow moves fully, and he has no pins and needles in the hand."
+   },
+   "fr": {
+    "name": "Épicondylalgie latérale",
+    "aka": "Tennis elbow, tendinopathie des épicondyliens latéraux (anciennement « épicondylite »)",
+    "summary": "Une tendinopathie de l'insertion commune des extenseurs sur l'épicondyle latéral, surtout du court extenseur radial du carpe (ECRB). C'est un processus dégénératif, une cicatrisation qui échoue, plutôt qu'une inflammation. Elle touche 1 à 3 % des adultes, surtout entre 35 et 55 ans, en général du côté dominant, et bien plus souvent à cause du travail manuel que du tennis. Elle guérit le plus souvent seule en moins d'un an, et l'éducation associée à une mise en charge progressive est le cœur du traitement.",
+    "sections": {
+     "causes": [
+      "Préhension et extension du poignet répétées ou en force : travail manuel, outils, souris d'ordinateur, sports de raquette avec un mauvais geste",
+      "Âge de 35 à 55 ans, tabac, obésité, augmentation brutale de la charge",
+      "Facteurs associés : troubles cervicaux ou thoraciques hauts, sensibilisation centrale dans les formes anciennes"
+     ],
+     "symptoms": [
+      "Douleur à la face latérale du coude, parfois irradiant à la face postérieure de l'avant-bras",
+      "Aggravée par la préhension, en soulevant une tasse ou une bouilloire paume vers le bas, en serrant la main, en tournant une clé",
+      "Sensation de faiblesse de la poigne ; peu ou pas de douleur nocturne, pas de fourmillements"
+     ],
+     "exam": [
+      "Douleur à la palpation sur ou juste en avant de l'épicondyle latéral (insertion de l'ECRB)",
+      "Douleur à l'extension contrariée du poignet (Cozen) ou du majeur (Maudsley), et à l'étirement passif (Mill)",
+      "Force de préhension sans douleur coude tendu, comparée à l'autre côté et au coude fléchi : la meilleure mesure de suivi",
+      "Dépister le rachis cervical (C6-C7), le tunnel radial et la stabilité du coude"
+     ],
+     "imaging": [
+      "Inutile pour le diagnostic",
+      "Échographie (tendon épaissi, hypoéchogène, fissures, néovaisseaux) ou IRM seulement si le diagnostic est douteux ou avant une chirurgie",
+      "Radiographie en cas de traumatisme, de blocage, ou pour rechercher une arthrose"
+     ],
+     "differential": [
+      "Syndrome du tunnel radial (nerf interosseux postérieur) : douleur 4 à 5 cm plus bas, sur le supinateur",
+      "Radiculopathie cervicale C6-C7",
+      "Arthrose huméro-radiale, plica synoviale, ostéochondrite disséquante du capitulum (adolescent)",
+      "Instabilité postéro-latérale rotatoire (après une luxation ou des infiltrations répétées)"
+     ],
+     "treatment": [
+      "Éducation : un problème tendineux qui guérit seul, adapter la charge (pas de repos complet), saisir paume vers le haut, grossir les manches d'outils",
+      "Renforcement progressif des extenseurs du poignet : isométrique si très douloureux, puis isotonique lent (concentrique et excentrique), puis préhension et force fonctionnelle",
+      "Mobilisation avec mouvement (glissement latéral de Mulligan) et thérapie manuelle pour l'antalgie à court terme ; traiter le rachis cervical et thoracique s'il participe",
+      "Bracelet épicondylien ou attelle de poignet pour un soulagement à court terme ; ondes de choc et laser : preuves faibles",
+      "Infiltration de corticoïdes : soulagement rapide à 6 semaines mais résultats moins bons et plus de récidives à 1 an ; PRP : incertain",
+      "Chirurgie (désinsertion ou débridement de l'ECRB) seulement après 6 à 12 mois de traitement bien conduit"
+     ],
+     "redflags": [
+      "Gonflement du coude, blocage ou perte de mobilité : atteinte articulaire, pas une tendinopathie",
+      "Fourmillements, faiblesse de l'extension des doigts ou du poignet : atteinte nerveuse (tunnel radial, C7)",
+      "Articulation chaude et gonflée, fièvre, antécédent de cancer",
+      "Traumatisme avec douleur immédiate et ecchymose"
+     ],
+     "prognosis": "La plupart guérissent en 6 à 12 mois quel que soit le traitement (80 à 90 % à 1 an), mais les récidives sont possibles et une minorité dure des années, surtout en cas de travail manuel lourd, de douleur initiale forte ou après une infiltration de corticoïdes."
+    },
+    "case": "Un plâtrier de 46 ans a mal à la face latérale du coude droit depuis 3 mois. Il a mal en soulevant un seau plein ou une tasse de café, et quand il serre la main. Le coude n'est pas gonflé, la mobilité est complète, et il n'a aucun fourmillement dans la main."
+   },
+   "tests": [
+    "cozen",
+    "mill",
+    "maudsley"
+   ]
+  },
+  {
+   "id": "medial-epicondylalgia",
+   "level": 2,
+   "affected": [
+    "Flexor carpi radialis",
+    "Humeral head of pronator teres"
+   ],
+   "involved": [
+    "Humeral head of flexor carpi ulnaris",
+    "Palmaris longus",
+    "Flexor digitorum superficialis",
+    "Ulnar collateral ligament",
+    "Ulnar nerve"
+   ],
+   "marks": [
+    "Medial epicondyle of humerus"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "wrist.R/flex": 60
+     },
+     {
+      "wrist.R/flex": 60
+     },
+     {
+      "wrist.R/flex": -60
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2,
+     3
+    ],
+    "en": "Flexing the wrist against resistance (and pronating the forearm) loads the common flexor-pronator origin on the medial epicondyle; stretching it (wrist extension with the elbow straight) hurts too.",
+    "fr": "Fléchir le poignet contre résistance (et mettre l'avant-bras en pronation) met en charge l'insertion commune des fléchisseurs-pronateurs sur l'épicondyle médial ; l'étirer (extension du poignet coude tendu) est douloureux aussi."
+   },
+   "refs": [
+    "Amin NH, Kumar NS, Schickendantz MS. Medial epicondylitis: evaluation and management. J Am Acad Orthop Surg 2015;23:348-355",
+    "Shiri R et al. Prevalence and determinants of lateral and medial epicondylitis: a population study. Am J Epidemiol 2006;164:1065-1074",
+    "O'Driscoll SW, Lawton RL, Smith AM. The 'moving valgus stress test' for medial collateral ligament tears of the elbow. Am J Sports Med 2005;33:231-239",
+    "Zwerus EL et al. Physical examination of the elbow, what is the evidence? A systematic literature review. Br J Sports Med 2018;52:1253-1260"
+   ],
+   "en": {
+    "name": "Medial epicondylalgia",
+    "aka": "Golfer's elbow, medial elbow tendinopathy (formerly 'epitrochleitis')",
+    "summary": "A tendinopathy of the common flexor-pronator origin on the medial epicondyle, mainly pronator teres and flexor carpi radialis. It is 3 to 7 times less common than lateral epicondylalgia and has the same failed-healing nature. Manual workers are more affected than golfers. The ulnar nerve runs just behind the epicondyle and is often irritated too, and in throwing athletes the ulnar collateral ligament must be checked.",
+    "sections": {
+     "causes": [
+      "Repeated forceful gripping, wrist flexion and pronation: manual work (builders, butchers), tools",
+      "Sports: golf, throwing, racket sports (forehand), climbing",
+      "Age 40 to 60, smoking, obesity, diabetes"
+     ],
+     "symptoms": [
+      "Pain on the inside of the elbow, spreading down the front of the forearm",
+      "Worse on gripping, lifting with the palm up, swinging, throwing",
+      "Pins and needles in the little and ring fingers if the ulnar nerve is involved"
+     ],
+     "exam": [
+      "Tenderness just below and in front of the medial epicondyle",
+      "Pain on resisted wrist flexion and forearm pronation, and on passive stretch (wrist and fingers extended, elbow straight, palm up)",
+      "Pain-free grip strength",
+      "Check the ulnar nerve (Tinel at the elbow, elbow flexion test) and the ulnar collateral ligament (valgus stress, moving valgus stress test) in throwers"
+     ],
+     "imaging": [
+      "Not needed for the diagnosis",
+      "Ultrasound or MRI if the diagnosis is unclear or the ligament may be torn",
+      "X-ray if trauma, or in a young thrower (medial epicondyle apophysis)"
+     ],
+     "differential": [
+      "Ulnar collateral ligament injury (throwers, valgus pain)",
+      "Cubital tunnel syndrome",
+      "Medial epicondyle apophysitis or avulsion in adolescents ('little league elbow')",
+      "Cervical radiculopathy C8-T1",
+      "Elbow arthritis"
+     ],
+     "treatment": [
+      "Education and load management, as for lateral epicondylalgia",
+      "Progressive loading of the wrist flexors and pronators: isometrics, then slow isotonic and eccentric exercise, then grip and sport-specific strength",
+      "Technique review (golf swing, throwing mechanics), proximal strength (shoulder, trunk) for athletes",
+      "Treat the ulnar nerve if involved: avoid prolonged elbow flexion and leaning on the elbow, nerve gliding",
+      "Corticosteroid injection gives only short-term relief; surgery (debridement and repair) rarely, after 6 to 12 months"
+     ],
+     "redflags": [
+      "Pins and needles with weakness or wasting of the hand muscles: ulnar neuropathy",
+      "Acute pop and medial pain while throwing: ulnar collateral ligament tear",
+      "Swelling, locking, loss of extension",
+      "Fever, hot joint"
+     ],
+     "prognosis": "Most cases settle within 6 to 12 months with load management and exercise. Associated ulnar nerve symptoms make recovery slower and less complete."
+    },
+    "case": "A 52-year-old butcher has had pain on the inside of his right elbow for 2 months. It is worse when he grips a knife and pulls through meat, and when he carries a crate palm up. Pressing just in front of the bony point on the inside of the elbow reproduces the pain; there are no pins and needles."
+   },
+   "fr": {
+    "name": "Épicondylalgie médiale",
+    "aka": "Épitrochléalgie, golfer's elbow, tendinopathie des épicondyliens médiaux (anciennement « épitrochléite »)",
+    "summary": "Une tendinopathie de l'insertion commune des fléchisseurs-pronateurs sur l'épicondyle médial (épitrochlée), surtout du rond pronateur et du fléchisseur radial du carpe. Elle est 3 à 7 fois moins fréquente que l'épicondylalgie latérale et de même nature (cicatrisation qui échoue). Les travailleurs manuels sont plus touchés que les golfeurs. Le nerf ulnaire passe juste derrière l'épicondyle médial et est souvent irrité aussi ; chez le lanceur, il faut vérifier le ligament collatéral ulnaire.",
+    "sections": {
+     "causes": [
+      "Préhension en force, flexion du poignet et pronation répétées : travail manuel (maçons, bouchers), outils",
+      "Sports : golf, lancers, sports de raquette (coup droit), escalade",
+      "Âge de 40 à 60 ans, tabac, obésité, diabète"
+     ],
+     "symptoms": [
+      "Douleur à la face médiale du coude, irradiant à la face antérieure de l'avant-bras",
+      "Aggravée par la préhension, le port de charges paume vers le haut, le swing, le lancer",
+      "Fourmillements des quatrième et cinquième doigts si le nerf ulnaire est touché"
+     ],
+     "exam": [
+      "Douleur à la palpation juste sous et en avant de l'épicondyle médial",
+      "Douleur à la flexion contrariée du poignet et à la pronation contrariée, et à l'étirement passif (poignet et doigts en extension, coude tendu, paume vers le haut)",
+      "Force de préhension sans douleur",
+      "Examiner le nerf ulnaire (Tinel au coude, test de flexion du coude) et le ligament collatéral ulnaire (valgus forcé, moving valgus stress test) chez le lanceur"
+     ],
+     "imaging": [
+      "Inutile pour le diagnostic",
+      "Échographie ou IRM si le diagnostic est douteux ou si le ligament peut être rompu",
+      "Radiographie en cas de traumatisme, ou chez le jeune lanceur (apophyse de l'épicondyle médial)"
+     ],
+     "differential": [
+      "Lésion du ligament collatéral ulnaire (lanceurs, douleur en valgus)",
+      "Syndrome du tunnel cubital",
+      "Apophysite ou arrachement de l'épicondyle médial chez l'adolescent (« little league elbow »)",
+      "Radiculopathie cervicale C8-T1",
+      "Arthrose du coude"
+     ],
+     "treatment": [
+      "Éducation et gestion de la charge, comme pour l'épicondylalgie latérale",
+      "Renforcement progressif des fléchisseurs du poignet et des pronateurs : isométrique, puis isotonique lent et excentrique, puis préhension et force spécifique au sport",
+      "Correction du geste (swing, mécanique du lancer), renforcement proximal (épaule, tronc) chez le sportif",
+      "Traiter le nerf ulnaire s'il participe : éviter la flexion prolongée du coude et l'appui sur le coude, mobilisations neuro-méningées (glissements nerveux)",
+      "L'infiltration de corticoïdes ne soulage qu'à court terme ; chirurgie (débridement et réinsertion) rarement, après 6 à 12 mois"
+     ],
+     "redflags": [
+      "Fourmillements avec faiblesse ou amyotrophie des muscles de la main : neuropathie ulnaire",
+      "Craquement aigu et douleur médiale pendant un lancer : rupture du ligament collatéral ulnaire",
+      "Gonflement, blocage, perte d'extension",
+      "Fièvre, articulation chaude"
+     ],
+     "prognosis": "La plupart des cas guérissent en 6 à 12 mois avec la gestion de la charge et l'exercice. Une atteinte associée du nerf ulnaire ralentit la récupération et la rend moins complète."
+    },
+    "case": "Un boucher de 52 ans a mal à la face médiale du coude droit depuis 2 mois. C'est pire quand il serre son couteau pour trancher la viande et quand il porte une caisse paumes vers le haut. Appuyer juste en avant de la saillie osseuse du bord interne du coude reproduit la douleur ; il n'a pas de fourmillements."
+   },
+   "tests": [
+    "resisted-wrist-flexion",
+    "moving-valgus"
+   ]
+  },
+  {
+   "id": "cubital-tunnel",
+   "level": 2,
+   "affected": [
+    "Ulnar nerve"
+   ],
+   "involved": [
+    "Humeral head of flexor carpi ulnaris",
+    "Ulnar head of flexor carpi ulnaris",
+    "Muscular branches of ulnar nerve",
+    "Set of dorsal interossei of hand",
+    "Abductor digiti minimi of hand",
+    "Oblique head of adductor pollicis"
+   ],
+   "marks": [
+    "Medial epicondyle of humerus",
+    "Olecranon"
+   ],
+   "view": [
+    0.8,
+    0.3,
+    -0.5
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "elbow.R/flex": 140,
+      "wrist.R/flex": -40
+     },
+     {
+      "elbow.R/flex": 140,
+      "wrist.R/flex": -40
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Bending the elbow fully stretches the ulnar nerve by several millimetres and raises the pressure in the cubital tunnel behind the medial epicondyle: holding the phone, sleeping with the arm bent or leaning on the elbow brings on the tingling.",
+    "fr": "Fléchir complètement le coude étire le nerf ulnaire de plusieurs millimètres et augmente la pression dans le tunnel cubital, derrière l'épicondyle médial : tenir le téléphone, dormir le bras plié ou s'appuyer sur le coude déclenche les fourmillements."
+   },
+   "refs": [
+    "Palmer BA, Hughes TB. Cubital tunnel syndrome. J Hand Surg Am 2010;35:153-163",
+    "Caliandro P et al. Treatment for ulnar neuropathy at the elbow. Cochrane Database Syst Rev 2016;11:CD006839",
+    "Novak CB, Lee GW, Mackinnon SE, Lay L. Provocative testing for cubital tunnel syndrome. J Hand Surg Am 1994;19:817-820",
+    "Goldman SB, Brininger TL, Schrader JW, Koceja DM. A review of clinical tests and signs for the assessment of ulnar neuropathy. J Hand Ther 2009;22:209-219"
+   ],
+   "en": {
+    "name": "Cubital tunnel syndrome",
+    "aka": "Ulnar neuropathy at the elbow",
+    "summary": "Compression and traction of the ulnar nerve at the elbow, behind the medial epicondyle, under the cubital tunnel retinaculum (Osborne's ligament) and between the two heads of flexor carpi ulnaris. It is the second most common nerve entrapment of the upper limb after carpal tunnel syndrome. It causes pins and needles in the little and ring fingers and, later, weakness and wasting of the small muscles of the hand.",
+    "sections": {
+     "causes": [
+      "Prolonged or repeated elbow flexion (phone, sleeping with the arms bent), leaning on the elbow (desk, car window)",
+      "Nerve slipping over the epicondyle (subluxation), old fracture with cubitus valgus ('tardy ulnar palsy'), elbow arthritis, ganglion",
+      "Diabetes, manual work with tools, throwing sports"
+     ],
+     "symptoms": [
+      "Pins and needles and numbness in the little finger and the ulnar half of the ring finger, often at night or with the elbow bent",
+      "Numbness also on the back of the ulnar side of the hand (dorsal branch): this points to the elbow rather than the wrist",
+      "Clumsiness, weak pinch and grip; aching on the inside of the elbow"
+     ],
+     "exam": [
+      "Tinel at the cubital tunnel; elbow flexion test (with pressure on the nerve, the most sensitive)",
+      "Sensation of the little finger and the ulnar side of the back of the hand",
+      "Strength of the interossei (finger spreading), adductor pollicis (Froment sign), flexor digitorum profundus of the little finger",
+      "Wasting of the first dorsal interosseous; little finger held away (Wartenberg sign); clawing of the ring and little fingers in severe cases",
+      "Palpate for the nerve slipping when the elbow bends; screen the neck (C8) and the thoracic outlet"
+     ],
+     "imaging": [
+      "Nerve conduction studies and EMG (in France, ENMG): slowing across the elbow, confirm the site and the severity",
+      "Ultrasound: thickened nerve at the epicondyle, subluxation, ganglion",
+      "X-ray if old trauma, deformity or arthritis"
+     ],
+     "differential": [
+      "Ulnar nerve compression at the wrist (Guyon canal): no numbness on the back of the hand",
+      "C8 radiculopathy, thoracic outlet syndrome (inner forearm numb too)",
+      "Medial epicondylalgia",
+      "Motor neuron disease (wasting without sensory loss), polyneuropathy"
+     ],
+     "treatment": [
+      "Mild to moderate: education first: avoid prolonged elbow flexion and leaning on the elbow, phone headset, keyboard set-up",
+      "Night splint or a towel round the elbow to keep it straighter (about 45° of flexion) for 3 months",
+      "Nerve gliding exercises (limited evidence), strength and dexterity work for the hand",
+      "Surgery if conservative care fails or with weakness or wasting: simple decompression is as effective as anterior transposition and has fewer complications",
+      "After surgery: early movement, scar care, progressive strengthening"
+     ],
+     "redflags": [
+      "Wasting or weakness of the hand muscles: do not wait, refer for nerve studies and surgery",
+      "Rapid progression, symptoms in both arms or legs: think of the neck (myelopathy) or a neurological disease",
+      "Wasting without sensory loss: motor neuron disease"
+     ],
+     "prognosis": "Mild cases often improve within a few months with position changes and a night splint. Once there is muscle wasting, recovery after surgery is slower and often incomplete, especially in older patients."
+    },
+    "case": "A 38-year-old call-centre worker wakes at night with numb little and ring fingers of his right hand. The numbness also covers the back of the hand on the little-finger side. Holding the phone to his ear brings it on, and he has started dropping coins."
+   },
+   "fr": {
+    "name": "Syndrome du tunnel cubital",
+    "aka": "Neuropathie ulnaire au coude, syndrome de la gouttière épitrochléo-olécrânienne",
+    "summary": "Une compression et une traction du nerf ulnaire au coude, derrière l'épicondyle médial, sous le rétinaculum du tunnel cubital (ligament d'Osborne) et entre les deux chefs du fléchisseur ulnaire du carpe. C'est le deuxième syndrome canalaire du membre supérieur après le syndrome du canal carpien. Il donne des fourmillements des quatrième et cinquième doigts puis, plus tard, une faiblesse et une amyotrophie des petits muscles de la main.",
+    "sections": {
+     "causes": [
+      "Flexion du coude prolongée ou répétée (téléphone, sommeil bras pliés), appui sur le coude (bureau, portière de voiture)",
+      "Luxation du nerf en avant de l'épicondyle médial, séquelle de fracture avec cubitus valgus (paralysie ulnaire tardive), arthrose du coude, kyste",
+      "Diabète, travail manuel avec outils, sports de lancer"
+     ],
+     "symptoms": [
+      "Fourmillements et engourdissement du cinquième doigt et de la moitié ulnaire du quatrième, souvent la nuit ou coude fléchi",
+      "Engourdissement aussi du dos de la main côté ulnaire (branche dorsale) : cela oriente vers le coude plutôt que le poignet",
+      "Maladresse, pince et poigne faibles ; douleur sourde à la face médiale du coude"
+     ],
+     "exam": [
+      "Tinel au tunnel cubital ; test de flexion du coude (associé à une pression sur le nerf, le plus sensible)",
+      "Sensibilité du cinquième doigt et du bord ulnaire du dos de la main",
+      "Force des interosseux (écartement des doigts), de l'adducteur du pouce (signe de Froment), du fléchisseur profond du cinquième doigt",
+      "Amyotrophie du premier interosseux dorsal ; cinquième doigt en abduction (signe de Wartenberg) ; griffe ulnaire des quatrième et cinquième doigts dans les formes sévères",
+      "Palper une luxation du nerf à la flexion du coude ; dépister le rachis cervical (C8) et le défilé thoraco-brachial"
+     ],
+     "imaging": [
+      "ENMG (électroneuromyogramme) : ralentissement de la conduction au coude, confirme le site et la gravité",
+      "Échographie : nerf épaissi au niveau de l'épicondyle, luxation, kyste",
+      "Radiographie si traumatisme ancien, déformation ou arthrose"
+     ],
+     "differential": [
+      "Compression du nerf ulnaire au poignet (canal de Guyon) : pas d'engourdissement du dos de la main",
+      "Radiculopathie C8, syndrome du défilé thoraco-brachial (face médiale de l'avant-bras engourdie aussi)",
+      "Épicondylalgie médiale",
+      "Sclérose latérale amyotrophique (amyotrophie sans trouble sensitif), polyneuropathie"
+     ],
+     "treatment": [
+      "Formes légères à modérées : d'abord l'éducation : éviter la flexion prolongée du coude et l'appui sur le coude, kit mains libres, poste de travail",
+      "Attelle de nuit ou serviette enroulée autour du coude pour le garder plus tendu (environ 45° de flexion) pendant 3 mois",
+      "Mobilisations neurodynamiques en glissement (preuves limitées), travail de force et de dextérité de la main",
+      "Chirurgie si échec du traitement conservateur ou en cas de déficit moteur ou d'amyotrophie : la neurolyse simple est aussi efficace que la transposition antérieure, avec moins de complications",
+      "Après chirurgie : mobilisation précoce, soins de la cicatrice, renforcement progressif"
+     ],
+     "redflags": [
+      "Amyotrophie ou déficit des muscles de la main : ne pas attendre, adresser pour ENMG et avis chirurgical",
+      "Aggravation rapide, atteinte des deux bras ou des jambes : penser au rachis cervical (myélopathie) ou à une maladie neurologique",
+      "Amyotrophie sans trouble sensitif : sclérose latérale amyotrophique"
+     ],
+     "prognosis": "Les formes légères s'améliorent souvent en quelques mois en changeant les positions et avec une attelle de nuit. Une fois l'amyotrophie installée, la récupération après chirurgie est plus lente et souvent incomplète, surtout chez le sujet âgé."
+    },
+    "case": "Un téléconseiller de 38 ans se réveille la nuit avec les quatrième et cinquième doigts de la main droite engourdis. L'engourdissement touche aussi le dos de la main du côté du petit doigt. Tenir le téléphone à l'oreille le déclenche, et il commence à laisser tomber les pièces de monnaie."
+   },
+   "tests": [
+    "elbow-flexion-test",
+    "tinel-elbow"
+   ]
+  },
+  {
+   "id": "distal-biceps-rupture",
+   "level": 3,
+   "affected": [
+    "Long head of biceps brachii",
+    "Short head of biceps brachii"
+   ],
+   "involved": [
+    "Bicipitoradial bursa",
+    "Brachialis",
+    "Supinator",
+    "Lateral antebrachial cutaneous nerve"
+   ],
+   "marks": [
+    "Radial tuberosity"
+   ],
+   "view": [
+    -0.45,
+    0.2,
+    0.87
+   ],
+   "move": {
+    "frames": [
+     {
+      "elbow.R/flex": 90
+     },
+     {
+      "elbow.R/flex": 90
+     },
+     {
+      "elbow.R/flex": 25
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "The typical mechanism: a heavy load forces the bent, palm-up elbow straight while the biceps is contracting (an eccentric load, like catching a falling wardrobe). The tendon pulls off the radial tuberosity.",
+    "fr": "Le mécanisme typique : une lourde charge force le coude fléchi, paume vers le haut, en extension pendant que le biceps se contracte (une charge excentrique, comme retenir une armoire qui tombe). Le tendon s'arrache de la tubérosité radiale."
+   },
+   "refs": [
+    "O'Driscoll SW, Goncalves LB, Dietz P. The hook test for distal biceps tendon avulsion. Am J Sports Med 2007;35:1865-1869",
+    "Safran MR, Graham SM. Distal biceps tendon ruptures: incidence, demographics, and the effect of smoking. Clin Orthop Relat Res 2002;(404):275-283",
+    "Freeman CR et al. Nonoperative treatment of distal biceps tendon ruptures compared with a historical control group. J Bone Joint Surg Am 2009;91:2329-2334",
+    "Ruland RT et al. The biceps squeeze test for diagnosis of distal biceps tendon ruptures. Clin Orthop Relat Res 2005;437:128-131"
+   ],
+   "en": {
+    "name": "Distal biceps tendon rupture",
+    "aka": "Distal biceps avulsion",
+    "summary": "The tendon of biceps brachii pulls off its insertion on the radial tuberosity, almost always in men aged 40 to 60, in the dominant arm, during a sudden eccentric load. It is much rarer than a rupture of the long head of biceps at the shoulder, but more disabling: supination strength drops by about 40% and flexion strength by about 30%. Diagnosis is clinical (hook test), and an early repair gives the best strength.",
+    "sections": {
+     "causes": [
+      "A sudden eccentric load on the bent elbow: lifting or catching a heavy object, weightlifting, rugby",
+      "Men 40 to 60, smoking (about 7 times the risk), anabolic steroids, a degenerate tendon"
+     ],
+     "symptoms": [
+      "A pop and sharp pain at the front of the elbow",
+      "Bruising at the front of the elbow and the inner forearm in the following days",
+      "Weakness turning a screwdriver or a door handle (supination) more than bending the elbow; the biceps belly sits higher ('reverse Popeye')"
+     ],
+     "exam": [
+      "Hook test: the examiner cannot hook a finger under the tendon from the lateral side (absent tendon)",
+      "Biceps squeeze test (no supination when the muscle is squeezed), retracted muscle belly",
+      "Weak, painful resisted supination; compare both sides",
+      "The lacertus fibrosus may stay intact and hide the retraction"
+     ],
+     "imaging": [
+      "Ultrasound or MRI if the hook test is doubtful or to tell a partial from a complete rupture",
+      "X-ray to exclude an avulsion fracture"
+     ],
+     "differential": [
+      "Partial tear or distal biceps tendinopathy, bicipitoradial bursitis",
+      "Brachialis strain",
+      "Long head of biceps rupture at the shoulder (bruise and bulge lower on the arm, little loss of strength)",
+      "Elbow fracture"
+     ],
+     "treatment": [
+      "Surgical reattachment to the radial tuberosity, ideally within 2 to 3 weeks before the tendon retracts and scars",
+      "After repair: hinged brace and early protected movement, no resisted flexion or supination for about 6 weeks; then progressive strengthening; heavy lifting from 3 to 4 months",
+      "Non-operative treatment for older, low-demand patients: pain relief, early movement and strengthening; expect a lasting loss of supination strength and endurance",
+      "Watch for nerve complications after surgery: lateral antebrachial cutaneous nerve (numb outer forearm), posterior interosseous nerve"
+     ],
+     "redflags": [
+      "Severe swelling, tense forearm, pain on stretching the fingers: compartment syndrome (rare)",
+      "Loss of finger or thumb extension after surgery: posterior interosseous nerve injury",
+      "Pop with a deformity of the arm after minor force: think of a pathological tendon or bone"
+     ],
+     "prognosis": "After an early repair most patients regain near-normal strength and return to work and sport within 3 to 6 months. Without repair, daily function is acceptable for many, but supination strength and endurance remain clearly reduced."
+    },
+    "case": "A 47-year-old removal man felt a pop at the front of his right elbow while catching a falling wardrobe. The next day the front of the elbow and the inner forearm are bruised. He can still bend the elbow, but turning a screwdriver is weak, and the muscle at the front of his arm bulges higher than on the other side."
+   },
+   "fr": {
+    "name": "Rupture du tendon distal du biceps brachial",
+    "aka": "Désinsertion distale du biceps",
+    "summary": "Le tendon du biceps brachial s'arrache de son insertion sur la tubérosité radiale, presque toujours chez l'homme de 40 à 60 ans, du côté dominant, lors d'une contraction excentrique brutale. Elle est bien plus rare que la rupture du chef long du biceps à l'épaule, mais plus invalidante : la force de supination baisse d'environ 40 % et celle de flexion d'environ 30 %. Le diagnostic est clinique (hook test), et une réinsertion précoce donne la meilleure force.",
+    "sections": {
+     "causes": [
+      "Une contraction excentrique brutale sur le coude fléchi : soulever ou retenir un objet lourd, musculation, rugby",
+      "Homme de 40 à 60 ans, tabac (environ 7 fois plus de risque), stéroïdes anabolisants, tendon dégénératif"
+     ],
+     "symptoms": [
+      "Un claquement et une douleur vive à la face antérieure du coude",
+      "Ecchymose au pli du coude et à la face médiale de l'avant-bras dans les jours suivants",
+      "Faiblesse pour visser ou tourner une poignée (supination) plus que pour fléchir le coude ; le ventre du biceps remonte (« Popeye inversé »)"
+     ],
+     "exam": [
+      "Hook test : l'examinateur ne peut pas crocheter le tendon avec un doigt par le côté latéral (tendon absent)",
+      "Squeeze test du biceps (pas de supination quand on presse le muscle), ventre musculaire rétracté",
+      "Supination contrariée faible et douloureuse ; comparer les deux côtés",
+      "Le lacertus fibrosus peut rester intact et masquer la rétraction"
+     ],
+     "imaging": [
+      "Échographie ou IRM si le hook test est douteux ou pour distinguer une rupture partielle d'une rupture complète",
+      "Radiographie pour éliminer un arrachement osseux"
+     ],
+     "differential": [
+      "Rupture partielle ou tendinopathie distale du biceps, bursite bicipito-radiale",
+      "Lésion du brachial",
+      "Rupture du chef long du biceps à l'épaule (ecchymose et boule plus bas sur le bras, peu de perte de force)",
+      "Fracture du coude"
+     ],
+     "treatment": [
+      "Réinsertion chirurgicale sur la tubérosité radiale, idéalement dans les 2 à 3 semaines, avant que le tendon ne se rétracte et cicatrise",
+      "Après réinsertion : attelle articulée et mobilisation précoce protégée, pas de flexion ni de supination contrariées pendant environ 6 semaines ; puis renforcement progressif ; charges lourdes à partir de 3 à 4 mois",
+      "Traitement non chirurgical chez le patient âgé et peu demandeur : antalgie, mobilisation précoce et renforcement ; une perte durable de force et d'endurance en supination est attendue",
+      "Surveiller les complications nerveuses après chirurgie : nerf cutané latéral de l'avant-bras (engourdissement de la face latérale), nerf interosseux postérieur"
+     ],
+     "redflags": [
+      "Gonflement important, avant-bras tendu, douleur à l'étirement des doigts : syndrome des loges (rare)",
+      "Perte de l'extension des doigts ou du pouce après chirurgie : atteinte du nerf interosseux postérieur",
+      "Claquement avec déformation du bras pour un effort minime : penser à un tendon ou un os pathologique"
+     ],
+     "prognosis": "Après une réinsertion précoce, la plupart des patients récupèrent une force presque normale et reprennent travail et sport en 3 à 6 mois. Sans réinsertion, la fonction quotidienne est acceptable pour beaucoup, mais la force et l'endurance en supination restent nettement diminuées."
+    },
+    "case": "Un déménageur de 47 ans a senti un claquement à la face antérieure du coude droit en retenant une armoire qui tombait. Le lendemain, le pli du coude et la face interne de l'avant-bras sont ecchymotiques. Il fléchit encore le coude, mais visser est faible, et le muscle à l'avant du bras fait une boule plus haute que de l'autre côté."
+   },
+   "tests": [
+    "hook-test"
+   ]
+  },
+  {
+   "id": "olecranon-bursitis",
+   "level": 1,
+   "affected": [
+    "Subtendinous bursa of triceps brachii muscle"
+   ],
+   "involved": [
+    "Lateral head of triceps brachii",
+    "Medial head of triceps brachii",
+    "Anconeus"
+   ],
+   "marks": [
+    "Olecranon"
+   ],
+   "view": [
+    -0.25,
+    0.3,
+    -0.93
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "elbow.R/flex": 90
+     },
+     {
+      "elbow.R/flex": 140
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "The elbow still bends and straightens fully: only full flexion, which stretches the skin over the swollen bursa, is uncomfortable. A painful, blocked elbow points instead to a septic arthritis or a fracture. The model has no subcutaneous olecranon bursa: the deeper bursa under the triceps tendon is lit in its place.",
+    "fr": "Le coude fléchit et s'étend toujours complètement : seule la flexion complète, qui tend la peau sur la bourse gonflée, est inconfortable. Un coude douloureux et bloqué oriente plutôt vers une arthrite septique ou une fracture. Le modèle n'a pas de bourse sous-cutanée olécrânienne : la bourse plus profonde, sous le tendon du triceps, est éclairée à sa place."
+   },
+   "refs": [
+    "Blackwell JR, Hay BA, Bolt AM, Hay SM. Olecranon bursitis: a systematic overview. Shoulder Elbow 2014;6:182-190",
+    "Sayegh ET, Strauch RJ. Treatment of olecranon bursitis: a systematic review. Arch Orthop Trauma Surg 2014;134:1517-1536",
+    "Reilly D, Kamineni S. Olecranon bursitis. J Shoulder Elbow Surg 2016;25:158-167"
+   ],
+   "en": {
+    "name": "Olecranon bursitis",
+    "aka": "Student's elbow, miner's elbow",
+    "summary": "Swelling of the subcutaneous bursa over the tip of the elbow (olecranon). It is common and usually aseptic, from repeated pressure or a knock, but about a third are infected (septic bursitis), mostly with Staphylococcus aureus through a skin wound. Gout and rheumatoid arthritis are other causes. The key clinical point is that elbow movement is preserved, unlike in septic arthritis.",
+    "sections": {
+     "causes": [
+      "Repeated leaning on the elbow (desk work, students, plumbers, miners), a fall or knock on the elbow",
+      "Infection through a graze or a wound (septic), more common with diabetes, alcohol, immunosuppression",
+      "Gout, rheumatoid arthritis, dialysis"
+     ],
+     "symptoms": [
+      "A soft, fluctuant swelling over the tip of the elbow, sometimes the size of an egg",
+      "Aseptic: little pain; septic: red, hot, painful, sometimes fever",
+      "Elbow movement full, maybe uncomfortable at the end of flexion"
+     ],
+     "exam": [
+      "Look at the skin: wound, redness, warmth, cellulitis spreading on the forearm",
+      "Elbow range of motion: full in bursitis, painful and limited in arthritis",
+      "Look for gouty tophi and other joints; temperature"
+     ],
+     "imaging": [
+      "Aspiration of the bursa if infection is suspected: Gram stain, culture, crystals, cell count",
+      "X-ray if trauma (olecranon fracture, spur) or to look for a foreign body",
+      "Ultrasound shows the fluid and guides the needle"
+     ],
+     "differential": [
+      "Septic arthritis of the elbow (painful, limited movement)",
+      "Olecranon fracture after a fall",
+      "Gout, rheumatoid nodule",
+      "Cellulitis without bursitis",
+      "Triceps tendon rupture"
+     ],
+     "treatment": [
+      "Aseptic: protect the elbow (padding, avoid leaning), compression bandage, ice, short course of anti-inflammatories; aspiration may relieve a large bursa",
+      "Corticosteroid injection is not routine: risk of infection, skin atrophy and chronic draining",
+      "Septic: aspiration, antibiotics against staphylococci, repeated aspiration or surgical drainage if it fails",
+      "Surgery (bursectomy) for recurrent or chronic cases; wound problems are frequent",
+      "Physiotherapy role: education, protection and keeping the elbow moving; check the skin at every session"
+     ],
+     "redflags": [
+      "Redness spreading, fever, chills: septic bursitis or cellulitis, urgent medical care",
+      "Painful limited elbow movement: septic arthritis, emergency",
+      "Immunosuppressed patient"
+     ],
+     "prognosis": "Aseptic bursitis usually resolves within weeks with protection, though it can recur. Septic bursitis usually heals with antibiotics and aspiration; surgery is needed in a minority."
+    },
+    "case": "A 34-year-old plumber noticed a soft, egg-sized swelling over the tip of his right elbow a week ago. He spends hours leaning on his elbows under sinks. It is barely painful, the skin is not red or warm, and he can bend and straighten his elbow fully."
+   },
+   "fr": {
+    "name": "Hygroma du coude",
+    "aka": "Bursite olécrânienne, « coude du mineur »",
+    "summary": "Un gonflement de la bourse séreuse sous-cutanée en regard de la pointe du coude (olécrâne). C'est fréquent et le plus souvent aseptique, dû à des appuis répétés ou à un choc, mais environ un tiers sont infectés (bursite septique), surtout à Staphylococcus aureus par une plaie cutanée. La goutte et la polyarthrite rhumatoïde sont d'autres causes. Le point clinique clé : la mobilité du coude est conservée, contrairement à l'arthrite septique.",
+    "sections": {
+     "causes": [
+      "Appuis répétés sur le coude (travail de bureau, étudiants, plombiers, mineurs), chute ou choc sur le coude",
+      "Infection par une écorchure ou une plaie (septique), plus fréquente en cas de diabète, d'alcoolisme, d'immunodépression",
+      "Goutte, polyarthrite rhumatoïde, dialyse"
+     ],
+     "symptoms": [
+      "Une tuméfaction molle et fluctuante sur la pointe du coude, parfois de la taille d'un œuf",
+      "Aseptique : peu douloureuse ; septique : rouge, chaude, douloureuse, parfois avec fièvre",
+      "Mobilité du coude complète, parfois inconfortable en fin de flexion"
+     ],
+     "exam": [
+      "Examiner la peau : plaie, rougeur, chaleur, cellulite s'étendant à l'avant-bras",
+      "Amplitudes du coude : complètes dans la bursite, douloureuses et limitées dans l'arthrite",
+      "Rechercher des tophus goutteux et d'autres articulations atteintes ; température"
+     ],
+     "imaging": [
+      "Ponction de la bourse si une infection est suspectée : examen direct (Gram), culture, cristaux, cellularité",
+      "Radiographie si traumatisme (fracture de l'olécrâne, éperon) ou pour rechercher un corps étranger",
+      "L'échographie montre le liquide et guide l'aiguille"
+     ],
+     "differential": [
+      "Arthrite septique du coude (mobilité douloureuse et limitée)",
+      "Fracture de l'olécrâne après une chute",
+      "Goutte, nodule rhumatoïde",
+      "Dermohypodermite (cellulite) sans bursite",
+      "Rupture du tendon du triceps"
+     ],
+     "treatment": [
+      "Aseptique : protéger le coude (coussinet, éviter les appuis), bandage compressif, glace, anti-inflammatoires de courte durée ; une ponction peut soulager une grosse bourse",
+      "L'infiltration de corticoïdes n'est pas systématique : risque d'infection, d'atrophie cutanée et de fistule",
+      "Septique : ponction, antibiotiques antistaphylococciques, ponctions répétées ou drainage chirurgical en cas d'échec",
+      "Chirurgie (bursectomie) pour les formes récidivantes ou chroniques ; les problèmes de cicatrisation sont fréquents",
+      "Rôle du kiné : éducation, protection et maintien de la mobilité du coude ; surveiller la peau à chaque séance"
+     ],
+     "redflags": [
+      "Rougeur qui s'étend, fièvre, frissons : bursite septique ou dermohypodermite, avis médical urgent",
+      "Mobilité du coude douloureuse et limitée : arthrite septique, urgence",
+      "Patient immunodéprimé"
+     ],
+     "prognosis": "La bursite aseptique guérit en général en quelques semaines avec la protection, mais elle peut récidiver. La bursite septique guérit le plus souvent avec antibiotiques et ponction ; une chirurgie n'est nécessaire que dans une minorité de cas."
+    },
+    "case": "Un plombier de 34 ans a remarqué il y a une semaine une tuméfaction molle, de la taille d'un œuf, sur la pointe du coude droit. Il passe des heures accoudé sous les éviers. Elle est à peine douloureuse, la peau n'est ni rouge ni chaude, et il fléchit et étend complètement le coude."
+   },
+   "tests": []
+  },
+  {
+   "id": "elbow-dislocation",
+   "level": 2,
+   "affected": [
+    "Radial collateral ligament",
+    "Ulnar collateral ligament"
+   ],
+   "involved": [
+    "Articular capsule of elbow joint",
+    "Annular ligament of radius",
+    "Brachialis",
+    "Ulnar nerve",
+    "Median nerve",
+    "Brachial artery"
+   ],
+   "marks": [
+    "Olecranon",
+    "Medial epicondyle of humerus",
+    "Lateral epicondyle of humerus",
+    "Coronoid process of ulna"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65
+     },
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65,
+      "elbow.R/flex": 15
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "A fall on the outstretched hand with the elbow almost straight: the axial load, with valgus and supination of the forearm, levers the forearm bones backwards out of the joint. The ligaments tear from lateral to medial (the 'Horii circle'). The model cannot show the valgus, the supination or the bones displacing.",
+    "fr": "Une chute sur la main en avant, coude presque tendu : la charge axiale, avec un valgus et une supination de l'avant-bras, fait basculer les os de l'avant-bras en arrière, hors de l'articulation. Les ligaments se rompent de dehors en dedans (« cercle de Horii »). Le modèle ne peut pas montrer le valgus, la supination ni le déplacement des os."
+   },
+   "refs": [
+    "Stoneback JW et al. Incidence of elbow dislocations in the United States population. J Bone Joint Surg Am 2012;94:240-245",
+    "O'Driscoll SW, Bell DF, Morrey BF. Posterolateral rotatory instability of the elbow. J Bone Joint Surg Am 1991;73:440-446",
+    "Iordens GIT et al. Early mobilisation versus plaster immobilisation of simple elbow dislocations: results of the FuncSiE multicentre randomised clinical trial. Br J Sports Med 2017;51:531-538",
+    "Josefsson PO, Nilsson BE. Incidence of elbow dislocation. Acta Orthop Scand 1986;57:537-538"
+   ],
+   "en": {
+    "name": "Elbow dislocation",
+    "aka": "Posterolateral elbow dislocation; simple or complex; terrible triad",
+    "summary": "The second most common large-joint dislocation in adults after the shoulder, and the most common in children. Almost all are posterior or posterolateral, from a fall on the outstretched hand. A simple dislocation has no fracture; a complex one has fractures, the worst being the 'terrible triad' (dislocation with fractures of the radial head and the coronoid process). After a prompt reduction, early movement within the stable range is the rule; stiffness, especially loss of extension, is the main complication.",
+    "sections": {
+     "causes": [
+      "A fall on the outstretched hand with the elbow nearly straight (axial load, valgus, supination)",
+      "Sports: gymnastics, rugby, skating, cycling; road accidents",
+      "Young adults and children (10 to 20 years)"
+     ],
+     "symptoms": [
+      "Severe pain, an obviously deformed elbow, the olecranon prominent behind",
+      "The patient holds the elbow bent and supports the forearm",
+      "Pins and needles in the hand if a nerve is stretched"
+     ],
+     "exam": [
+      "Before reduction: pulses, capillary refill, ulnar, median and radial nerve function",
+      "After reduction: the arc of stable movement (at what extension it redislocates), nerves and vessels again",
+      "Look for associated injuries: wrist (DRUJ, Essex-Lopresti), shoulder",
+      "Later: posterolateral rotatory instability (lateral pivot shift, chair push-up sign) and valgus stability"
+     ],
+     "imaging": [
+      "X-rays before and after reduction: congruent joint, fractures of the radial head, coronoid, epicondyles",
+      "CT for complex dislocations; MRI rarely"
+     ],
+     "differential": [
+      "Supracondylar fracture (child), olecranon or radial head fracture",
+      "Monteggia fracture-dislocation (ulna fracture with dislocated radial head)",
+      "Pulled elbow in a small child"
+     ],
+     "treatment": [
+      "Urgent gentle reduction under analgesia or sedation, then check stability, nerves and pulses",
+      "Simple stable dislocation: sling for comfort only a few days; early active movement is safe and gives faster recovery than a cast",
+      "Physiotherapy: active and active-assisted movement in the stable arc, often lying with the arm overhead (gravity holds the joint); forearm pronation adds stability if the lateral ligament is torn",
+      "Avoid forceful passive stretching (heterotopic ossification); static progressive splints for lasting loss of extension",
+      "Strengthen the dynamic stabilisers (flexor-pronator group, triceps, anconeus), proprioception, then return to sport around 6 to 12 weeks",
+      "Complex or unstable dislocations: surgery (fixation of fractures, ligament repair, external fixator)"
+     ],
+     "redflags": [
+      "Absent pulse, cold or white hand: brachial artery injury, emergency",
+      "Numbness or weakness in the hand, especially after reduction: nerve entrapped in the joint",
+      "Increasing pain, tense forearm, pain on passive finger stretch: compartment syndrome",
+      "Redislocation or a joint that is not congruent on X-ray"
+     ],
+     "prognosis": "Most simple dislocations do well, with a slight loss of extension (about 10°) that rarely matters. Recurrent instability is uncommon after a simple dislocation; complex injuries carry more stiffness, instability and arthritis."
+    },
+    "case": "A 24-year-old snowboarder fell backwards onto her outstretched right hand. Her elbow is very painful, held bent and supported by the other hand, and the point of the elbow sticks out far behind. Her fingers are warm and pink and she can feel them."
+   },
+   "fr": {
+    "name": "Luxation du coude",
+    "aka": "Luxation postéro-latérale du coude ; simple ou complexe ; triade terrible",
+    "summary": "La deuxième luxation d'une grosse articulation chez l'adulte après l'épaule, et la plus fréquente chez l'enfant. Presque toutes sont postérieures ou postéro-latérales, par chute sur la main en avant. Une luxation simple est sans fracture ; une luxation complexe s'accompagne de fractures, la pire étant la « triade terrible » (luxation avec fracture de la tête radiale et du processus coronoïde). Après une réduction rapide, la mobilisation précoce dans le secteur stable est la règle ; la raideur, surtout le déficit d'extension, est la principale complication.",
+    "sections": {
+     "causes": [
+      "Chute sur la main en avant, coude presque tendu (charge axiale, valgus, supination)",
+      "Sports : gymnastique, rugby, patinage, vélo ; accidents de la route",
+      "Adultes jeunes et enfants (10 à 20 ans)"
+     ],
+     "symptoms": [
+      "Douleur intense, coude visiblement déformé, olécrâne saillant en arrière",
+      "Le patient garde le coude fléchi et soutient l'avant-bras",
+      "Fourmillements dans la main si un nerf est étiré"
+     ],
+     "exam": [
+      "Avant la réduction : pouls, temps de recoloration, fonction des nerfs ulnaire, médian et radial",
+      "Après la réduction : secteur de mobilité stable (à quel degré d'extension il se reluxe), à nouveau nerfs et vaisseaux",
+      "Rechercher des lésions associées : poignet (radio-ulnaire distale, Essex-Lopresti), épaule",
+      "Plus tard : instabilité postéro-latérale rotatoire (pivot-shift latéral, test de la chaise) et stabilité en valgus"
+     ],
+     "imaging": [
+      "Radiographies avant et après réduction : articulation congruente, fractures de la tête radiale, du processus coronoïde, des épicondyles",
+      "Scanner pour les luxations complexes ; IRM rarement"
+     ],
+     "differential": [
+      "Fracture supracondylienne (enfant), fracture de l'olécrâne ou de la tête radiale",
+      "Fracture-luxation de Monteggia (fracture de l'ulna avec luxation de la tête radiale)",
+      "Pronation douloureuse chez le petit enfant"
+     ],
+     "treatment": [
+      "Réduction douce en urgence sous antalgie ou sédation, puis contrôle de la stabilité, des nerfs et des pouls",
+      "Luxation simple stable : écharpe de confort quelques jours seulement ; la mobilisation active précoce est sûre et donne une récupération plus rapide que le plâtre",
+      "Kinésithérapie : mobilisation active et active aidée dans le secteur stable, souvent en décubitus bras au zénith (la pesanteur coapte l'articulation) ; la pronation de l'avant-bras stabilise si le ligament latéral est rompu",
+      "Éviter les postures passives en force (ossifications hétérotopiques) ; orthèses de posture progressives en cas de déficit d'extension persistant",
+      "Renforcer les stabilisateurs actifs (fléchisseurs-pronateurs, triceps, anconé), proprioception, puis reprise du sport vers 6 à 12 semaines",
+      "Luxations complexes ou instables : chirurgie (ostéosynthèse des fractures, réparation ligamentaire, fixateur externe)"
+     ],
+     "redflags": [
+      "Pouls absent, main froide ou blanche : lésion de l'artère brachiale, urgence",
+      "Engourdissement ou déficit de la main, surtout après réduction : nerf incarcéré dans l'articulation",
+      "Douleur croissante, avant-bras tendu, douleur à l'étirement passif des doigts : syndrome des loges",
+      "Reluxation ou articulation non congruente à la radiographie"
+     ],
+     "prognosis": "La plupart des luxations simples évoluent bien, avec un léger déficit d'extension (environ 10°) rarement gênant. L'instabilité récidivante est rare après une luxation simple ; les lésions complexes laissent plus de raideur, d'instabilité et d'arthrose."
+    },
+    "case": "Une snowboardeuse de 24 ans tombe en arrière sur la main droite tendue. Son coude est très douloureux, gardé fléchi et soutenu par l'autre main, et la pointe du coude fait une forte saillie en arrière. Ses doigts sont chauds et roses et elle les sent bien."
+   },
+   "tests": [
+    "moving-valgus",
+    "elbow-extension-test",
+    "elbow-pivot-shift"
+   ]
+  },
+  {
+   "id": "radial-head-fracture",
+   "level": 2,
+   "affected": [
+    "Radius"
+   ],
+   "involved": [
+    "Annular ligament of radius",
+    "Articular capsule of elbow joint",
+    "Ulnar collateral ligament",
+    "Interosseous membrane of forearm",
+    "Articular disc of distal radio-ulnar joint"
+   ],
+   "marks": [
+    "Head of radius",
+    "Capitulum of humerus",
+    "Lateral epicondyle of humerus"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {
+      "elbow.R/flex": 90
+     },
+     {
+      "elbow.R/flex": 40
+     },
+     {
+      "elbow.R/flex": 15
+     },
+     {
+      "elbow.R/flex": 90
+     }
+    ],
+    "hot": [
+     2
+    ],
+    "en": "The elbow will not straighten fully: the last degrees of extension (and turning the forearm) hurt, because the joint is full of blood. The fracture itself usually comes from a fall on the outstretched hand that drives the radial head into the capitulum. The model cannot show pronation and supination.",
+    "fr": "Le coude ne s'étend pas complètement : les derniers degrés d'extension (et la prono-supination) sont douloureux, car l'articulation est pleine de sang. La fracture elle-même vient le plus souvent d'une chute sur la main en avant qui enfonce la tête radiale contre le capitulum. Le modèle ne peut pas montrer la prono-supination."
+   },
+   "refs": [
+    "Appelboam A et al. Elbow extension test to rule out elbow fracture: multicentre, prospective validation and observational study of diagnostic accuracy in adults and children. BMJ 2008;337:a2428",
+    "Mason ML. Some observations on fractures of the head of the radius with a review of one hundred cases. Br J Surg 1954;42:123-132",
+    "Duckworth AD et al. Radial head and neck fractures: functional results and predictors of outcome. J Trauma 2011;71:643-648",
+    "Paschos NK et al. Comparison of early mobilization protocols in radial head fractures. J Orthop Trauma 2013;27:134-139"
+   ],
+   "en": {
+    "name": "Radial head fracture",
+    "aka": "Mason fracture (types I to IV); Essex-Lopresti injury",
+    "summary": "The most common elbow fracture in adults, a third of all elbow fractures, usually after a fall on the outstretched hand. The Mason classification goes from undisplaced (I) to displaced (II), comminuted (III) and with a dislocation (IV). Most are undisplaced or minimally displaced and do well with a sling for a few days and early movement. Always check the wrist and the forearm: with an interosseous membrane tear and distal radio-ulnar dislocation it is an Essex-Lopresti injury.",
+    "sections": {
+     "causes": [
+      "A fall on the outstretched hand, elbow extended, forearm pronated: the radial head is driven into the capitulum",
+      "Adults 30 to 60; often with ligament injury, coronoid fracture or dislocation (terrible triad) in higher-energy falls"
+     ],
+     "symptoms": [
+      "Pain and swelling on the outside of the elbow",
+      "Painful, limited extension and turning of the forearm",
+      "Sometimes pain at the wrist (Essex-Lopresti)"
+     ],
+     "exam": [
+      "Tenderness over the radial head (felt turning under the thumb during pronation and supination)",
+      "Elbow extension test: a patient who can fully straighten the elbow is unlikely to have a fracture",
+      "Check for a mechanical block to rotation (aspiration of the haematoma with local anaesthetic helps)",
+      "Palpate the distal radio-ulnar joint and the interosseous membrane; check the medial ligament and the nerves"
+     ],
+     "imaging": [
+      "X-rays (with a radiocapitellar view): the fracture, or only a raised 'sail' sign or posterior fat pad when the fracture is hidden",
+      "CT for comminuted fractures or before surgery",
+      "Wrist X-rays if the wrist hurts"
+     ],
+     "differential": [
+      "Elbow dislocation, coronoid or olecranon fracture",
+      "Capitulum fracture",
+      "Lateral collateral ligament injury",
+      "Supracondylar fracture (child) or radial neck fracture (child)"
+     ],
+     "treatment": [
+      "Mason I and most type II: sling for comfort a few days, then early active movement (within the first week) gives better results than prolonged immobilisation",
+      "Physiotherapy: active flexion-extension and pronation-supination, oedema control, then strength; regain extension gently without forcing",
+      "Displaced fractures with a block to rotation or several fragments: fixation (screws, plate) or radial head replacement; excision alone is avoided when the ligaments are torn",
+      "After surgery: early protected movement following the surgeon's stability findings"
+     ],
+     "redflags": [
+      "Wrist pain and swelling: Essex-Lopresti injury (needs surgery)",
+      "Blocked rotation",
+      "Nerve symptoms (posterior interosseous nerve)",
+      "Severe swelling, compartment syndrome"
+     ],
+     "prognosis": "Most undisplaced and minimally displaced fractures heal well within 6 to 8 weeks, often with a small loss of extension (5 to 10°) that is rarely a problem. Complex fractures have more stiffness, instability and later arthritis."
+    },
+    "case": "A 41-year-old woman tripped while jogging and landed on her outstretched right hand. The outside of her elbow is swollen and tender, she cannot straighten it fully, and turning her palm up and down hurts. There is no deformity, and her wrist is not painful."
+   },
+   "fr": {
+    "name": "Fracture de la tête radiale",
+    "aka": "Fracture de Mason (types I à IV) ; lésion d'Essex-Lopresti",
+    "summary": "La fracture du coude la plus fréquente chez l'adulte, un tiers des fractures du coude, le plus souvent après une chute sur la main en avant. La classification de Mason va de la fracture non déplacée (I) à déplacée (II), comminutive (III) et associée à une luxation (IV). La plupart sont peu ou pas déplacées et évoluent bien avec une écharpe quelques jours et une mobilisation précoce. Toujours examiner le poignet et l'avant-bras : avec une rupture de la membrane interosseuse et une luxation radio-ulnaire distale, c'est une lésion d'Essex-Lopresti.",
+    "sections": {
+     "causes": [
+      "Chute sur la main en avant, coude tendu, avant-bras en pronation : la tête radiale est enfoncée contre le capitulum",
+      "Adultes de 30 à 60 ans ; souvent associée à une lésion ligamentaire, une fracture du processus coronoïde ou une luxation (triade terrible) dans les chutes plus violentes"
+     ],
+     "symptoms": [
+      "Douleur et gonflement à la face latérale du coude",
+      "Extension et prono-supination douloureuses et limitées",
+      "Parfois une douleur du poignet (Essex-Lopresti)"
+     ],
+     "exam": [
+      "Douleur à la palpation de la tête radiale (qu'on sent tourner sous le pouce en prono-supination)",
+      "Test d'extension du coude : un patient qui étend complètement le coude a peu de chances d'avoir une fracture",
+      "Rechercher un blocage mécanique de la rotation (la ponction de l'hémarthrose avec anesthésie locale aide)",
+      "Palper la radio-ulnaire distale et la membrane interosseuse ; examiner le ligament médial et les nerfs"
+     ],
+     "imaging": [
+      "Radiographies (avec incidence de la tête radiale) : la fracture, ou seulement un refoulement des liserés graisseux antérieur ou postérieur (signe de la voile) quand la fracture est invisible",
+      "Scanner pour les fractures comminutives ou avant une chirurgie",
+      "Radiographies du poignet si le poignet est douloureux"
+     ],
+     "differential": [
+      "Luxation du coude, fracture du processus coronoïde ou de l'olécrâne",
+      "Fracture du capitulum",
+      "Lésion du ligament collatéral latéral",
+      "Fracture supracondylienne ou du col du radius (enfant)"
+     ],
+     "treatment": [
+      "Mason I et la plupart des types II : écharpe de confort quelques jours, puis mobilisation active précoce (dès la première semaine), meilleure qu'une immobilisation prolongée",
+      "Kinésithérapie : flexion-extension et prono-supination actives, lutte contre l'œdème, puis renforcement ; récupérer l'extension en douceur, sans forcer",
+      "Fractures déplacées avec blocage de la rotation ou plusieurs fragments : ostéosynthèse (vis, plaque) ou prothèse de tête radiale ; la résection seule est évitée si les ligaments sont rompus",
+      "Après chirurgie : mobilisation précoce protégée selon la stabilité constatée par le chirurgien"
+     ],
+     "redflags": [
+      "Douleur et gonflement du poignet : lésion d'Essex-Lopresti (chirurgicale)",
+      "Rotation bloquée",
+      "Signes nerveux (nerf interosseux postérieur)",
+      "Gonflement important, syndrome des loges"
+     ],
+     "prognosis": "La plupart des fractures non ou peu déplacées consolident bien en 6 à 8 semaines, souvent avec un petit déficit d'extension (5 à 10°) rarement gênant. Les fractures complexes laissent plus de raideur, d'instabilité et d'arthrose secondaire."
+    },
+    "case": "Une femme de 41 ans trébuche en courant et tombe sur la main droite tendue. La face latérale de son coude est gonflée et douloureuse à la palpation, elle ne peut pas l'étendre complètement, et tourner la paume vers le haut puis vers le bas est douloureux. Pas de déformation, et le poignet n'est pas douloureux."
+   },
+   "tests": [
+    "elbow-extension-test"
+   ]
+  },
+  {
+   "id": "supracondylar-fracture",
+   "level": 3,
+   "affected": [
+    "Humerus"
+   ],
+   "involved": [
+    "Brachial artery",
+    "Median nerve",
+    "Anterior interosseous nerve of forearm",
+    "Radial nerve",
+    "Ulnar nerve",
+    "Brachialis"
+   ],
+   "marks": [
+    "Medial epicondyle of humerus",
+    "Lateral epicondyle of humerus",
+    "Olecranon"
+   ],
+   "view": [
+    -0.45,
+    0.2,
+    0.87
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65
+     },
+     {
+      "shoulder.R/flex": 70,
+      "wrist.R/flex": -65
+     },
+     {
+      "elbow.R/flex": 80
+     }
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "A child falls on the outstretched hand with the elbow forced into hyperextension: the thin bone just above the elbow breaks and the lower fragment tilts backwards (extension type, 95%). The child then holds the arm bent against the body. The model's elbow cannot hyperextend.",
+    "fr": "Un enfant tombe sur la main en avant, coude forcé en hyperextension : l'os fin juste au-dessus du coude se rompt et le fragment distal bascule en arrière (type en extension, 95 %). L'enfant garde ensuite le bras fléchi contre lui. Le coude du modèle ne peut pas se mettre en hyperextension."
+   },
+   "refs": [
+    "Omid R, Choi PD, Skaggs DL. Supracondylar humeral fractures in children. J Bone Joint Surg Am 2008;90:1121-1132",
+    "Gartland JJ. Management of supracondylar fractures of the humerus in children. Surg Gynecol Obstet 1959;109:145-154",
+    "Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30:253-263",
+    "Mulpuri K, Wilkins K. The treatment of displaced supracondylar humerus fractures: evidence-based guideline. J Pediatr Orthop 2012;32 Suppl 2:S143-S152"
+   ],
+   "en": {
+    "name": "Supracondylar fracture of the humerus (child)",
+    "aka": "Gartland types I to III; Volkmann contracture",
+    "summary": "The most common elbow fracture in children, peaking at 5 to 7 years, from a fall on the outstretched hand (playground, trampoline). Almost all are extension type: the distal fragment shifts backwards. The Gartland classification goes from undisplaced (I) to displaced with an intact posterior cortex (II) and completely displaced (III). Its danger is neurovascular: the brachial artery and the median (anterior interosseous), radial and ulnar nerves lie right against the fracture, and a missed compartment syndrome leads to Volkmann ischaemic contracture.",
+    "sections": {
+     "causes": [
+      "A fall on the outstretched hand with the elbow hyperextended, children 3 to 10 years (ligamentous laxity, thin bone)",
+      "Flexion type (rare): a fall directly on the bent elbow"
+     ],
+     "symptoms": [
+      "Severe pain, swelling, a child who refuses to move the arm",
+      "S-shaped deformity of the elbow, bruising at the front (pucker sign: a spike of bone under the skin)",
+      "Numbness or weakness of the hand if a nerve is injured"
+     ],
+     "exam": [
+      "Neurovascular check first and recorded: radial pulse, colour, warmth, capillary refill ('pink pulseless hand')",
+      "Nerves: anterior interosseous (OK sign), median, radial (thumb extension, back of the first web space), ulnar (finger spreading)",
+      "Look for a compartment syndrome: pain out of proportion, pain on passive finger extension, tense forearm",
+      "Check the wrist (forearm fractures in the same arm)"
+     ],
+     "imaging": [
+      "X-rays (true AP and lateral): anterior humeral line, Baumann angle, fat pad sign in undisplaced fractures",
+      "Doppler or angiography if the hand is poorly perfused after reduction"
+     ],
+     "differential": [
+      "Lateral condyle fracture, medial epicondyle fracture",
+      "Elbow dislocation",
+      "Pulled elbow (no swelling, younger child)",
+      "Forearm fracture",
+      "Non-accidental injury if the story does not fit or the child is very young"
+     ],
+     "treatment": [
+      "Gartland I: above-elbow cast at about 90° for 3 weeks",
+      "Gartland II and III: closed reduction and percutaneous pinning under anaesthesia, then cast 3 to 4 weeks; open reduction if irreducible or vascular injury",
+      "After the cast, children usually regain movement on their own through play: no forceful passive stretching (myositis ossificans); physiotherapy only for lasting stiffness",
+      "Educate parents on warning signs (pain, colour, fingers) after casting"
+     ],
+     "redflags": [
+      "Pale, cold or pulseless hand: emergency reduction, vascular surgeon",
+      "Pain increasing despite analgesia, pain on stretching the fingers, tense forearm: compartment syndrome, emergency fasciotomy",
+      "New nerve deficit after pinning (ulnar nerve with a medial pin)"
+     ],
+     "prognosis": "Most fractures heal in 3 to 4 weeks and the elbow recovers full movement within months. Nerve palsies (about 1 in 10) are usually neurapraxias that recover within 3 to 6 months. Malunion gives a cubitus varus ('gunstock deformity'), mostly cosmetic; Volkmann contracture is rare but devastating."
+    },
+    "case": "A 6-year-old boy fell from a trampoline onto his outstretched right arm. He is crying, holds the arm bent against his chest and will not let anyone move it. The elbow is very swollen with an S-shaped outline. His hand is pink and warm, but he cannot make a round 'OK' with his thumb and index finger."
+   },
+   "fr": {
+    "name": "Fracture supracondylienne de l'humérus (enfant)",
+    "aka": "Types I à III de Gartland (Lagrange et Rigault en France) ; syndrome de Volkmann",
+    "summary": "La fracture du coude la plus fréquente chez l'enfant, avec un pic entre 5 et 7 ans, par chute sur la main en avant (jeux, trampoline). Presque toutes sont en extension : le fragment distal se déplace en arrière. La classification de Gartland va de la fracture non déplacée (I) à déplacée avec corticale postérieure intacte (II) et complètement déplacée (III). Son danger est vasculo-nerveux : l'artère brachiale et les nerfs médian (interosseux antérieur), radial et ulnaire sont plaqués contre le foyer, et un syndrome des loges méconnu conduit au syndrome ischémique de Volkmann.",
+    "sections": {
+     "causes": [
+      "Chute sur la main en avant, coude en hyperextension, enfants de 3 à 10 ans (laxité ligamentaire, os fin)",
+      "Type en flexion (rare) : chute directe sur le coude fléchi"
+     ],
+     "symptoms": [
+      "Douleur intense, gonflement, enfant qui refuse de bouger le bras",
+      "Déformation en baïonnette ou en S du coude, ecchymose antérieure (signe du fronceur : un pic osseux sous la peau)",
+      "Engourdissement ou déficit de la main si un nerf est touché"
+     ],
+     "exam": [
+      "D'abord l'examen vasculo-nerveux, consigné par écrit : pouls radial, couleur, chaleur, temps de recoloration (« main rose sans pouls »)",
+      "Nerfs : interosseux antérieur (signe du « OK »), médian, radial (extension du pouce, dos de la première commissure), ulnaire (écartement des doigts)",
+      "Rechercher un syndrome des loges : douleur disproportionnée, douleur à l'extension passive des doigts, avant-bras tendu",
+      "Examiner le poignet (fractures de l'avant-bras du même côté)"
+     ],
+     "imaging": [
+      "Radiographies (face et profil stricts) : ligne humérale antérieure, angle de Baumann, signe du liseré graisseux dans les fractures non déplacées",
+      "Doppler ou artériographie si la main est mal perfusée après réduction"
+     ],
+     "differential": [
+      "Fracture du condyle latéral, fracture de l'épicondyle médial",
+      "Luxation du coude",
+      "Pronation douloureuse (pas de gonflement, enfant plus jeune)",
+      "Fracture de l'avant-bras",
+      "Maltraitance si l'histoire ne colle pas ou si l'enfant est très jeune"
+     ],
+     "treatment": [
+      "Gartland I : plâtre brachio-antébrachio-palmaire à 90° environ pendant 3 semaines",
+      "Gartland II et III : réduction orthopédique et embrochage percutané sous anesthésie, puis plâtre 3 à 4 semaines ; réduction à ciel ouvert si irréductible ou lésion vasculaire",
+      "Après le plâtre, l'enfant récupère en général seul la mobilité par le jeu : pas de mobilisation passive en force (ostéome, myosite ossifiante) ; kinésithérapie seulement en cas de raideur persistante",
+      "Informer les parents des signes d'alerte (douleur, couleur, doigts) sous plâtre"
+     ],
+     "redflags": [
+      "Main pâle, froide ou sans pouls : réduction en urgence, avis de chirurgien vasculaire",
+      "Douleur croissante malgré les antalgiques, douleur à l'étirement des doigts, avant-bras tendu : syndrome des loges, aponévrotomie en urgence",
+      "Nouveau déficit nerveux après embrochage (nerf ulnaire avec une broche médiale)"
+     ],
+     "prognosis": "La plupart des fractures consolident en 3 à 4 semaines et le coude retrouve une mobilité complète en quelques mois. Les paralysies nerveuses (environ 1 cas sur 10) sont le plus souvent des neurapraxies qui récupèrent en 3 à 6 mois. Un cal vicieux donne un cubitus varus (« coude en crosse de fusil »), surtout esthétique ; le syndrome de Volkmann est rare mais dramatique."
+    },
+    "case": "Un garçon de 6 ans tombe d'un trampoline sur le bras droit tendu. Il pleure, garde le bras fléchi contre sa poitrine et ne laisse personne le bouger. Le coude est très gonflé, avec un profil en S. Sa main est rose et chaude, mais il n'arrive pas à faire un « OK » bien rond entre le pouce et l'index."
+   },
+   "tests": [
+    "elbow-extension-test",
+    "ok-sign"
+   ]
+  },
+  {
+   "id": "pulled-elbow",
+   "level": 3,
+   "affected": [
+    "Annular ligament of radius"
+   ],
+   "involved": [
+    "Radius",
+    "Supinator",
+    "Articular capsule of elbow joint"
+   ],
+   "marks": [
+    "Head of radius"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "shoulder.R/flex": 140
+     },
+     {
+      "shoulder.R/flex": 140
+     },
+     {
+      "elbow.R/flex": 20
+     },
+     {
+      "elbow.R/flex": 20
+     }
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "An adult pulls the child up by the hand, arm straight and forearm pronated: the radial head slips partly out of the annular ligament, which gets caught in the joint. Afterwards the child holds the arm limp at the side, slightly bent (and pronated). The model is an adult and cannot show the pronation.",
+    "fr": "Un adulte soulève l'enfant par la main, bras tendu et avant-bras en pronation : la tête radiale glisse en partie hors du ligament annulaire, qui s'incarcère dans l'articulation. Ensuite l'enfant garde le bras ballant le long du corps, légèrement fléchi (et en pronation). Le modèle est un adulte et ne peut pas montrer la pronation."
+   },
+   "refs": [
+    "Krul M et al. Manipulative interventions for reducing pulled elbow in young children. Cochrane Database Syst Rev 2017;7:CD007759",
+    "Macias CG, Bothner J, Wiebe R. A comparison of supination/flexion to hyperpronation in the reduction of radial head subluxations. Pediatrics 1998;102:e10",
+    "Schunk JE. Radial head subluxation: epidemiology and treatment of 87 episodes. Ann Emerg Med 1990;19:1019-1023"
+   ],
+   "en": {
+    "name": "Pulled elbow",
+    "aka": "Nursemaid's elbow, radial head subluxation",
+    "summary": "The most common elbow injury in children under 5 (peak 1 to 4 years). A sudden pull on the hand with the arm straight lets the radial head slip partly through the annular ligament, which becomes trapped between the radial head and the capitulum. The child suddenly stops using the arm, without swelling or deformity. A quick manoeuvre reduces it, and the child uses the arm again within minutes.",
+    "sections": {
+     "causes": [
+      "A sudden pull on the hand or wrist with the elbow straight and the forearm pronated: lifting a child up by the hand, swinging, catching a fall, pulling an arm through a sleeve",
+      "Children 1 to 4 years (a loose annular ligament, a small radial head); girls slightly more often, left arm more often"
+     ],
+     "symptoms": [
+      "The child cries briefly, then refuses to use the arm ('pseudo-paralysis')",
+      "Arm held at the side, elbow slightly bent, forearm pronated",
+      "Little pain at rest, no swelling, no bruising"
+     ],
+     "exam": [
+      "A typical story and a calm, well child; no swelling, deformity or bony tenderness",
+      "Pain only when trying to turn the palm up (supination)",
+      "Check the clavicle, wrist and shoulder if the story is unclear"
+     ],
+     "imaging": [
+      "No X-ray if the story is typical and the examination normal",
+      "X-ray if there is swelling, bruising, bony tenderness, a fall rather than a pull, or if the reduction fails"
+     ],
+     "differential": [
+      "Supracondylar or other elbow fracture (swelling, fall)",
+      "Clavicle or wrist fracture",
+      "Septic arthritis or osteomyelitis (fever)",
+      "Non-accidental injury"
+     ],
+     "treatment": [
+      "Reduction by a trained clinician: hyperpronation (forearm turned firmly palm down) succeeds more often at the first try than supination-flexion; a click is often felt over the radial head",
+      "The child usually uses the arm again within 10 to 30 minutes; no immobilisation needed after a quick reduction",
+      "Teach parents to lift the child by the armpits or the upper arm, not by the hand",
+      "Physiotherapy is not needed; it matters for students to recognise it and refer"
+     ],
+     "redflags": [
+      "Swelling, bruising, bony tenderness, fall: X-ray for a fracture",
+      "Fever, hot joint: infection",
+      "Story that does not fit, repeated injuries: think of non-accidental injury",
+      "Arm still not used an hour after reduction: re-examine, X-ray"
+     ],
+     "prognosis": "Excellent: the reduction is almost always successful and there are no lasting effects. About a quarter of children have a recurrence before the age of 5, after which it stops as the ligament tightens."
+    },
+    "case": "A 2-year-old girl was swung by both hands by her father. She cried at once and now holds her right arm limp at her side, slightly bent, and refuses to reach for a toy with it. The elbow is not swollen or bruised, and she only cries when someone tries to turn her palm up."
+   },
+   "fr": {
+    "name": "Pronation douloureuse",
+    "aka": "Subluxation de la tête radiale, « nursemaid's elbow »",
+    "summary": "L'atteinte du coude la plus fréquente avant 5 ans (pic entre 1 et 4 ans). Une traction brutale sur la main, bras tendu, fait glisser la tête radiale en partie à travers le ligament annulaire, qui s'incarcère entre la tête radiale et le capitulum. L'enfant cesse brusquement d'utiliser le bras, sans gonflement ni déformation. Une manœuvre rapide la réduit, et l'enfant réutilise son bras en quelques minutes.",
+    "sections": {
+     "causes": [
+      "Une traction brutale sur la main ou le poignet, coude tendu et avant-bras en pronation : soulever l'enfant par la main, le faire tourner, le rattraper lors d'une chute, enfiler une manche",
+      "Enfants de 1 à 4 ans (ligament annulaire lâche, petite tête radiale) ; un peu plus souvent les filles et le bras gauche"
+     ],
+     "symptoms": [
+      "L'enfant pleure brièvement, puis refuse de se servir du bras (« pseudo-paralysie »)",
+      "Bras le long du corps, coude légèrement fléchi, avant-bras en pronation",
+      "Peu de douleur au repos, pas de gonflement, pas d'ecchymose"
+     ],
+     "exam": [
+      "Une histoire typique et un enfant calme et en bonne santé ; ni gonflement, ni déformation, ni douleur osseuse",
+      "Douleur seulement quand on essaie de tourner la paume vers le haut (supination)",
+      "Examiner la clavicule, le poignet et l'épaule si l'histoire n'est pas claire"
+     ],
+     "imaging": [
+      "Pas de radiographie si l'histoire est typique et l'examen normal",
+      "Radiographie en cas de gonflement, d'ecchymose, de douleur osseuse, de chute plutôt que de traction, ou si la réduction échoue"
+     ],
+     "differential": [
+      "Fracture supracondylienne ou autre fracture du coude (gonflement, chute)",
+      "Fracture de la clavicule ou du poignet",
+      "Arthrite septique ou ostéomyélite (fièvre)",
+      "Maltraitance"
+     ],
+     "treatment": [
+      "Réduction par un soignant formé : l'hyperpronation (avant-bras tourné franchement paume vers le bas) réussit plus souvent du premier coup que la supination-flexion ; on sent souvent un ressaut sur la tête radiale",
+      "L'enfant réutilise en général son bras en 10 à 30 minutes ; pas d'immobilisation après une réduction rapide",
+      "Apprendre aux parents à soulever l'enfant sous les aisselles ou par le bras, pas par la main",
+      "La kinésithérapie n'est pas nécessaire ; l'étudiant doit savoir la reconnaître et orienter"
+     ],
+     "redflags": [
+      "Gonflement, ecchymose, douleur osseuse, chute : radiographie à la recherche d'une fracture",
+      "Fièvre, articulation chaude : infection",
+      "Histoire incohérente, traumatismes répétés : penser à la maltraitance",
+      "Bras toujours inutilisé une heure après la réduction : réexaminer, radiographier"
+     ],
+     "prognosis": "Excellent : la réduction réussit presque toujours et il n'y a pas de séquelle. Environ un quart des enfants récidivent avant 5 ans, puis cela cesse quand le ligament se renforce."
+    },
+    "case": "Une fillette de 2 ans a été tournoyée par les deux mains par son père. Elle a pleuré aussitôt et garde maintenant le bras droit ballant le long du corps, légèrement fléchi, et refuse d'attraper un jouet avec. Le coude n'est ni gonflé ni ecchymotique, et elle ne pleure que quand on essaie de lui tourner la paume vers le haut."
+   },
+   "tests": []
+  }
+ ],
+ "tests": [
+  {
+   "id": "cozen",
+   "level": 1,
+   "tested": [
+    "Extensor carpi radialis brevis"
+   ],
+   "involved": [
+    "Extensor carpi radialis longus",
+    "Extensor digitorum"
+   ],
+   "marks": [
+    "Lateral epicondyle of humerus"
+   ],
+   "frames": [
+    {
+     "elbow.R/flex": 90
+    },
+    {
+     "elbow.R/flex": 90,
+     "wrist.R/flex": -45,
+     "wrist.R/dev": 10
+    }
+   ],
+   "conditions": [
+    "lateral-epicondylalgia"
+   ],
+   "view": [
+    -0.8,
+    0.45,
+    0.4
+   ],
+   "refs": [
+    "Zwerus EL et al. Physical examination of the elbow, what is the evidence? A systematic literature review. Br J Sports Med 2018;52:1253-1260",
+    "Lucado AM et al. Lateral elbow pain and muscle function impairments: clinical practice guidelines. J Orthop Sports Phys Ther 2022;52:CPG1-CPG111"
+   ],
+   "en": {
+    "name": "Cozen test",
+    "aka": "Resisted wrist extension test",
+    "purpose": "Wrist extensors at the lateral epicondyle (ECRB)",
+    "how": [
+     "Patient sitting, elbow bent at about 90°, forearm pronated, hand in a fist",
+     "The examiner steadies the elbow with a thumb on the lateral epicondyle",
+     "The patient extends the wrist (and deviates it radially) against the examiner's resistance"
+    ],
+    "positive": "Sudden pain at the lateral epicondyle, reproducing the usual pain",
+    "notes": [
+     "Sensitive, so a negative test makes lateral epicondylalgia less likely; few good accuracy studies",
+     "Many clinicians do it with the elbow straight, which loads the tendon more",
+     "The model cannot pronate the forearm: the palm faces up"
+    ]
+   },
+   "fr": {
+    "name": "Test de Cozen",
+    "aka": "Extension contrariée du poignet",
+    "purpose": "Extenseurs du poignet à l'épicondyle latéral (ECRB)",
+    "how": [
+     "Patient assis, coude fléchi à 90° environ, avant-bras en pronation, poing fermé",
+     "L'examinateur stabilise le coude, le pouce sur l'épicondyle latéral",
+     "Le patient étend le poignet (en inclinaison radiale) contre la résistance de l'examinateur"
+    ],
+    "positive": "Douleur vive à l'épicondyle latéral, reproduisant la douleur habituelle",
+    "notes": [
+     "Sensible : un test négatif rend une épicondylalgie latérale moins probable ; peu d'études de précision de qualité",
+     "Beaucoup le réalisent coude tendu, ce qui charge davantage le tendon",
+     "Le modèle ne peut pas mettre l'avant-bras en pronation : la paume regarde vers le haut"
+    ]
+   }
+  },
+  {
+   "id": "mill",
+   "level": 2,
+   "tested": [
+    "Extensor carpi radialis brevis"
+   ],
+   "involved": [
+    "Extensor carpi radialis longus",
+    "Extensor digitorum",
+    "Deep branch of radial nerve"
+   ],
+   "marks": [
+    "Lateral epicondyle of humerus"
+   ],
+   "frames": [
+    {
+     "elbow.R/flex": 90
+    },
+    {
+     "elbow.R/flex": 90,
+     "wrist.R/flex": 70
+    },
+    {
+     "elbow.R/flex": 0,
+     "wrist.R/flex": 75
+    }
+   ],
+   "conditions": [
+    "lateral-epicondylalgia"
+   ],
+   "view": [
+    -0.85,
+    0.3,
+    0.45
+   ],
+   "refs": [
+    "Zwerus EL et al. Physical examination of the elbow, what is the evidence? A systematic literature review. Br J Sports Med 2018;52:1253-1260",
+    "Lucado AM et al. Lateral elbow pain and muscle function impairments: clinical practice guidelines. J Orthop Sports Phys Ther 2022;52:CPG1-CPG111"
+   ],
+   "en": {
+    "name": "Mill test",
+    "aka": "Passive stretch of the wrist extensors",
+    "purpose": "Wrist extensors at the lateral epicondyle (ECRB), by stretch",
+    "how": [
+     "Patient sitting or standing, elbow bent, a finger of the examiner on the lateral epicondyle",
+     "The examiner pronates the forearm and flexes the wrist fully",
+     "Then slowly straightens the elbow"
+    ],
+    "positive": "Pain at the lateral epicondyle as the elbow straightens",
+    "notes": [
+     "Less sensitive than resisted tests; a stretch that also tensions the radial nerve, so it can be positive in radial tunnel syndrome",
+     "The model cannot pronate the forearm: only wrist flexion and elbow extension are shown"
+    ]
+   },
+   "fr": {
+    "name": "Test de Mill",
+    "aka": "Étirement passif des extenseurs du poignet",
+    "purpose": "Extenseurs du poignet à l'épicondyle latéral (ECRB), par l'étirement",
+    "how": [
+     "Patient assis ou debout, coude fléchi, un doigt de l'examinateur sur l'épicondyle latéral",
+     "L'examinateur met l'avant-bras en pronation et fléchit complètement le poignet",
+     "Puis étend lentement le coude"
+    ],
+    "positive": "Douleur à l'épicondyle latéral pendant l'extension du coude",
+    "notes": [
+     "Moins sensible que les tests contrariés ; cet étirement met aussi en tension le nerf radial, il peut donc être positif dans le syndrome du tunnel radial",
+     "Le modèle ne peut pas mettre l'avant-bras en pronation : seules la flexion du poignet et l'extension du coude sont montrées"
+    ]
+   }
+  },
+  {
+   "id": "maudsley",
+   "level": 2,
+   "tested": [
+    "Extensor digitorum",
+    "Extensor carpi radialis brevis"
+   ],
+   "involved": [
+    "Extensor carpi radialis longus"
+   ],
+   "marks": [
+    "Lateral epicondyle of humerus"
+   ],
+   "frames": [],
+   "conditions": [
+    "lateral-epicondylalgia"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "refs": [
+    "Zwerus EL et al. Physical examination of the elbow, what is the evidence? A systematic literature review. Br J Sports Med 2018;52:1253-1260",
+    "Lucado AM et al. Lateral elbow pain and muscle function impairments: clinical practice guidelines. J Orthop Sports Phys Ther 2022;52:CPG1-CPG111"
+   ],
+   "en": {
+    "name": "Maudsley test",
+    "aka": "Resisted middle finger extension test",
+    "purpose": "Extensor digitorum and ECRB at the lateral epicondyle",
+    "how": [
+     "Patient sitting, elbow straight, forearm pronated, wrist in neutral",
+     "The examiner presses down on the back of the middle finger (proximal phalanx)",
+     "The patient keeps the finger straight against the resistance"
+    ],
+    "positive": "Pain at the lateral epicondyle",
+    "notes": [
+     "The ECRB inserts on the base of the third metacarpal and blends with the extensor digitorum: resisted middle finger extension loads both",
+     "Also positive in radial tunnel syndrome",
+     "The fingers do not move in the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Test de Maudsley",
+    "aka": "Extension contrariée du majeur",
+    "purpose": "Extenseur des doigts et ECRB à l'épicondyle latéral",
+    "how": [
+     "Patient assis, coude tendu, avant-bras en pronation, poignet en position neutre",
+     "L'examinateur appuie sur la face dorsale du majeur (première phalange)",
+     "Le patient garde le doigt tendu contre la résistance"
+    ],
+    "positive": "Douleur à l'épicondyle latéral",
+    "notes": [
+     "L'ECRB s'insère à la base du troisième métacarpien et se confond avec l'extenseur des doigts : l'extension contrariée du majeur charge les deux",
+     "Positif aussi dans le syndrome du tunnel radial",
+     "Les doigts ne bougent pas dans le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  },
+  {
+   "id": "resisted-wrist-flexion",
+   "level": 1,
+   "tested": [
+    "Flexor carpi radialis",
+    "Humeral head of pronator teres"
+   ],
+   "involved": [
+    "Humeral head of flexor carpi ulnaris",
+    "Palmaris longus",
+    "Flexor digitorum superficialis"
+   ],
+   "marks": [
+    "Medial epicondyle of humerus"
+   ],
+   "frames": [
+    {
+     "elbow.R/flex": 20
+    },
+    {
+     "elbow.R/flex": 20,
+     "wrist.R/flex": 45
+    }
+   ],
+   "conditions": [
+    "medial-epicondylalgia"
+   ],
+   "view": [
+    0.85,
+    0.3,
+    0.45
+   ],
+   "refs": [
+    "Amin NH, Kumar NS, Schickendantz MS. Medial epicondylitis: evaluation and management. J Am Acad Orthop Surg 2015;23:348-355",
+    "Zwerus EL et al. Physical examination of the elbow, what is the evidence? A systematic literature review. Br J Sports Med 2018;52:1253-1260"
+   ],
+   "en": {
+    "name": "Resisted wrist flexion (golfer's elbow test)",
+    "aka": "Resisted wrist flexion and pronation; passive medial epicondyle stretch",
+    "purpose": "Common flexor-pronator origin at the medial epicondyle",
+    "how": [
+     "Patient sitting, elbow nearly straight, forearm supinated (palm up)",
+     "The examiner palpates the medial epicondyle",
+     "The patient flexes the wrist, then pronates the forearm, against resistance"
+    ],
+    "positive": "Pain at the medial epicondyle",
+    "notes": [
+     "The passive version (wrist and fingers extended, forearm supinated, elbow straightened) stretches the same tendons",
+     "Few accuracy studies; tenderness just in front of the medial epicondyle is part of the picture",
+     "The model shows the wrist flexing; it cannot pronate the forearm"
+    ]
+   },
+   "fr": {
+    "name": "Flexion contrariée du poignet (test de l'épicondylalgie médiale)",
+    "aka": "Flexion du poignet et pronation contrariées ; étirement passif des épicondyliens médiaux",
+    "purpose": "Insertion commune des fléchisseurs-pronateurs sur l'épicondyle médial",
+    "how": [
+     "Patient assis, coude presque tendu, avant-bras en supination (paume vers le haut)",
+     "L'examinateur palpe l'épicondyle médial",
+     "Le patient fléchit le poignet, puis met l'avant-bras en pronation, contre résistance"
+    ],
+    "positive": "Douleur à l'épicondyle médial",
+    "notes": [
+     "La version passive (poignet et doigts en extension, avant-bras en supination, extension du coude) étire les mêmes tendons",
+     "Peu d'études de précision ; la douleur à la palpation juste en avant de l'épicondyle médial fait partie du tableau",
+     "Le modèle montre la flexion du poignet ; il ne peut pas montrer la pronation"
+    ]
+   }
+  },
+  {
+   "id": "elbow-flexion-test",
+   "level": 2,
+   "tested": [
+    "Ulnar nerve"
+   ],
+   "involved": [
+    "Humeral head of flexor carpi ulnaris",
+    "Ulnar head of flexor carpi ulnaris"
+   ],
+   "marks": [
+    "Medial epicondyle of humerus",
+    "Olecranon"
+   ],
+   "frames": [
+    {},
+    {
+     "elbow.R/flex": 140,
+     "wrist.R/flex": -40
+    },
+    {
+     "elbow.R/flex": 140,
+     "wrist.R/flex": -40
+    }
+   ],
+   "conditions": [
+    "cubital-tunnel"
+   ],
+   "view": [
+    0.8,
+    0.3,
+    -0.5
+   ],
+   "refs": [
+    "Buehler MJ, Thayer DT. The elbow flexion test: a clinical test for the cubital tunnel syndrome. Clin Orthop Relat Res 1988;(233):213-216",
+    "Novak CB, Lee GW, Mackinnon SE, Lay L. Provocative testing for cubital tunnel syndrome. J Hand Surg Am 1994;19:817-820"
+   ],
+   "en": {
+    "name": "Elbow flexion test",
+    "aka": "Elbow flexion and pressure test",
+    "purpose": "Ulnar nerve at the cubital tunnel",
+    "how": [
+     "Patient sitting or standing, shoulder by the side",
+     "The elbow is bent fully with the wrist extended (Buehler) or in neutral, and held for 60 seconds",
+     "Combined test: the examiner also presses on the ulnar nerve just above the cubital tunnel"
+    ],
+    "positive": "Pins and needles or numbness in the little and ring fingers within 60 seconds",
+    "notes": [
+     "With pressure on the nerve it is the most sensitive provocative test (about 90% in Novak et al.)",
+     "Compare with the other side: a few healthy people get symptoms too"
+    ]
+   },
+   "fr": {
+    "name": "Test de flexion du coude",
+    "aka": "Test de flexion-compression du coude",
+    "purpose": "Nerf ulnaire au tunnel cubital",
+    "how": [
+     "Patient assis ou debout, épaule le long du corps",
+     "Le coude est fléchi au maximum, poignet en extension (Buehler) ou en position neutre, et maintenu 60 secondes",
+     "Test combiné : l'examinateur appuie aussi sur le nerf ulnaire juste au-dessus du tunnel cubital"
+    ],
+    "positive": "Fourmillements ou engourdissement des quatrième et cinquième doigts en moins de 60 secondes",
+    "notes": [
+     "Associé à la pression sur le nerf, c'est le test de provocation le plus sensible (environ 90 % dans l'étude de Novak)",
+     "Comparer à l'autre côté : quelques sujets sains ont aussi des symptômes"
+    ]
+   }
+  },
+  {
+   "id": "tinel-elbow",
+   "level": 2,
+   "tested": [
+    "Ulnar nerve"
+   ],
+   "involved": [],
+   "marks": [
+    "Medial epicondyle of humerus",
+    "Olecranon"
+   ],
+   "frames": [],
+   "conditions": [
+    "cubital-tunnel"
+   ],
+   "view": [
+    0.8,
+    0.3,
+    -0.5
+   ],
+   "refs": [
+    "Novak CB, Lee GW, Mackinnon SE, Lay L. Provocative testing for cubital tunnel syndrome. J Hand Surg Am 1994;19:817-820",
+    "Goldman SB, Brininger TL, Schrader JW, Koceja DM. A review of clinical tests and signs for the assessment of ulnar neuropathy. J Hand Ther 2009;22:209-219",
+    "Tinel J. Le signe du « fourmillement » dans les lésions des nerfs périphériques. Presse Med 1915;47:388-389"
+   ],
+   "en": {
+    "name": "Tinel sign at the elbow",
+    "aka": "Tinel at the cubital tunnel",
+    "purpose": "Ulnar nerve irritation at the elbow",
+    "how": [
+     "Patient sitting, elbow slightly bent",
+     "The examiner taps with a finger or a reflex hammer along the ulnar nerve in the groove behind the medial epicondyle",
+     "Tap gently, from below upwards, and compare with the other side"
+    ],
+    "positive": "Tingling shooting into the little and ring fingers",
+    "notes": [
+     "Often positive in people without symptoms: useful only together with the history and other tests",
+     "In a regenerating nerve, the point where the tingling starts moves down as the nerve regrows",
+     "No movement: the test is a tap"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Tinel au coude",
+    "aka": "Tinel au tunnel cubital (gouttière épitrochléo-olécrânienne)",
+    "purpose": "Irritation du nerf ulnaire au coude",
+    "how": [
+     "Patient assis, coude légèrement fléchi",
+     "L'examinateur percute avec un doigt ou un marteau à réflexes le long du nerf ulnaire, dans la gouttière derrière l'épicondyle médial",
+     "Percuter doucement, de bas en haut, et comparer à l'autre côté"
+    ],
+    "positive": "Fourmillements irradiant vers les quatrième et cinquième doigts",
+    "notes": [
+     "Souvent positif chez des personnes sans symptômes : utile seulement avec l'interrogatoire et les autres tests",
+     "Sur un nerf en repousse, le point de départ des fourmillements descend au fil de la régénération",
+     "Pas de mouvement : le test est une percussion"
+    ]
+   }
+  },
+  {
+   "id": "hook-test",
+   "level": 3,
+   "tested": [
+    "Long head of biceps brachii",
+    "Short head of biceps brachii"
+   ],
+   "involved": [
+    "Bicipitoradial bursa",
+    "Brachialis"
+   ],
+   "marks": [
+    "Radial tuberosity"
+   ],
+   "frames": [
+    {},
+    {
+     "elbow.R/flex": 90
+    },
+    {
+     "elbow.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "distal-biceps-rupture"
+   ],
+   "view": [
+    -0.45,
+    0.2,
+    0.87
+   ],
+   "refs": [
+    "O'Driscoll SW, Goncalves LB, Dietz P. The hook test for distal biceps tendon avulsion. Am J Sports Med 2007;35:1865-1869",
+    "Zwerus EL et al. Physical examination of the elbow, what is the evidence? A systematic literature review. Br J Sports Med 2018;52:1253-1260"
+   ],
+   "en": {
+    "name": "Hook test",
+    "aka": "O'Driscoll hook test",
+    "purpose": "Distal biceps tendon (complete rupture)",
+    "how": [
+     "Patient sitting, elbow actively bent to 90°, forearm fully supinated (palm up)",
+     "The examiner slides an index finger under the lateral edge of the biceps tendon at the front of the elbow",
+     "And tries to hook the tendon like a cord, pulling forward"
+    ],
+    "positive": "No cord to hook: complete distal rupture. Pain on hooking suggests a partial tear",
+    "notes": [
+     "Very accurate in the original study (sensitivity and specificity close to 100%); among the most reliable elbow tests",
+     "Hook from the lateral side: from the medial side the lacertus fibrosus can feel like a tendon",
+     "The model shows the elbow bending to 90°; it cannot show the supination"
+    ]
+   },
+   "fr": {
+    "name": "Hook test",
+    "aka": "Test du crochet d'O'Driscoll",
+    "purpose": "Tendon distal du biceps (rupture complète)",
+    "how": [
+     "Patient assis, coude fléchi activement à 90°, avant-bras en supination complète (paume vers le haut)",
+     "L'examinateur glisse un index sous le bord latéral du tendon du biceps, au pli du coude",
+     "Et cherche à crocheter le tendon comme une corde, en tirant vers l'avant"
+    ],
+    "positive": "Aucune corde à crocheter : rupture distale complète. Une douleur au crochetage évoque une rupture partielle",
+    "notes": [
+     "Très fiable dans l'étude princeps (sensibilité et spécificité proches de 100 %) ; l'un des tests du coude les plus fiables",
+     "Crocheter par le côté latéral : par le côté médial, le lacertus fibrosus peut faire croire à un tendon",
+     "Le modèle montre la flexion du coude à 90° ; il ne peut pas montrer la supination"
+    ]
+   }
+  },
+  {
+   "id": "moving-valgus",
+   "level": 3,
+   "tested": [
+    "Ulnar collateral ligament"
+   ],
+   "involved": [
+    "Flexor carpi radialis",
+    "Humeral head of pronator teres",
+    "Ulnar nerve"
+   ],
+   "marks": [
+    "Medial epicondyle of humerus"
+   ],
+   "frames": [
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/rot": 85,
+     "elbow.R/flex": 140
+    },
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/rot": 85,
+     "elbow.R/flex": 110
+    },
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/rot": 85,
+     "elbow.R/flex": 75
+    },
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/rot": 85,
+     "elbow.R/flex": 30
+    }
+   ],
+   "conditions": [
+    "medial-epicondylalgia",
+    "elbow-dislocation"
+   ],
+   "view": [
+    -0.35,
+    0.55,
+    0.75
+   ],
+   "refs": [
+    "O'Driscoll SW, Lawton RL, Smith AM. The 'moving valgus stress test' for medial collateral ligament tears of the elbow. Am J Sports Med 2005;33:231-239",
+    "Zwerus EL et al. Physical examination of the elbow, what is the evidence? A systematic literature review. Br J Sports Med 2018;52:1253-1260"
+   ],
+   "en": {
+    "name": "Moving valgus stress test",
+    "aka": "Milking manoeuvre (a static variant)",
+    "purpose": "Ulnar (medial) collateral ligament of the elbow, in throwers",
+    "how": [
+     "Patient upright, shoulder abducted to 90° and in full external rotation (the cocking position of a throw)",
+     "The examiner flexes the elbow fully and applies a constant valgus force",
+     "Then quickly extends the elbow while keeping the valgus force"
+    ],
+    "positive": "Medial elbow pain reproducing the pain of throwing, maximal between about 120° and 70° of flexion (the shear angle)",
+    "notes": [
+     "Very sensitive (100%) and fairly specific (75%) in the original study of throwers with UCL tears",
+     "Milking manoeuvre: the examiner pulls the thumb to apply valgus with the elbow flexed beyond 90°",
+     "Helps tell a ligament injury from a flexor-pronator tendinopathy in medial elbow pain",
+     "The model shows the arm position and the elbow straightening, not the valgus force"
+    ]
+   },
+   "fr": {
+    "name": "Moving valgus stress test",
+    "aka": "Test de contrainte en valgus dynamique ; milking maneuver (variante statique)",
+    "purpose": "Ligament collatéral ulnaire (médial) du coude, chez le lanceur",
+    "how": [
+     "Patient debout ou assis, épaule en abduction de 90° et en rotation latérale maximale (position d'armé du lancer)",
+     "L'examinateur fléchit complètement le coude et applique une contrainte constante en valgus",
+     "Puis étend rapidement le coude en maintenant le valgus"
+    ],
+    "positive": "Douleur médiale du coude reproduisant celle du lancer, maximale entre environ 120° et 70° de flexion (angle de cisaillement)",
+    "notes": [
+     "Très sensible (100 %) et assez spécifique (75 %) dans l'étude princeps chez des lanceurs avec rupture du LCU",
+     "Milking maneuver : l'examinateur tire sur le pouce pour appliquer un valgus, coude fléchi au-delà de 90°",
+     "Aide à distinguer une lésion ligamentaire d'une tendinopathie des fléchisseurs-pronateurs devant une douleur médiale",
+     "Le modèle montre la position du bras et l'extension du coude, pas la contrainte en valgus"
+    ]
+   }
+  },
+  {
+   "id": "elbow-extension-test",
+   "level": 2,
+   "tested": [
+    "Articular capsule of elbow joint"
+   ],
+   "involved": [
+    "Radius",
+    "Humerus",
+    "Ulna"
+   ],
+   "marks": [
+    "Head of radius",
+    "Olecranon"
+   ],
+   "frames": [
+    {
+     "shoulder.R/flex": 90,
+     "elbow.R/flex": 90
+    },
+    {
+     "shoulder.R/flex": 90,
+     "elbow.R/flex": 0
+    }
+   ],
+   "conditions": [
+    "radial-head-fracture",
+    "supracondylar-fracture",
+    "elbow-dislocation"
+   ],
+   "view": [
+    -0.85,
+    0.35,
+    0.4
+   ],
+   "refs": [
+    "Appelboam A et al. Elbow extension test to rule out elbow fracture: multicentre, prospective validation and observational study of diagnostic accuracy in adults and children. BMJ 2008;337:a2428",
+    "Hawksworth CR, Freeland P. Inability to fully extend the injured elbow: an indicator of significant injury. Arch Emerg Med 1991;8:253-256"
+   ],
+   "en": {
+    "name": "Elbow extension test",
+    "aka": "",
+    "purpose": "Who needs an X-ray after an elbow injury",
+    "how": [
+     "Patient sitting, both arms raised forward to 90° (shoulders flexed), forearms supinated",
+     "The patient straightens both elbows as far as possible",
+     "Compare with the other side"
+    ],
+    "positive": "The elbow cannot straighten fully: X-ray. Full extension makes a fracture unlikely",
+    "notes": [
+     "In adults, full extension rules out a fracture in about 98% of cases: these patients can skip the X-ray and come back if not better in 7 to 10 days",
+     "Less reliable in children (olecranon fractures can be missed): use with caution",
+     "A joint effusion (haemarthrosis) is what blocks the extension"
+    ]
+   },
+   "fr": {
+    "name": "Test d'extension du coude",
+    "aka": "",
+    "purpose": "Qui a besoin d'une radiographie après un traumatisme du coude",
+    "how": [
+     "Patient assis, les deux bras levés en avant à 90° (épaules fléchies), avant-bras en supination",
+     "Le patient étend les deux coudes au maximum",
+     "Comparer à l'autre côté"
+    ],
+    "positive": "Le coude ne s'étend pas complètement : radiographie. Une extension complète rend une fracture peu probable",
+    "notes": [
+     "Chez l'adulte, une extension complète élimine une fracture dans environ 98 % des cas : ces patients peuvent se passer de radiographie et reconsulter s'ils ne vont pas mieux en 7 à 10 jours",
+     "Moins fiable chez l'enfant (fractures de l'olécrâne méconnues possibles) : à utiliser avec prudence",
+     "C'est l'épanchement articulaire (hémarthrose) qui bloque l'extension"
+    ]
+   }
+  },
+  {
+   "id": "elbow-pivot-shift",
+   "level": 3,
+   "tested": [
+    "Radial collateral ligament"
+   ],
+   "involved": [
+    "Annular ligament of radius",
+    "Articular capsule of elbow joint"
+   ],
+   "marks": [
+    "Head of radius",
+    "Lateral epicondyle of humerus"
+   ],
+   "frames": [
+    {
+     "shoulder.R/flex": 170,
+     "elbow.R/flex": 0
+    },
+    {
+     "shoulder.R/flex": 170,
+     "elbow.R/flex": 25
+    },
+    {
+     "shoulder.R/flex": 170,
+     "elbow.R/flex": 60
+    }
+   ],
+   "conditions": [
+    "elbow-dislocation"
+   ],
+   "view": [
+    -0.85,
+    0.4,
+    0.35
+   ],
+   "refs": [
+    "O'Driscoll SW, Bell DF, Morrey BF. Posterolateral rotatory instability of the elbow. J Bone Joint Surg Am 1991;73:440-446",
+    "Regan W, Lapner PC. Prospective evaluation of two diagnostic apprehension signs for posterolateral instability of the elbow. J Shoulder Elbow Surg 2006;15:344-346"
+   ],
+   "en": {
+    "name": "Lateral pivot-shift test of the elbow",
+    "aka": "O'Driscoll posterolateral rotatory instability test; chair push-up sign",
+    "purpose": "Lateral (ulnar) collateral ligament: posterolateral rotatory instability",
+    "how": [
+     "Patient lying on the back, arm overhead (shoulder flexed and externally rotated), elbow straight, forearm fully supinated",
+     "The examiner applies a valgus force, a supination torque and an axial load",
+     "And slowly flexes the elbow"
+    ],
+    "positive": "Apprehension, or the radial head subluxing (a dimple behind it) at about 20 to 30° and reducing with a clunk at about 40° or more",
+    "notes": [
+     "Hard to obtain awake because of apprehension; more reliable under anaesthesia",
+     "Chair push-up and prone push-up signs (pain or apprehension pushing up with the forearms supinated) are simpler and sensitive",
+     "The model shows the arm overhead and the elbow flexing, not the forces or the subluxation"
+    ]
+   },
+   "fr": {
+    "name": "Pivot-shift latéral du coude",
+    "aka": "Test d'instabilité postéro-latérale rotatoire d'O'Driscoll ; test de la chaise (chair push-up)",
+    "purpose": "Ligament collatéral latéral (faisceau ulnaire) : instabilité postéro-latérale rotatoire",
+    "how": [
+     "Patient en décubitus dorsal, bras au-dessus de la tête (épaule fléchie, en rotation latérale), coude tendu, avant-bras en supination complète",
+     "L'examinateur applique un valgus, un couple de supination et une compression axiale",
+     "Et fléchit lentement le coude"
+    ],
+    "positive": "Appréhension, ou subluxation de la tête radiale (une dépression en arrière d'elle) vers 20 à 30°, qui se réduit avec un ressaut vers 40° ou plus",
+    "notes": [
+     "Difficile à obtenir chez le patient éveillé à cause de l'appréhension ; plus fiable sous anesthésie",
+     "Le test de la chaise et le test des pompes à plat ventre (douleur ou appréhension en se poussant, avant-bras en supination) sont plus simples et sensibles",
+     "Le modèle montre le bras au-dessus de la tête et la flexion du coude, pas les contraintes ni la subluxation"
+    ]
+   }
+  },
+  {
+   "id": "ok-sign",
+   "level": 3,
+   "tested": [
+    "Anterior interosseous nerve of forearm"
+   ],
+   "involved": [
+    "Median nerve",
+    "Flexor pollicis longus",
+    "Flexor digitorum profundus"
+   ],
+   "marks": [],
+   "frames": [],
+   "conditions": [
+    "supracondylar-fracture"
+   ],
+   "view": [
+    -0.3,
+    0.2,
+    0.95
+   ],
+   "refs": [
+    "Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30:253-263",
+    "Omid R, Choi PD, Skaggs DL. Supracondylar humeral fractures in children. J Bone Joint Surg Am 2008;90:1121-1132"
+   ],
+   "en": {
+    "name": "OK sign",
+    "aka": "Anterior interosseous nerve test, pinch sign",
+    "purpose": "Anterior interosseous nerve (flexor pollicis longus and flexor digitorum profundus of the index)",
+    "how": [
+     "Ask the patient (or the child, as a game) to make a round 'OK' with the tips of the thumb and index finger",
+     "Watch the end joints of the thumb and index",
+     "Compare with the other hand"
+    ],
+    "positive": "The thumb and index end joints stay straight and the pulps meet flat: a 'teardrop' or flat pinch instead of a round O",
+    "notes": [
+     "The anterior interosseous nerve is the nerve most often injured in extension-type supracondylar fractures; it has no skin sensation, so sensory testing misses it",
+     "Also used for anterior interosseous nerve syndrome (Kiloh-Nevin) and median nerve injuries",
+     "The fingers and thumb do not move in the model: no movement is shown"
+    ]
+   },
+   "fr": {
+    "name": "Signe du « OK »",
+    "aka": "Test du nerf interosseux antérieur, signe de la pince (signe du rond)",
+    "purpose": "Nerf interosseux antérieur (long fléchisseur du pouce et fléchisseur profond de l'index)",
+    "how": [
+     "Demander au patient (ou à l'enfant, comme un jeu) de faire un « OK » bien rond avec les pulpes du pouce et de l'index",
+     "Observer les articulations distales du pouce et de l'index",
+     "Comparer à l'autre main"
+    ],
+    "positive": "Les interphalangiennes distales du pouce et de l'index restent tendues et les pulpes se touchent à plat : une pince en « goutte d'eau » au lieu d'un O rond",
+    "notes": [
+     "Le nerf interosseux antérieur est le nerf le plus souvent lésé dans les fractures supracondyliennes en extension ; il n'a pas de territoire cutané, l'examen de la sensibilité le méconnaît donc",
+     "Utilisé aussi pour le syndrome du nerf interosseux antérieur (Kiloh-Nevin) et les lésions du nerf médian",
+     "Les doigts et le pouce ne bougent pas dans le modèle : aucun mouvement n'est montré"
+    ]
+   }
+  }
+ ]
+}
