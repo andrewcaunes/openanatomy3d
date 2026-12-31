@@ -102,6 +102,21 @@ def muscle_factor(name: str) -> float:
     return DEFAULT_FACTOR
 
 
+def weld_groups(p: Part) -> tuple[np.ndarray, np.ndarray]:
+    """Vertices of `p` at the same position (meshes are stored with a copy of a vertex per shading
+    normal): group index per vertex and group sizes."""
+    _, inv, cnt = np.unique(np.round(p.positions.astype(np.float64), 6), axis=0, return_inverse=True, return_counts=True)
+    return inv.ravel(), cnt
+
+
+def weld_avg(field: np.ndarray, inv: np.ndarray, cnt: np.ndarray) -> np.ndarray:
+    """`field` averaged over each group of coincident vertices: copies of one point move together
+    (each copy pushed along its own normal opened cracks in the muscles, up to 17 mm in the pecs)."""
+    acc = np.zeros((len(cnt), field.shape[1]))
+    np.add.at(acc, inv, field)
+    return (acc / cnt[:, None])[inv].astype(field.dtype)
+
+
 def smoothstep(a: float, b: float, x: np.ndarray) -> np.ndarray:
     t = np.clip((x - a) / (b - a), 0.0, 1.0)
     return t * t * (3 - 2 * t)
@@ -563,10 +578,13 @@ def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = 
         dist, bi = bone_tree.query(p.positions, workers=-1)
         to_out = p.positions - bone_pts[bi]
         to_out /= np.maximum(np.linalg.norm(to_out, axis=1, keepdims=True), 1e-9)
-        facing = np.einsum("ij,ij->i", p.normals, to_out)
+        # one push direction per point: the average of its copies' normals
+        nw = weld_avg(p.normals.astype(np.float64), *weld_groups(p))
+        nw /= np.maximum(np.linalg.norm(nw, axis=1, keepdims=True), 1e-9)
+        facing = np.einsum("ij,ij->i", nw, to_out)
         w_face = smoothstep(-0.25, 0.55, facing)
         g = (f * GAIN * T) * principal_profile(p.positions) * w_face
-        p.delta = (p.normals * g[:, None]).astype(np.float32)
+        p.delta = (nw * g[:, None]).astype(np.float32)
         p.info["_seg"] = seg.lab[bi]
         info.append((float(np.median(dist)), p))
 
@@ -651,6 +669,14 @@ def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = 
             w = 1.0 / np.maximum(dist, 1e-5) ** 2
             d = (main_skin.delta[i] * w[..., None]).sum(1) / w.sum(1)[:, None]
             p.delta = smooth_field(d.astype(np.float32), p.indices, 3)
+
+    # copies of one vertex get one displacement (no cracks at the shading seams)
+    for p in parts:
+        if p.delta is not None:
+            w = weld_groups(p)
+            p.delta = weld_avg(p.delta, *w)
+            if p.delta_neg is not None:
+                p.delta_neg = weld_avg(p.delta_neg, *w)
 
     # --- 4. displaced normals ------------------------------------------------------------
     n_aff = 0
