@@ -2,14 +2,14 @@
 
 A fast, free, open-data 3D anatomy explorer in the browser.
 
-- **Human male & female**: about 2,300 selectable structures each (bones, muscles, vessels, nerves, organs, skin), from BodyParts3D 4.0 and the Human Reference Atlas, plus the head and neck muscles (masseter, temporalis, facial expression muscles...) from Z-Anatomy.
+- **Human male & female**: about 2,800 selectable structures each (bones, muscles, vessels, nerves, organs, skin), from BodyParts3D 4.0 and the Human Reference Atlas, plus the head and neck muscles (masseter, temporalis, facial expression muscles...), the nerves and the joints (about 240 ligaments, joint capsules, menisci, labra, intervertebral discs and bursae a side) from Z-Anatomy.
 - **Textured skin**: a MakeHuman body surface with a CC0 skin texture, fitted around the anatomy.
 - **Muscularity**: one slider makes the body leaner or more muscular. Every skeletal muscle grows (limbs, shoulders and back the most, the abs a little), procedurally on the GPU; the skin follows and subcutaneous fat shrinks.
 - **Tissue shading**: each system has its own look (striated muscle with pale tendons, ivory bone, glossy vessels and organs, skin, fur for animals).
 - **Animals**: cat, dog, horse and cow (skeleton, muscles, organs, skin).
 - **Explore**: toggle or x-ray whole systems, click any structure to read about it, peel layers away (Alt+click), isolate, explode, cut cross-sections, search, and share the view through the URL.
 - **Quiz**: name, pick or find structures, muscle origins, insertions, actions and innervation, with typo-tolerant answers.
-- **Clinic** (human models): pathology cards and clinical tests, starting with the shoulder. Each card has the causes, symptoms, examination, imaging, differential diagnosis, treatment, red flags, outlook and sources. The affected structures light up on the body, the bone landmarks are circled, and the arm plays the movement that brings on the pain. Each card links to its clinical tests (Jobe, Neer, Hawkins, drop-arm, lift-off, belly-press, apprehension, O'Brien...), which the body performs with the tested structures lit up, with how to do them, what a positive result is and how to read it. Two games: a case quiz (a short patient story: pick the diagnosis, then click the injured structure) and "name the test" (the body does a test: which one?). The summaries are for students, not medical advice.
+- **Clinic** (human models): pathology cards and clinical tests for the shoulder and the knee. Each card has the causes, symptoms, examination, imaging, differential diagnosis, treatment, red flags, outlook and sources. The affected structures light up on the body, the bone landmarks are circled, and the limb plays the movement that brings on the pain. Each card links to its clinical tests (Jobe, Neer, Hawkins, apprehension, O'Brien... for the shoulder; Lachman, drawers, pivot shift, valgus and varus stress, McMurray, Thessaly, Ober, Noble... for the knee), which the body performs with the tested structures lit up, with how to do them, what a positive result is and how to read it. Two games: a case quiz (a short patient story: pick the diagnosis, then click the injured structure) and "name the test" (the body does a test: which one?). The summaries are for students, not medical advice.
 - **English and French** (picker in the header): every screen, all ~2,600 structure names (current Terminologia Anatomica French, with the traditional names as alternatives) and the 885 muscle facts. The quiz accepts answers in either language, and descriptions come from the French Wikipedia when it has the article.
 
 It's built for speed. A model opens in a second or two, idles at ~0 % GPU, and stays smooth with 2.6M triangles on screen. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how that works.
@@ -50,7 +50,7 @@ Everything lives under `.cache/` (git-ignored):
 | `.cache/sources/vet-atlas` | cat, dog, horse, cow | `pipeline/fetch_sources.sh` |
 | `.cache/sources/mh` | MakeHuman repo (`makehuman/data`: base mesh, targets, skeleton, weights) | `git clone --depth 1 https://github.com/makehumancommunity/makehuman.git .cache/sources/mh` |
 | `.cache/dl/mh_assets` | MakeHuman system assets (skin textures) | unzip the MakeHuman assets archive there |
-| `.cache/dl/zanat/muscles.npz` | Z-Anatomy head and neck muscles | exported once with Blender, below |
+| `.cache/dl/zanat/*.npz` | Z-Anatomy muscles, bones, nerves, vessels, viscera, joints | exported once with Blender, below |
 
 The Z-Anatomy export is the only step that needs **Blender** (a portable 4.2 build unpacked into
 `.cache/dl/blender` is enough). Download `Z-Anatomy.zip` from
@@ -59,9 +59,12 @@ into `.cache/dl/zanat/`, then run once:
 
 ```bash
 blender -b .cache/dl/zanat/Z-Anatomy/Startup.blend --python pipeline/zanatomy_export.py -- .cache/dl/zanat/muscles.npz
+# and likewise: zanatomy_bones_export.py → bones.npz, zanatomy_nerves_export.py → nerves.npz,
+# zanatomy_vessels_export.py → vessels.npz, zanatomy_viscera_export.py → viscera.npz,
+# zanatomy_joints_export.py → joints.npz
 ```
 
-If `muscles.npz` is missing the build still works, without the head muscles. Slow stages (the
+If an export is missing the build still works, without those structures. Slow stages (the
 skin fit, the Z-Anatomy import) are cached in `.cache/build/` and recomputed only when their code
 or input files change.
 
@@ -85,7 +88,8 @@ pipeline/            Python asset pipeline (runs offline, once)
   read_human_atlas.py, read_glb.py   source readers (meshopt-compressed inputs)
   makehuman.py       MakeHuman skin: posed and fitted around the BodyParts3D anatomy
   zanatomy.py        Z-Anatomy head and neck muscles, aligned on the skull
-  zanatomy_export.py Blender script: Z-Anatomy .blend → muscles.npz (run once)
+  zanatomy_export.py Blender script: Z-Anatomy .blend → muscles.npz (run once; the other zanatomy_*_export.py likewise)
+  zjoints.py         Z-Anatomy ligaments, capsules, menisci, bursae, carried by the bones they join
   hypertrophy.py     the procedural bodybuilder morph
   common.py          shared types and helpers (incl. the disk cache)
   encode.py          quantise + meshopt-encode + gzip into the viewer format

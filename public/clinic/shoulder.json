@@ -2,7 +2,15 @@
  "region": {
   "id": "shoulder",
   "en": "Shoulder",
-  "fr": "Épaule"
+  "fr": "Épaule",
+  "limb": {
+   "segs": [
+    "forearm.R",
+    "hand.R"
+   ],
+   "tip": 0.17,
+   "bones": "humerus|radius|ulna|carpal|finger|thumb|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate"
+  }
  },
  "conditions": [
   {
@@ -11,7 +19,9 @@
     "Supraspinatus"
    ],
    "involved": [
-    "Infraspinatus muscle"
+    "Infraspinatus muscle",
+    "Subacromial bursa",
+    "Coraco-acromial ligament"
    ],
    "marks": [
     "Acromion",
@@ -334,8 +344,11 @@
   },
   {
    "id": "frozen-shoulder",
-   "affected": [],
+   "affected": [
+    "Articular capsule of glenohumeral joint"
+   ],
    "involved": [
+    "Coracohumeral ligament",
     "Subscapularis"
    ],
    "marks": [
@@ -481,9 +494,11 @@
   {
    "id": "anterior-dislocation",
    "affected": [
-    "Subscapularis"
+    "Glenoid labrum",
+    "Inferior glenohumeral ligament"
    ],
    "involved": [
+    "Subscapularis",
     "Axillary nerve"
    ],
    "marks": [
@@ -623,7 +638,9 @@
    "affected": [
     "Supraspinatus"
    ],
-   "involved": [],
+   "involved": [
+    "Subacromial bursa"
+   ],
    "marks": [
     "Greater tubercle",
     "Acromion"
@@ -755,8 +772,13 @@
   },
   {
    "id": "ac-joint-injury",
-   "affected": [],
+   "affected": [
+    "Acromioclavicular ligament",
+    "Articular capsule of acromioclavicular joint"
+   ],
    "involved": [
+    "Conoid ligament",
+    "Trapezoid ligament",
     "Descending part of trapezius",
     "Clavicular part of deltoid"
    ],
@@ -1259,7 +1281,9 @@
    "tested": [
     "Supraspinatus"
    ],
-   "involved": [],
+   "involved": [
+    "Subacromial bursa"
+   ],
    "marks": [],
    "frames": [
     {
@@ -1318,7 +1342,10 @@
    "tested": [
     "Supraspinatus"
    ],
-   "involved": [],
+   "involved": [
+    "Subacromial bursa",
+    "Coraco-acromial ligament"
+   ],
    "marks": [],
    "frames": [
     {
@@ -1376,9 +1403,11 @@
   {
    "id": "apprehension",
    "tested": [
-    "Subscapularis"
+    "Inferior glenohumeral ligament",
+    "Glenoid labrum"
    ],
    "involved": [
+    "Subscapularis",
     "Axillary nerve"
    ],
    "marks": [],
@@ -1443,7 +1472,9 @@
   },
   {
    "id": "cross-body",
-   "tested": [],
+   "tested": [
+    "Acromioclavicular ligament"
+   ],
    "involved": [
     "Clavicular part of deltoid"
    ],
@@ -1503,9 +1534,12 @@
   },
   {
    "id": "obrien",
-   "tested": [],
+   "tested": [
+    "Glenoid labrum"
+   ],
    "involved": [
-    "Long head of biceps brachii"
+    "Long head of biceps brachii",
+    "Acromioclavicular ligament"
    ],
    "marks": [
     "Acromial end of clavicle",

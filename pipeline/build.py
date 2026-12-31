@@ -23,6 +23,7 @@ import layers
 import tendons
 import makehuman
 import zanatomy
+import zjoints
 import zviscera
 import zvessels
 import collide
@@ -337,6 +338,13 @@ def load_human(atlas: str) -> tuple[list[Part], dict]:
         for p in visc:
             p.info["src"] = len(meta["sources"]) - 1
         parts += visc
+    joints = cached(f"zjoints-{sex}", [here / "zjoints.py", here / "zanatomy.py", atlas_file, zjoints.NPZ, zanatomy.BONES],
+                    lambda: zjoints.add_joints(parts))
+    if joints:
+        meta["sources"].append(zjoints.SOURCE)
+        for p in joints:
+            p.info["src"] = len(meta["sources"]) - 1
+        parts += joints
     parts = fix_human_parts(parts)
     if "female" in atlas:
         meta["sources"].append(
@@ -539,7 +547,8 @@ def classify_parts(model_id: str, parts: list[Part]) -> None:
                 p.color = COATS[model_id][1]
     for p in parts:
         # the sources file some muscles and their tendons under connective tissue or bone
-        if p.system in ("connective", "skeletal", "respiratory") and MISFILED_MUSCLE.search(p.name):
+        if p.system in ("connective", "skeletal", "respiratory") and MISFILED_MUSCLE.search(p.name) \
+                and not re.search(r"\bbursa\b", p.name, re.I):   # "bursa of piriformis muscle" stays a bursa
             p.system = "muscular"
         if CONNECTIVE.search(p.name) and p.system in ("muscular", "sensory", "skeletal"):
             p.system = "connective"

@@ -19,7 +19,7 @@ import type { QuizHost } from '../quiz/Quiz';
  */
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const REGION_FILES = ['shoulder'];
+const REGION_FILES = ['shoulder', 'knee'];
 const OPAQUE = 255;
 const AFFECTED = '#ff4d3d';
 const AFFECTED_SOFT = '#ff9d90';
@@ -33,7 +33,6 @@ const SECTIONS: [string, string][] = [
   ['treatment', 'Treatment'],
   ['redflags', 'Red flags'],
 ];
-const ARM_BONE = /humerus|radius|ulna|carpal|finger|thumb|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate/i;
 /** the rig segment carrying each landmark bone (the rest is the trunk, which never moves) */
 const BONE_SEG: Record<string, string> = {
   Humerus: 'humerus',
@@ -91,10 +90,22 @@ interface Test {
   en: TestText;
   fr?: TestText;
 }
+/** the limb a region's movements swing: its bones (always shown), the two segments whose pivots
+ * frame a movement (elbow and wrist, knee and ankle), how far the hand or foot reaches past the
+ * last pivot, and the segment the camera follows while a condition's movement plays */
+interface Limb {
+  segs: [string, string];
+  tip: number;
+  /** also frame this far up the segment above (0.4: the lower part of the thigh) */
+  above?: number;
+  bones: string;
+  follow?: string;
+}
 interface Region {
   id: string;
   en: string;
   fr: string;
+  limb?: Limb;
 }
 interface Landmark {
   name: string;
@@ -130,8 +141,9 @@ interface Scene {
   view?: [number, number, number];
   radius: number;
   hide?: boolean;
-  /** frame the whole movement: where the elbow and hand go in these poses */
+  /** frame the whole movement: where the elbow and hand (knee and foot) go in these poses */
   frames?: Pose[];
+  limb?: Limb;
 }
 
 /** a rest-pose point carried by segment `seg` in the posed body (bones: dual quaternions) */
@@ -177,6 +189,8 @@ export class Clinic {
   private hot = false;
   private timers: number[] = [];
   private stageToken = 0;
+  /** the camera follows this segment's pivot while a movement plays (knee) */
+  private follow: { seg: number; pivot: THREE.Vector3; last: THREE.Vector3 } | null = null;
 
   constructor(private host: QuizHost) {
     window.addEventListener('keydown', this.onKey, true);
@@ -233,6 +247,7 @@ export class Clinic {
     this.active = false;
     document.body.classList.remove('clinic-on');
     this.stageToken++;
+    this.follow = null;
     this.stopMove();
     this.el.style.display = 'none';
     this.setMarks([]);
@@ -272,13 +287,24 @@ export class Clinic {
 
   /** keep the circled landmarks on their bones, wherever the pose has taken them (every frame) */
   onFrame() {
-    if (!this.active || !this.marks.length) return;
+    if (!this.active) return;
     const V = this.host.viewer;
+    const bones = this.host.model()?.shared.uBones.value;
+    if (this.follow && bones) {
+      const p = posedPoint(bones, this.follow.seg, this.follow.pivot);
+      const d = p.clone().sub(this.follow.last);
+      if (d.lengthSq() > 1e-10) {
+        V.camera.position.add(d);
+        V.controls.target.add(d);
+        this.follow.last.copy(p);
+        V.requestRender();
+      }
+    }
+    if (!this.marks.length) return;
     const cam = V.camera;
     const w = V.container.clientWidth;
     const hh = V.container.clientHeight;
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
-    const bones = this.host.model()?.shared.uBones.value;
     this.marks.forEach((mk, k) => {
       const el = this.overlay.children[k] as HTMLElement;
       const p = bones ? posedPoint(bones, mk.seg, mk.p) : mk.p;
@@ -356,36 +382,48 @@ export class Clinic {
     const red = this.partsOf(m, s.red);
     const amber = this.partsOf(m, s.amber);
     const lms = this.landmarksOf(s.marks);
-    const pts = [...lms.map((l) => new THREE.Vector3(...l.p)), ...[...red, ...amber].map((i) => new THREE.Vector3(...m.parts[i].c))];
+    // centred on the landmarks when there are some (the iliotibial tract's centre is mid-thigh)
+    const pts = lms.length ? lms.map((l) => new THREE.Vector3(...l.p)) : [...red, ...amber].map((i) => new THREE.Vector3(...m.parts[i].c));
     if (!pts.length) return;
     const tc = pts.reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(pts.length);
     // the view: around the structures, or around everything the arm sweeps through
     let center = tc;
     let radius = s.radius;
     const rig = m.manifest.rig;
-    if (s.frames?.length && rig) {
-      const seg = (n: string) => rig.segments.findIndex((x) => x.name === n);
-      const fa = seg('forearm.R'),
-        ha = seg('hand.R');
+    const seg = (n: string) => (rig ? rig.segments.findIndex((x) => x.name === n) : -1);
+    this.follow = null;
+    if (s.limb?.follow && !s.frames && rig && seg(s.limb.follow) > 0) {
+      const k = seg(s.limb.follow);
+      const pivot = new THREE.Vector3(...rig.segments[k].pivot);
+      this.follow = { seg: k, pivot, last: posedPoint(m.shared.uBones.value, k, pivot) };
+    }
+    if (s.frames?.length && rig && s.limb && seg(s.limb.segs[0]) > 0 && seg(s.limb.segs[1]) > 0) {
+      const fa = seg(s.limb.segs[0]),
+        ha = seg(s.limb.segs[1]);
+      const tip = s.limb.tip;
       const box = new THREE.Box3().setFromPoints(pts);
       const bones = identityBones();
       for (const f of [{}, ...s.frames]) {
         computeBones(rig, f, bones);
         const el = posedPoint(bones, fa, new THREE.Vector3(...rig.segments[fa].pivot));
         const wr = posedPoint(bones, ha, new THREE.Vector3(...rig.segments[ha].pivot));
-        box.expandByPoint(el).expandByPoint(wr).expandByPoint(wr.clone().add(wr.clone().sub(el).setLength(0.17)));
+        box.expandByPoint(el).expandByPoint(wr).expandByPoint(wr.clone().add(wr.clone().sub(el).setLength(tip)));
+        const up = rig.segments[fa].parent;
+        if (s.limb.above && up != null) box.expandByPoint(el.clone().lerp(posedPoint(bones, up, new THREE.Vector3(...rig.segments[up].pivot)), s.limb.above));
       }
       center = box.getCenter(new THREE.Vector3());
       radius = Math.max(0.2, box.getSize(new THREE.Vector3()).length() / 2);
     }
     const R = 0.16;
+    const limbBone = s.limb ? new RegExp(s.limb.bones, 'i') : null;
     m.alpha.fill(0);
     m.clearTint();
     m.setSelection([]);
     m.parts.forEach((p, i) => {
+      if (p.side === 'left') return;   // the cards show the right side; the left would hide its inner face
       const d = Math.hypot(p.c[0] - tc.x, p.c[1] - tc.y, p.c[2] - tc.z);
-      // the bones are the map (wider for a test: where the arm goes), the arm's bones too
-      if (p.sys === 'skeletal' && (d < (s.frames ? 0.3 : R) + p.r * 0.5 || (p.side === 'right' && ARM_BONE.test(p.name)))) m.alpha[i] = OPAQUE;
+      // the bones are the map (wider for a test: where the limb goes), the limb's bones too
+      if (p.sys === 'skeletal' && (d < (s.frames ? 0.3 : R) + p.r * 0.5 || (p.side === 'right' && limbBone?.test(p.name)))) m.alpha[i] = OPAQUE;
       // the muscles around: faint context (in the games, plain and clickable)
       else if (p.sys === 'muscular' && d < R * 0.6 + p.r * 0.25) m.alpha[i] = s.hide ? m.defaultAlpha(i) : 22;
     });
@@ -416,11 +454,15 @@ export class Clinic {
   }
 
   private conditionScene(c: Condition, hide = false): Scene {
-    return { red: c.affected, amber: c.involved, marks: c.marks, view: c.view, radius: 0.15, hide };
+    return { red: c.affected, amber: c.involved, marks: c.marks, view: c.view, radius: 0.15, hide, limb: this.limbOf(c.region) };
   }
 
   private testScene(x: Test, hide = false): Scene {
-    return { red: x.tested, amber: x.involved, marks: x.marks, view: x.view ?? [-0.6, 0.25, 0.75], radius: 0.36, hide, frames: x.frames };
+    return { red: x.tested, amber: x.involved, marks: x.marks, view: x.view ?? [-0.6, 0.25, 0.75], radius: 0.36, hide, frames: x.frames, limb: this.limbOf(x.region) };
+  }
+
+  private limbOf(region: string): Limb | undefined {
+    return this.regions.find((r) => r.id === region)?.limb;
   }
 
   private setMarks(marks: Mark[]) {
@@ -491,6 +533,7 @@ export class Clinic {
   private reset() {
     this.stopMove();
     this.stageToken++;
+    this.follow = null;
     if (Object.keys(this.host.pose()).length) this.host.setPose({}, false);
   }
 
@@ -545,7 +588,8 @@ export class Clinic {
     if (pool.length < 2) return;
     let c = pool[Math.floor(Math.random() * pool.length)];
     if (this.case && pool.length > 2) while (c === this.case.c) c = pool[Math.floor(Math.random() * pool.length)];
-    const others = shuffle(pool.filter((x) => x !== c)).slice(0, 3);
+    // the other options from the same region first: a knee story with shoulder answers is too easy
+    const others = [...shuffle(pool.filter((x) => x !== c && x.region === c.region)), ...shuffle(pool.filter((x) => x.region !== c.region))].slice(0, 3);
     this.reset();
     this.case = { c, options: shuffle([c, ...others]), step: 'diagnosis', clicks: 0 };
     this.state = 'case';
@@ -600,7 +644,7 @@ export class Clinic {
     if (this.tq && pool.length > 2) while (x === this.tq.t) x = pool[Math.floor(Math.random() * pool.length)];
     // distractors: tests of the same structures first, they are the instructive confusions
     const same = shuffle(pool.filter((o) => o !== x && o.tested.some((g) => x.tested.includes(g))));
-    const rest = shuffle(pool.filter((o) => o !== x && !same.includes(o)));
+    const rest = [...shuffle(pool.filter((o) => o !== x && !same.includes(o) && o.region === x.region)), ...shuffle(pool.filter((o) => o.region !== x.region && !same.includes(o)))];
     this.reset();
     this.tq = { t: x, options: shuffle([x, ...[...same.slice(0, 2), ...rest].slice(0, 3)]) };
     this.state = 'tquiz';

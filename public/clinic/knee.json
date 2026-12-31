@@ -1,0 +1,1651 @@
+{
+ "region": {
+  "id": "knee",
+  "en": "Knee",
+  "fr": "Genou",
+  "limb": {
+   "segs": [
+    "leg.R",
+    "foot.R"
+   ],
+   "tip": 0.04,
+   "follow": "leg.R",
+   "bones": "femur|tibia|fibula|patella|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal|toe",
+   "above": 0.4
+  }
+ },
+ "conditions": [
+  {
+   "id": "acl-tear",
+   "affected": [
+    "Anterior cruciate ligament"
+   ],
+   "involved": [
+    "Medial meniscus",
+    "Lateral meniscus"
+   ],
+   "marks": [
+    "Intercondylar eminence",
+    "Lateral condyle of femur"
+   ],
+   "view": [
+    0.3,
+    0.2,
+    -0.93
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 25,
+      "knee.R/flex": 25
+     },
+     {
+      "hip.R/flex": 25,
+      "knee.R/flex": 30,
+      "hip.R/rot": -25,
+      "hip.R/abd": -10
+     },
+     {
+      "hip.R/flex": 25,
+      "knee.R/flex": 30,
+      "hip.R/rot": -25,
+      "hip.R/abd": -10
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The usual non-contact mechanism: landing or cutting with the knee nearly straight, the knee collapsing inward while the thigh turns in over the planted foot.",
+    "fr": "Le mécanisme habituel sans contact : réception ou changement d'appui genou presque tendu, le genou part en dedans pendant que la cuisse tourne en dedans au-dessus du pied bloqué au sol."
+   },
+   "refs": [
+    "Kaeding CC et al. Epidemiology and diagnosis of anterior cruciate ligament injuries. Clin Sports Med 2017;36:1-8",
+    "Frobell RB et al. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med 2010;363:331-342",
+    "Benjaminse A et al. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther 2006;36:267-288"
+   ],
+   "en": {
+    "name": "Anterior cruciate ligament (ACL) rupture",
+    "aka": "ACL tear",
+    "summary": "The ACL stops the tibia sliding forward under the femur and controls rotation. It usually tears without contact, when landing, cutting or pivoting with the knee nearly straight and collapsing inward. It is common in pivoting sports (football, handball, basketball, skiing), more so in women. Other injuries often come with it: meniscus, medial collateral ligament, bone bruises.",
+    "sections": {
+     "causes": [
+      "Non-contact landing, cutting or pivoting (about 70% of cases); a blow to the outside of the knee",
+      "Pivoting sports, female sex, a previous ACL injury, poor control of the knee on landing (knee caving in)"
+     ],
+     "symptoms": [
+      "A pop, and the player cannot carry on",
+      "Swelling within a few hours (bleeding into the joint)",
+      "Later, the knee gives way when turning or changing direction"
+     ],
+     "exam": [
+      "Lachman test: the most sensitive",
+      "Pivot shift: very specific, often impossible in the acute knee because of guarding",
+      "Anterior drawer; effusion; check the menisci and collateral ligaments"
+     ],
+     "imaging": [
+      "MRI confirms the tear and shows associated injuries",
+      "X-rays to rule out a fracture; a Segond fracture (small avulsion of the lateral tibial plateau) is almost always linked to an ACL tear"
+     ],
+     "differential": [
+      "Patellar dislocation (also a pop and a swollen knee)",
+      "Meniscus tear",
+      "Medial collateral ligament sprain",
+      "Tibial plateau or osteochondral fracture"
+     ],
+     "treatment": [
+      "Early rehabilitation in every case: settle the swelling, regain full extension, wake up the quadriceps",
+      "Then either reconstruction (hamstring, patellar or quadriceps tendon graft) followed by 9 to 12 months of rehabilitation, or structured rehabilitation alone with reconstruction later if the knee stays unstable: both gave similar results at 2 and 5 years in young active adults (KANON trial)",
+      "Return to sport on criteria (strength, hop tests), not before about 9 months after surgery",
+      "Neuromuscular prevention programmes (such as FIFA 11+) reduce ACL injuries"
+     ],
+     "redflags": [
+      "Locked knee (displaced bucket-handle meniscus tear): urgent surgical opinion",
+      "After a knee dislocation: check pulses and the fibular nerve (popliteal artery injury)",
+      "Unable to bear weight, bony tenderness: fracture (Ottawa knee rules)",
+      "Hot swollen knee with fever: septic arthritis"
+     ],
+     "prognosis": "Most people return to some sport, but only around 55 to 65% return to their previous competitive level. The risk of a second ACL injury, in either knee, is high in young athletes returning to pivoting sport, and osteoarthritis is more likely in the long term."
+    },
+    "case": "A 22-year-old handball player landed from a jump and turned on her planted foot. She felt a pop, could not carry on, and the knee swelled within two hours. A week later, the knee gives way when she turns."
+   },
+   "fr": {
+    "name": "Rupture du ligament croisé antérieur (LCA)",
+    "aka": "Rupture du LCA",
+    "summary": "Le LCA empêche le tibia de glisser vers l'avant sous le fémur et contrôle la rotation. Il se rompt le plus souvent sans contact, lors d'une réception, d'un changement de direction ou d'un pivot, genou presque tendu qui part en dedans. Fréquente dans les sports de pivot (football, handball, basket, ski), davantage chez les femmes. D'autres lésions l'accompagnent souvent : ménisque, ligament collatéral médial, contusions osseuses.",
+    "sections": {
+     "causes": [
+      "Réception, changement de direction ou pivot sans contact (environ 70 % des cas) ; choc sur la face latérale du genou",
+      "Sports de pivot, sexe féminin, antécédent de lésion du LCA, mauvais contrôle du genou à la réception (genou qui rentre en dedans)"
+     ],
+     "symptoms": [
+      "Un craquement, et le joueur ne peut pas continuer",
+      "Gonflement en quelques heures (hémarthrose)",
+      "Plus tard, le genou se dérobe lors des pivots et changements de direction"
+     ],
+     "exam": [
+      "Test de Lachman : le plus sensible",
+      "Ressaut rotatoire (pivot shift) : très spécifique, souvent impossible sur un genou aigu à cause de la défense",
+      "Tiroir antérieur ; épanchement ; examiner les ménisques et les ligaments collatéraux"
+     ],
+     "imaging": [
+      "L'IRM confirme la rupture et montre les lésions associées",
+      "Radiographies pour éliminer une fracture ; une fracture de Segond (petit arrachement du plateau tibial latéral) est presque toujours liée à une rupture du LCA"
+     ],
+     "differential": [
+      "Luxation de la patella (aussi craquement et genou gonflé)",
+      "Lésion méniscale",
+      "Entorse du ligament collatéral médial",
+      "Fracture du plateau tibial ou ostéochondrale"
+     ],
+     "treatment": [
+      "Rééducation précoce dans tous les cas : diminuer l'épanchement, récupérer l'extension complète, réveiller le quadriceps",
+      "Puis soit une ligamentoplastie (greffe aux ischio-jambiers, au tendon patellaire ou quadricipital) suivie de 9 à 12 mois de rééducation, soit une rééducation structurée seule, avec chirurgie secondaire si le genou reste instable : résultats comparables à 2 et 5 ans chez les jeunes adultes actifs (essai KANON)",
+      "Reprise du sport sur critères (force, tests de saut), pas avant environ 9 mois après la chirurgie",
+      "Les programmes de prévention neuromusculaire (comme le FIFA 11+) réduisent les ruptures du LCA"
+     ],
+     "redflags": [
+      "Genou bloqué (anse de seau méniscale luxée) : avis chirurgical urgent",
+      "Après une luxation du genou : vérifier les pouls et le nerf fibulaire (lésion de l'artère poplitée)",
+      "Appui impossible, douleur osseuse : fracture (règles d'Ottawa du genou)",
+      "Genou chaud et gonflé avec fièvre : arthrite septique"
+     ],
+     "prognosis": "La plupart reprennent un sport, mais seuls 55 à 65 % environ retrouvent leur niveau de compétition antérieur. Le risque d'une nouvelle lésion du LCA, d'un genou ou de l'autre, est élevé chez les jeunes qui reprennent un sport de pivot, et l'arthrose est plus probable à long terme."
+    },
+    "case": "Une handballeuse de 22 ans se réceptionne d'un saut et pivote sur son pied bloqué au sol. Elle sent un craquement, ne peut pas continuer, et le genou gonfle en deux heures. Une semaine plus tard, le genou se dérobe quand elle tourne."
+   },
+   "tests": [
+    "lachman",
+    "anterior-drawer",
+    "pivot-shift"
+   ]
+  },
+  {
+   "id": "meniscus-tear",
+   "affected": [
+    "Medial meniscus"
+   ],
+   "involved": [
+    "Lateral meniscus",
+    "Deep part of tibial collateral ligament"
+   ],
+   "marks": [
+    "Medial condyle of tibia",
+    "Medial condyle of femur"
+   ],
+   "view": [
+    0.6,
+    0.35,
+    0.72
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 50,
+      "knee.R/flex": 60
+     },
+     {
+      "hip.R/flex": 95,
+      "knee.R/flex": 125
+     },
+     {
+      "hip.R/flex": 95,
+      "knee.R/flex": 125
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Deep squatting squeezes the back of the menisci (the posterior horn of the medial meniscus, where most tears are) and brings on the pain, more so with a twist.",
+    "fr": "L'accroupissement profond comprime l'arrière des ménisques (la corne postérieure du ménisque médial, siège de la plupart des lésions) et réveille la douleur, davantage avec une torsion."
+   },
+   "refs": [
+    "Sihvonen R et al. Arthroscopic partial meniscectomy versus sham surgery for a degenerative meniscal tear. N Engl J Med 2013;369:2515-2524",
+    "Englund M et al. Incidental meniscal findings on knee MRI in middle-aged and elderly persons. N Engl J Med 2008;359:1108-1115",
+    "Hegedus EJ et al. Physical examination tests for assessing a torn meniscus in the knee: a systematic review with meta-analysis. J Orthop Sports Phys Ther 2007;37:541-550"
+   ],
+   "en": {
+    "name": "Meniscus tear",
+    "aka": "Torn meniscus (medial more often than lateral)",
+    "summary": "The menisci are C-shaped wedges of fibrocartilage that spread the load between femur and tibia. There are two kinds of tear: traumatic tears in young people, from twisting on a bent, loaded knee (often with an ACL tear), and degenerative tears from middle age, which MRI often finds in knees that do not hurt and which belong to early osteoarthritis.",
+    "sections": {
+     "causes": [
+      "Twisting on a loaded, bent knee; deep squatting",
+      "Age over 40 (degenerative tears); an ACL-deficient knee"
+     ],
+     "symptoms": [
+      "Pain on the inner (or outer) joint line",
+      "Swelling that builds up over a day, slower than with an ACL tear",
+      "Catching, clicking; locking (the knee will not straighten) when a torn piece is displaced",
+      "Pain on deep squatting and twisting"
+     ],
+     "exam": [
+      "Joint line tenderness",
+      "McMurray and Thessaly tests",
+      "Small effusion; loss of full extension if locked"
+     ],
+     "imaging": [
+      "MRI for traumatic tears",
+      "After about 45, weight-bearing X-rays first (osteoarthritis); degenerative tears on MRI are common in knees without pain"
+     ],
+     "differential": [
+      "Medial collateral ligament sprain",
+      "Osteoarthritis",
+      "Patellofemoral pain",
+      "Loose body",
+      "Pes anserinus bursitis (inner knee, below the joint line)"
+     ],
+     "treatment": [
+      "Degenerative tears: exercise therapy first; arthroscopic partial meniscectomy does no better than sham surgery or exercise and guidelines advise against it",
+      "Traumatic tears in young people: repair when possible, to keep the meniscus",
+      "A locked knee needs surgery soon",
+      "Rehabilitation: quadriceps and hip strength, progressive loading"
+     ],
+     "redflags": [
+      "Locked knee",
+      "Hot swollen knee with fever",
+      "Unable to bear weight after trauma (fracture)"
+     ],
+     "prognosis": "Most degenerative tears settle with exercise within about three months. Losing meniscus tissue raises the risk of osteoarthritis later."
+    },
+    "case": "A 30-year-old electrician felt a sharp pain inside his right knee as he stood up from a deep squat while turning. The knee swelled slowly overnight. Since then it catches and sometimes locks for a moment, and the inner joint line is tender."
+   },
+   "fr": {
+    "name": "Lésion méniscale",
+    "aka": "Déchirure du ménisque (médial plus souvent que latéral)",
+    "summary": "Les ménisques sont des coins de fibrocartilage en forme de C qui répartissent les charges entre fémur et tibia. Deux types de lésions : traumatiques chez le jeune, par torsion sur un genou fléchi en charge (souvent avec une rupture du LCA), et dégénératives à partir de l'âge moyen, que l'IRM trouve souvent dans des genoux indolores et qui font partie d'une arthrose débutante.",
+    "sections": {
+     "causes": [
+      "Torsion sur un genou fléchi en charge ; accroupissement profond",
+      "Âge de plus de 40 ans (lésions dégénératives) ; genou sans LCA"
+     ],
+     "symptoms": [
+      "Douleur de l'interligne médial (ou latéral)",
+      "Gonflement qui s'installe en une journée, plus lentement qu'avec une rupture du LCA",
+      "Accrochages, ressauts ; blocage (le genou ne s'étend plus) quand un fragment est luxé",
+      "Douleur à l'accroupissement profond et en torsion"
+     ],
+     "exam": [
+      "Douleur à la palpation de l'interligne",
+      "Tests de McMurray et de Thessaly",
+      "Petit épanchement ; perte de l'extension complète si blocage"
+     ],
+     "imaging": [
+      "IRM pour les lésions traumatiques",
+      "Après 45 ans environ, radiographies en charge d'abord (arthrose) ; les lésions dégénératives à l'IRM sont fréquentes dans des genoux indolores"
+     ],
+     "differential": [
+      "Entorse du ligament collatéral médial",
+      "Arthrose",
+      "Syndrome fémoro-patellaire",
+      "Corps étranger articulaire",
+      "Bursite de la patte d'oie (face médiale, sous l'interligne)"
+     ],
+     "treatment": [
+      "Lésions dégénératives : rééducation par l'exercice d'abord ; la méniscectomie arthroscopique partielle ne fait pas mieux qu'une chirurgie simulée ou que l'exercice, et les recommandations la déconseillent",
+      "Lésions traumatiques du jeune : suture quand c'est possible, pour préserver le ménisque",
+      "Un genou bloqué relève d'une chirurgie rapide",
+      "Rééducation : force du quadriceps et de la hanche, mise en charge progressive"
+     ],
+     "redflags": [
+      "Genou bloqué",
+      "Genou chaud et gonflé avec fièvre",
+      "Appui impossible après un traumatisme (fracture)"
+     ],
+     "prognosis": "La plupart des lésions dégénératives s'améliorent avec l'exercice en trois mois environ. La perte de tissu méniscal augmente le risque d'arthrose ultérieure."
+    },
+    "case": "Un électricien de 30 ans ressent une douleur vive à l'intérieur du genou droit en se relevant d'un accroupissement profond tout en tournant. Le genou gonfle lentement pendant la nuit. Depuis, il accroche et se bloque parfois un instant, et l'interligne médial est douloureux."
+   },
+   "tests": [
+    "mcmurray",
+    "thessaly"
+   ]
+  },
+  {
+   "id": "mcl-sprain",
+   "affected": [
+    "Superficial part of tibial collateral ligament",
+    "Deep part of tibial collateral ligament"
+   ],
+   "involved": [
+    "Medial meniscus"
+   ],
+   "marks": [
+    "Medial epicondyle of femur",
+    "Medial condyle of tibia"
+   ],
+   "view": [
+    1,
+    0.12,
+    0.3
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 15,
+      "knee.R/flex": 30
+     },
+     {
+      "hip.R/flex": 15,
+      "knee.R/flex": 30
+     },
+     {}
+    ],
+    "hot": [
+     1
+    ],
+    "en": "Bending the knee inward (valgus) stretches the ligament; the test is done with the knee bent about 30°, where the cruciate ligaments and the capsule help least.",
+    "fr": "Le valgus (genou poussé en dedans) étire le ligament ; on le teste genou fléchi à 30° environ, position où les ligaments croisés et la capsule aident le moins."
+   },
+   "refs": [
+    "Phisitkul P et al. MCL injuries of the knee: current concepts review. Iowa Orthop J 2006;26:77-90",
+    "Logerstedt DS et al. Knee stability and movement coordination impairments: knee ligament sprain revision 2017. J Orthop Sports Phys Ther 2017;47:A1-A47"
+   ],
+   "en": {
+    "name": "Medial collateral ligament (MCL) sprain",
+    "aka": "Tibial collateral ligament sprain",
+    "summary": "The most common knee ligament injury. The medial (tibial) collateral ligament resists valgus, the knee bending inward. A blow to the outside of the knee or a valgus twist sprains it, from grade I (stretched) to grade III (torn through). With its good blood supply it heals well without surgery.",
+    "sections": {
+     "causes": [
+      "A blow to the outside of the knee (tackle)",
+      "A valgus twist; skiing (snowplough)"
+     ],
+     "symptoms": [
+      "Pain and tenderness on the inner side of the knee, along the ligament from the femoral epicondyle to the tibia",
+      "Swelling on the inner side, with little effusion in the joint (the ligament lies outside it)",
+      "Grade III: the knee feels unstable"
+     ],
+     "exam": [
+      "Valgus stress test at 0° and 30°: laxity at 30° only means an isolated MCL injury; laxity at 0° as well means the cruciates or the posterior capsule are torn too",
+      "Tenderness along the ligament",
+      "Always check the ACL (combined injuries are common)"
+     ],
+     "imaging": [
+      "Usually a clinical diagnosis",
+      "MRI for a grade III or a suspected associated injury",
+      "Old injuries can leave a calcification at the femoral attachment (Pellegrini-Stieda)"
+     ],
+     "differential": [
+      "Medial meniscus tear",
+      "ACL tear",
+      "Patellar dislocation (pain at the medial retinaculum)",
+      "Tibial plateau fracture"
+     ],
+     "treatment": [
+      "Non-operative for isolated sprains, even grade III: protection (hinged brace for grades II and III), early range of motion, quadriceps strengthening, progressive return",
+      "Rough return times: grade I 1 to 2 weeks, grade II 3 to 6 weeks, grade III 6 to 12 weeks",
+      "Surgery mostly for combined, multi-ligament injuries"
+     ],
+     "redflags": [
+      "Gross laxity at 0° (multi-ligament injury)",
+      "Neurovascular signs",
+      "Signs of fracture"
+     ],
+     "prognosis": "Very good. A little residual laxity is common but rarely a problem."
+    },
+    "case": "A 19-year-old rugby player was tackled from the side onto the outside of his right knee. He limped off with pain on the inner side. The ligament from the inner femoral condyle down to the tibia is tender and there is little swelling in the joint."
+   },
+   "fr": {
+    "name": "Entorse du ligament collatéral médial (LCM)",
+    "aka": "Entorse du ligament collatéral tibial, du ligament latéral interne",
+    "summary": "La plus fréquente des lésions ligamentaires du genou. Le ligament collatéral médial (tibial) s'oppose au valgus, le genou qui part en dedans. Un choc sur la face latérale du genou ou une torsion en valgus l'entorse, du grade I (étiré) au grade III (rompu). Bien vascularisé, il cicatrise bien sans chirurgie.",
+    "sections": {
+     "causes": [
+      "Choc sur la face latérale du genou (plaquage)",
+      "Torsion en valgus ; ski (chasse-neige)"
+     ],
+     "symptoms": [
+      "Douleur et sensibilité de la face médiale du genou, le long du ligament de l'épicondyle fémoral au tibia",
+      "Gonflement de la face médiale, peu d'épanchement articulaire (le ligament est extra-articulaire)",
+      "Grade III : sensation d'instabilité"
+     ],
+     "exam": [
+      "Test en valgus à 0° et à 30° : une laxité à 30° seulement signe une lésion isolée du LCM ; une laxité aussi à 0° signe une atteinte associée des croisés ou de la capsule postérieure",
+      "Douleur à la palpation du ligament",
+      "Toujours examiner le LCA (lésions associées fréquentes)"
+     ],
+     "imaging": [
+      "Diagnostic le plus souvent clinique",
+      "IRM pour un grade III ou une lésion associée suspectée",
+      "Une lésion ancienne peut laisser une calcification à l'insertion fémorale (Pellegrini-Stieda)"
+     ],
+     "differential": [
+      "Lésion du ménisque médial",
+      "Rupture du LCA",
+      "Luxation de la patella (douleur du rétinaculum médial)",
+      "Fracture du plateau tibial"
+     ],
+     "treatment": [
+      "Traitement fonctionnel des entorses isolées, même de grade III : protection (attelle articulée pour les grades II et III), mobilisation précoce, renforcement du quadriceps, reprise progressive",
+      "Délais indicatifs de reprise : grade I 1 à 2 semaines, grade II 3 à 6 semaines, grade III 6 à 12 semaines",
+      "Chirurgie surtout pour les lésions multiligamentaires"
+     ],
+     "redflags": [
+      "Laxité franche à 0° (lésion multiligamentaire)",
+      "Signes neurovasculaires",
+      "Signes de fracture"
+     ],
+     "prognosis": "Très bonne. Une petite laxité résiduelle est fréquente mais rarement gênante."
+    },
+    "case": "Un rugbyman de 19 ans est plaqué latéralement sur la face externe du genou droit. Il sort en boitant, douloureux sur la face interne. Le ligament est sensible du condyle fémoral médial jusqu'au tibia et il y a peu d'épanchement articulaire."
+   },
+   "tests": [
+    "valgus-stress"
+   ]
+  },
+  {
+   "id": "patellofemoral-pain",
+   "affected": [],
+   "involved": [
+    "Medial patellar retinaculum",
+    "Lateral patellar retinaculum",
+    "Vastus medialis"
+   ],
+   "marks": [
+    "Apex of patella",
+    "Patellar surface of femur"
+   ],
+   "view": [
+    -0.4,
+    0.15,
+    0.9
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 40,
+      "knee.R/flex": 50
+     },
+     {
+      "hip.R/flex": 75,
+      "knee.R/flex": 95
+     },
+     {
+      "hip.R/flex": 75,
+      "knee.R/flex": 95
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Squatting: the more the knee bends under load, the harder the kneecap presses on the femur. Going down stairs does the same.",
+    "fr": "L'accroupissement : plus le genou fléchit en charge, plus la patella appuie sur le fémur. La descente des escaliers fait de même."
+   },
+   "refs": [
+    "Crossley KM et al. 2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral Pain Research Retreat, Manchester. Part 2: recommended physical interventions. Br J Sports Med 2016;50:844-852",
+    "Willy RW et al. Patellofemoral pain: clinical practice guidelines linked to the international classification of functioning, disability and health. J Orthop Sports Phys Ther 2019;49:CPG1-CPG95"
+   ],
+   "en": {
+    "name": "Patellofemoral pain",
+    "aka": "Anterior knee pain, \"runner's knee\"",
+    "summary": "Diffuse pain around or behind the kneecap, worse with activities that load the patellofemoral joint with the knee bent: stairs, squats, running, kneeling, sitting long with bent knees. Very common in adolescents and young runners, more in women. No structural damage is needed: the joint is loaded beyond what it currently tolerates, often with weak hip and thigh muscles.",
+    "sections": {
+     "causes": [
+      "A sudden increase in running or jumping",
+      "Weak hip abductors, hip external rotators and quadriceps",
+      "Adolescence, female sex"
+     ],
+     "symptoms": [
+      "Pain around or behind the kneecap",
+      "Worse on stairs (especially going down), squatting, running downhill, after sitting with bent knees (the \"cinema sign\")",
+      "No locking or real giving way; little or no swelling"
+     ],
+     "exam": [
+      "Pain on squatting is the most useful sign; step-down test",
+      "Tenderness of the patellar facets",
+      "Watch the knee cave in (dynamic valgus) during a single-leg squat",
+      "Patellar grind (Clarke) tests are unreliable and painful: better avoided"
+     ],
+     "imaging": [
+      "Not needed for the diagnosis; X-rays or MRI only for atypical cases (trauma, effusion, locking, night pain)"
+     ],
+     "differential": [
+      "Patellar tendinopathy (pain at the lower pole of the kneecap)",
+      "Osgood-Schlatter or Sinding-Larsen-Johansson in adolescents",
+      "Patellar instability",
+      "Fat pad irritation, plica",
+      "Pain referred from the hip (slipped capital femoral epiphysis in adolescents)"
+     ],
+     "treatment": [
+      "Education and load management",
+      "Exercise therapy combining hip and knee strengthening: the best evidence",
+      "Short-term help: foot orthoses, patellar taping",
+      "Running retraining (higher cadence)"
+     ],
+     "redflags": [
+      "Knee pain with a limp and hip or thigh pain in an adolescent: slipped capital femoral epiphysis",
+      "Night pain, weight loss (tumour)",
+      "Hot, swollen knee"
+     ],
+     "prognosis": "Often lasts: about half still have pain years later. Early exercise therapy gives the best outcomes."
+    },
+    "case": "A 16-year-old girl who started running for her school team has had a dull ache around both kneecaps for three months. It is worse going down stairs, after the cinema and when squatting. There is no swelling or locking."
+   },
+   "fr": {
+    "name": "Syndrome fémoro-patellaire",
+    "aka": "Douleur fémoro-patellaire, douleur antérieure du genou",
+    "summary": "Une douleur diffuse autour ou derrière la patella, aggravée par les activités qui chargent l'articulation fémoro-patellaire genou fléchi : escaliers, accroupissements, course, position à genoux, station assise prolongée genoux fléchis. Très fréquent chez l'adolescent et le jeune coureur, davantage chez les femmes. Aucune lésion structurelle n'est nécessaire : l'articulation est chargée au-delà de ce qu'elle tolère, souvent avec des muscles de hanche et de cuisse faibles.",
+    "sections": {
+     "causes": [
+      "Augmentation brutale de la course ou des sauts",
+      "Faiblesse des abducteurs et rotateurs latéraux de hanche et du quadriceps",
+      "Adolescence, sexe féminin"
+     ],
+     "symptoms": [
+      "Douleur autour ou derrière la patella",
+      "Aggravée dans les escaliers (surtout en descente), l'accroupissement, la course en descente, après une station assise genoux fléchis (« signe du cinéma »)",
+      "Ni blocage ni vrai dérobement ; peu ou pas de gonflement"
+     ],
+     "exam": [
+      "La douleur à l'accroupissement est le signe le plus utile ; test de descente de marche",
+      "Douleur à la palpation des facettes patellaires",
+      "Observer le genou qui rentre en dedans (valgus dynamique) lors d'un squat unipodal",
+      "Les tests de compression patellaire (Clarke) sont peu fiables et douloureux : mieux vaut les éviter"
+     ],
+     "imaging": [
+      "Inutile au diagnostic ; radiographies ou IRM seulement si tableau atypique (traumatisme, épanchement, blocage, douleur nocturne)"
+     ],
+     "differential": [
+      "Tendinopathie patellaire (douleur à la pointe de la patella)",
+      "Maladie d'Osgood-Schlatter ou de Sinding-Larsen-Johansson chez l'adolescent",
+      "Instabilité patellaire",
+      "Irritation du corps adipeux, plica",
+      "Douleur projetée de la hanche (épiphysiolyse fémorale supérieure chez l'adolescent)"
+     ],
+     "treatment": [
+      "Éducation et gestion de la charge",
+      "Exercices associant renforcement de la hanche et du genou : les meilleures preuves",
+      "Aides à court terme : orthèses plantaires, taping patellaire",
+      "Rééducation de la foulée (cadence plus élevée)"
+     ],
+     "redflags": [
+      "Douleur du genou avec boiterie et douleur de hanche ou de cuisse chez un adolescent : épiphysiolyse fémorale supérieure",
+      "Douleur nocturne, perte de poids (tumeur)",
+      "Genou chaud et gonflé"
+     ],
+     "prognosis": "Souvent durable : environ la moitié ont encore mal des années plus tard. Une rééducation précoce par l'exercice donne les meilleurs résultats."
+    },
+    "case": "Une lycéenne de 16 ans qui a commencé la course dans l'équipe de son lycée a depuis trois mois une douleur sourde autour des deux patellas. C'est pire en descendant les escaliers, après le cinéma et en s'accroupissant. Pas de gonflement ni de blocage."
+   },
+   "tests": []
+  },
+  {
+   "id": "patellar-tendinopathy",
+   "affected": [],
+   "involved": [
+    "Infrapatellar fat pad",
+    "Deep infrapatellar bursa"
+   ],
+   "marks": [
+    "Apex of patella",
+    "Tibial tuberosity"
+   ],
+   "view": [
+    -0.7,
+    0.12,
+    0.7
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 30,
+      "knee.R/flex": 40
+     },
+     {
+      "hip.R/flex": 55,
+      "knee.R/flex": 70
+     },
+     {
+      "hip.R/flex": 55,
+      "knee.R/flex": 70
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Landing from a jump and single-leg squats load the patellar tendon the most: the pain rises with the load. (The model has no patellar tendon: it runs from the circled apex of the patella to the tibial tuberosity.)",
+    "fr": "La réception de saut et le squat unipodal chargent le plus le tendon patellaire : la douleur augmente avec la charge. (Le modèle n'a pas de tendon patellaire : il va de la pointe de la patella, cerclée, à la tubérosité tibiale.)"
+   },
+   "refs": [
+    "Malliaras P et al. Patellar tendinopathy: clinical diagnosis, load management, and advice for challenging case presentations. J Orthop Sports Phys Ther 2015;45:887-898",
+    "Kongsgaard M et al. Corticosteroid injections, eccentric decline squat training and heavy slow resistance training in patellar tendinopathy. Scand J Med Sci Sports 2009;19:790-802"
+   ],
+   "en": {
+    "name": "Patellar tendinopathy",
+    "aka": "Jumper's knee",
+    "summary": "Pain at the lower pole of the kneecap, where the patellar tendon starts, from repeated spring-like loading: jumping and landing (volleyball, basketball). Mostly young male athletes. The tendon shows a failed healing response rather than inflammation.",
+    "sections": {
+     "causes": [
+      "Jumping sports, a rapid increase in training load",
+      "Training on hard surfaces; a heavy competition schedule"
+     ],
+     "symptoms": [
+      "Pain at the lower pole of the kneecap, well localised",
+      "Pain at the start of training that may ease, then worse afterwards and the next morning",
+      "Pain that rises with the load on the tendon: jumping, single-leg squats, stairs"
+     ],
+     "exam": [
+      "Tenderness at the lower pole of the patella (sensitive but not specific)",
+      "Single-leg decline squat: pain at the tendon that increases as the squat deepens or the load rises"
+     ],
+     "imaging": [
+      "Ultrasound or MRI show thickening and abnormal areas, but these are also common in athletes without pain: the diagnosis is clinical"
+     ],
+     "differential": [
+      "Patellofemoral pain",
+      "Fat pad irritation",
+      "Sinding-Larsen-Johansson (lower pole of the patella) or Osgood-Schlatter (tibial tuberosity) in adolescents",
+      "Infrapatellar bursitis"
+     ],
+     "treatment": [
+      "Load management: sport kept within tolerable pain",
+      "Progressive tendon loading: isometric holds for pain, then heavy slow resistance, then spring-like exercises (jumps) before full return",
+      "Corticosteroid injections are not recommended (relapse, risk of rupture)",
+      "Recovery takes at least three months"
+     ],
+     "redflags": [
+      "A sudden pop and loss of active knee extension: tendon rupture",
+      "Hot swelling: infection"
+     ],
+     "prognosis": "Slow: symptoms can last for years and end some sporting careers, so early, well-dosed loading matters."
+    },
+    "case": "A 20-year-old volleyball player has pain just below the kneecap that started with the season. It hurts at the start of training, eases, then is worse the next morning. Landing from jumps and a single-leg squat on a slope bring it on."
+   },
+   "fr": {
+    "name": "Tendinopathie patellaire",
+    "aka": "Genou du sauteur",
+    "summary": "Une douleur à la pointe de la patella, où naît le tendon patellaire, due à des charges répétées de type ressort : sauts et réceptions (volley, basket). Surtout chez le jeune sportif masculin. Le tendon présente un échec de cicatrisation plutôt qu'une inflammation.",
+    "sections": {
+     "causes": [
+      "Sports de saut, augmentation rapide de la charge d'entraînement",
+      "Entraînement sur sol dur ; calendrier de compétition chargé"
+     ],
+     "symptoms": [
+      "Douleur à la pointe de la patella, bien localisée",
+      "Douleur en début d'entraînement qui peut s'estomper, puis pire après et le lendemain matin",
+      "Douleur qui augmente avec la charge sur le tendon : sauts, squats unipodaux, escaliers"
+     ],
+     "exam": [
+      "Douleur à la palpation de la pointe de la patella (sensible mais peu spécifique)",
+      "Squat unipodal sur plan incliné : douleur du tendon qui augmente avec la profondeur ou la charge"
+     ],
+     "imaging": [
+      "Échographie ou IRM montrent un épaississement et des zones anormales, mais aussi fréquents chez des sportifs indolores : le diagnostic est clinique"
+     ],
+     "differential": [
+      "Syndrome fémoro-patellaire",
+      "Irritation du corps adipeux",
+      "Sinding-Larsen-Johansson (pointe de la patella) ou Osgood-Schlatter (tubérosité tibiale) chez l'adolescent",
+      "Bursite infrapatellaire"
+     ],
+     "treatment": [
+      "Gestion de la charge : le sport maintenu dans une douleur tolérable",
+      "Mise en charge progressive du tendon : contractions isométriques contre la douleur, puis renforcement lourd et lent, puis exercices de type ressort (sauts) avant la reprise complète",
+      "Les infiltrations de corticoïdes sont déconseillées (récidive, risque de rupture)",
+      "La récupération prend au moins trois mois"
+     ],
+     "redflags": [
+      "Craquement brutal et perte de l'extension active du genou : rupture du tendon",
+      "Gonflement chaud : infection"
+     ],
+     "prognosis": "Lente : les symptômes peuvent durer des années et mettre fin à certaines carrières, d'où l'intérêt d'une mise en charge précoce et bien dosée."
+    },
+    "case": "Un volleyeur de 20 ans a mal juste sous la patella depuis le début de la saison. Ça fait mal en début d'entraînement, ça s'estompe, puis c'est pire le lendemain matin. Les réceptions de saut et un squat unipodal sur plan incliné déclenchent la douleur."
+   },
+   "tests": []
+  },
+  {
+   "id": "itb-syndrome",
+   "affected": [
+    "Iliotibial tract"
+   ],
+   "involved": [
+    "Tensor fasciae latae"
+   ],
+   "marks": [
+    "Lateral epicondyle of femur"
+   ],
+   "view": [
+    -1,
+    0.12,
+    0.2
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 20,
+      "knee.R/flex": 0
+     },
+     {
+      "hip.R/flex": 20,
+      "knee.R/flex": 30
+     },
+     {
+      "hip.R/flex": 20,
+      "knee.R/flex": 30
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Around 30° of knee flexion the tract lies right over the lateral femoral epicondyle: the moment the foot lands when running, and the painful zone of the Noble test.",
+    "fr": "Vers 30° de flexion du genou, le tractus passe juste sur l'épicondyle latéral du fémur : le moment où le pied se pose en course, et la zone douloureuse du test de Noble."
+   },
+   "refs": [
+    "Fairclough J et al. The functional anatomy of the iliotibial band during flexion and extension of the knee: implications for understanding iliotibial band syndrome. J Anat 2006;208:309-316",
+    "Baker RL, Fredericson M. Iliotibial band syndrome in runners: biomechanical implications and exercise interventions. Phys Med Rehabil Clin N Am 2016;27:53-77"
+   ],
+   "en": {
+    "name": "Iliotibial band syndrome",
+    "aka": "ITB syndrome",
+    "summary": "Pain on the outside of the knee in runners and cyclists, where the iliotibial tract passes over the lateral femoral epicondyle. The tract does not really rub back and forth: the pain probably comes from the richly innervated fat and tissue under it being compressed, at about 20 to 30° of knee flexion, as the foot lands.",
+    "sections": {
+     "causes": [
+      "A rapid increase in running distance, downhill running, cycling",
+      "Weak hip abductors"
+     ],
+     "symptoms": [
+      "Pain on the outside of the knee that comes on at a predictable time or distance into a run, and can stop the run",
+      "Worse running downhill and on stairs; settles with rest"
+     ],
+     "exam": [
+      "Tenderness over the lateral femoral epicondyle, 2 to 3 cm above the joint line",
+      "Noble compression test; Ober test (tightness; its value is debated)",
+      "No effusion and no joint line tenderness (unlike a lateral meniscus tear)"
+     ],
+     "imaging": [
+      "Not needed; MRI if in doubt (fluid or oedema deep to the tract)"
+     ],
+     "differential": [
+      "Lateral meniscus tear (joint line)",
+      "Patellofemoral pain",
+      "Biceps femoris or popliteus tendinopathy",
+      "Lateral collateral ligament sprain",
+      "Pain referred from the lumbar spine"
+     ],
+     "treatment": [
+      "Load management: less distance, no downhill for a while",
+      "Hip abductor strengthening",
+      "Running retraining (cadence, avoid crossover gait)",
+      "Foam rolling may ease symptoms but does not stretch the tract",
+      "Corticosteroid injection for stubborn cases (short-term); surgery is rare"
+     ],
+     "redflags": [
+      "Lateral knee pain with instability after trauma: lateral collateral ligament or posterolateral corner injury"
+     ],
+     "prognosis": "Good: most recover in 6 to 8 weeks with load management."
+    },
+    "case": "A 35-year-old preparing a marathon gets pain on the outside of his right knee every time at about 5 km. It is worse running downhill and forces him to stop; walking with a straight knee is fine. The bony bump on the outside of the knee, above the joint line, is tender."
+   },
+   "fr": {
+    "name": "Syndrome de la bandelette ilio-tibiale",
+    "aka": "Syndrome de l'essuie-glace, du tractus ilio-tibial",
+    "summary": "Une douleur de la face latérale du genou chez le coureur et le cycliste, là où le tractus ilio-tibial passe sur l'épicondyle latéral du fémur. Le tractus ne frotte pas vraiment d'avant en arrière : la douleur viendrait plutôt de la compression du tissu adipeux très innervé situé sous lui, vers 20 à 30° de flexion du genou, quand le pied se pose.",
+    "sections": {
+     "causes": [
+      "Augmentation rapide du kilométrage, course en descente, cyclisme",
+      "Faiblesse des abducteurs de hanche"
+     ],
+     "symptoms": [
+      "Douleur de la face latérale du genou qui apparaît à un temps ou une distance prévisible de course, et peut l'arrêter",
+      "Pire en descente et dans les escaliers ; cède au repos"
+     ],
+     "exam": [
+      "Douleur à la palpation de l'épicondyle latéral du fémur, 2 à 3 cm au-dessus de l'interligne",
+      "Test de compression de Noble ; test d'Ober (raideur ; sa valeur est discutée)",
+      "Ni épanchement ni douleur de l'interligne (contrairement à une lésion du ménisque latéral)"
+     ],
+     "imaging": [
+      "Inutile ; IRM en cas de doute (liquide ou œdème sous le tractus)"
+     ],
+     "differential": [
+      "Lésion du ménisque latéral (interligne)",
+      "Syndrome fémoro-patellaire",
+      "Tendinopathie du biceps fémoral ou du poplité",
+      "Entorse du ligament collatéral latéral",
+      "Douleur projetée lombaire"
+     ],
+     "treatment": [
+      "Gestion de la charge : moins de kilomètres, pas de descente pendant un temps",
+      "Renforcement des abducteurs de hanche",
+      "Rééducation de la foulée (cadence, éviter le pas croisé)",
+      "Le rouleau de massage peut soulager mais n'étire pas le tractus",
+      "Infiltration de corticoïdes pour les cas rebelles (court terme) ; la chirurgie est rare"
+     ],
+     "redflags": [
+      "Douleur latérale avec instabilité après un traumatisme : lésion du ligament collatéral latéral ou du point d'angle postéro-latéral"
+     ],
+     "prognosis": "Bonne : la plupart guérissent en 6 à 8 semaines avec la gestion de la charge."
+    },
+    "case": "Un homme de 35 ans qui prépare un marathon a mal à la face externe du genou droit à chaque fois vers 5 km. C'est pire en descente et l'oblige à s'arrêter ; marcher jambe tendue ne fait pas mal. La bosse osseuse de la face externe du genou, au-dessus de l'interligne, est douloureuse."
+   },
+   "tests": [
+    "ober",
+    "noble"
+   ]
+  },
+  {
+   "id": "knee-oa",
+   "affected": [],
+   "involved": [
+    "Medial meniscus",
+    "Lateral meniscus",
+    "Articular capsule of knee joint"
+   ],
+   "marks": [
+    "Medial condyle of femur",
+    "Medial condyle of tibia"
+   ],
+   "view": [
+    0.5,
+    0.18,
+    0.85
+   ],
+   "move": {
+    "frames": [
+     {
+      "hip.R/flex": 40,
+      "knee.R/flex": 50
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 100
+     },
+     {
+      "hip.R/flex": 90,
+      "knee.R/flex": 100
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Getting up from a low chair or squatting loads the worn compartment: pain, and creaking (crepitus), under load.",
+    "fr": "Se relever d'une chaise basse ou s'accroupir charge le compartiment usé : douleur et craquements (crépitations) en charge."
+   },
+   "refs": [
+    "NICE guideline NG226. Osteoarthritis in over 16s: diagnosis and management. 2022",
+    "Bannuru RR et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage 2019;27:1578-1589",
+    "Skou ST, Roos EM. Good Life with osteoArthritis in Denmark (GLA:D): evidence-based education and supervised neuromuscular exercise delivered by certified physiotherapists nationwide. BMC Musculoskelet Disord 2017;18:72"
+   ],
+   "en": {
+    "name": "Knee osteoarthritis",
+    "aka": "Gonarthrosis",
+    "summary": "A disease of the whole joint: cartilage loss, bone changes (osteophytes, sclerosis), meniscal wear, synovitis and a thickened capsule. The inner (medial) compartment is most often affected. Very common after 50; age, excess weight, a previous injury (ACL tear, meniscectomy), female sex and malalignment raise the risk. (The model has no joint cartilage: the menisci and capsule stand in for the joint.)",
+    "sections": {
+     "causes": [
+      "Age, excess weight",
+      "A previous knee injury or surgery (ACL tear, meniscectomy)",
+      "Female sex, malalignment (bow legs), heavy kneeling or lifting work"
+     ],
+     "symptoms": [
+      "Pain with activity",
+      "Morning stiffness lasting less than about 30 minutes",
+      "Difficulty with stairs and rising from a chair; creaking",
+      "Episodes of swelling; later, deformity (bow legs)"
+     ],
+     "exam": [
+      "Crepitus, bony enlargement, reduced range (flexion first)",
+      "Joint line tenderness, small effusion, weak quadriceps",
+      "A clinical diagnosis is possible without imaging: 45 or over, pain with activity, morning stiffness of 30 minutes or less (NICE)"
+     ],
+     "imaging": [
+      "Weight-bearing X-rays if needed: joint space narrowing, osteophytes. How bad the X-ray looks matches the pain poorly",
+      "MRI rarely needed"
+     ],
+     "differential": [
+      "Inflammatory arthritis (long morning stiffness, other joints)",
+      "Gout or pseudogout (sudden hot swelling)",
+      "Meniscus tear",
+      "Pain referred from the hip (hip osteoarthritis)",
+      "Patellofemoral pain"
+     ],
+     "treatment": [
+      "For everyone, first: education, exercise (strengthening and aerobic) and weight loss when overweight (e.g. the GLA:D programme)",
+      "Walking aids; topical NSAIDs as first drug, oral NSAIDs for short periods; corticosteroid injections for short-term relief",
+      "Arthroscopic washout or debridement is not recommended",
+      "Knee replacement for severe symptoms despite well-conducted conservative care"
+     ],
+     "redflags": [
+      "Hot, red, swollen joint with fever: septic arthritis",
+      "Night pain, unexplained weight loss",
+      "Sudden severe deformity"
+     ],
+     "prognosis": "Variable: many knees stay stable for years. Exercise improves pain and function about as much as anti-inflammatory drugs, without their side effects."
+    },
+    "case": "A 64-year-old retired teacher, overweight, has had pain on the inner side of her right knee for two years, worse after walking and on stairs. In the morning the knee is stiff for about ten minutes. It creaks, and she now finds it hard to get up from low chairs."
+   },
+   "fr": {
+    "name": "Gonarthrose",
+    "aka": "Arthrose du genou",
+    "summary": "Une maladie de toute l'articulation : perte de cartilage, modifications osseuses (ostéophytes, sclérose), usure méniscale, synovite et capsule épaissie. Le compartiment médial est le plus souvent atteint. Très fréquente après 50 ans ; l'âge, le surpoids, une lésion antérieure (rupture du LCA, méniscectomie), le sexe féminin et les défauts d'axe augmentent le risque. (Le modèle n'a pas de cartilage articulaire : les ménisques et la capsule représentent l'articulation.)",
+    "sections": {
+     "causes": [
+      "Âge, surpoids",
+      "Lésion ou chirurgie antérieure du genou (rupture du LCA, méniscectomie)",
+      "Sexe féminin, genu varum, travail à genoux ou avec port de charges"
+     ],
+     "symptoms": [
+      "Douleur à l'activité",
+      "Raideur matinale de moins de 30 minutes environ",
+      "Difficulté dans les escaliers et pour se lever d'une chaise ; craquements",
+      "Poussées de gonflement ; plus tard, déformation (genu varum)"
+     ],
+     "exam": [
+      "Crépitations, élargissement osseux, mobilité réduite (la flexion d'abord)",
+      "Douleur de l'interligne, petit épanchement, quadriceps faible",
+      "Diagnostic clinique possible sans imagerie : 45 ans ou plus, douleur à l'activité, raideur matinale de 30 minutes ou moins (NICE)"
+     ],
+     "imaging": [
+      "Radiographies en charge si besoin : pincement de l'interligne, ostéophytes. L'aspect radiologique reflète mal la douleur",
+      "IRM rarement utile"
+     ],
+     "differential": [
+      "Rhumatisme inflammatoire (raideur matinale longue, autres articulations)",
+      "Goutte ou chondrocalcinose (gonflement chaud brutal)",
+      "Lésion méniscale",
+      "Douleur projetée de la hanche (coxarthrose)",
+      "Syndrome fémoro-patellaire"
+     ],
+     "treatment": [
+      "Pour tous, d'abord : éducation, exercice (renforcement et activité aérobie) et perte de poids en cas de surpoids (par exemple le programme GLA:D)",
+      "Aides à la marche ; AINS locaux en premier médicament, AINS oraux sur de courtes périodes ; infiltrations de corticoïdes pour un soulagement à court terme",
+      "Le lavage ou le débridement arthroscopique n'est pas recommandé",
+      "Prothèse de genou pour des symptômes sévères malgré un traitement conservateur bien conduit"
+     ],
+     "redflags": [
+      "Articulation chaude, rouge, gonflée avec fièvre : arthrite septique",
+      "Douleur nocturne, perte de poids inexpliquée",
+      "Déformation brutale et sévère"
+     ],
+     "prognosis": "Variable : beaucoup de genoux restent stables des années. L'exercice améliore la douleur et la fonction à peu près autant que les anti-inflammatoires, sans leurs effets indésirables."
+    },
+    "case": "Une enseignante retraitée de 64 ans, en surpoids, a mal à la face interne du genou droit depuis deux ans, surtout après la marche et dans les escaliers. Le matin, le genou est raide une dizaine de minutes. Il craque, et elle a maintenant du mal à se lever des chaises basses."
+   },
+   "tests": []
+  }
+ ],
+ "tests": [
+  {
+   "id": "lachman",
+   "tested": [
+    "Anterior cruciate ligament"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "knee.R/flex": 5
+    },
+    {
+     "knee.R/flex": 25
+    }
+   ],
+   "conditions": [
+    "acl-tear"
+   ],
+   "refs": [
+    "Torg JS et al. Clinical diagnosis of anterior cruciate ligament instability in the athlete. Am J Sports Med 1976;4:84-93",
+    "Benjaminse A et al. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther 2006;36:267-288"
+   ],
+   "view": [
+    0.3,
+    0.2,
+    -0.93
+   ],
+   "en": {
+    "name": "Lachman test",
+    "aka": "",
+    "purpose": "Anterior cruciate ligament",
+    "how": [
+     "Patient lying on the back, knee bent 20 to 30°, relaxed",
+     "One hand holds the thigh just above the knee, the other grasps the top of the tibia",
+     "The examiner pulls the tibia forward, comparing with the other knee"
+    ],
+    "positive": "More forward glide of the tibia than on the other side, and a soft or absent end point",
+    "notes": [
+     "The most sensitive test for an ACL tear, usable in the acute knee",
+     "The model does not show the tibia gliding: only the position"
+    ]
+   },
+   "fr": {
+    "name": "Test de Lachman",
+    "aka": "Lachman-Trillat",
+    "purpose": "Ligament croisé antérieur",
+    "how": [
+     "Patient allongé sur le dos, genou fléchi de 20 à 30°, détendu",
+     "Une main tient la cuisse juste au-dessus du genou, l'autre saisit le haut du tibia",
+     "L'examinateur tire le tibia vers l'avant, en comparant avec l'autre genou"
+    ],
+    "positive": "Plus de glissement antérieur du tibia que de l'autre côté, et un arrêt mou ou absent",
+    "notes": [
+     "Le test le plus sensible de la rupture du LCA, utilisable sur un genou aigu",
+     "Le modèle ne montre pas le glissement du tibia : seulement la position"
+    ]
+   }
+  },
+  {
+   "id": "anterior-drawer",
+   "tested": [
+    "Anterior cruciate ligament"
+   ],
+   "involved": [
+    "Medial meniscus"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 30,
+     "knee.R/flex": 60
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "acl-tear"
+   ],
+   "refs": [
+    "Benjaminse A et al. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther 2006;36:267-288"
+   ],
+   "view": [
+    -1,
+    0.15,
+    0.15
+   ],
+   "en": {
+    "name": "Anterior drawer test",
+    "aka": "",
+    "purpose": "Anterior cruciate ligament",
+    "how": [
+     "Patient on the back, hip bent 45°, knee bent 90°, foot flat on the table",
+     "The examiner sits on the foot, grasps the top of the tibia with both hands, thumbs on the joint line",
+     "The tibia is pulled forward"
+    ],
+    "positive": "More forward movement of the tibia than on the other side",
+    "notes": [
+     "Less sensitive than Lachman in the acute knee (hamstring guarding, the menisci block the tibia)",
+     "First check that the tibia does not sag backward (PCL tear): pulling it back to neutral mimics a positive drawer"
+    ]
+   },
+   "fr": {
+    "name": "Test du tiroir antérieur",
+    "aka": "Tiroir antérieur à 90°",
+    "purpose": "Ligament croisé antérieur",
+    "how": [
+     "Patient sur le dos, hanche fléchie à 45°, genou fléchi à 90°, pied à plat sur la table",
+     "L'examinateur s'assoit sur le pied, saisit le haut du tibia à deux mains, pouces sur l'interligne",
+     "Il tire le tibia vers l'avant"
+    ],
+    "positive": "Plus de déplacement antérieur du tibia que de l'autre côté",
+    "notes": [
+     "Moins sensible que le Lachman sur un genou aigu (défense des ischio-jambiers, les ménisques bloquent le tibia)",
+     "Vérifier d'abord que le tibia ne s'affaisse pas en arrière (rupture du LCP) : le ramener en position neutre imite un tiroir positif"
+    ]
+   }
+  },
+  {
+   "id": "pivot-shift",
+   "tested": [
+    "Anterior cruciate ligament"
+   ],
+   "involved": [
+    "Iliotibial tract"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 30,
+     "knee.R/flex": 0,
+     "hip.R/rot": -15
+    },
+    {
+     "hip.R/flex": 30,
+     "knee.R/flex": 20,
+     "hip.R/rot": -15
+    },
+    {
+     "hip.R/flex": 30,
+     "knee.R/flex": 40,
+     "hip.R/rot": -15
+    }
+   ],
+   "conditions": [
+    "acl-tear"
+   ],
+   "refs": [
+    "Galway HR, MacIntosh DL. The lateral pivot shift: a symptom and sign of anterior cruciate ligament insufficiency. Clin Orthop Relat Res 1980;(147):45-50",
+    "Benjaminse A et al. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther 2006;36:267-288"
+   ],
+   "view": [
+    -1,
+    0.15,
+    0.2
+   ],
+   "en": {
+    "name": "Pivot shift test",
+    "aka": "Lateral pivot shift, MacIntosh test",
+    "purpose": "Anterior cruciate ligament (rotational instability)",
+    "how": [
+     "Patient on the back, relaxed, knee straight",
+     "The examiner turns the leg inward and pushes the knee into valgus",
+     "Then slowly bends the knee"
+    ],
+    "positive": "Around 20 to 40° of flexion, the front of the outer tibial plateau, slipped forward, suddenly jumps back into place (a clunk): it reproduces the giving way",
+    "notes": [
+     "Very specific for an ACL tear; often impossible in the awake, apprehensive patient (best under anaesthesia)",
+     "The iliotibial tract pulls the tibia back into place as the knee bends"
+    ]
+   },
+   "fr": {
+    "name": "Test du ressaut rotatoire",
+    "aka": "Pivot shift, test de MacIntosh",
+    "purpose": "Ligament croisé antérieur (instabilité rotatoire)",
+    "how": [
+     "Patient sur le dos, détendu, genou tendu",
+     "L'examinateur met la jambe en rotation médiale et pousse le genou en valgus",
+     "Puis fléchit lentement le genou"
+    ],
+    "positive": "Vers 20 à 40° de flexion, le plateau tibial latéral, subluxé vers l'avant, se remet brusquement en place (ressaut) : cela reproduit le dérobement",
+    "notes": [
+     "Très spécifique de la rupture du LCA ; souvent impossible chez le patient éveillé et appréhensif (idéal sous anesthésie)",
+     "Le tractus ilio-tibial ramène le tibia en place quand le genou fléchit"
+    ]
+   }
+  },
+  {
+   "id": "posterior-drawer",
+   "tested": [
+    "Posterior cruciate ligament"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 30,
+     "knee.R/flex": 60
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [],
+   "refs": [
+    "Rubinstein RA et al. The accuracy of the clinical examination in the setting of posterior cruciate ligament injuries. Am J Sports Med 1994;22:550-557"
+   ],
+   "view": [
+    -1,
+    0.15,
+    0.15
+   ],
+   "en": {
+    "name": "Posterior drawer and sag sign",
+    "aka": "Godfrey sign",
+    "purpose": "Posterior cruciate ligament",
+    "how": [
+     "Same position as the anterior drawer: hip 45°, knee 90°",
+     "Look first from the side: a tibia sagging backward (posterior sag) already suggests a PCL tear",
+     "The examiner pushes the tibia backward"
+    ],
+    "positive": "More backward movement of the tibia than on the other side",
+    "notes": [
+     "The most accurate clinical test for a PCL tear",
+     "Typical mechanism: a fall on the bent knee, or the shin hitting the dashboard"
+    ]
+   },
+   "fr": {
+    "name": "Tiroir postérieur et avalement de la TTA",
+    "aka": "Signe de Godfrey",
+    "purpose": "Ligament croisé postérieur",
+    "how": [
+     "Même position que le tiroir antérieur : hanche à 45°, genou à 90°",
+     "Regarder d'abord de profil : un tibia qui s'affaisse en arrière (avalement de la tubérosité tibiale) évoque déjà une rupture du LCP",
+     "L'examinateur pousse le tibia vers l'arrière"
+    ],
+    "positive": "Plus de recul du tibia que de l'autre côté",
+    "notes": [
+     "Le test clinique le plus fiable de la rupture du LCP",
+     "Mécanisme typique : chute sur le genou fléchi, ou tibia contre le tableau de bord"
+    ]
+   }
+  },
+  {
+   "id": "valgus-stress",
+   "tested": [
+    "Superficial part of tibial collateral ligament",
+    "Deep part of tibial collateral ligament"
+   ],
+   "involved": [
+    "Medial meniscus"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "knee.R/flex": 0
+    },
+    {
+     "knee.R/flex": 0
+    },
+    {
+     "knee.R/flex": 30
+    }
+   ],
+   "conditions": [
+    "mcl-sprain"
+   ],
+   "refs": [
+    "Phisitkul P et al. MCL injuries of the knee: current concepts review. Iowa Orthop J 2006;26:77-90",
+    "Logerstedt DS et al. Knee stability and movement coordination impairments: knee ligament sprain revision 2017. J Orthop Sports Phys Ther 2017;47:A1-A47"
+   ],
+   "view": [
+    1,
+    0.12,
+    0.3
+   ],
+   "en": {
+    "name": "Valgus stress test",
+    "aka": "Abduction stress test",
+    "purpose": "Medial collateral ligament",
+    "how": [
+     "Patient on the back; one hand on the outside of the knee, the other at the ankle",
+     "The examiner pushes the knee inward (valgus), first with the knee straight, then bent 30°"
+    ],
+    "positive": "Pain on the inner side, or the joint opening more than on the other side",
+    "notes": [
+     "Laxity at 30° only: isolated MCL injury",
+     "Laxity with the knee straight as well: the cruciates or the posterior capsule are torn too"
+    ]
+   },
+   "fr": {
+    "name": "Test en valgus forcé",
+    "aka": "Test du ligament collatéral médial",
+    "purpose": "Ligament collatéral médial",
+    "how": [
+     "Patient sur le dos ; une main sur la face latérale du genou, l'autre à la cheville",
+     "L'examinateur pousse le genou en dedans (valgus), d'abord genou tendu, puis fléchi à 30°"
+    ],
+    "positive": "Douleur de la face médiale, ou bâillement articulaire plus grand que de l'autre côté",
+    "notes": [
+     "Laxité à 30° seulement : lésion isolée du LCM",
+     "Laxité aussi genou tendu : atteinte associée des croisés ou de la capsule postérieure"
+    ]
+   }
+  },
+  {
+   "id": "varus-stress",
+   "tested": [
+    "Fibular collateral ligament"
+   ],
+   "involved": [
+    "Popliteofibular ligament",
+    "Arcuate popliteal ligament"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "knee.R/flex": 0
+    },
+    {
+     "knee.R/flex": 0
+    },
+    {
+     "knee.R/flex": 30
+    }
+   ],
+   "conditions": [],
+   "refs": [
+    "Logerstedt DS et al. Knee stability and movement coordination impairments: knee ligament sprain revision 2017. J Orthop Sports Phys Ther 2017;47:A1-A47"
+   ],
+   "view": [
+    -1,
+    0.12,
+    0.3
+   ],
+   "en": {
+    "name": "Varus stress test",
+    "aka": "Adduction stress test",
+    "purpose": "Lateral (fibular) collateral ligament",
+    "how": [
+     "Patient on the back; one hand on the inside of the knee, the other at the ankle",
+     "The examiner pushes the knee outward (varus), knee straight then bent 30°"
+    ],
+    "positive": "Pain on the outer side, or the joint opening more than on the other side",
+    "notes": [
+     "Laxity with the knee straight suggests a posterolateral corner and cruciate injury: check the fibular nerve (foot drop)"
+    ]
+   },
+   "fr": {
+    "name": "Test en varus forcé",
+    "aka": "Test du ligament collatéral latéral",
+    "purpose": "Ligament collatéral latéral (fibulaire)",
+    "how": [
+     "Patient sur le dos ; une main sur la face médiale du genou, l'autre à la cheville",
+     "L'examinateur pousse le genou en dehors (varus), genou tendu puis fléchi à 30°"
+    ],
+    "positive": "Douleur de la face latérale, ou bâillement plus grand que de l'autre côté",
+    "notes": [
+     "Une laxité genou tendu évoque une lésion du point d'angle postéro-latéral et des croisés : examiner le nerf fibulaire (steppage)"
+    ]
+   }
+  },
+  {
+   "id": "mcmurray",
+   "tested": [
+    "Medial meniscus",
+    "Lateral meniscus"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 135
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 110
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "meniscus-tear"
+   ],
+   "refs": [
+    "McMurray TP. The semilunar cartilages. Br J Surg 1942;29:407-414",
+    "Hegedus EJ et al. Physical examination tests for assessing a torn meniscus in the knee: a systematic review with meta-analysis. J Orthop Sports Phys Ther 2007;37:541-550"
+   ],
+   "view": [
+    0.9,
+    0.3,
+    0.3
+   ],
+   "en": {
+    "name": "McMurray test",
+    "aka": "",
+    "purpose": "Menisci",
+    "how": [
+     "Patient on the back, knee fully bent, a hand along the joint line",
+     "For the medial meniscus: foot turned outward and knee in valgus while the knee is straightened",
+     "For the lateral meniscus: foot turned inward and knee in varus"
+    ],
+    "positive": "A clunk or click felt at the joint line, with pain",
+    "notes": [
+     "Specific when there is a clunk, not very sensitive; pain alone means less",
+     "The model shows the bending and straightening, not the rotation of the tibia"
+    ]
+   },
+   "fr": {
+    "name": "Test de McMurray",
+    "aka": "",
+    "purpose": "Ménisques",
+    "how": [
+     "Patient sur le dos, genou en flexion maximale, une main sur l'interligne",
+     "Pour le ménisque médial : pied en rotation latérale et genou en valgus pendant qu'on étend le genou",
+     "Pour le ménisque latéral : pied en rotation médiale et genou en varus"
+    ],
+    "positive": "Un ressaut ou un claquement perçu à l'interligne, avec douleur",
+    "notes": [
+     "Spécifique quand il y a un ressaut, peu sensible ; une douleur seule a moins de valeur",
+     "Le modèle montre la flexion et l'extension, pas la rotation du tibia"
+    ]
+   }
+  },
+  {
+   "id": "thessaly",
+   "tested": [
+    "Medial meniscus",
+    "Lateral meniscus"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "knee.R/flex": 5,
+     "knee.L/flex": 60,
+     "hip.L/flex": 25
+    },
+    {
+     "knee.R/flex": 20,
+     "hip.R/flex": 10,
+     "knee.L/flex": 60,
+     "hip.L/flex": 25
+    }
+   ],
+   "conditions": [
+    "meniscus-tear"
+   ],
+   "refs": [
+    "Karachalios T et al. Diagnostic accuracy of a new clinical test (the Thessaly test) for early detection of meniscal tears. J Bone Joint Surg Am 2005;87:955-962",
+    "Goossens P et al. Validity of the Thessaly test in evaluating meniscal tears compared with arthroscopy: a diagnostic accuracy study. J Orthop Sports Phys Ther 2015;45:18-24"
+   ],
+   "view": [
+    -0.3,
+    0.2,
+    0.95
+   ],
+   "en": {
+    "name": "Thessaly test",
+    "aka": "",
+    "purpose": "Menisci",
+    "how": [
+     "The patient stands on the leg, holding the examiner's hands, first with the knee bent 5°, then 20°",
+     "They turn the body and knee in and out three times"
+    ],
+    "positive": "Pain at the joint line or a sense of catching or locking",
+    "notes": [
+     "The excellent accuracy first reported has not been found in later studies: use it with the history and the other signs"
+    ]
+   },
+   "fr": {
+    "name": "Test de Thessaly",
+    "aka": "",
+    "purpose": "Ménisques",
+    "how": [
+     "Le patient se tient en appui sur la jambe, en tenant les mains de l'examinateur, genou fléchi à 5° puis à 20°",
+     "Il tourne le corps et le genou en dedans et en dehors trois fois"
+    ],
+    "positive": "Douleur de l'interligne ou sensation d'accrochage ou de blocage",
+    "notes": [
+     "L'excellente précision annoncée au départ n'a pas été retrouvée par les études suivantes : à interpréter avec l'interrogatoire et les autres signes"
+    ]
+   }
+  },
+  {
+   "id": "patellar-apprehension",
+   "tested": [
+    "Medial patellar retinaculum"
+   ],
+   "involved": [
+    "Lateral patellar retinaculum"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "knee.R/flex": 0
+    },
+    {
+     "knee.R/flex": 30
+    }
+   ],
+   "conditions": [],
+   "refs": [
+    "Smith TO et al. The reliability and validity of the clinical assessment of patellar instability: a systematic review. Physiotherapy 2012;98:182-190"
+   ],
+   "view": [
+    -0.2,
+    0.25,
+    0.95
+   ],
+   "en": {
+    "name": "Patellar apprehension test",
+    "aka": "Fairbank test",
+    "purpose": "Patellar instability (medial patellar restraints)",
+    "how": [
+     "Patient on the back, knee bent 20 to 30°, relaxed",
+     "The examiner pushes the kneecap outward"
+    ],
+    "positive": "Apprehension: the patient tightens the quadriceps or stops the examiner, fearing the kneecap will dislocate",
+    "notes": [
+     "For lateral patellar dislocation and instability, common in adolescents",
+     "The medial patellofemoral ligament, the main restraint, is not in the model: the medial retinaculum stands in for it"
+    ]
+   },
+   "fr": {
+    "name": "Test d'appréhension patellaire",
+    "aka": "Test de Smillie, de Fairbank",
+    "purpose": "Instabilité patellaire (freins médiaux de la patella)",
+    "how": [
+     "Patient sur le dos, genou fléchi de 20 à 30°, détendu",
+     "L'examinateur pousse la patella en dehors"
+    ],
+    "positive": "Appréhension : le patient contracte le quadriceps ou arrête l'examinateur, craignant que la patella se luxe",
+    "notes": [
+     "Pour la luxation et l'instabilité latérales de la patella, fréquentes chez l'adolescent",
+     "Le ligament fémoro-patellaire médial, principal frein, n'est pas dans le modèle : le rétinaculum médial le représente"
+    ]
+   }
+  },
+  {
+   "id": "ober",
+   "tested": [
+    "Iliotibial tract"
+   ],
+   "involved": [
+    "Tensor fasciae latae"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "hip.R/abd": 25,
+     "hip.R/flex": -10,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/abd": -10,
+     "hip.R/flex": -10,
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "itb-syndrome"
+   ],
+   "refs": [
+    "Ober FR. The role of the iliotibial band and fascia lata as a factor in the causation of low-back disabilities and sciatica. J Bone Joint Surg 1936;18:105-110",
+    "Willett GM et al. An anatomic investigation of the Ober test. Am J Sports Med 2016;44:696-701"
+   ],
+   "view": [
+    0,
+    0.15,
+    1
+   ],
+   "en": {
+    "name": "Ober test",
+    "aka": "",
+    "purpose": "Tightness of the iliotibial tract and hip abductors",
+    "how": [
+     "Patient lying on the other side, lower hip and knee bent",
+     "The examiner lifts the top leg into abduction and slight extension, knee bent 90°, keeping the pelvis still",
+     "Then lets the leg drop toward the table"
+    ],
+    "positive": "The leg stays up: it cannot drop below horizontal (adduction)",
+    "notes": [
+     "It measures the whole lateral hip complex (gluteus medius, minimus, capsule) as much as the tract",
+     "Its link with iliotibial band syndrome is debated"
+    ]
+   },
+   "fr": {
+    "name": "Test d'Ober",
+    "aka": "",
+    "purpose": "Raideur du tractus ilio-tibial et des abducteurs de hanche",
+    "how": [
+     "Patient couché sur l'autre côté, hanche et genou inférieurs fléchis",
+     "L'examinateur porte la jambe supérieure en abduction et légère extension, genou fléchi à 90°, en fixant le bassin",
+     "Puis laisse la jambe descendre vers la table"
+    ],
+    "positive": "La jambe reste en l'air : elle ne descend pas sous l'horizontale (adduction)",
+    "notes": [
+     "Il mesure tout le complexe latéral de la hanche (moyen et petit glutéaux, capsule) autant que le tractus",
+     "Son lien avec le syndrome de la bandelette ilio-tibiale est discuté"
+    ]
+   }
+  },
+  {
+   "id": "noble",
+   "tested": [
+    "Iliotibial tract"
+   ],
+   "involved": [],
+   "marks": [
+    "Lateral epicondyle of femur"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 30
+    },
+    {
+     "hip.R/flex": 45,
+     "knee.R/flex": 0
+    }
+   ],
+   "conditions": [
+    "itb-syndrome"
+   ],
+   "refs": [
+    "Noble CA. Iliotibial band friction syndrome in runners. Am J Sports Med 1980;8:232-234"
+   ],
+   "view": [
+    -1,
+    0.15,
+    0.2
+   ],
+   "en": {
+    "name": "Noble compression test",
+    "aka": "",
+    "purpose": "Iliotibial band syndrome",
+    "how": [
+     "Patient on the back, knee bent 90°",
+     "The examiner presses a thumb on the lateral femoral epicondyle",
+     "Then slowly straightens the knee"
+    ],
+    "positive": "The usual pain under the thumb at about 30° of flexion",
+    "notes": [
+     "Where the tract crosses the epicondyle: it reproduces the pain of running"
+    ]
+   },
+   "fr": {
+    "name": "Test de compression de Noble",
+    "aka": "",
+    "purpose": "Syndrome de la bandelette ilio-tibiale",
+    "how": [
+     "Patient sur le dos, genou fléchi à 90°",
+     "L'examinateur appuie le pouce sur l'épicondyle latéral du fémur",
+     "Puis étend lentement le genou"
+    ],
+    "positive": "La douleur habituelle sous le pouce vers 30° de flexion",
+    "notes": [
+     "Là où le tractus croise l'épicondyle : cela reproduit la douleur de la course"
+    ]
+   }
+  }
+ ]
+}
