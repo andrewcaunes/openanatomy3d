@@ -355,3 +355,34 @@ body.quiz-q .tooltip { display: none !important; }
 .problems ul { margin: 6px 0; padding-left: 18px; }
 .problems li { margin: 4px 0; overflow-wrap: anywhere; }
 .problems .gpu { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+
+/* ---- clinic ---- */
+.clinic-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px 7px 12px; border-radius: 999px; border: 1px solid #6b3a3a; background: #2a1719; color: #ffb4a8; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; transition: filter 0.15s; }
+.clinic-btn:hover { filter: brightness(1.2); }
+body.clinic-on .clinic-btn { background: #ff6b5e; color: #fff; border-color: #ff6b5e; }
+body.clinic-on .quiz-btn { background: linear-gradient(135deg, #36c3f0, #1f78d1); color: #fff; box-shadow: 0 2px 14px rgba(40, 160, 230, 0.35); }
+@media (max-width: 760px) { .clinic-btn span { display: none; } .clinic-btn { padding: 7px 9px; } }
+.clinic .clist { display: flex; flex-direction: column; gap: 5px; }
+.clinic .clist button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--line); background: #141820; cursor: pointer; }
+.clinic .clist button:hover { border-color: #6b3a3a; background: #1d1719; }
+.clinic .clist small { color: var(--muted); font-size: 11.5px; }
+.clinic .backlink { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; font-size: 12px; margin-bottom: 6px; }
+.clinic .backlink:hover { color: var(--text); }
+.clinic h3 { padding-right: 26px; }
+.clinic .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin: 4px 0 6px; }
+.clinic .legend span { display: inline-flex; align-items: center; gap: 5px; }
+.clinic .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.clinic .legend i.ringdot { border: 2px solid #ffd23f; border-radius: 50%; width: 8px; height: 8px; }
+.clinic .summary, .clinic .case { font-size: 13px; line-height: 1.45; color: #d6dae2; margin: 8px 0; }
+.clinic .case { background: #141820; border-left: 3px solid #ff8f80; padding: 8px 10px; border-radius: 4px; }
+.clinic .move { background: #161b23; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px 4px; margin: 10px 0; }
+.clinic .move .mrow { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.clinic .painbadge { font-size: 12px; font-weight: 700; color: #ff6b5e; opacity: 0; transition: opacity 0.2s; }
+.clinic .painbadge.on { opacity: 1; }
+.clinic details { border-top: 1px solid var(--line); padding: 6px 0; }
+.clinic summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.clinic details ul { margin: 6px 0 2px; padding-left: 18px; }
+.clinic details li, .clinic details p { font-size: 12.5px; line-height: 1.45; color: #cdd2db; margin: 3px 0; }
+.clinic ul.refs li { font-size: 11px; color: var(--muted); }
+.cmarks .cm .ring { position: absolute; border: 2px solid #ffd23f; border-radius: 50%; box-shadow: 0 0 0 1.5px #0007; }
+.cmarks .cm .tag { position: absolute; transform: translate(-50%, 0); background: #000a; color: #ffe27a; font-size: 11.5px; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }

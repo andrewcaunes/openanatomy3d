@@ -10,6 +10,7 @@ import { MUSCLES, type Fact, type MuscleFacts } from './muscleData';
 import { CORE, CORE_SYSTEMS } from './core';
 import { GROUPS, type StructureGroup } from './groups';
 import { REGIONS, REGION_OF, coarseRegion } from './zones';
+import { contextSystems, ghostOccluders, viewDir } from './stage';
 
 /**
  * Learning quizzes on the 3D model. The structure asked about is staged on its own: coloured,
@@ -21,7 +22,6 @@ const OPAQUE = 255;
 const FAINT = 14;
 const TARGET = '#29c8ff';
 const ANSWER = '#3ccf78';
-const ORGANS = ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'];
 const CATEGORIES: { id: string; label: string; sys: string[] }[] = [
   { id: 'muscles', label: 'Muscles', sys: ['muscular'] },
   { id: 'bones', label: 'Bones & cartilages', sys: ['skeletal'] },
@@ -864,46 +864,6 @@ export class Quiz {
   // ---------------------------------------------------------------------------------------------
   // Staging
 
-  private contextSystems(sys: string): Set<string> {
-    if (sys === 'skeletal') return new Set(['skeletal', 'connective']);
-    if (sys === 'muscular' || sys === 'connective') return new Set(['skeletal', 'muscular', 'connective']);
-    if (sys === 'arterial' || sys === 'venous' || sys === 'nervous') return new Set(['skeletal', 'muscular', sys, ...ORGANS]);
-    return new Set(['skeletal', 'muscular', 'arterial', 'venous', ...ORGANS]);
-  }
-
-  /** View direction: from the bones around the structure out through it (a muscle is seen from
-   * the side away from its bone), else from the front, turned toward the structure's side. */
-  private viewDir(m: AnatomyModel, ids: number[], tc: THREE.Vector3, tr: number): THREE.Vector3 {
-    const T = new Set(ids);
-    const front = new THREE.Vector3(...m.manifest.front).normalize();
-    const acc = new THREE.Vector3();
-    let W = 0;
-    const v = new THREE.Vector3();
-    if (m.parts[ids[0]].sys !== 'skeletal')
-      m.parts.forEach((p, i) => {
-        if (p.sys !== 'skeletal' || T.has(i)) return;
-        v.set(...p.c);
-        const d = v.distanceTo(tc);
-        if (d > tr + 0.1 + p.r * 0.5) return;
-        const w = p.r / (d + 0.03);
-        acc.addScaledVector(v, w);
-        W += w;
-      });
-    const dir = new THREE.Vector3();
-    if (W) {
-      dir.copy(tc).sub(acc.divideScalar(W));
-      dir.y *= 0.75;
-    }
-    if (dir.length() < Math.max(0.01, tr * 0.25)) {
-      const side = tc.x - m.center.x;
-      dir.copy(front).add(new THREE.Vector3(Math.abs(side) > 0.03 ? Math.sign(side) * 0.6 : 0, 0, 0));
-    }
-    dir.normalize();
-    if (dir.dot(front) > -0.5) dir.addScaledVector(front, 0.3);
-    dir.y += 0.12;
-    return dir.normalize();
-  }
-
   /** a bone with one of its landmarks circled; the bones around it as ghosts */
   private async stageLandmark(ids: number[], lm: Landmark) {
     const token = ++this.stageToken;
@@ -953,7 +913,7 @@ export class Quiz {
       tr = Math.min(tr, Math.max(...cs.map((c) => c.distanceTo(tc))) + rs[rs.length >> 1] * 0.6);
     }
     const p0 = m.parts[ids[0]];
-    const ctx = this.contextSystems(p0.sys);
+    const ctx = contextSystems(p0.sys);
     const R = Math.min(0.22, Math.max(0.05, tr * 1.8 + 0.03)) * (find ? 1.5 : 1);
     const dt = Math.min(...ids.map((i) => m.parts[i].d ?? 0));
     const region = p0.region;
@@ -980,7 +940,7 @@ export class Quiz {
     await Promise.all([...need].map((s) => m.ensureSystem(s, true)));
     if (token !== this.stageToken) return;
     const gv = (this.q?.item ?? this.reviewed?.item)?.grp?.view;
-    const dir = group && gv ? new THREE.Vector3(p0.side === 'right' ? -gv[0] : gv[0], gv[1], gv[2]).normalize() : this.viewDir(m, ids, tc, tr);
+    const dir = group && gv ? new THREE.Vector3(p0.side === 'right' ? -gv[0] : gv[0], gv[1], gv[2]).normalize() : viewDir(m, ids, tc, tr);
     const radius = Math.max(tr * (group ? 1.25 : find ? 2.2 : 1.9), find ? 0.09 : 0.045);
     let center = tc;
     if (find && !group) {
@@ -988,42 +948,10 @@ export class Quiz {
       const right = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
       center = tc.clone().addScaledVector(right, (Math.random() - 0.5) * radius * 0.7).add(new THREE.Vector3(0, (Math.random() - 0.5) * radius * 0.5, 0));
     }
-    if (!find) this.ghostOccluders(m, V.cameraAt(center, radius, dir), T);
+    if (!find) ghostOccluders(V, m, V.cameraAt(center, radius, dir), T);
     V.flyTo(center, radius, dir.clone());
     V.animateFor(1200);
     this.host.refresh();
-  }
-
-  /** Parts in front of the target in the destination view become ghosts (layer after layer). */
-  private ghostOccluders(m: AnatomyModel, cam: THREE.PerspectiveCamera, T: Set<number>) {
-    const V = this.host.viewer;
-    const w = 200;
-    const hh = Math.max(64, Math.round(w / cam.aspect));
-    const save = m.snapshot();
-    for (let i = 0; i < m.alpha.length; i++) if (!T.has(i) && m.alpha[i] === OPAQUE) m.alpha[i] = 0;
-    m.flush();
-    const fp = V.renderIds(cam, w, hh);
-    m.restore(save);
-    const mask: number[] = [];
-    fp.forEach((id, k) => T.has(id) && mask.push(k));
-    if (!mask.length) return;
-    for (let it = 0; it < 10; it++) {
-      const ids = V.renderIds(cam, w, hh);
-      const count = new Map<number, number>();
-      for (const k of mask) {
-        const id = ids[k];
-        if (id >= 0 && !T.has(id)) count.set(id, (count.get(id) ?? 0) + 1);
-      }
-      let n = 0;
-      for (const [id, c] of count)
-        if (c >= 2 || mask.length < 50) {
-          // the outer layer a ghost, for context; the ones under it gone (stacked ghosts veil the target)
-          m.alpha[id] = it === 0 ? m.ghostAlpha : 0;
-          n++;
-        }
-      if (!n) break;
-      m.flush();
-    }
   }
 
   // ---------------------------------------------------------------------------------------------

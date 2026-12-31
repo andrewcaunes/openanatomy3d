@@ -13,7 +13,8 @@ import { LANG, LANGS, loadNames, namesFr, setLang, t, tf, tn, type Lang } from '
  * starts with the muscles and the skeleton; the other systems load when shown from the Layers list */
 const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
 const PHONE_LAYERS = new Set(['muscular', 'skeletal']);
-import { Quiz } from './quiz/Quiz';
+import { Quiz, type QuizHost } from './quiz/Quiz';
+import { Clinic } from './clinic/Clinic';
 import { assignZones, ZONE_LABEL, type Zone } from './quiz/zones';
 import { MUSCLES, type Fact, type MuscleFacts } from './quiz/muscleData';
 
@@ -90,6 +91,7 @@ export class App {
   private tapFocusAt = 0;
   private installPrompt: (Event & { prompt: () => Promise<void>; userChoice: Promise<unknown> }) | null = null;
   private quiz!: Quiz;
+  private clinic!: Clinic;
   private fitInsets = () => {};
   private bodyOpen = localStorage.getItem('oa3d.body') ? localStorage.getItem('oa3d.body') === '1' : matchMedia('(min-width: 1200px)').matches;
   private adjustOpen = localStorage.getItem('oa3d.adjust') === '1';
@@ -107,6 +109,7 @@ export class App {
     loading: h('div.overlay.loading', {}, h('div', {}, t('Loading…')), h('div.bar', {}, h('div'))),
     stats: h('div.overlay.stats'),
     musclePanel: h('div.overlay.muscle-panel', { style: { display: 'none' } }),
+    clinicBtn: h('button.clinic-btn', { onclick: () => this.toggleClinic(), title: t('Clinic: pathology cards on the body, and a case quiz') }, icon('clinic', 19), h('span', {}, t('Clinic'))),
     muscleSlider: h('input', { type: 'range', min: -0.5, max: 1.5, step: 0.01, value: 0, title: t('Leaner or more muscular (double-click: back to average)') }) as HTMLInputElement,
     muscleVal: h('span.val'),
     posePanel: h('div.pose', { style: { display: 'none' } }),
@@ -133,7 +136,8 @@ export class App {
       el.modelPick,
       h('div.spacer'),
       el.installBtn,
-      h('button.quiz-btn', { onclick: () => this.quiz.toggle(), title: t('Quiz yourself: name, pick or find structures (Q)') }, icon('cap', 19), h('span', {}, t('Quiz'))),
+      el.clinicBtn,
+      h('button.quiz-btn', { onclick: () => this.toggleQuiz(), title: t('Quiz yourself: name, pick or find structures (Q)') }, icon('cap', 19), h('span', {}, t('Quiz'))),
       langPick(),
       h('button.icon-btn.round', { onclick: () => this.showHelp(), title: t('Help, controls & credits'), 'aria-label': t('Help') }, icon('help', 19)),
     );
@@ -193,7 +197,7 @@ export class App {
     el.stage.append(el.musclePanel, toolbar, el.info, el.tooltip, el.loading, el.stats);
     root.append(header, side, scrim, el.stage, el.help);
     this.viewer = new Viewer(el.stage);
-    this.viewer.onFrame = () => (this.updateStats(), this.quiz?.onFrame());
+    this.viewer.onFrame = () => (this.updateStats(), this.quiz?.onFrame(), this.clinic?.onFrame());
     // phones: the body card and the toolbar span the stage; the standard views fit between them
     const insets = () => {
       const W = el.stage.clientWidth;
@@ -207,7 +211,7 @@ export class App {
     new ResizeObserver(insets).observe(toolbar);
     this.fitInsets = insets;
     el.stage.prepend(this.viewer.renderer.domElement);
-    this.quiz = new Quiz({
+    const host: QuizHost = {
       viewer: this.viewer,
       model: () => this.model,
       refresh: () => this.renderLayers(),
@@ -248,8 +252,10 @@ export class App {
           this.viewer.setClip(null, 0, false);
         }
       },
-    });
-    el.stage.append(this.quiz.el, this.quiz.overlay);
+    };
+    this.quiz = new Quiz(host);
+    this.clinic = new Clinic(host);
+    el.stage.append(this.quiz.el, this.quiz.overlay, this.clinic.el, this.clinic.overlay);
     // installable web app: offer "Install" where the browser supports it
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -387,6 +393,8 @@ export class App {
     this.undoStack = [];
     this.viewer.setModel(model);
     this.quiz.modelChanged();   // now: the quiz must not touch the new model with the old one's indices
+    this.clinic.modelChanged();
+    this.el.clinicBtn.style.display = this.clinic.available(model) ? '' : 'none';
     this.el.explode.value = '0';
     this.el.clipAxis.value = '';
     this.el.clipPos.disabled = true;
@@ -844,6 +852,16 @@ export class App {
     this.viewer.requestRender();
   }
 
+  private toggleQuiz() {
+    if (this.clinic.active) this.clinic.exit();
+    this.quiz.toggle();
+  }
+
+  private toggleClinic() {
+    if (this.quiz.active) this.quiz.exit();
+    this.clinic.toggle();
+  }
+
   private select(ids: number[], focus = false, additive = false) {
     const m = this.model!;
     this.endBoneShow();
@@ -865,7 +883,7 @@ export class App {
     const m = this.model!;
     const box = this.el.info;
     const ids = [...m.selected];
-    if (!ids.length || this.quiz.hidesNames) {
+    if (!ids.length || this.quiz.hidesNames || this.clinic.hidesNames) {
       box.style.display = 'none';
       return;
     }
@@ -1080,7 +1098,7 @@ export class App {
       down = null;
       if (moved > 5 || !quick || e.button !== 0) return;
       const id = this.viewer.pick(e.clientX, e.clientY);
-      if (!(this.peel || e.altKey) && this.quiz.onPick(id)) return;
+      if (!(this.peel || e.altKey) && (this.quiz.onPick(id) || this.clinic.onPick(id))) return;
       if ((this.peel || e.altKey) && id >= 0) {
         this.pushUndo();
         this.model.setAlpha([id], 0);
@@ -1167,7 +1185,7 @@ export class App {
       if ((e.ctrlKey || e.metaKey) && k === 'z') return e.preventDefault(), this.undo();
       if (e.ctrlKey || e.metaKey) return;
       if (k === '/') return e.preventDefault(), this.el.search.focus();
-      if (k === 'q') return this.quiz.toggle();
+      if (k === 'q') return this.toggleQuiz();
       if (!this.model) return;
       if (k === 'h' && e.shiftKey) return this.reset();
       if (k === 'a' && e.shiftKey) return this.pushUndo(), this.model.hideAll(), this.renderLayers();
@@ -1199,7 +1217,7 @@ export class App {
       return;
     }
     const rect = this.el.stage.getBoundingClientRect();
-    if (this.quiz.hidesNames) {
+    if (this.quiz.hidesNames || this.clinic.hidesNames) {
       tt.style.display = 'none';
       return;
     }

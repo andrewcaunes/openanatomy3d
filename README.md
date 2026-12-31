@@ -8,6 +8,8 @@ A fast, free, open-data 3D anatomy explorer in the browser.
 - **Tissue shading**: each system has its own look (striated muscle with pale tendons, ivory bone, glossy vessels and organs, skin, fur for animals).
 - **Animals**: cat, dog, horse and cow (skeleton, muscles, organs, skin).
 - **Explore**: toggle or x-ray whole systems, click any structure to read about it, peel layers away (Alt+click), isolate, explode, cut cross-sections, search, and share the view through the URL.
+- **Quiz**: name, pick or find structures, muscle origins, insertions, actions and innervation, with typo-tolerant answers.
+- **Clinic** (human models): pathology cards for common conditions, starting with the shoulder. Each card has the causes, symptoms, examination, imaging, differential diagnosis, treatment, red flags, outlook and sources. The affected structures light up on the body, the bone landmarks are circled, and the arm plays the movement that brings on the pain. A case quiz gives a short patient story: pick the diagnosis, then click the injured structure. The summaries are for students, not medical advice.
 - **English and French** (picker in the header): every screen, all ~2,600 structure names (current Terminologia Anatomica French, with the traditional names as alternatives) and the 885 muscle facts. The quiz accepts answers in either language, and descriptions come from the French Wikipedia when it has the article.
 
 It's built for speed. A model opens in a second or two, idles at ~0 % GPU, and stays smooth with 2.6M triangles on screen. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how that works.
@@ -90,12 +92,15 @@ pipeline/            Python asset pipeline (runs offline, once)
 src/                 the web app (TypeScript, Three.js, no UI framework)
   viewer/            renderer, GPU picking, tissue shaders, model loading (web workers)
   ui/                small DOM helpers, Wikipedia lookups
+  clinic/            pathology cards and the case quiz (content in public/clinic/)
   quiz/              quiz modes, answer matching (match.ts: English and French), groups, muscle facts
   i18n.ts            language choice, t() for interface text, tn() for structure names
   i18n/fr-*.ts       French interface text (English text → French)
   app.ts             UI, interactions, URL state
 public/i18n/fr/      names.json (structure names: {English: [French, gender, ...older names]}),
                      facts.json (muscle facts: {English label: [French label, French answer keys]})
+public/clinic/       pathology cards, one file per region: English and French side by side; structures by
+                     their English group names, landmarks by their landmarks.json names, poses as rig dofs
 public/models/       generated model files (committed so the site deploys without Python)
 docs/                architecture, data format, deployment notes
 ```

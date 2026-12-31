@@ -1,0 +1,859 @@
+{
+ "region": {
+  "id": "shoulder",
+  "en": "Shoulder",
+  "fr": "Épaule"
+ },
+ "conditions": [
+  {
+   "id": "subacromial-pain",
+   "affected": [
+    "Supraspinatus"
+   ],
+   "involved": [
+    "Infraspinatus muscle"
+   ],
+   "marks": [
+    "Acromion",
+    "Greater tubercle",
+    "Coracoid process"
+   ],
+   "move": {
+    "frames": [
+     {
+      "shoulder.R/abd": 30
+     },
+     {
+      "shoulder.R/abd": 60
+     },
+     {
+      "shoulder.R/abd": 90
+     },
+     {
+      "shoulder.R/abd": 120
+     },
+     {
+      "shoulder.R/abd": 170
+     },
+     {}
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Raising the arm sideways: the pain comes between about 60° and 120° (painful arc), when the tendon passes under the acromion, and eases above.",
+    "fr": "Élévation latérale du bras : la douleur apparaît entre 60° et 120° environ (arc douloureux), quand le tendon passe sous l'acromion, puis s'atténue au-delà."
+   },
+   "refs": [
+    "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85:314-22.",
+    "Beard DJ et al. Arthroscopic subacromial decompression for subacromial shoulder pain (CSAW). Lancet 2018;391:329-38.",
+    "Paavola M et al. Subacromial decompression versus diagnostic arthroscopy (FIMPACT). BMJ 2018;362:k2860.",
+    "Park HB et al. Diagnostic accuracy of clinical tests for the different degrees of subacromial impingement syndrome. J Bone Joint Surg Am 2005;87:1446-55."
+   ],
+   "en": {
+    "name": "Subacromial pain syndrome",
+    "aka": "Rotator cuff tendinopathy, shoulder impingement",
+    "summary": "The most common cause of shoulder pain. The pain comes from the rotator cuff tendons, mostly the supraspinatus, and the subacromial bursa, which run under the arch formed by the acromion and the coracoacromial ligament. It used to be explained as the tendon being pinched (\"impingement\"); it is now seen mainly as a tendon overloaded beyond what it can tolerate.",
+    "sections": {
+     "causes": [
+      "Repeated or sustained work with the arm raised: overhead sports (swimming, throwing, tennis, volleyball), painting, plastering",
+      "A sudden increase in load (new sport, more training, house moving)",
+      "Age over 40: the tendons tolerate load less well",
+      "Possible contributors: poor scapular control, stiff thoracic spine, hooked acromion (the link is weak)",
+      "Diabetes, smoking"
+     ],
+     "symptoms": [
+      "Pain on the front and outside of the shoulder, often spreading to the deltoid insertion, not below the elbow",
+      "Painful arc when raising the arm sideways, between about 60° and 120°",
+      "Pain reaching overhead or behind the back, getting dressed",
+      "Night pain, lying on that side",
+      "Movement is not lost: the shoulder is painful, not stiff"
+     ],
+     "exam": [
+      "Painful arc in abduction",
+      "Hawkins–Kennedy and Neer tests reproduce the pain",
+      "Jobe (empty can) and resisted external rotation are painful but strong",
+      "Full passive range of motion (unlike a frozen shoulder)",
+      "Painful arc + drop-arm sign + weak external rotation together point to a full-thickness tear instead (Park 2005)"
+     ],
+     "imaging": [
+      "Not needed at first: the diagnosis is clinical",
+      "Ultrasound: thickened tendon, bursitis, partial tears",
+      "X-ray if not improving: calcific deposits, osteoarthritis",
+      "MRI or ultrasound if a tear is suspected, or after about 3 months without improvement"
+     ],
+     "differential": [
+      "Rotator cuff tear",
+      "Calcific tendinopathy",
+      "Frozen shoulder",
+      "Acromioclavicular joint pain",
+      "Cervical radiculopathy (C5–C6)",
+      "Glenohumeral osteoarthritis"
+     ],
+     "treatment": [
+      "Explain the problem; adapt activities (relative rest, no immobilisation)",
+      "Progressive exercise therapy for at least 12 weeks, the first-line treatment: rotator cuff and scapular muscles, from isometrics for pain relief to heavier loading",
+      "Painkillers or anti-inflammatories for a short time",
+      "Subacromial corticosteroid injection: short-term relief that can make the exercises possible",
+      "Subacromial decompression surgery did no better than placebo surgery (CSAW, FIMPACT): not advised for pain alone"
+     ],
+     "redflags": [
+      "Injury followed by weakness: acute cuff tear, refer quickly",
+      "Fever, hot and swollen shoulder: septic arthritis",
+      "History of cancer, unexplained weight loss, constant night pain",
+      "Neurological signs in the arm",
+      "Left shoulder pain with breathlessness or chest pain: think of the heart"
+     ],
+     "prognosis": "Usually improves over a few months with exercise, but symptoms often last longer than patients expect and can come back with overload."
+    },
+    "case": "A 48-year-old house painter has had pain on the outside of his right shoulder for two months. It is worse when he paints ceilings and at night when he lies on that side. Raising the arm sideways hurts between about 60° and 120°. You can move the shoulder fully for him, and he is strong against resistance, though it hurts."
+   },
+   "fr": {
+    "name": "Syndrome douloureux sous-acromial",
+    "aka": "Tendinopathie de la coiffe des rotateurs, conflit sous-acromial",
+    "summary": "Première cause de douleur d'épaule. La douleur vient des tendons de la coiffe des rotateurs, surtout le supra-épineux, et de la bourse sous-acromiale, qui passent sous la voûte formée par l'acromion et le ligament coraco-acromial. On l'expliquait autrefois par un tendon « pincé » (conflit) ; on y voit aujourd'hui surtout un tendon surchargé au-delà de ce qu'il tolère.",
+    "sections": {
+     "causes": [
+      "Travail répété ou prolongé bras levé : sports au-dessus de la tête (natation, lancer, tennis, volley), peinture, plâtrerie",
+      "Augmentation brutale de la charge (nouveau sport, entraînement plus intense, déménagement)",
+      "Âge supérieur à 40 ans : les tendons tolèrent moins bien la charge",
+      "Facteurs possibles : mauvais contrôle de la scapula, rachis thoracique raide, acromion crochu (lien faible)",
+      "Diabète, tabac"
+     ],
+     "symptoms": [
+      "Douleur antéro-latérale de l'épaule, souvent irradiant vers le V deltoïdien, sans dépasser le coude",
+      "Arc douloureux en élévation latérale, entre 60° et 120° environ",
+      "Douleur en levant le bras ou en passant la main dans le dos, à l'habillage",
+      "Douleur nocturne en couché sur l'épaule",
+      "Pas de perte de mobilité : l'épaule est douloureuse, pas raide"
+     ],
+     "exam": [
+      "Arc douloureux en abduction",
+      "Tests de Hawkins-Kennedy et de Neer reproduisant la douleur",
+      "Jobe et rotation externe contrariée douloureux mais sans faiblesse",
+      "Mobilité passive complète (contrairement à la capsulite rétractile)",
+      "Arc douloureux + chute du bras + faiblesse en rotation externe orientent plutôt vers une rupture transfixiante (Park 2005)"
+     ],
+     "imaging": [
+      "Inutile au début : le diagnostic est clinique",
+      "Échographie : tendon épaissi, bursite, ruptures partielles",
+      "Radiographie si pas d'amélioration : calcifications, arthrose",
+      "IRM ou échographie si une rupture est suspectée, ou après 3 mois environ sans amélioration"
+     ],
+     "differential": [
+      "Rupture de la coiffe des rotateurs",
+      "Tendinopathie calcifiante",
+      "Capsulite rétractile",
+      "Douleur acromio-claviculaire",
+      "Radiculopathie cervicale (C5-C6)",
+      "Arthrose gléno-humérale"
+     ],
+     "treatment": [
+      "Expliquer le problème ; adapter les activités (repos relatif, pas d'immobilisation)",
+      "Rééducation par exercices progressifs pendant au moins 12 semaines, traitement de première intention : coiffe des rotateurs et muscles scapulaires, de l'isométrique antalgique au renforcement en charge",
+      "Antalgiques ou anti-inflammatoires sur une courte durée",
+      "Infiltration sous-acromiale de corticoïdes : soulagement à court terme qui peut permettre les exercices",
+      "L'acromioplastie n'a pas fait mieux qu'une chirurgie placebo (CSAW, FIMPACT) : déconseillée pour la seule douleur"
+     ],
+     "redflags": [
+      "Traumatisme suivi d'une faiblesse : rupture aiguë de la coiffe, adresser rapidement",
+      "Fièvre, épaule chaude et gonflée : arthrite septique",
+      "Antécédent de cancer, amaigrissement inexpliqué, douleur nocturne permanente",
+      "Signes neurologiques dans le bras",
+      "Douleur de l'épaule gauche avec essoufflement ou douleur thoracique : penser au cœur"
+     ],
+     "prognosis": "S'améliore en général en quelques mois avec les exercices, mais les symptômes durent souvent plus longtemps que prévu et peuvent revenir en cas de surcharge."
+    },
+    "case": "Un peintre en bâtiment de 48 ans a mal à la face externe de l'épaule droite depuis deux mois. C'est pire quand il peint des plafonds et la nuit quand il se couche de ce côté. L'élévation latérale du bras est douloureuse entre 60° et 120° environ. Vous mobilisez l'épaule complètement, et il résiste bien malgré la douleur."
+   },
+   "view": [
+    -0.55,
+    0.65,
+    -0.52
+   ]
+  },
+  {
+   "id": "cuff-tear",
+   "affected": [
+    "Supraspinatus"
+   ],
+   "involved": [
+    "Infraspinatus muscle",
+    "Subscapularis",
+    "Teres minor"
+   ],
+   "marks": [
+    "Greater tubercle",
+    "Lesser tubercle"
+   ],
+   "move": {
+    "frames": [
+     {
+      "shoulder.R/abd": 90
+     },
+     {
+      "shoulder.R/abd": 90
+     },
+     {
+      "shoulder.R/abd": 20
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Drop-arm sign: the arm is raised to 90° for the patient, who cannot lower it slowly or hold it there, and it drops.",
+    "fr": "Signe de la chute du bras : le bras est placé à 90° d'abduction, le patient ne peut ni le tenir ni le descendre lentement, et il tombe."
+   },
+   "refs": [
+    "Kukkonen J et al. Treatment of non-traumatic rotator cuff tears: a randomised controlled trial with one-year clinical results. Bone Joint J 2014;96-B:75-81.",
+    "Park HB et al. Diagnostic accuracy of clinical tests for the different degrees of subacromial impingement syndrome. J Bone Joint Surg Am 2005;87:1446-55.",
+    "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85:314-22."
+   ],
+   "en": {
+    "name": "Rotator cuff tear",
+    "aka": "Supraspinatus tear, full-thickness cuff tear",
+    "summary": "A tear of one or more rotator cuff tendons, most often the supraspinatus close to its insertion on the greater tubercle of the humerus. Most are degenerative and appear with age, often without symptoms; others follow an injury, such as a fall on the outstretched arm or a dislocation after the age of 40.",
+    "sections": {
+     "causes": [
+      "Age: tears become common after 60, and many cause no symptoms",
+      "Smoking, diabetes, high cholesterol",
+      "Years of overhead work",
+      "Trauma: fall on the outstretched arm, shoulder dislocation after 40, lifting a heavy load"
+     ],
+     "symptoms": [
+      "Pain on the outside of the shoulder, often at night",
+      "Weakness lifting or rotating the arm, difficulty reaching overhead",
+      "After an injury: sudden loss of active elevation; a massive tear can leave the arm unable to rise (pseudoparalysis)",
+      "Crackling (crepitus) on movement"
+     ],
+     "exam": [
+      "Active range smaller than passive range: the joint moves, the muscle cannot move it",
+      "Weak Jobe (empty can) test: supraspinatus",
+      "Weak resisted external rotation, external rotation lag sign, Patte test: infraspinatus",
+      "Lift-off and belly-press tests: subscapularis; hornblower's sign: teres minor",
+      "Drop-arm sign",
+      "Wasting of the supraspinatus and infraspinatus fossae in old tears"
+     ],
+     "imaging": [
+      "Ultrasound or MRI: size of the tear, retraction of the tendon, fatty infiltration of the muscle (Goutallier grade), which decide whether it can be repaired",
+      "X-ray: humeral head rising toward the acromion in massive long-standing tears"
+     ],
+     "differential": [
+      "Subacromial pain syndrome without a tear",
+      "Cervical radiculopathy (C5–C6)",
+      "Suprascapular nerve palsy",
+      "Axillary nerve injury after a dislocation",
+      "Frozen shoulder"
+     ],
+     "treatment": [
+      "Degenerative tears: physiotherapy first (strengthening the remaining cuff, the deltoid and the scapular muscles); many patients do as well as with surgery (Kukkonen 2014)",
+      "Acute traumatic tears in active patients: early surgical repair, within weeks",
+      "Arthroscopic repair, then a long rehabilitation: sling for about 4–6 weeks, passive then active movement, strengthening from about 3 months",
+      "Massive tears that cannot be repaired: partial repair, tendon transfer, or reverse shoulder replacement in older patients"
+     ],
+     "redflags": [
+      "Sudden loss of function after an injury: refer quickly, repair works best early",
+      "Fever or a hot joint",
+      "Neurological deficit after a dislocation (axillary nerve)"
+     ],
+     "prognosis": "Degenerative tears can slowly enlarge. After repair, function is usually good; the larger the tear and the older the patient, the more often it tears again."
+    },
+    "case": "A 62-year-old man fell on his outstretched right arm a week ago. Since then he cannot lift the arm sideways by himself, although you can lift it for him with little pain. When you raise it to 90° and let go, he cannot hold it and it drops."
+   },
+   "fr": {
+    "name": "Rupture de la coiffe des rotateurs",
+    "aka": "Rupture du supra-épineux, rupture transfixiante de la coiffe",
+    "summary": "Rupture d'un ou de plusieurs tendons de la coiffe des rotateurs, le plus souvent le supra-épineux près de son insertion sur le tubercule majeur de l'humérus. La plupart sont dégénératives et apparaissent avec l'âge, souvent sans symptôme ; d'autres suivent un traumatisme, comme une chute sur le bras tendu ou une luxation après 40 ans.",
+    "sections": {
+     "causes": [
+      "Âge : les ruptures deviennent fréquentes après 60 ans, et beaucoup sont asymptomatiques",
+      "Tabac, diabète, hypercholestérolémie",
+      "Des années de travail bras levés",
+      "Traumatisme : chute sur le bras tendu, luxation de l'épaule après 40 ans, port d'une charge lourde"
+     ],
+     "symptoms": [
+      "Douleur de la face externe de l'épaule, souvent nocturne",
+      "Faiblesse pour lever ou tourner le bras, difficulté à atteindre une étagère haute",
+      "Après un traumatisme : perte brutale de l'élévation active ; une rupture massive peut empêcher de lever le bras (épaule pseudo-paralytique)",
+      "Craquements (crépitations) à la mobilisation"
+     ],
+     "exam": [
+      "Mobilité active inférieure à la mobilité passive : l'articulation bouge, le muscle ne peut pas la mouvoir",
+      "Test de Jobe déficitaire : supra-épineux",
+      "Rotation externe contrariée déficitaire, signe du portillon (lag sign), test de Patte : infra-épineux",
+      "Lift-off test de Gerber et belly-press : subscapulaire ; signe du clairon : petit rond",
+      "Signe de la chute du bras",
+      "Amyotrophie des fosses supra- et infra-épineuses dans les ruptures anciennes"
+     ],
+     "imaging": [
+      "Échographie ou IRM : taille de la rupture, rétraction du tendon, infiltration graisseuse du muscle (stade de Goutallier), qui décident de la réparabilité",
+      "Radiographie : ascension de la tête humérale vers l'acromion dans les ruptures massives anciennes"
+     ],
+     "differential": [
+      "Syndrome douloureux sous-acromial sans rupture",
+      "Radiculopathie cervicale (C5-C6)",
+      "Atteinte du nerf suprascapulaire",
+      "Lésion du nerf axillaire après une luxation",
+      "Capsulite rétractile"
+     ],
+     "treatment": [
+      "Ruptures dégénératives : rééducation d'abord (renforcement de la coiffe restante, du deltoïde et des muscles scapulaires) ; beaucoup de patients s'en sortent aussi bien qu'avec une chirurgie (Kukkonen 2014)",
+      "Ruptures traumatiques aiguës chez un patient actif : réparation chirurgicale précoce, dans les semaines qui suivent",
+      "Réparation arthroscopique, puis une longue rééducation : attelle environ 4 à 6 semaines, mobilisation passive puis active, renforcement vers 3 mois",
+      "Ruptures massives irréparables : réparation partielle, transfert tendineux, ou prothèse inversée chez le patient âgé"
+     ],
+     "redflags": [
+      "Perte de fonction brutale après un traumatisme : adresser vite, la réparation précoce donne de meilleurs résultats",
+      "Fièvre ou articulation chaude",
+      "Déficit neurologique après une luxation (nerf axillaire)"
+     ],
+     "prognosis": "Les ruptures dégénératives peuvent s'agrandir lentement. Après réparation, la fonction est en général bonne ; plus la rupture est grande et le patient âgé, plus la re-rupture est fréquente."
+    },
+    "case": "Un homme de 62 ans est tombé sur le bras droit tendu il y a une semaine. Depuis, il ne peut plus lever le bras sur le côté par lui-même, alors que vous pouvez le lever pour lui sans grande douleur. Quand vous le placez à 90° et le lâchez, il ne peut pas le tenir et le bras retombe."
+   },
+   "view": [
+    -0.55,
+    0.65,
+    -0.52
+   ]
+  },
+  {
+   "id": "frozen-shoulder",
+   "affected": [],
+   "involved": [
+    "Subscapularis"
+   ],
+   "marks": [
+    "Head of humerus",
+    "Coracoid process"
+   ],
+   "move": {
+    "frames": [
+     {
+      "shoulder.R/rot": 25
+     },
+     {
+      "shoulder.R/rot": 25
+     },
+     {
+      "shoulder.R/abd": 70
+     },
+     {
+      "shoulder.R/abd": 70
+     },
+     {}
+    ],
+    "hot": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "en": "Capsular pattern: external rotation stops early (here about 25° instead of 90°), then abduction stops around 70°, actively and passively alike.",
+    "fr": "Schéma capsulaire : la rotation externe s'arrête tôt (ici vers 25° au lieu de 90°), puis l'abduction vers 70°, en actif comme en passif."
+   },
+   "refs": [
+    "Kelley MJ et al. Shoulder pain and mobility deficits: adhesive capsulitis. Clinical practice guidelines. J Orthop Sports Phys Ther 2013;43:A1-31.",
+    "Challoumas D et al. Comparison of treatments for frozen shoulder: a systematic review and meta-analysis. JAMA Netw Open 2020;3:e2029581."
+   ],
+   "en": {
+    "name": "Frozen shoulder",
+    "aka": "Adhesive capsulitis",
+    "summary": "A painful, progressive loss of both active and passive movement of the shoulder joint. The joint capsule becomes inflamed and then thick and fibrous, above all at the front (rotator interval, coracohumeral ligament), so external rotation is the movement lost first and most.",
+    "sections": {
+     "causes": [
+      "Often no cause (primary frozen shoulder)",
+      "Age 40–60, women more often",
+      "Diabetes (a strong link), thyroid disease, Dupuytren's disease",
+      "Secondary: after immobilisation, surgery, a fracture or a stroke"
+     ],
+     "symptoms": [
+      "Three overlapping phases: freezing (pain, months), frozen (stiffness), thawing (slow recovery)",
+      "Deep, diffuse shoulder pain, often at night",
+      "Increasing difficulty dressing, doing the hair, reaching behind the back or overhead"
+     ],
+     "exam": [
+      "Loss of active AND passive movement",
+      "Capsular pattern: external rotation lost most, then abduction, then internal rotation",
+      "Pain at the end of the available range",
+      "Normal strength within the available range"
+     ],
+     "imaging": [
+      "The diagnosis is clinical",
+      "X-ray, normal, to rule out osteoarthritis, calcific deposits and a missed posterior dislocation",
+      "Ultrasound or MRI can show a thickened coracohumeral ligament and capsule"
+     ],
+     "differential": [
+      "Glenohumeral osteoarthritis (visible on X-ray)",
+      "Missed posterior dislocation",
+      "Calcific tendinopathy",
+      "Massive cuff tear (passive range preserved)",
+      "Tumour"
+     ],
+     "treatment": [
+      "Explain that it gets better on its own but can take one to three years",
+      "Pain relief",
+      "Intra-articular corticosteroid injection, especially in the painful phase: the treatment with the best short-term evidence",
+      "Physiotherapy: gentle movement within pain while it is painful, then mobilisation and stretching once stiffness dominates",
+      "Hydrodilatation; manipulation under anaesthesia or arthroscopic capsular release when nothing else works"
+     ],
+     "redflags": [
+      "History of cancer, weight loss",
+      "Recent injury: rule out a fracture or a locked dislocation",
+      "Fever"
+     ],
+     "prognosis": "Most patients recover over one to three years; a minority keep some mild loss of movement."
+    },
+    "case": "A 52-year-old woman with type 2 diabetes has had a deep, aching pain in her right shoulder for four months, now with more stiffness than pain. She can no longer fasten her bra or reach the top shelf. Both active and passive movements are reduced, external rotation the most. Her X-ray is normal."
+   },
+   "fr": {
+    "name": "Capsulite rétractile",
+    "aka": "Épaule gelée, capsulite adhésive",
+    "summary": "Perte douloureuse et progressive de la mobilité active et passive de l'épaule. La capsule articulaire s'enflamme puis s'épaissit et se fibrose, surtout en avant (intervalle des rotateurs, ligament coraco-huméral) : la rotation externe est le mouvement perdu en premier et le plus.",
+    "sections": {
+     "causes": [
+      "Souvent sans cause (capsulite primitive)",
+      "Âge 40 à 60 ans, plus souvent chez la femme",
+      "Diabète (lien fort), maladies thyroïdiennes, maladie de Dupuytren",
+      "Secondaire : après une immobilisation, une chirurgie, une fracture ou un AVC"
+     ],
+     "symptoms": [
+      "Trois phases qui se chevauchent : phase douloureuse (des mois), phase d'enraidissement, phase de récupération lente",
+      "Douleur profonde et diffuse de l'épaule, souvent nocturne",
+      "Difficulté croissante pour s'habiller, se coiffer, passer la main dans le dos ou lever le bras"
+     ],
+     "exam": [
+      "Perte de mobilité active ET passive",
+      "Schéma capsulaire : rotation externe la plus limitée, puis abduction, puis rotation interne",
+      "Douleur en fin d'amplitude disponible",
+      "Force normale dans l'amplitude disponible"
+     ],
+     "imaging": [
+      "Le diagnostic est clinique",
+      "Radiographie, normale, pour éliminer une arthrose, une calcification ou une luxation postérieure méconnue",
+      "Échographie ou IRM : épaississement du ligament coraco-huméral et de la capsule"
+     ],
+     "differential": [
+      "Arthrose gléno-humérale (visible à la radiographie)",
+      "Luxation postérieure méconnue",
+      "Tendinopathie calcifiante",
+      "Rupture massive de la coiffe (mobilité passive conservée)",
+      "Tumeur"
+     ],
+     "treatment": [
+      "Expliquer que l'évolution est favorable spontanément mais peut prendre un à trois ans",
+      "Traitement antalgique",
+      "Infiltration intra-articulaire de corticoïdes, surtout en phase douloureuse : le traitement le mieux étayé à court terme",
+      "Rééducation : mobilisation douce sans forcer tant que c'est douloureux, puis mobilisations et étirements quand la raideur domine",
+      "Hydrodilatation ; mobilisation sous anesthésie ou libération capsulaire arthroscopique en dernier recours"
+     ],
+     "redflags": [
+      "Antécédent de cancer, amaigrissement",
+      "Traumatisme récent : éliminer une fracture ou une luxation bloquée",
+      "Fièvre"
+     ],
+     "prognosis": "La plupart des patients récupèrent en un à trois ans ; une minorité garde une légère limitation."
+    },
+    "case": "Une femme de 52 ans, diabétique de type 2, a une douleur sourde et profonde de l'épaule droite depuis quatre mois, aujourd'hui plus de raideur que de douleur. Elle ne peut plus agrafer son soutien-gorge ni atteindre l'étagère du haut. Les mobilités active et passive sont réduites, surtout la rotation externe. La radiographie est normale."
+   },
+   "view": [
+    -0.6,
+    0.3,
+    0.75
+   ]
+  },
+  {
+   "id": "anterior-dislocation",
+   "affected": [
+    "Subscapularis"
+   ],
+   "involved": [
+    "Axillary nerve"
+   ],
+   "marks": [
+    "Head of humerus",
+    "Coracoid process"
+   ],
+   "move": {
+    "frames": [
+     {
+      "shoulder.R/abd": 90
+     },
+     {
+      "shoulder.R/abd": 90,
+      "shoulder.R/rot": 60
+     },
+     {
+      "shoulder.R/abd": 90,
+      "shoulder.R/rot": 90
+     },
+     {}
+    ],
+    "hot": [
+     2
+    ],
+    "en": "Abduction then external rotation, the position in which the shoulder dislocates forward, and in which the apprehension test makes a patient with instability fear that it will.",
+    "fr": "Abduction puis rotation externe : la position dans laquelle l'épaule se luxe en avant, et dans laquelle le test d'appréhension fait craindre au patient instable qu'elle se luxe."
+   },
+   "refs": [
+    "Robinson CM et al. Functional outcome and risk of recurrent instability after primary traumatic anterior shoulder dislocation in young patients. J Bone Joint Surg Am 2006;88:2326-36.",
+    "Hovelius L et al. Nonoperative treatment of primary anterior shoulder dislocation in patients forty years of age and younger: a prospective twenty-five-year follow-up. J Bone Joint Surg Am 2008;90:945-52."
+   ],
+   "en": {
+    "name": "Anterior shoulder dislocation",
+    "aka": "Anterior glenohumeral instability, Bankart lesion",
+    "summary": "The head of the humerus comes out of the glenoid cavity forward: about 95% of shoulder dislocations are anterior, usually with the arm abducted and externally rotated. It often tears the front-lower part of the labrum and capsule (Bankart lesion) and dents the back of the humeral head (Hill–Sachs lesion), which makes the shoulder likely to dislocate again.",
+    "sections": {
+     "causes": [
+      "A force on the arm held out to the side and back: tackles, falls, blocking a ball",
+      "Young age: the younger the first dislocation, the higher the risk of more",
+      "Joint hypermobility",
+      "A previous dislocation"
+     ],
+     "symptoms": [
+      "Acute: severe pain, arm held slightly away from the body and turned out, refusing all movement",
+      "Squared-off shoulder (the deltoid's curve is lost), humeral head felt at the front",
+      "Later, recurrent instability: fear in overhead and throwing positions, slips, a 'dead arm'"
+     ],
+     "exam": [
+      "Before and after reduction: axillary nerve (feeling over the outer deltoid, the 'regimental badge' area, and deltoid contraction) and the pulses",
+      "Instability: apprehension test, relocation test, release test",
+      "Anterior drawer; sulcus sign for inferior laxity"
+     ],
+     "imaging": [
+      "X-rays (front view plus axillary or Y view) before reduction, to rule out a fracture, and after it",
+      "MRI arthrogram for the labrum; CT to measure bone loss of the glenoid and humeral head"
+     ],
+     "differential": [
+      "Posterior dislocation (seizure, electric shock; arm locked in internal rotation)",
+      "Fracture of the upper humerus",
+      "Acromioclavicular dislocation",
+      "Rotator cuff tear (over 40)"
+     ],
+     "treatment": [
+      "Prompt closed reduction, with nerve and pulse checks",
+      "Sling for comfort for a short time (about 1–3 weeks)",
+      "Physiotherapy: recover movement, then strengthen the rotator cuff and scapular muscles, train control and proprioception, return to sport step by step",
+      "Surgery for recurrent instability, or after a first dislocation in young athletes in contact sports: arthroscopic Bankart repair; Latarjet procedure (coracoid transfer) when the glenoid has lost bone"
+     ],
+     "redflags": [
+      "Numbness over the deltoid or a weak deltoid: axillary nerve injury",
+      "Cold or pale arm, weak pulse: axillary artery injury",
+      "Associated fracture, dislocation that cannot be reduced",
+      "First dislocation after 40 with weakness: look for a cuff tear"
+     ],
+     "prognosis": "Without surgery, recurrence is very frequent in teenagers and young adults (more than half), much rarer after 40."
+    },
+    "case": "A 19-year-old rugby player felt his right shoulder 'pop out' while tackling with his arm stretched out to the side and back. He holds the arm slightly away from his body and turned out, the shoulder looks squared off, and he will not let you move it."
+   },
+   "fr": {
+    "name": "Luxation antérieure de l'épaule",
+    "aka": "Instabilité antérieure gléno-humérale, lésion de Bankart",
+    "summary": "La tête de l'humérus sort de la cavité glénoïdale vers l'avant : environ 95 % des luxations d'épaule sont antérieures, en général bras en abduction et rotation externe. Elle arrache souvent la partie antéro-inférieure du labrum et de la capsule (lésion de Bankart) et creuse l'arrière de la tête humérale (encoche de Hill-Sachs), ce qui favorise les récidives.",
+    "sections": {
+     "causes": [
+      "Une force sur le bras écarté et porté en arrière : plaquage, chute, contre au ballon",
+      "Le jeune âge : plus la première luxation est précoce, plus le risque de récidive est élevé",
+      "Hyperlaxité articulaire",
+      "Une luxation antérieure"
+     ],
+     "symptoms": [
+      "En aigu : douleur intense, bras tenu légèrement écarté et en rotation externe, refus de tout mouvement",
+      "Épaule en « coup de hache » (le galbe du deltoïde est perdu), tête humérale palpable en avant",
+      "Plus tard, l'instabilité récidivante : appréhension bras levé ou au lancer, subluxations, « bras mort »"
+     ],
+     "exam": [
+      "Avant et après réduction : nerf axillaire (sensibilité du moignon de l'épaule et contraction du deltoïde) et pouls",
+      "Instabilité : test d'appréhension, test de recentrage (relocation), test de relâchement",
+      "Tiroir antérieur ; signe du sulcus pour la laxité inférieure"
+     ],
+     "imaging": [
+      "Radiographies (face plus profil axillaire ou de Lamy) avant réduction pour éliminer une fracture, et après",
+      "Arthro-IRM pour le labrum ; arthroscanner pour mesurer la perte osseuse de la glène et de la tête"
+     ],
+     "differential": [
+      "Luxation postérieure (crise d'épilepsie, électrocution ; bras bloqué en rotation interne)",
+      "Fracture de l'extrémité supérieure de l'humérus",
+      "Luxation acromio-claviculaire",
+      "Rupture de la coiffe (après 40 ans)"
+     ],
+     "treatment": [
+      "Réduction rapide, avec contrôle du nerf et des pouls",
+      "Écharpe de confort sur une courte durée (1 à 3 semaines environ)",
+      "Rééducation : récupérer la mobilité, puis renforcer la coiffe des rotateurs et les muscles scapulaires, travailler le contrôle et la proprioception, reprendre le sport progressivement",
+      "Chirurgie en cas d'instabilité récidivante, ou dès la première luxation chez le jeune sportif de contact : butée de Latarjet (transfert de la coracoïde), notamment en cas de perte osseuse glénoïdienne, ou réparation de Bankart sous arthroscopie"
+     ],
+     "redflags": [
+      "Anesthésie du moignon de l'épaule ou deltoïde faible : lésion du nerf axillaire",
+      "Bras froid ou pâle, pouls faible : lésion de l'artère axillaire",
+      "Fracture associée, luxation irréductible",
+      "Première luxation après 40 ans avec une faiblesse : rechercher une rupture de la coiffe"
+     ],
+     "prognosis": "Sans chirurgie, la récidive est très fréquente chez l'adolescent et le jeune adulte (plus d'un sur deux), beaucoup plus rare après 40 ans."
+    },
+    "case": "Un rugbyman de 19 ans a senti son épaule droite « sortir » en plaquant, le bras tendu sur le côté et en arrière. Il tient le bras légèrement écarté du corps et tourné en dehors, l'épaule a perdu son galbe et il refuse que vous la bougiez."
+   },
+   "view": [
+    -0.45,
+    0.2,
+    0.88
+   ]
+  },
+  {
+   "id": "calcific-tendinopathy",
+   "affected": [
+    "Supraspinatus"
+   ],
+   "involved": [],
+   "marks": [
+    "Greater tubercle",
+    "Acromion"
+   ],
+   "move": {
+    "frames": [
+     {
+      "shoulder.R/abd": 30
+     },
+     {
+      "shoulder.R/abd": 60
+     },
+     {
+      "shoulder.R/abd": 90
+     },
+     {
+      "shoulder.R/abd": 120
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2,
+     3
+    ],
+    "en": "In the chronic phase the deposit gives a painful arc like a tendinopathy; in the acute phase every movement hurts.",
+    "fr": "En phase chronique, la calcification donne un arc douloureux comme une tendinopathie ; en phase aiguë, tout mouvement est douloureux."
+   },
+   "refs": [
+    "Louwerens JKG et al. Evidence for minimally invasive therapies in the management of chronic calcific tendinopathy of the rotator cuff: a systematic review and meta-analysis. J Shoulder Elbow Surg 2014;23:1240-9.",
+    "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85:314-22."
+   ],
+   "en": {
+    "name": "Calcific tendinopathy",
+    "aka": "Calcific tendinitis of the rotator cuff",
+    "summary": "Deposits of calcium (hydroxyapatite) form inside a rotator cuff tendon, most often the supraspinatus close to the greater tubercle. A deposit can cause no symptoms, a chronic pain like a tendinopathy, or a very painful crisis when the body starts to break it down.",
+    "sections": {
+     "causes": [
+      "Cause unknown: an active process of the tendon cells, not wear",
+      "Age 30–60, women more often",
+      "Linked with diabetes and thyroid disease"
+     ],
+     "symptoms": [
+      "Chronic phase: pain like a tendinopathy, painful arc, night pain",
+      "Resorptive crisis: sudden, severe pain, often at night and without injury; the shoulder can hardly move and can be warm; it lasts one to three weeks"
+     ],
+     "exam": [
+      "Chronic phase: like a subacromial pain syndrome",
+      "Crisis: every movement painful, marked tenderness just below the acromion over the greater tubercle"
+     ],
+     "imaging": [
+      "X-ray (front views in rotation): shows the deposit, its size and how dense it is",
+      "Ultrasound: shows the deposit and guides needle treatment"
+     ],
+     "differential": [
+      "Septic arthritis",
+      "Gout or pseudogout",
+      "Subacromial pain syndrome",
+      "Frozen shoulder",
+      "Fracture"
+     ],
+     "treatment": [
+      "Many deposits disappear on their own",
+      "Crisis: anti-inflammatories, ice, rest for a few days, subacromial corticosteroid injection",
+      "Chronic phase: exercise therapy as for a tendinopathy",
+      "Persistent painful deposit: ultrasound-guided needle lavage (barbotage) or shockwave therapy; surgical removal is rarely needed"
+     ],
+     "redflags": [
+      "Fever, hot red joint: infection",
+      "Injury"
+     ],
+     "prognosis": "Good: deposits often resorb, and needle lavage or shockwave therapy help most of those that persist."
+    },
+    "case": "A 45-year-old office worker woke up with excruciating pain in her right shoulder, without any injury. She can barely move it, and the area just below the tip of the shoulder is very tender. For a year she has had milder pain there now and then."
+   },
+   "fr": {
+    "name": "Tendinopathie calcifiante",
+    "aka": "Tendinite calcifiante de la coiffe des rotateurs",
+    "summary": "Des dépôts de calcium (hydroxyapatite) se forment dans un tendon de la coiffe, le plus souvent le supra-épineux près du tubercule majeur. Une calcification peut ne donner aucun symptôme, une douleur chronique comme une tendinopathie, ou une crise très douloureuse quand l'organisme commence à la résorber.",
+    "sections": {
+     "causes": [
+      "Cause inconnue : un processus actif des cellules du tendon, pas l'usure",
+      "Âge 30 à 60 ans, plus souvent chez la femme",
+      "Associée au diabète et aux maladies thyroïdiennes"
+     ],
+     "symptoms": [
+      "Phase chronique : douleur de tendinopathie, arc douloureux, douleur nocturne",
+      "Crise de résorption : douleur brutale et intense, souvent la nuit et sans traumatisme ; l'épaule est quasi bloquée, parfois chaude ; elle dure une à trois semaines"
+     ],
+     "exam": [
+      "Phase chronique : comme un syndrome douloureux sous-acromial",
+      "Crise : tout mouvement douloureux, palpation très sensible juste sous l'acromion, sur le tubercule majeur"
+     ],
+     "imaging": [
+      "Radiographie (faces en rotations) : montre la calcification, sa taille et sa densité",
+      "Échographie : montre la calcification et guide le traitement à l'aiguille"
+     ],
+     "differential": [
+      "Arthrite septique",
+      "Goutte ou chondrocalcinose",
+      "Syndrome douloureux sous-acromial",
+      "Capsulite rétractile",
+      "Fracture"
+     ],
+     "treatment": [
+      "Beaucoup de calcifications disparaissent spontanément",
+      "Crise : anti-inflammatoires, glace, repos quelques jours, infiltration sous-acromiale de corticoïdes",
+      "Phase chronique : rééducation par exercices comme pour une tendinopathie",
+      "Calcification douloureuse qui persiste : ponction-lavage échoguidée ou ondes de choc ; l'exérèse chirurgicale est rarement nécessaire"
+     ],
+     "redflags": [
+      "Fièvre, articulation chaude et rouge : infection",
+      "Traumatisme"
+     ],
+     "prognosis": "Bon : les calcifications se résorbent souvent, et la ponction-lavage ou les ondes de choc aident la plupart de celles qui persistent."
+    },
+    "case": "Une employée de bureau de 45 ans s'est réveillée avec une douleur atroce de l'épaule droite, sans traumatisme. Elle peut à peine la bouger, et la zone juste sous la pointe de l'épaule est très sensible. Depuis un an, elle y avait de temps en temps des douleurs plus légères."
+   },
+   "view": [
+    -0.55,
+    0.65,
+    -0.52
+   ]
+  },
+  {
+   "id": "ac-joint-injury",
+   "affected": [],
+   "involved": [
+    "Descending part of trapezius",
+    "Clavicular part of deltoid"
+   ],
+   "marks": [
+    "Acromial end of clavicle",
+    "Acromion",
+    "Coracoid process"
+   ],
+   "move": {
+    "frames": [
+     {
+      "shoulder.R/flex": 90
+     },
+     {
+      "shoulder.R/flex": 90,
+      "shoulder.R/abd": -30
+     },
+     {}
+    ],
+    "hot": [
+     1
+    ],
+    "en": "Cross-body adduction: bringing the raised arm across the chest squeezes the acromioclavicular joint and reproduces the pain on top of the shoulder.",
+    "fr": "Adduction horizontale : ramener le bras levé devant la poitrine comprime l'articulation acromio-claviculaire et reproduit la douleur au sommet de l'épaule."
+   },
+   "refs": [
+    "Beitzel K et al. ISAKOS upper extremity committee consensus statement on the need for diversification of the Rockwood classification for acromioclavicular joint injuries. Arthroscopy 2014;30:271-8.",
+    "Rockwood CA. Injuries to the acromioclavicular joint. In: Rockwood CA, Green DP, eds. Fractures in Adults. 1984."
+   ],
+   "en": {
+    "name": "Acromioclavicular joint injury",
+    "aka": "AC joint sprain, shoulder separation",
+    "summary": "A sprain or dislocation of the joint between the end of the clavicle and the acromion. A fall onto the point of the shoulder drives the acromion down; the acromioclavicular ligaments tear first, then the coracoclavicular ligaments, and the clavicle stands up. Injuries are graded I to VI (Rockwood).",
+    "sections": {
+     "causes": [
+      "A fall directly onto the point of the shoulder with the arm at the side: rugby, judo, cycling, skiing",
+      "Long-term AC pain: osteoarthritis, or erosion of the end of the clavicle in weightlifters"
+     ],
+     "symptoms": [
+      "Pain on top of the shoulder, at the end of the clavicle",
+      "A step or bump (the clavicle sticking up) in the higher grades",
+      "Pain lifting the arm overhead, carrying, lying on that side, reaching across the body"
+     ],
+     "exam": [
+      "Tenderness right over the AC joint",
+      "Cross-body adduction test: pain on top of the shoulder",
+      "O'Brien test with the pain felt on top of the shoulder",
+      "Piano-key sign (the clavicle can be pushed down and springs back) from grade III"
+     ],
+     "imaging": [
+      "X-rays of the AC joint (Zanca view), comparing with the other side, to grade the displacement"
+     ],
+     "differential": [
+      "Fracture of the clavicle",
+      "Rotator cuff injury",
+      "Glenohumeral dislocation",
+      "Fracture of the coracoid process"
+     ],
+     "treatment": [
+      "Grades I–II: sling for comfort for a few days to two weeks, ice, painkillers, early movement, then strengthening",
+      "Grade III: usually treated without surgery first; surgery for some overhead athletes and manual workers, or if it fails",
+      "Grades IV–VI: surgical reconstruction"
+     ],
+     "redflags": [
+      "Skin tented by the clavicle",
+      "Clavicle displaced backward (grade IV)",
+      "Numbness, weakness or a cold arm"
+     ],
+     "prognosis": "Grades I–II usually recover in two to six weeks; grade III mostly recovers good function without surgery; osteoarthritis of the joint can follow years later."
+    },
+    "case": "A 28-year-old cyclist fell directly onto the point of his right shoulder. There is a bump on top of the shoulder where the collarbone ends, it is tender to touch, and bringing the arm across his chest is painful."
+   },
+   "fr": {
+    "name": "Disjonction acromio-claviculaire",
+    "aka": "Entorse acromio-claviculaire",
+    "summary": "Entorse ou luxation de l'articulation entre l'extrémité de la clavicule et l'acromion. Une chute sur le moignon de l'épaule enfonce l'acromion ; les ligaments acromio-claviculaires cèdent d'abord, puis les ligaments coraco-claviculaires, et la clavicule fait saillie. On distingue les stades I à VI (Rockwood).",
+    "sections": {
+     "causes": [
+      "Une chute directe sur le moignon de l'épaule, bras le long du corps : rugby, judo, cyclisme, ski",
+      "Douleur acromio-claviculaire chronique : arthrose, ou ostéolyse de l'extrémité de la clavicule chez les haltérophiles"
+     ],
+     "symptoms": [
+      "Douleur au sommet de l'épaule, à l'extrémité de la clavicule",
+      "Une marche d'escalier ou une bosse (la clavicule saillante) dans les stades élevés",
+      "Douleur en levant le bras, en portant une charge, en couché sur ce côté, en ramenant le bras devant soi"
+     ],
+     "exam": [
+      "Douleur à la palpation de l'articulation acromio-claviculaire",
+      "Test d'adduction horizontale (cross-arm test) : douleur au sommet de l'épaule",
+      "Test d'O'Brien avec une douleur ressentie au sommet de l'épaule",
+      "Signe de la touche de piano (la clavicule s'abaisse à la pression et remonte) à partir du stade III"
+     ],
+     "imaging": [
+      "Radiographies de l'articulation acromio-claviculaire (incidence de Zanca), comparatives, pour classer le déplacement"
+     ],
+     "differential": [
+      "Fracture de la clavicule",
+      "Lésion de la coiffe des rotateurs",
+      "Luxation gléno-humérale",
+      "Fracture de la coracoïde"
+     ],
+     "treatment": [
+      "Stades I-II : écharpe de confort quelques jours à deux semaines, glace, antalgiques, mobilisation précoce, puis renforcement",
+      "Stade III : le plus souvent traitement non chirurgical d'abord ; chirurgie pour certains sportifs bras levés et travailleurs manuels, ou en cas d'échec",
+      "Stades IV à VI : reconstruction chirurgicale"
+     ],
+     "redflags": [
+      "Peau soulevée par la clavicule",
+      "Clavicule déplacée en arrière (stade IV)",
+      "Engourdissement, faiblesse ou bras froid"
+     ],
+     "prognosis": "Les stades I-II récupèrent en général en deux à six semaines ; le stade III retrouve le plus souvent une bonne fonction sans chirurgie ; une arthrose de l'articulation peut apparaître des années plus tard."
+    },
+    "case": "Un cycliste de 28 ans est tombé directement sur le moignon de l'épaule droite. Une bosse est apparue au sommet de l'épaule, au bout de la clavicule, sensible à la palpation, et ramener le bras devant la poitrine est douloureux."
+   },
+   "view": [
+    -0.35,
+    0.8,
+    0.5
+   ]
+  }
+ ]
+}
