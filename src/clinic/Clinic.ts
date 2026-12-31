@@ -1,24 +1,28 @@
 import * as THREE from 'three';
 import type { AnatomyModel } from '../viewer/AnatomyModel';
-import type { Pose } from '../viewer/pose';
+import { computeBones, identityBones, type Pose } from '../viewer/pose';
 import { h } from '../ui/dom';
 import { LANG, t, tn } from '../i18n';
 import type { QuizHost } from '../quiz/Quiz';
 
 /**
- * Clinic: pathology cards on the 3D body. Each condition lights up the structures it affects (red)
- * and those around it that matter (amber), circles the bone landmarks, and plays the movement that
- * provokes it. A case game asks for the diagnosis from a short story, then the structure.
+ * Clinic: pathology cards and clinical tests on the 3D body.
+ *
+ * A condition card lights up the structures it affects (red) and those around it that matter
+ * (amber), circles the bone landmarks, and plays the movement that provokes it. A test card puts
+ * the arm through the test and lights up what it tests. Two games: a case (story → diagnosis →
+ * click the injured structure) and "name the test" (the body does a test, which one is it?).
  *
  * The content lives in public/clinic/<region>.json, in English and French side by side; structures
- * are named by their English group names (manifest), landmarks by their landmarks.json names.
+ * are named by their English group names (manifest), landmarks by their landmarks.json names, and
+ * positions are rig poses (right side).
  */
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const REGION_FILES = ['shoulder'];
 const OPAQUE = 255;
 const AFFECTED = '#ff4d3d';
-const AFFECTED_SOFT = '#ff8f80';
+const AFFECTED_SOFT = '#ff9d90';
 const INVOLVED = '#ffb340';
 const SECTIONS: [string, string][] = [
   ['causes', 'Causes & risk factors'],
@@ -29,6 +33,22 @@ const SECTIONS: [string, string][] = [
   ['treatment', 'Treatment'],
   ['redflags', 'Red flags'],
 ];
+const ARM_BONE = /humerus|radius|ulna|carpal|finger|thumb|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate/i;
+/** the rig segment carrying each landmark bone (the rest is the trunk, which never moves) */
+const BONE_SEG: Record<string, string> = {
+  Humerus: 'humerus',
+  Scapula: 'girdle',
+  Clavicle: 'clavicle',
+  Radius: 'forearm',
+  Ulna: 'forearm',
+  Femur: 'femur',
+  Tibia: 'leg',
+  Fibula: 'leg',
+  Patella: 'leg',
+  Talus: 'foot',
+  Calcaneus: 'foot',
+  'Fifth metatarsal bone': 'foot',
+};
 
 interface Text {
   name: string;
@@ -44,10 +64,32 @@ interface Condition {
   involved: string[];
   marks: string[];
   move?: { frames: Pose[]; hot?: number[]; en: string; fr: string };
+  tests?: string[];
   refs?: string[];
   view?: [number, number, number];
   en: Text;
   fr?: Text;
+}
+interface TestText {
+  name: string;
+  aka?: string;
+  purpose: string;
+  how: string[];
+  positive: string;
+  notes?: string[];
+}
+interface Test {
+  id: string;
+  region: string;
+  tested: string[];
+  involved: string[];
+  marks: string[];
+  frames: Pose[];
+  conditions: string[];
+  refs?: string[];
+  view?: [number, number, number];
+  en: TestText;
+  fr?: TestText;
 }
 interface Region {
   id: string;
@@ -69,9 +111,44 @@ interface CaseState {
   clicks: number;
   found?: boolean;
 }
+interface TestQuizState {
+  t: Test;
+  options: Test[];
+  picked?: Test;
+}
+interface Mark {
+  p: THREE.Vector3;
+  seg: number;
+  r: number;
+  text: string;
+}
+/** what to light up and where to look */
+interface Scene {
+  red: string[];
+  amber: string[];
+  marks: string[];
+  view?: [number, number, number];
+  radius: number;
+  hide?: boolean;
+  /** frame the whole movement: where the elbow and hand go in these poses */
+  frames?: Pose[];
+}
+
+/** a rest-pose point carried by segment `seg` in the posed body (bones: dual quaternions) */
+function posedPoint(bones: THREE.Vector4[], seg: number, p: THREE.Vector3): THREE.Vector3 {
+  if (seg <= 0) return p.clone();
+  const br = bones[2 * seg];
+  const bd = bones[2 * seg + 1];
+  const r = new THREE.Quaternion(br.x, br.y, br.z, br.w);
+  // x -> r x r* + 2 d r*
+  const d = new THREE.Quaternion(bd.x, bd.y, bd.z, bd.w).multiply(r.clone().invert());
+  return p.clone().applyQuaternion(r).add(new THREE.Vector3(2 * d.x, 2 * d.y, 2 * d.z));
+}
 
 const txt = (c: Condition): Text => (LANG === 'fr' && c.fr) || c.en;
+const ttx = (x: Test): TestText => (LANG === 'fr' && x.fr) || x.en;
 const lang = (o: { en: string; fr: string }) => (LANG === 'fr' ? o.fr : o.en);
+const shuffle = <T>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
 
 export class Clinic {
   readonly el = h('div.overlay.quiz.clinic', { style: { display: 'none' } });
@@ -80,17 +157,23 @@ export class Clinic {
   active = false;
   private regions: Region[] = [];
   private conditions: Condition[] = [];
+  private tests: Test[] = [];
   private loading: Promise<void> | null = null;
   private landmarks: Landmark[] = [];
   private lmOf: AnatomyModel | null = null;
-  private state: 'list' | 'card' | 'case' = 'list';
+  private state: 'list' | 'card' | 'test' | 'case' | 'tquiz' = 'list';
   private cur: Condition | null = null;
+  private curTest: Test | null = null;
+  /** the condition a test card was opened from (its back link) */
+  private from: Condition | null = null;
   private case: CaseState | null = null;
+  private tq: TestQuizState | null = null;
   private score = { right: 0, total: 0 };
+  private tscore = { right: 0, total: 0 };
   private saved: { alpha: Uint8Array; pose: Pose } | null = null;
-  private marks: { p: THREE.Vector3; r: number; text: string }[] = [];
-  private marksHidden = false;
+  private marks: Mark[] = [];
   private playToken = 0;
+  private playing = false;
   private hot = false;
   private timers: number[] = [];
   private stageToken = 0;
@@ -101,16 +184,15 @@ export class Clinic {
 
   private onKey = (e: KeyboardEvent) => {
     if (!this.active || (e.target as HTMLElement).tagName === 'INPUT') return;
+    const k = /^[1-4]$/.test(e.key) ? Number(e.key) - 1 : -1;
     const cs = this.case;
-    if (this.state === 'case' && cs?.step === 'diagnosis' && /^[1-4]$/.test(e.key) && cs.options[Number(e.key) - 1]) {
-      e.preventDefault();
-      e.stopPropagation();
-      this.caseChoose(cs.options[Number(e.key) - 1]);
-    } else if (this.state === 'case' && cs?.step === 'done' && e.key === 'Enter' && (e.target as HTMLElement).tagName !== 'BUTTON') {
-      e.preventDefault();
-      this.newCase();
-    }
-    // explorer shortcuts that would hide what the card shows, or give the case away
+    const tq = this.tq;
+    const stop = () => (e.preventDefault(), e.stopPropagation());
+    if (this.state === 'case' && cs?.step === 'diagnosis' && k >= 0 && cs.options[k]) stop(), this.caseChoose(cs.options[k]);
+    else if (this.state === 'tquiz' && tq && !tq.picked && k >= 0 && tq.options[k]) stop(), this.testChoose(tq.options[k]);
+    else if (e.key === 'Enter' && (e.target as HTMLElement).tagName !== 'BUTTON' && ((this.state === 'case' && cs?.step === 'done') || (this.state === 'tquiz' && tq?.picked)))
+      stop(), this.state === 'case' ? this.newCase() : this.newTestQuiz();
+    // explorer shortcuts that would hide what a card shows, or give a game away
     else if (['h', 'i', 'g', 'x', 'delete', 'backspace', '/', 'a'].includes(e.key.toLowerCase()) && this.state !== 'list') e.stopPropagation();
   };
 
@@ -125,7 +207,7 @@ export class Clinic {
   }
 
   get hidesNames() {
-    return this.active && this.state === 'case' && this.case?.step !== 'done';
+    return this.active && ((this.state === 'case' && this.case?.step !== 'done') || (this.state === 'tquiz' && !this.tq?.picked));
   }
 
   async open() {
@@ -138,12 +220,12 @@ export class Clinic {
     this.el.style.display = '';
     const cw = this.host.viewer.container.clientWidth;
     this.host.viewer.setShift(cw > 900 ? 190 : 0, cw <= 760 ? Math.round(this.host.viewer.container.clientHeight * 0.17) : 0);
-    if (!this.cur) this.state = 'list';
+    this.state = 'list';
+    this.cur = this.curTest = null;
     this.render();
     await Promise.all([this.load(), this.loadLandmarks(m!)]);
     if (!this.active) return;
     this.render();
-    if (this.state === 'card' && this.cur) this.stage(this.cur);
   }
 
   exit() {
@@ -188,18 +270,20 @@ export class Clinic {
     return false;
   }
 
-  /** keep the circled landmarks on their 3D points (called every frame) */
+  /** keep the circled landmarks on their bones, wherever the pose has taken them (every frame) */
   onFrame() {
-    if (!this.active || !this.marks.length || this.marksHidden) return;
+    if (!this.active || !this.marks.length) return;
     const V = this.host.viewer;
     const cam = V.camera;
     const w = V.container.clientWidth;
     const hh = V.container.clientHeight;
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
+    const bones = this.host.model()?.shared.uBones.value;
     this.marks.forEach((mk, k) => {
       const el = this.overlay.children[k] as HTMLElement;
-      const a = mk.p.clone().project(cam);
-      const b = mk.p.clone().addScaledVector(right, mk.r).project(cam);
+      const p = bones ? posedPoint(bones, mk.seg, mk.p) : mk.p;
+      const a = p.clone().project(cam);
+      const b = p.clone().addScaledVector(right, mk.r).project(cam);
       const x = ((a.x + 1) / 2) * w;
       const y = ((1 - a.y) / 2) * hh;
       const rad = Math.max(8, Math.abs(((b.x - a.x) / 2) * w));
@@ -207,7 +291,8 @@ export class Clinic {
       const ring = el.firstChild as HTMLElement;
       const tag = el.lastChild as HTMLElement;
       Object.assign(ring.style, { left: `${x - rad}px`, top: `${y - rad}px`, width: `${2 * rad}px`, height: `${2 * rad}px` });
-      Object.assign(tag.style, { left: `${x}px`, top: `${y + rad + 4}px` });
+      // labels alternate below and above their rings: nearby landmarks keep readable names
+      Object.assign(tag.style, { left: `${x}px`, top: k % 2 ? `${y - rad - 22}px` : `${y + rad + 4}px` });
     });
   }
 
@@ -227,6 +312,7 @@ export class Clinic {
         if (!d) continue;
         this.regions.push(d.region);
         for (const c of d.conditions) this.conditions.push({ ...c, region: d.region.id });
+        for (const x of d.tests ?? []) this.tests.push({ ...x, region: d.region.id });
       }
       if (!this.conditions.length) this.loading = null;   // offline at first open: try again next time
     })();
@@ -252,112 +338,203 @@ export class Clinic {
     return out;
   }
 
-  private landmarksOf(c: Condition): Landmark[] {
-    return c.marks.map((n) => this.landmarks.find((l) => l.name === n && (!l.side || l.side === 'right'))).filter((l): l is Landmark => !!l);
+  private landmarksOf(names: string[]): Landmark[] {
+    return names.map((n) => this.landmarks.find((l) => l.name === n && (!l.side || l.side === 'right'))).filter((l): l is Landmark => !!l);
+  }
+
+  private testById(id: string) {
+    return this.tests.find((x) => x.id === id);
   }
 
   // ---------------------------------------------------------------------------------------------
   // Staging
 
-  private async stage(c: Condition, opts: { hideAnswer?: boolean } = {}) {
+  private async stage(s: Scene) {
     const token = ++this.stageToken;
     const m = this.host.model()!;
     const V = this.host.viewer;
-    this.stopMove();
-    if (Object.keys(this.host.pose()).length) this.host.setPose({}, false);
-    const aff = this.partsOf(m, c.affected);
-    const inv = this.partsOf(m, c.involved);
-    const lms = this.landmarksOf(c);
-    const pts = [...lms.map((l) => new THREE.Vector3(...l.p)), ...[...aff, ...inv].map((i) => new THREE.Vector3(...m.parts[i].c))];
+    const red = this.partsOf(m, s.red);
+    const amber = this.partsOf(m, s.amber);
+    const lms = this.landmarksOf(s.marks);
+    const pts = [...lms.map((l) => new THREE.Vector3(...l.p)), ...[...red, ...amber].map((i) => new THREE.Vector3(...m.parts[i].c))];
     if (!pts.length) return;
     const tc = pts.reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(pts.length);
+    // the view: around the structures, or around everything the arm sweeps through
+    let center = tc;
+    let radius = s.radius;
+    const rig = m.manifest.rig;
+    if (s.frames?.length && rig) {
+      const seg = (n: string) => rig.segments.findIndex((x) => x.name === n);
+      const fa = seg('forearm.R'),
+        ha = seg('hand.R');
+      const box = new THREE.Box3().setFromPoints(pts);
+      const bones = identityBones();
+      for (const f of [{}, ...s.frames]) {
+        computeBones(rig, f, bones);
+        const el = posedPoint(bones, fa, new THREE.Vector3(...rig.segments[fa].pivot));
+        const wr = posedPoint(bones, ha, new THREE.Vector3(...rig.segments[ha].pivot));
+        box.expandByPoint(el).expandByPoint(wr).expandByPoint(wr.clone().add(wr.clone().sub(el).setLength(0.17)));
+      }
+      center = box.getCenter(new THREE.Vector3());
+      radius = Math.max(0.2, box.getSize(new THREE.Vector3()).length() / 2);
+    }
     const R = 0.16;
-    const T = new Set([...aff, ...inv]);
     m.alpha.fill(0);
     m.clearTint();
     m.setSelection([]);
     m.parts.forEach((p, i) => {
       const d = Math.hypot(p.c[0] - tc.x, p.c[1] - tc.y, p.c[2] - tc.z);
-      if (p.sys === 'skeletal' && d < R + p.r * 0.5) m.alpha[i] = OPAQUE;
-      // the muscles around: faint context (in the case game, plain and clickable)
-      else if (p.sys === 'muscular' && d < R * 0.6 + p.r * 0.25) m.alpha[i] = opts.hideAnswer ? m.defaultAlpha(i) : 22;
+      // the bones are the map (wider for a test: where the arm goes), the arm's bones too
+      if (p.sys === 'skeletal' && (d < (s.frames ? 0.3 : R) + p.r * 0.5 || (p.side === 'right' && ARM_BONE.test(p.name)))) m.alpha[i] = OPAQUE;
+      // the muscles around: faint context (in the games, plain and clickable)
+      else if (p.sys === 'muscular' && d < R * 0.6 + p.r * 0.25) m.alpha[i] = s.hide ? m.defaultAlpha(i) : 22;
     });
-    if (!opts.hideAnswer) {
-      for (const i of T) m.alpha[i] = OPAQUE;
-      m.tint(inv, INVOLVED);
-      m.tint(aff, AFFECTED);
+    if (!s.hide) {
+      for (const i of [...red, ...amber]) m.alpha[i] = OPAQUE;
+      m.tint(amber, INVOLVED);
+      m.tint(red, AFFECTED);
     }
     m.flush();
     this.host.refresh();
     const need = new Set<string>();
     m.parts.forEach((p, i) => m.alpha[i] > 0 && need.add(p.sys));
-    await Promise.all([...need].map((s) => m.ensureSystem(s, true)));
+    await Promise.all([...need].map((sys) => m.ensureSystem(sys, true)));
     if (token !== this.stageToken) return;
     // the right side of the body is at -x, its front at +z: seen from the front and outside
-    const dir = new THREE.Vector3(...(c.view ?? [-0.75, 0.3, 0.6])).normalize();
-    const radius = 0.15;
-    // (no ghosting pass: the muscles around are already faint, and the bones are the map)
-    V.flyTo(tc, radius, dir);
+    const dir = new THREE.Vector3(...(s.view ?? [-0.75, 0.3, 0.6])).normalize();
+    V.flyTo(center, radius, dir);
     V.animateFor(1200);
-    this.setMarks(opts.hideAnswer ? [] : lms.map((l) => ({ p: new THREE.Vector3(...l.p), r: Math.max(0.008, l.r * 0.6), text: tn(l.name) })));
+    this.setMarks(s.hide ? [] : lms.map((l) => ({ p: new THREE.Vector3(...l.p), seg: this.segOf(l), r: Math.max(0.008, l.r * 0.6), text: tn(l.name) })));
     this.host.refresh();
   }
 
-  private setMarks(marks: Clinic['marks']) {
+  private segOf(l: Landmark): number {
+    const rig = this.host.model()?.manifest.rig;
+    const s = BONE_SEG[l.bone];
+    if (!rig || !s) return 0;
+    return Math.max(0, rig.segments.findIndex((x) => x.name === `${s}.${l.side === 'left' ? 'L' : 'R'}`));
+  }
+
+  private conditionScene(c: Condition, hide = false): Scene {
+    return { red: c.affected, amber: c.involved, marks: c.marks, view: c.view, radius: 0.15, hide };
+  }
+
+  private testScene(x: Test, hide = false): Scene {
+    return { red: x.tested, amber: x.involved, marks: x.marks, view: x.view ?? [-0.6, 0.25, 0.75], radius: 0.36, hide, frames: x.frames };
+  }
+
+  private setMarks(marks: Mark[]) {
     this.marks = marks;
-    this.marksHidden = false;
     this.overlay.replaceChildren(...marks.map((mk) => h('div.cm', {}, h('div.ring'), h('div.tag', {}, mk.text))));
     this.overlay.style.display = marks.length ? '' : 'none';
     this.host.viewer.requestRender();
   }
 
-  /** play the provoking movement; the landmarks (rest positions) are hidden while the bones move */
-  private playMove(c: Condition) {
-    const mv = c.move;
-    if (!mv) return;
+  /**
+   * Play a sequence of poses (about a second each). `hot` frames light the affected parts up (the
+   * painful part of a movement); `back` returns to the anatomical position at the end.
+   */
+  private play(frames: Pose[], opts: { hot?: number[]; red?: number[]; back?: boolean } = {}) {
     const token = ++this.playToken;
+    const red = opts.red ?? [];
     const m = this.host.model()!;
-    const aff = this.partsOf(m, c.affected);
     this.clearTimers();
-    this.marksHidden = true;
-    this.overlay.style.display = 'none';
+    this.playing = true;
+    if (opts.hot && red.length) (this.hot = true), this.setHot(false, red);
     const step = (k: number) => {
       if (token !== this.playToken || !this.active) return;
-      if (k >= mv.frames.length) {
-        this.playToken++;
-        this.marksHidden = false;
-        this.overlay.style.display = this.marks.length ? '' : 'none';
-        this.setHot(false, aff);
+      if (k >= frames.length) {
+        this.playing = false;
+        if (opts.back) this.host.setPose({}, true);
+        if (opts.hot && red.length) {
+          this.hot = false;
+          m.tint(red, AFFECTED);
+          this.el.querySelector('.painbadge')?.classList.remove('on');
+        }
+        this.host.viewer.requestRender();
         this.render();
         return;
       }
-      this.host.setPose(mv.frames[k], true);
-      this.setHot(!!mv.hot?.includes(k), aff);
-      this.timers.push(window.setTimeout(() => step(k + 1), k === mv.frames.length - 1 ? 900 : 1100));
+      this.host.setPose(frames[k], true);
+      if (opts.hot) this.setHot(opts.hot.includes(k), red);
+      this.timers.push(window.setTimeout(() => step(k + 1), 1150));
     };
+    if (Object.keys(this.host.pose()).length && frames.length && !opts.back) this.host.setPose({}, false);
     step(0);
     this.render();
   }
 
-  private setHot(on: boolean, aff: number[]) {
+  private setHot(on: boolean, red: number[]) {
     if (this.hot === on) return;
     this.hot = on;
     const m = this.host.model();
-    if (m && aff.length) m.tint(aff, on ? AFFECTED : AFFECTED_SOFT);
+    if (m && red.length) m.tint(red, on ? AFFECTED : AFFECTED_SOFT);
     this.el.querySelector('.painbadge')?.classList.toggle('on', on);
     this.host.viewer.requestRender();
   }
 
   private stopMove() {
     this.playToken++;
+    this.playing = false;
     this.clearTimers();
     this.hot = false;
-    this.marksHidden = false;
   }
 
   private clearTimers() {
     for (const id of this.timers) clearTimeout(id);
     this.timers = [];
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Navigation
+
+  private reset() {
+    this.stopMove();
+    this.stageToken++;
+    if (Object.keys(this.host.pose()).length) this.host.setPose({}, false);
+  }
+
+  private openCard(c: Condition) {
+    this.reset();
+    this.cur = c;
+    this.curTest = null;
+    this.from = null;
+    this.state = 'card';
+    this.host.lock(true, false);
+    this.render();
+    this.el.scrollTop = 0;
+    this.stage(this.conditionScene(c));
+  }
+
+  private openTest(x: Test, from: Condition | null = null) {
+    this.reset();
+    this.curTest = x;
+    this.from = from;
+    this.state = 'test';
+    this.host.lock(true, false);
+    this.render();
+    this.el.scrollTop = 0;
+    this.stage(this.testScene(x));
+    this.timers.push(window.setTimeout(() => this.state === 'test' && this.curTest === x && this.play(x.frames), 700));
+  }
+
+  private back() {
+    if (this.state === 'test' && this.from) return this.openCard(this.from);
+    this.reset();
+    this.state = 'list';
+    this.cur = this.curTest = this.from = null;
+    this.case = null;
+    this.tq = null;
+    this.setMarks([]);
+    const m = this.host.model();
+    if (m && this.saved) {
+      m.clearTint();
+      m.restore(this.saved.alpha);
+      this.host.viewer.setView('front');
+    }
+    this.host.lock(true, false);
+    this.host.refresh();
+    this.render();
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -368,11 +545,12 @@ export class Clinic {
     if (pool.length < 2) return;
     let c = pool[Math.floor(Math.random() * pool.length)];
     if (this.case && pool.length > 2) while (c === this.case.c) c = pool[Math.floor(Math.random() * pool.length)];
-    const others = pool.filter((x) => x !== c).sort(() => Math.random() - 0.5).slice(0, 3);
-    this.case = { c, options: [c, ...others].sort(() => Math.random() - 0.5), step: 'diagnosis', clicks: 0 };
+    const others = shuffle(pool.filter((x) => x !== c)).slice(0, 3);
+    this.reset();
+    this.case = { c, options: shuffle([c, ...others]), step: 'diagnosis', clicks: 0 };
     this.state = 'case';
     this.host.lock(true, true);
-    this.stage(c, { hideAnswer: true });
+    this.stage(this.conditionScene(c, true));
     this.render();
   }
 
@@ -409,43 +587,55 @@ export class Clinic {
     const cs = this.case!;
     cs.step = 'done';
     this.host.lock(true, false);
-    this.stage(cs.c);
+    this.stage(this.conditionScene(cs.c));
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Name-the-test game
+
+  private newTestQuiz() {
+    const pool = this.tests;
+    if (pool.length < 2) return;
+    let x = pool[Math.floor(Math.random() * pool.length)];
+    if (this.tq && pool.length > 2) while (x === this.tq.t) x = pool[Math.floor(Math.random() * pool.length)];
+    // distractors: tests of the same structures first, they are the instructive confusions
+    const same = shuffle(pool.filter((o) => o !== x && o.tested.some((g) => x.tested.includes(g))));
+    const rest = shuffle(pool.filter((o) => o !== x && !same.includes(o)));
+    this.reset();
+    this.tq = { t: x, options: shuffle([x, ...[...same.slice(0, 2), ...rest].slice(0, 3)]) };
+    this.state = 'tquiz';
+    this.host.lock(true, true);
+    this.stage(this.testScene(x, true));
+    this.timers.push(window.setTimeout(() => this.state === 'tquiz' && this.tq?.t === x && this.play(x.frames), 700));
+    this.render();
+  }
+
+  private testChoose(o: Test) {
+    const q = this.tq!;
+    q.picked = o;
+    this.tscore.total++;
+    if (o === q.t) this.tscore.right++;
+    this.host.lock(true, false);
+    const pose = { ...this.host.pose() };
+    this.stage(this.testScene(q.t)).then(() => Object.keys(pose).length && this.host.setPose(pose, false));
+    this.render();
   }
 
   // ---------------------------------------------------------------------------------------------
   // UI
 
-  private openCard(c: Condition) {
-    this.cur = c;
-    this.state = 'card';
-    this.host.lock(true, false);
-    this.render();
-    this.el.scrollTop = 0;
-    this.stage(c);
-  }
-
-  private back() {
-    this.stopMove();
-    this.stageToken++;
-    this.state = 'list';
-    this.cur = null;
-    this.case = null;
-    this.setMarks([]);
-    const m = this.host.model();
-    if (m && this.saved) {
-      m.clearTint();
-      m.restore(this.saved.alpha);
-      if (Object.keys(this.host.pose()).length) this.host.setPose({}, true);
-      this.host.viewer.setView('front');
-    }
-    this.host.lock(true, false);
-    this.host.refresh();
-    this.render();
-  }
-
   private render() {
     const close = h('button.tog.close', { onclick: () => this.exit(), title: t('Close the clinic') }, '✕');
-    const body = this.state === 'card' && this.cur ? this.renderCard(this.cur) : this.state === 'case' && this.case ? this.renderCase(this.case) : this.renderList();
+    const body =
+      this.state === 'card' && this.cur
+        ? this.renderCard(this.cur)
+        : this.state === 'test' && this.curTest
+          ? this.renderTest(this.curTest)
+          : this.state === 'case' && this.case
+            ? this.renderCase(this.case)
+            : this.state === 'tquiz' && this.tq
+              ? this.renderTestQuiz(this.tq)
+              : this.renderList();
     this.el.replaceChildren(close, ...body.filter((n): n is Node => !!n));
   }
 
@@ -453,11 +643,16 @@ export class Clinic {
     if (!this.conditions.length) return [h('h3', {}, t('🩺 Clinic')), h('div.sub', {}, this.loading ? t('Loading…') : t('The pathology cards could not be loaded (offline?).'))];
     const out: (Node | null)[] = [
       h('h3', {}, t('🩺 Clinic')),
-      h('div.help', {}, t('Common conditions, with the structures involved shown on the body and the movement that provokes them.')),
-      h('div.go', {}, h('span.count', {}, t('{n} conditions', { n: this.conditions.length })), h('button.primary', { onclick: () => this.newCase() }, t('🎲 Case quiz'))),
+      h('div.help', {}, t('Common conditions and the clinical tests that find them, shown on the body.')),
+      h(
+        'div.games',
+        {},
+        h('button.primary', { onclick: () => this.newCase() }, t('🎲 Case quiz')),
+        this.tests.length > 1 ? h('button.primary', { onclick: () => this.newTestQuiz() }, t('🎲 Name the test')) : null,
+      ),
     ];
     for (const r of this.regions) {
-      out.push(h('div.lbl', {}, lang(r)));
+      out.push(h('div.lbl', {}, t('{region} · conditions', { region: lang(r) })));
       out.push(
         h(
           'div.clist',
@@ -467,44 +662,88 @@ export class Clinic {
             .map((c) => h('button', { onclick: () => this.openCard(c) }, h('b', {}, txt(c).name), txt(c).aka ? h('small', {}, txt(c).aka) : null)),
         ),
       );
+      const ts = this.tests.filter((x) => x.region === r.id);
+      if (ts.length) {
+        out.push(h('div.lbl', {}, t('{region} · clinical tests', { region: lang(r) })));
+        out.push(h('div.tlist', {}, ts.map((x) => h('button', { onclick: () => this.openTest(x), title: ttx(x).purpose }, ttx(x).name))));
+      }
     }
     out.push(h('div.stat', {}, t('Educational summaries for students, not medical advice.')));
     return out;
   }
 
+  private legend(red: number, amber: number, marks: number, redLabel: string) {
+    return h(
+      'div.legend',
+      {},
+      red ? h('span', {}, h('i', { style: { background: AFFECTED } }), redLabel) : null,
+      amber ? h('span', {}, h('i', { style: { background: INVOLVED } }), t('involved')) : null,
+      marks ? h('span', {}, h('i.ringdot'), t('landmarks')) : null,
+    );
+  }
+
   private renderCard(c: Condition): (Node | null)[] {
     const x = txt(c);
     const m = this.host.model()!;
-    const playing = this.playToken > 0 && this.timers.length > 0;
-    const legend = h(
-      'div.legend',
-      {},
-      this.partsOf(m, c.affected).length ? h('span', {}, h('i', { style: { background: AFFECTED } }), t('affected')) : null,
-      this.partsOf(m, c.involved).length ? h('span', {}, h('i', { style: { background: INVOLVED } }), t('involved')) : null,
-      c.marks.length ? h('span', {}, h('i.ringdot'), t('landmarks')) : null,
-    );
+    const red = this.partsOf(m, c.affected);
     const sec = (id: string, label: string) => {
       const v = x.sections[id];
       if (!v) return null;
       return h('details', { open: id === 'symptoms' || id === 'exam' || id === 'treatment' }, h('summary', {}, t(label)), Array.isArray(v) ? h('ul', {}, v.map((s) => h('li', {}, s))) : h('p', {}, v));
     };
+    const tests = (c.tests ?? []).map((id) => this.testById(id)).filter((v): v is Test => !!v);
     return [
       h('button.link.backlink', { onclick: () => this.back() }, t('← All conditions')),
       h('h3', {}, x.name),
       x.aka ? h('div.sub', {}, x.aka) : null,
-      legend,
+      this.legend(red.length, this.partsOf(m, c.involved).length, c.marks.length, t('affected')),
       h('p.summary', {}, x.summary),
       c.move
         ? h(
             'div.move',
             {},
-            h('div.mrow', {}, h('button.primary', { onclick: () => (playing ? (this.stopMove(), this.host.setPose({}, true), this.render()) : this.playMove(c)), disabled: false }, playing ? t('■ Stop') : t('▶ Show the movement')), h('span.painbadge', {}, t('⚡ painful'))),
+            h(
+              'div.mrow',
+              {},
+              h('button.primary', { onclick: () => (this.playing ? (this.stopMove(), this.host.setPose({}, true), this.stage(this.conditionScene(c)), this.render()) : this.play(c.move!.frames, { hot: c.move!.hot, red, back: true })) }, this.playing ? t('■ Stop') : t('▶ Show the movement')),
+              h('span.painbadge', {}, t('⚡ painful')),
+            ),
             h('div.sub', {}, lang(c.move)),
           )
         : null,
+      tests.length ? h('div.lbl', {}, t('Clinical tests')) : null,
+      tests.length ? h('div.tlist', {}, tests.map((v) => h('button', { onclick: () => this.openTest(v, c), title: ttx(v).purpose }, ttx(v).name))) : null,
       ...SECTIONS.map(([id, label]) => sec(id, label)),
       typeof x.sections.prognosis === 'string' ? h('details', {}, h('summary', {}, t('Outlook')), h('p', {}, x.sections.prognosis)) : null,
       c.refs?.length ? h('details', {}, h('summary', {}, t('Sources')), h('ul.refs', {}, c.refs.map((r) => h('li', {}, r)))) : null,
+      h('div.stat', {}, t('Educational summaries for students, not medical advice.')),
+    ];
+  }
+
+  private testBody(v: Test, open = true): (Node | null)[] {
+    const x = ttx(v);
+    const m = this.host.model()!;
+    return [
+      this.legend(this.partsOf(m, v.tested).length, this.partsOf(m, v.involved).length, v.marks.length, t('tested')),
+      h('div.purpose', {}, h('span', {}, t('Tests')), ' ', x.purpose),
+      h('details', { open }, h('summary', {}, t('How to do it')), h('ol', {}, x.how.map((s) => h('li', {}, s)))),
+      h('details', { open }, h('summary', {}, t('Positive if')), h('p', {}, x.positive)),
+      x.notes?.length ? h('details', { open }, h('summary', {}, t('Interpretation')), h('ul', {}, x.notes.map((s) => h('li', {}, s)))) : null,
+    ];
+  }
+
+  private renderTest(v: Test): (Node | null)[] {
+    const x = ttx(v);
+    const conds = v.conditions.map((id) => this.conditions.find((c) => c.id === id)).filter((c): c is Condition => !!c);
+    return [
+      h('button.link.backlink', { onclick: () => this.back() }, this.from ? t('← {name}', { name: txt(this.from).name }) : t('← All conditions')),
+      h('h3', {}, x.name),
+      x.aka ? h('div.sub', {}, x.aka) : null,
+      h('div.move', {}, h('div.mrow', {}, h('button.primary', { onclick: () => (this.playing ? (this.stopMove(), this.render()) : this.play(v.frames)) }, this.playing ? t('■ Stop') : t('▶ Show the test')))),
+      ...this.testBody(v),
+      conds.length ? h('div.lbl', {}, t('Used for')) : null,
+      conds.length ? h('div.tlist', {}, conds.map((c) => h('button', { onclick: () => this.openCard(c) }, txt(c).name))) : null,
+      v.refs?.length ? h('details', {}, h('summary', {}, t('Sources')), h('ul.refs', {}, v.refs.map((r) => h('li', {}, r)))) : null,
       h('div.stat', {}, t('Educational summaries for students, not medical advice.')),
     ];
   }
@@ -535,6 +774,32 @@ export class Clinic {
         ),
       );
       out.push(h('div.qbtns', {}, h('button', { onclick: () => this.openCard(cs.c) }, t('Open the card')), h('button.primary', { onclick: () => this.newCase() }, t('Next case'))));
+    }
+    return out;
+  }
+
+  private renderTestQuiz(q: TestQuizState): (Node | null)[] {
+    const out: (Node | null)[] = [
+      h('button.link.backlink', { onclick: () => this.back() }, t('← All conditions')),
+      h('div.progress', {}, h('span', {}, t('🎲 Name the test')), h('span', {}, t('Score {score} / {n}', { score: this.tscore.right, n: this.tscore.total }))),
+      h('div.mrow', {}, h('button', { class: 'replay', onclick: () => (this.reset(), this.play(q.t.frames)) }, t('↻ Watch again'))),
+    ];
+    if (!q.picked) {
+      out.push(h('div.prompt', {}, t('Which clinical test is the body doing?')));
+      out.push(h('div.options', {}, q.options.map((o, k) => h('button', { onclick: () => this.testChoose(o) }, h('kbd', {}, k + 1), ttx(o).name))));
+    } else {
+      const right = q.picked === q.t;
+      out.push(
+        h(
+          `div.verdict.${right ? 'ok' : 'bad'}`,
+          {},
+          h('div.v', {}, right ? t('✓ Right') : t('✗ Not quite')),
+          h('div.name', {}, ttx(q.t).name),
+          !right ? h('div.given', {}, t('Your answer: {name}', { name: ttx(q.picked).name })) : null,
+        ),
+      );
+      out.push(...this.testBody(q.t, false));
+      out.push(h('div.qbtns', {}, h('button', { onclick: () => this.openTest(q.t) }, t('Open the card')), h('button.primary', { onclick: () => this.newTestQuiz() }, t('Next test'))));
     }
     return out;
   }

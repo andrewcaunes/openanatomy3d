@@ -170,6 +170,12 @@
     -0.55,
     0.65,
     -0.52
+   ],
+   "tests": [
+    "jobe",
+    "er-lag",
+    "neer",
+    "hawkins"
    ]
   },
   {
@@ -316,6 +322,14 @@
     -0.55,
     0.65,
     -0.52
+   ],
+   "tests": [
+    "jobe",
+    "drop-arm",
+    "er-lag",
+    "patte",
+    "lift-off",
+    "belly-press"
    ]
   },
   {
@@ -461,7 +475,8 @@
     -0.6,
     0.3,
     0.75
-   ]
+   ],
+   "tests": []
   },
   {
    "id": "anterior-dislocation",
@@ -598,6 +613,9 @@
     -0.45,
     0.2,
     0.88
+   ],
+   "tests": [
+    "apprehension"
    ]
   },
   {
@@ -728,6 +746,11 @@
     -0.55,
     0.65,
     -0.52
+   ],
+   "tests": [
+    "jobe",
+    "neer",
+    "hawkins"
    ]
   },
   {
@@ -748,8 +771,8 @@
       "shoulder.R/flex": 90
      },
      {
-      "shoulder.R/flex": 90,
-      "shoulder.R/abd": -30
+      "shoulder.R/abd": 90,
+      "shoulder.R/flex": 120
      },
      {}
     ],
@@ -853,6 +876,751 @@
     -0.35,
     0.8,
     0.5
+   ],
+   "tests": [
+    "cross-body",
+    "obrien"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "jobe",
+   "tested": [
+    "Supraspinatus"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/flex": 30
+    },
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/flex": 30,
+     "shoulder.R/rot": -70
+    }
+   ],
+   "conditions": [
+    "subacromial-pain",
+    "cuff-tear",
+    "calcific-tendinopathy"
+   ],
+   "refs": [
+    "Jobe FW, Moynes DR. Delineation of diagnostic criteria and a rehabilitation program for rotator cuff injuries. Am J Sports Med 1982;10:336-339",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Jobe test",
+    "aka": "Empty can test",
+    "purpose": "Supraspinatus: strength and pain",
+    "how": [
+     "Patient standing, arms raised to 90° in the plane of the scapula (about 30° forward of the side)",
+     "Thumbs pointing down (internal rotation), elbows straight",
+     "The examiner pushes the arms down while the patient resists, comparing both sides"
+    ],
+    "positive": "Weakness compared with the other side, or pain at the top and outside of the shoulder",
+    "notes": [
+     "Weakness points more to a tear than pain alone; pain with good strength fits a tendinopathy",
+     "The \"full can\" variant, thumbs up, tests the same muscle with less pain from the subacromial space"
+    ]
+   },
+   "fr": {
+    "name": "Test de Jobe",
+    "aka": "Test de la canette vide (empty can)",
+    "purpose": "Supra-épineux : force et douleur",
+    "how": [
+     "Patient debout, bras levés à 90° dans le plan de la scapula (environ 30° en avant du plan frontal)",
+     "Pouces vers le bas (rotation médiale), coudes tendus",
+     "L'examinateur appuie sur les bras vers le bas pendant que le patient résiste, en comparant les deux côtés"
+    ],
+    "positive": "Faiblesse par rapport à l'autre côté, ou douleur en haut et en dehors de l'épaule",
+    "notes": [
+     "Une faiblesse oriente davantage vers une rupture qu'une douleur isolée ; une douleur sans perte de force évoque une tendinopathie",
+     "La variante « canette pleine », pouces vers le haut, teste le même muscle avec moins de douleur sous-acromiale"
+    ]
+   },
+   "view": [
+    -0.5,
+    0.62,
+    -0.6
+   ]
+  },
+  {
+   "id": "drop-arm",
+   "tested": [
+    "Supraspinatus"
+   ],
+   "involved": [
+    "Infraspinatus muscle"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/abd": 90
+    },
+    {
+     "shoulder.R/abd": 90
+    },
+    {
+     "shoulder.R/abd": 20
+    }
+   ],
+   "conditions": [
+    "cuff-tear"
+   ],
+   "refs": [
+    "Park HB et al. Diagnostic accuracy of clinical tests for the different degrees of subacromial impingement syndrome. J Bone Joint Surg Am 2005;87:1446-1455",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Drop-arm test",
+    "aka": "Codman sign",
+    "purpose": "Full-thickness rotator cuff tear",
+    "how": [
+     "The examiner raises the patient's straight arm to 90° of abduction",
+     "The patient is asked to hold it, then to lower it slowly to the side"
+    ],
+    "positive": "The arm cannot be held or drops suddenly partway down, often with pain",
+    "notes": [
+     "Specific but not sensitive: a positive test strongly suggests a large tear, a negative one does not rule it out",
+     "With a painful arc and weak external rotation, part of the trio that best predicts a full-thickness tear (Park 2005)"
+    ]
+   },
+   "fr": {
+    "name": "Test du bras tombant",
+    "aka": "Drop arm test, signe de Codman",
+    "purpose": "Rupture transfixiante de la coiffe des rotateurs",
+    "how": [
+     "L'examinateur porte le bras tendu du patient à 90° d'abduction",
+     "Le patient doit le tenir, puis le redescendre lentement le long du corps"
+    ],
+    "positive": "Le bras ne tient pas ou chute brutalement en cours de descente, souvent avec douleur",
+    "notes": [
+     "Spécifique mais peu sensible : un test positif évoque fortement une large rupture, un test négatif ne l'exclut pas",
+     "Avec l'arc douloureux et la faiblesse en rotation latérale, fait partie du trio qui prédit le mieux une rupture transfixiante (Park 2005)"
+    ]
+   },
+   "view": [
+    -0.5,
+    0.62,
+    -0.6
+   ]
+  },
+  {
+   "id": "er-lag",
+   "tested": [
+    "Infraspinatus muscle",
+    "Teres minor"
+   ],
+   "involved": [
+    "Supraspinatus"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "elbow.R/flex": 90
+    },
+    {
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 45
+    },
+    {
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 45
+    },
+    {
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 10
+    }
+   ],
+   "conditions": [
+    "cuff-tear",
+    "subacromial-pain"
+   ],
+   "refs": [
+    "Hertel R et al. Lag signs in the diagnosis of rotator cuff rupture. J Shoulder Elbow Surg 1996;5:307-313",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Resisted external rotation and lag sign",
+    "aka": "ER1, external rotation lag sign",
+    "purpose": "Infraspinatus and teres minor",
+    "how": [
+     "Elbow bent to 90° at the side",
+     "Resisted: the patient turns the forearm outward against the examiner's hand",
+     "Lag sign: the examiner turns the arm passively to near-full external rotation and asks the patient to hold it there"
+    ],
+    "positive": "Weakness or pain when resisted; for the lag sign, the forearm springs back inward because the patient cannot hold the position",
+    "notes": [
+     "Pain with good strength fits a tendinopathy; weakness suggests a tear that reaches the infraspinatus",
+     "The lag sign is very specific for a large posterosuperior tear"
+    ]
+   },
+   "fr": {
+    "name": "Rotation latérale contrariée et signe du retard",
+    "aka": "RE1, signe du retard en rotation latérale",
+    "purpose": "Infra-épineux et petit rond",
+    "how": [
+     "Coude fléchi à 90° le long du corps",
+     "Contrariée : le patient tourne l'avant-bras vers l'extérieur contre la main de l'examinateur",
+     "Signe du retard : l'examinateur amène passivement le bras presque en rotation latérale maximale et demande au patient de tenir la position"
+    ],
+    "positive": "Faiblesse ou douleur contre résistance ; pour le signe du retard, l'avant-bras revient vers l'intérieur car le patient ne peut pas tenir",
+    "notes": [
+     "Une douleur sans perte de force évoque une tendinopathie ; une faiblesse, une rupture atteignant l'infra-épineux",
+     "Le signe du retard est très spécifique d'une large rupture postéro-supérieure"
+    ]
+   },
+   "view": [
+    -0.7,
+    0.35,
+    -0.6
+   ]
+  },
+  {
+   "id": "patte",
+   "tested": [
+    "Infraspinatus muscle",
+    "Teres minor"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90
+    },
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 60
+    }
+   ],
+   "conditions": [
+    "cuff-tear"
+   ],
+   "refs": [
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Patte test",
+    "aka": "Resisted external rotation at 90° abduction",
+    "purpose": "Infraspinatus and teres minor",
+    "how": [
+     "Arm abducted to 90°, elbow bent to 90°, forearm pointing forward",
+     "The patient rotates the forearm upward (external rotation) against the examiner's resistance"
+    ],
+    "positive": "Weakness or pain compared with the other side",
+    "notes": [
+     "In this position teres minor works more than at the side; if the patient cannot hold the hand up at all (hornblower's sign), teres minor is probably torn too"
+    ]
+   },
+   "fr": {
+    "name": "Test de Patte",
+    "aka": "Rotation latérale contrariée à 90° d'abduction",
+    "purpose": "Infra-épineux et petit rond",
+    "how": [
+     "Bras en abduction à 90°, coude fléchi à 90°, avant-bras vers l'avant",
+     "Le patient tourne l'avant-bras vers le haut (rotation latérale) contre la résistance de l'examinateur"
+    ],
+    "positive": "Faiblesse ou douleur par rapport à l'autre côté",
+    "notes": [
+     "Dans cette position le petit rond travaille davantage que coude au corps ; si le patient ne peut pas du tout tenir la main en haut (signe du clairon), le petit rond est probablement rompu aussi"
+    ]
+   },
+   "view": [
+    -0.7,
+    0.3,
+    -0.65
+   ]
+  },
+  {
+   "id": "lift-off",
+   "tested": [
+    "Subscapularis"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/flex": -35,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": -60
+    },
+    {
+     "shoulder.R/flex": -50,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": -70
+    }
+   ],
+   "conditions": [
+    "cuff-tear"
+   ],
+   "refs": [
+    "Gerber C, Krushell RJ. Isolated rupture of the tendon of the subscapularis muscle. J Bone Joint Surg Br 1991;73:389-394",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Gerber lift-off test",
+    "aka": "Lift-off test",
+    "purpose": "Subscapularis",
+    "how": [
+     "The patient puts the back of the hand on the lower back",
+     "They lift the hand away from the back, without moving the elbow backward or arching"
+    ],
+    "positive": "The hand cannot be lifted off the back, or only by cheating with elbow extension",
+    "notes": [
+     "Specific for a subscapularis tear",
+     "Needs enough painless internal rotation to reach the back; if not, use the belly-press test"
+    ]
+   },
+   "fr": {
+    "name": "Lift-off test de Gerber",
+    "aka": "Test du décollement",
+    "purpose": "Subscapulaire",
+    "how": [
+     "Le patient place le dos de la main sur le bas du dos",
+     "Il décolle la main du dos, sans reculer le coude ni se cambrer"
+    ],
+    "positive": "La main ne décolle pas, ou seulement en trichant par extension du coude",
+    "notes": [
+     "Spécifique d'une rupture du subscapulaire",
+     "Demande une rotation médiale suffisante et indolore pour atteindre le dos ; sinon, utiliser le belly-press test"
+    ]
+   },
+   "view": [
+    -0.55,
+    0.25,
+    -0.8
+   ]
+  },
+  {
+   "id": "belly-press",
+   "tested": [
+    "Subscapularis"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": -50
+    },
+    {
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": -70
+    }
+   ],
+   "conditions": [
+    "cuff-tear"
+   ],
+   "refs": [
+    "Gerber C, Hersche O, Farron A. Isolated rupture of the subscapularis tendon. J Bone Joint Surg Am 1996;78:1015-1023",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Belly-press test",
+    "aka": "Napoleon test",
+    "purpose": "Subscapularis",
+    "how": [
+     "The patient presses the palm into the belly, wrist straight",
+     "They push the elbow forward so it stays in front of the trunk"
+    ],
+    "positive": "The elbow drops back behind the trunk, or the wrist bends to keep pressing",
+    "notes": [
+     "For patients whose shoulder does not turn in enough for the lift-off test",
+     "Specific for a subscapularis tear"
+    ]
+   },
+   "fr": {
+    "name": "Belly-press test",
+    "aka": "Test de Napoléon",
+    "purpose": "Subscapulaire",
+    "how": [
+     "Le patient appuie la paume sur son ventre, poignet droit",
+     "Il pousse le coude vers l'avant pour qu'il reste devant le tronc"
+    ],
+    "positive": "Le coude recule derrière le tronc, ou le poignet se fléchit pour continuer d'appuyer",
+    "notes": [
+     "Pour les patients dont la rotation médiale est trop limitée pour le lift-off test",
+     "Spécifique d'une rupture du subscapulaire"
+    ]
+   },
+   "view": [
+    -0.45,
+    0.2,
+    0.87
+   ]
+  },
+  {
+   "id": "neer",
+   "tested": [
+    "Supraspinatus"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/flex": 90,
+     "shoulder.R/rot": -50
+    },
+    {
+     "shoulder.R/flex": 165,
+     "shoulder.R/rot": -50
+    }
+   ],
+   "conditions": [
+    "subacromial-pain",
+    "calcific-tendinopathy"
+   ],
+   "refs": [
+    "Neer CS. Anterior acromioplasty for the chronic impingement syndrome in the shoulder. J Bone Joint Surg Am 1972;54:41-50",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Neer sign",
+    "aka": "Neer impingement test",
+    "purpose": "Subacromial pain",
+    "how": [
+     "The examiner holds the scapula down with one hand",
+     "With the other, they raise the patient's straight, inward-turned arm forward as far as it goes"
+    ],
+    "positive": "Pain at the front and outside of the shoulder near the end of the movement",
+    "notes": [
+     "Sensitive but not specific: a negative test makes subacromial pain less likely, a positive one does not prove it",
+     "Neer's original test: the pain goes after an injection of local anaesthetic under the acromion"
+    ]
+   },
+   "fr": {
+    "name": "Signe de Neer",
+    "aka": "Test de conflit de Neer",
+    "purpose": "Douleur sous-acromiale",
+    "how": [
+     "L'examinateur maintient la scapula vers le bas d'une main",
+     "De l'autre, il élève vers l'avant le bras tendu du patient, en rotation médiale, jusqu'au maximum"
+    ],
+    "positive": "Douleur en avant et en dehors de l'épaule en fin de mouvement",
+    "notes": [
+     "Sensible mais peu spécifique : un test négatif rend une douleur sous-acromiale moins probable, un test positif ne la prouve pas",
+     "Test original de Neer : la douleur disparaît après injection d'anesthésique local sous l'acromion"
+    ]
+   },
+   "view": [
+    -0.85,
+    0.3,
+    0.45
+   ]
+  },
+  {
+   "id": "hawkins",
+   "tested": [
+    "Supraspinatus"
+   ],
+   "involved": [],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/flex": 90,
+     "elbow.R/flex": 90
+    },
+    {
+     "shoulder.R/flex": 90,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": -70
+    }
+   ],
+   "conditions": [
+    "subacromial-pain",
+    "calcific-tendinopathy"
+   ],
+   "refs": [
+    "Hawkins RJ, Kennedy JC. Impingement syndrome in athletes. Am J Sports Med 1980;8:151-158",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Hawkins–Kennedy test",
+    "aka": "Hawkins test",
+    "purpose": "Subacromial pain",
+    "how": [
+     "Shoulder raised forward to 90°, elbow bent to 90°",
+     "The examiner turns the arm inward (the forearm swings down), bringing the greater tubercle under the coracoacromial arch"
+    ],
+    "positive": "Pain at the front and outside of the shoulder",
+    "notes": [
+     "Among the most sensitive tests for subacromial pain, but not specific",
+     "Combined with the painful arc and the infraspinatus test, it helps more than alone (Park 2005)"
+    ]
+   },
+   "fr": {
+    "name": "Test de Hawkins-Kennedy",
+    "aka": "Test de Hawkins",
+    "purpose": "Douleur sous-acromiale",
+    "how": [
+     "Épaule élevée vers l'avant à 90°, coude fléchi à 90°",
+     "L'examinateur fait tourner le bras en dedans (l'avant-bras descend), amenant le tubercule majeur sous l'arche coraco-acromiale"
+    ],
+    "positive": "Douleur en avant et en dehors de l'épaule",
+    "notes": [
+     "L'un des tests les plus sensibles de la douleur sous-acromiale, mais peu spécifique",
+     "Associé à l'arc douloureux et au test de l'infra-épineux, il est plus utile que seul (Park 2005)"
+    ]
+   },
+   "view": [
+    -0.55,
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "id": "apprehension",
+   "tested": [
+    "Subscapularis"
+   ],
+   "involved": [
+    "Axillary nerve"
+   ],
+   "marks": [],
+   "frames": [
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90
+    },
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 60
+    },
+    {
+     "shoulder.R/abd": 90,
+     "elbow.R/flex": 90,
+     "shoulder.R/rot": 85
+    }
+   ],
+   "conditions": [
+    "anterior-dislocation"
+   ],
+   "refs": [
+    "Lo IK et al. An evaluation of the apprehension, relocation, and surprise tests for anterior shoulder instability. Am J Sports Med 2004;32:301-307",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Apprehension and relocation tests",
+    "aka": "Crank test, Jobe relocation test",
+    "purpose": "Anterior shoulder instability",
+    "how": [
+     "Patient lying on the back, arm abducted to 90°, elbow bent to 90°",
+     "The examiner slowly turns the arm outward (external rotation)",
+     "Relocation: same movement while pressing the head of the humerus backward"
+    ],
+    "positive": "Apprehension (fear that the shoulder will come out, guarding), more than pain; it eases with the backward pressure of the relocation test",
+    "notes": [
+     "Apprehension, not pain, is what makes the test specific",
+     "Go gently: the position is the one in which the shoulder dislocates"
+    ]
+   },
+   "fr": {
+    "name": "Tests d'appréhension et de relocation",
+    "aka": "Test d'armé, test de relocation de Jobe",
+    "purpose": "Instabilité antérieure de l'épaule",
+    "how": [
+     "Patient allongé sur le dos, bras en abduction à 90°, coude fléchi à 90°",
+     "L'examinateur tourne lentement le bras vers l'extérieur (rotation latérale)",
+     "Relocation : même mouvement en poussant la tête de l'humérus vers l'arrière"
+    ],
+    "positive": "Appréhension (peur que l'épaule sorte, réaction de défense) plus que douleur ; elle diminue avec la poussée vers l'arrière du test de relocation",
+    "notes": [
+     "C'est l'appréhension, et non la douleur, qui rend le test spécifique",
+     "Rester doux : c'est la position dans laquelle l'épaule se luxe"
+    ]
+   },
+   "view": [
+    -0.5,
+    0.4,
+    0.77
+   ]
+  },
+  {
+   "id": "cross-body",
+   "tested": [],
+   "involved": [
+    "Clavicular part of deltoid"
+   ],
+   "marks": [
+    "Acromial end of clavicle",
+    "Acromion"
+   ],
+   "frames": [
+    {
+     "shoulder.R/flex": 90
+    },
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/flex": 120
+    }
+   ],
+   "conditions": [
+    "ac-joint-injury"
+   ],
+   "refs": [
+    "Chronopoulos E et al. Diagnostic value of physical tests for isolated chronic acromioclavicular lesions. Am J Sports Med 2004;32:655-661",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Cross-body adduction test",
+    "aka": "Horizontal adduction test",
+    "purpose": "Acromioclavicular joint",
+    "how": [
+     "Arm raised forward to 90°",
+     "The examiner brings it across the chest toward the other shoulder, compressing the AC joint"
+    ],
+    "positive": "Pain on top of the shoulder, at the AC joint",
+    "notes": [
+     "Pain at the back of the shoulder suggests a tight posterior capsule instead",
+     "More telling together with point tenderness over the AC joint and the O'Brien test"
+    ]
+   },
+   "fr": {
+    "name": "Test d'adduction horizontale",
+    "aka": "Cross-body test, test de Rowe",
+    "purpose": "Articulation acromio-claviculaire",
+    "how": [
+     "Bras élevé vers l'avant à 90°",
+     "L'examinateur l'amène en travers de la poitrine vers l'autre épaule, comprimant l'articulation acromio-claviculaire"
+    ],
+    "positive": "Douleur sur le dessus de l'épaule, à l'articulation acromio-claviculaire",
+    "notes": [
+     "Une douleur à l'arrière de l'épaule évoque plutôt une raideur de la capsule postérieure",
+     "Plus parlant associé à une douleur à la palpation de l'acromio-claviculaire et au test d'O'Brien"
+    ]
+   },
+   "view": [
+    -0.12,
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "id": "obrien",
+   "tested": [],
+   "involved": [
+    "Long head of biceps brachii"
+   ],
+   "marks": [
+    "Acromial end of clavicle",
+    "Acromion"
+   ],
+   "frames": [
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/flex": 105
+    },
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/flex": 105,
+     "shoulder.R/rot": -70
+    },
+    {
+     "shoulder.R/abd": 90,
+     "shoulder.R/flex": 105,
+     "shoulder.R/rot": 40
+    }
+   ],
+   "conditions": [
+    "ac-joint-injury"
+   ],
+   "refs": [
+    "O'Brien SJ et al. The active compression test: a new and effective test for diagnosing labral tears and acromioclavicular joint abnormality. Am J Sports Med 1998;26:610-613",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "O'Brien test",
+    "aka": "Active compression test",
+    "purpose": "Acromioclavicular joint, superior labrum (SLAP)",
+    "how": [
+     "Arm raised forward to 90°, brought 10–15° across the body, elbow straight",
+     "Thumb down: the patient resists a downward push",
+     "Then palm up: the same resisted push"
+    ],
+    "positive": "Pain thumb down that eases palm up. On top of the shoulder: AC joint; deep inside: labrum",
+    "notes": [
+     "Good for the AC joint; for SLAP lesions later studies found it much less specific than first reported"
+    ]
+   },
+   "fr": {
+    "name": "Test d'O'Brien",
+    "aka": "Test de compression active",
+    "purpose": "Articulation acromio-claviculaire, labrum supérieur (SLAP)",
+    "how": [
+     "Bras élevé vers l'avant à 90°, amené de 10 à 15° en adduction, coude tendu",
+     "Pouce vers le bas : le patient résiste à une poussée vers le bas",
+     "Puis paume vers le haut : même poussée contre résistance"
+    ],
+    "positive": "Douleur pouce en bas qui diminue paume en haut. Sur le dessus de l'épaule : acromio-claviculaire ; en profondeur : labrum",
+    "notes": [
+     "Utile pour l'acromio-claviculaire ; pour les lésions SLAP, les études ultérieures l'ont trouvé bien moins spécifique qu'annoncé"
+    ]
+   },
+   "view": [
+    -0.12,
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "id": "speed",
+   "tested": [
+    "Long head of biceps brachii"
+   ],
+   "involved": [],
+   "marks": [
+    "Lesser tubercle",
+    "Greater tubercle"
+   ],
+   "frames": [
+    {
+     "shoulder.R/flex": 30
+    },
+    {
+     "shoulder.R/flex": 90
+    }
+   ],
+   "conditions": [],
+   "refs": [
+    "Bennett WF. Specificity of the Speed's test: arthroscopic technique for evaluating the biceps tendon at the level of the bicipital groove. Arthroscopy 1998;14:789-796",
+    "Hegedus EJ et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med 2012;46:964-978"
+   ],
+   "en": {
+    "name": "Speed test",
+    "aka": "Biceps straight-arm test",
+    "purpose": "Long head of biceps tendon",
+    "how": [
+     "Elbow straight, forearm turned palm up",
+     "The patient raises the arm forward against the examiner's resistance, from about 60° to 90°"
+    ],
+    "positive": "Pain at the front of the shoulder, in the bicipital groove between the tubercles",
+    "notes": [
+     "Sensitive but not very specific: pain often comes from other structures nearby"
+    ]
+   },
+   "fr": {
+    "name": "Test de Speed",
+    "aka": "Palm-up test",
+    "purpose": "Tendon du long chef du biceps",
+    "how": [
+     "Coude tendu, avant-bras en supination (paume vers le haut)",
+     "Le patient élève le bras vers l'avant contre la résistance de l'examinateur, d'environ 60° à 90°"
+    ],
+    "positive": "Douleur à l'avant de l'épaule, dans le sillon intertuberculaire",
+    "notes": [
+     "Sensible mais peu spécifique : la douleur vient souvent d'autres structures voisines"
+    ]
+   },
+   "view": [
+    -0.75,
+    0.2,
+    0.6
    ]
   }
  ]

@@ -386,3 +386,12 @@ body.clinic-on .quiz-btn { background: linear-gradient(135deg, #36c3f0, #1f78d1)
 .clinic ul.refs li { font-size: 11px; color: var(--muted); }
 .cmarks .cm .ring { position: absolute; border: 2px solid #ffd23f; border-radius: 50%; box-shadow: 0 0 0 1.5px #0007; }
 .cmarks .cm .tag { position: absolute; transform: translate(-50%, 0); background: #000a; color: #ffe27a; font-size: 11.5px; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.clinic .games { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
+.clinic .tlist { display: flex; flex-wrap: wrap; gap: 4px; }
+.clinic .tlist button { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #141820; cursor: pointer; font-size: 12px; }
+.clinic .tlist button:hover { border-color: #3a6f85; background: #18202a; }
+.clinic .purpose { font-size: 13px; margin: 8px 0; }
+.clinic .purpose span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.clinic details ol { margin: 6px 0 2px; padding-left: 20px; }
+.clinic .replay { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 12px; margin: 8px 0 0; }
+.clinic .replay:hover { background: #222732; }
