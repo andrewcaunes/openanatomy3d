@@ -19,7 +19,7 @@ import type { QuizHost } from '../quiz/Quiz';
  */
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const REGION_FILES = ['shoulder', 'knee'];
+const REGION_FILES = ['shoulder', 'knee', 'ankle'];
 const OPAQUE = 255;
 const AFFECTED = '#ff4d3d';
 const AFFECTED_SOFT = '#ff9d90';
@@ -47,6 +47,7 @@ const BONE_SEG: Record<string, string> = {
   Talus: 'foot',
   Calcaneus: 'foot',
   'Fifth metatarsal bone': 'foot',
+  'Navicular bone of foot': 'foot',
 };
 
 interface Text {
@@ -94,8 +95,10 @@ interface Test {
  * frame a movement (elbow and wrist, knee and ankle), how far the hand or foot reaches past the
  * last pivot, and the segment the camera follows while a condition's movement plays */
 interface Limb {
-  segs: [string, string];
-  tip: number;
+  /** without segments, the camera follows `follow` in the tests too, at `radius` */
+  segs?: [string, string];
+  tip?: number;
+  radius?: number;
   /** also frame this far up the segment above (0.4: the lower part of the thigh) */
   above?: number;
   bones: string;
@@ -392,15 +395,17 @@ export class Clinic {
     const rig = m.manifest.rig;
     const seg = (n: string) => (rig ? rig.segments.findIndex((x) => x.name === n) : -1);
     this.follow = null;
-    if (s.limb?.follow && !s.frames && rig && seg(s.limb.follow) > 0) {
+    if (s.limb?.follow && (!s.frames || !s.limb.segs) && rig && seg(s.limb.follow) > 0) {
       const k = seg(s.limb.follow);
       const pivot = new THREE.Vector3(...rig.segments[k].pivot);
       this.follow = { seg: k, pivot, last: posedPoint(m.shared.uBones.value, k, pivot) };
+      center = center.clone().add(this.follow.last.clone().sub(pivot));   // wherever the limb is posed now
     }
-    if (s.frames?.length && rig && s.limb && seg(s.limb.segs[0]) > 0 && seg(s.limb.segs[1]) > 0) {
+    if (s.frames?.length && s.limb && !s.limb.segs && s.limb.radius) radius = s.limb.radius;
+    else if (s.frames?.length && rig && s.limb?.segs && seg(s.limb.segs[0]) > 0 && seg(s.limb.segs[1]) > 0) {
       const fa = seg(s.limb.segs[0]),
         ha = seg(s.limb.segs[1]);
-      const tip = s.limb.tip;
+      const tip = s.limb.tip ?? 0;
       const box = new THREE.Box3().setFromPoints(pts);
       const bones = identityBones();
       for (const f of [{}, ...s.frames]) {
@@ -769,7 +774,7 @@ export class Clinic {
     const m = this.host.model()!;
     return [
       this.legend(this.partsOf(m, v.tested).length, this.partsOf(m, v.involved).length, v.marks.length, t('tested')),
-      h('div.purpose', {}, h('span', {}, t('Tests')), ' ', x.purpose),
+      h('div.purpose', {}, v.tested.length ? [h('span', {}, t('Tests')), ' '] : null, x.purpose),   // a decision rule tests no structure
       h('details', { open }, h('summary', {}, t('How to do it')), h('ol', {}, x.how.map((s) => h('li', {}, s)))),
       h('details', { open }, h('summary', {}, t('Positive if')), h('p', {}, x.positive)),
       x.notes?.length ? h('details', { open }, h('summary', {}, t('Interpretation')), h('ul', {}, x.notes.map((s) => h('li', {}, s)))) : null,

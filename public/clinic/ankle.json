@@ -1,0 +1,1535 @@
+{
+ "region": {
+  "id": "ankle",
+  "en": "Ankle & foot",
+  "fr": "Cheville et pied",
+  "limb": {
+   "follow": "foot.R",
+   "radius": 0.17,
+   "bones": "tibia|fibula|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal|phalan|sesamoid"
+  }
+ },
+ "conditions": [
+  {
+   "id": "lateral-sprain",
+   "affected": [
+    "Anterior talofibular ligament"
+   ],
+   "involved": [
+    "Calcaneofibular ligament",
+    "Posterior talofibular ligament",
+    "Fibularis brevis"
+   ],
+   "marks": [
+    "Lateral malleolus",
+    "Tuberosity of fifth metatarsal"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": -25,
+      "ankle.R/inv": 30
+     },
+     {
+      "ankle.R/flex": -25,
+      "ankle.R/inv": 30
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The ankle rolls in: the foot points down and turns in under the leg (plantarflexion with inversion), which stretches the anterior talofibular ligament first, then the calcaneofibular ligament.",
+    "fr": "La cheville se tord en dedans : le pied pointe vers le bas et se retourne sous la jambe (flexion plantaire et inversion), ce qui étire d'abord le ligament talo-fibulaire antérieur, puis le ligament calcanéo-fibulaire."
+   },
+   "refs": [
+    "Doherty C et al. The incidence and prevalence of ankle sprain injury: a systematic review and meta-analysis of prospective epidemiological studies. Sports Med 2014;44:123-140",
+    "Vuurberg G et al. Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline. Br J Sports Med 2018;52:956",
+    "van Dijk CN et al. Physical examination is sufficient for the diagnosis of sprained ankles. J Bone Joint Surg Br 1996;78:958-962",
+    "Lamb SE et al. Mechanical supports for acute, severe ankle sprain: a pragmatic, multicentre, randomised controlled trial. Lancet 2009;373:575-581"
+   ],
+   "en": {
+    "name": "Lateral ankle sprain",
+    "aka": "Inversion sprain, sprained ankle",
+    "summary": "The most common sports injury. The foot rolls in and the lateral ligaments stretch or tear, almost always the anterior talofibular ligament (ATFL) first, then the calcaneofibular ligament (CFL) in more severe sprains; the posterior talofibular ligament rarely tears. Graded I (stretched) to III (torn). Many people never see anyone for it, yet up to a third or more still have pain or giving way a year later.",
+    "sections": {
+     "causes": [
+      "Landing on another player's foot, uneven ground, cutting: plantarflexion with inversion",
+      "A previous sprain (the strongest risk factor), poor balance, indoor and court sports"
+     ],
+     "symptoms": [
+      "Pain and swelling on the outside of the ankle, often a bruise spreading to the foot",
+      "Painful walking; sometimes a pop",
+      "Later: the ankle gives way, feels unstable (chronic ankle instability)"
+     ],
+     "exam": [
+      "Ottawa ankle rules first: is an X-ray needed?",
+      "Tenderness over the ATFL just in front of the lateral malleolus",
+      "Anterior drawer and talar tilt, most reliable 4 to 5 days after the injury when the pain and swelling have settled",
+      "Check the syndesmosis (squeeze test), the base of the fifth metatarsal and the fibular tendons"
+     ],
+     "imaging": [
+      "X-rays only if the Ottawa rules say so",
+      "MRI or ultrasound if pain lasts beyond 6 weeks: cartilage injury of the talus, syndesmosis, fibular tendons"
+     ],
+     "differential": [
+      "Ankle fracture (lateral malleolus, Weber)",
+      "Fracture of the base of the fifth metatarsal",
+      "High ankle (syndesmosis) sprain",
+      "Osteochondral lesion of the talus",
+      "Fibular tendon tear or dislocation",
+      "Fracture of the anterior process of the calcaneus"
+     ],
+     "treatment": [
+      "Early protected weight bearing; ice, elevation and simple pain relief (short course of anti-inflammatories)",
+      "Functional support (lace-up brace or tape) rather than a cast; for severe sprains a below-knee cast or boot for 10 days speeds early recovery",
+      "Exercise therapy: range of motion, then balance, strength and agility; it lowers the risk of another sprain",
+      "A brace or tape when returning to sport; surgery only for lasting instability despite rehabilitation"
+     ],
+     "redflags": [
+      "Unable to take 4 steps, bone tenderness at the malleoli, fifth metatarsal or navicular: X-ray (Ottawa)",
+      "Pain high up the leg: Maisonneuve fracture of the upper fibula",
+      "Cold, pale or numb foot",
+      "Hot swollen joint with fever"
+     ],
+     "prognosis": "Most improve within 2 weeks, but recovery of full function takes 6 weeks to several months. Re-injury is common and about 20 to 40% develop chronic ankle instability; balance training lowers this risk."
+    },
+    "case": "An 18-year-old basketball player landed on an opponent's foot and his right ankle rolled in. The outside of the ankle swelled at once and a bruise spread towards the little toe. He can walk with a limp, and the bone itself is not tender."
+   },
+   "fr": {
+    "name": "Entorse latérale de la cheville",
+    "aka": "Entorse en inversion, entorse du ligament collatéral latéral",
+    "summary": "La blessure sportive la plus fréquente. Le pied se retourne en dedans et les ligaments latéraux s'étirent ou se rompent, presque toujours d'abord le ligament talo-fibulaire antérieur (LTFA), puis le ligament calcanéo-fibulaire (LCF) dans les entorses plus graves ; le ligament talo-fibulaire postérieur se rompt rarement. Gradée de I (étirement) à III (rupture). Beaucoup ne consultent pas, et pourtant un tiers ou plus ont encore des douleurs ou des dérobements un an après.",
+    "sections": {
+     "causes": [
+      "Réception sur le pied d'un autre joueur, terrain irrégulier, changement de direction : flexion plantaire et inversion",
+      "Une entorse antérieure (le principal facteur de risque), un mauvais équilibre, les sports en salle et de terrain"
+     ],
+     "symptoms": [
+      "Douleur et gonflement sur la face latérale de la cheville, souvent une ecchymose qui descend vers le pied",
+      "Marche douloureuse ; parfois un craquement",
+      "Plus tard : la cheville se dérobe, semble instable (instabilité chronique de cheville)"
+     ],
+     "exam": [
+      "D'abord les règles d'Ottawa : faut-il une radiographie ?",
+      "Douleur à la palpation du LTFA, juste en avant de la malléole latérale",
+      "Tiroir antérieur et test du bâillement (talar tilt), plus fiables 4 à 5 jours après l'accident, quand la douleur et le gonflement ont diminué",
+      "Vérifier la syndesmose (squeeze test), la base du cinquième métatarsien et les tendons fibulaires"
+     ],
+     "imaging": [
+      "Radiographies seulement si les règles d'Ottawa l'indiquent",
+      "IRM ou échographie si la douleur dure au-delà de 6 semaines : lésion cartilagineuse du talus, syndesmose, tendons fibulaires"
+     ],
+     "differential": [
+      "Fracture de la cheville (malléole latérale, Weber)",
+      "Fracture de la base du cinquième métatarsien",
+      "Entorse de la syndesmose (entorse haute)",
+      "Lésion ostéochondrale du talus",
+      "Rupture ou luxation des tendons fibulaires",
+      "Fracture du processus antérieur du calcanéus"
+     ],
+     "treatment": [
+      "Appui précoce protégé ; glace, surélévation et antalgiques simples (anti-inflammatoires de courte durée)",
+      "Contention fonctionnelle (attelle à lacets ou strapping) plutôt qu'un plâtre ; pour les entorses graves, une botte ou un plâtre sous le genou pendant 10 jours accélère la récupération initiale",
+      "Rééducation : mobilité, puis équilibre (proprioception), force et agilité ; elle réduit le risque de récidive",
+      "Attelle ou strapping à la reprise du sport ; chirurgie seulement en cas d'instabilité persistante malgré la rééducation"
+     ],
+     "redflags": [
+      "Impossible de faire 4 pas, douleur osseuse aux malléoles, au cinquième métatarsien ou à l'os naviculaire : radiographie (Ottawa)",
+      "Douleur haut dans la jambe : fracture de Maisonneuve (fibula proximale)",
+      "Pied froid, pâle ou engourdi",
+      "Articulation chaude et gonflée avec fièvre"
+     ],
+     "prognosis": "La plupart s'améliorent en 2 semaines, mais la récupération complète prend de 6 semaines à plusieurs mois. Les récidives sont fréquentes et 20 à 40 % environ développent une instabilité chronique ; le travail d'équilibre réduit ce risque."
+    },
+    "case": "Un basketteur de 18 ans retombe sur le pied d'un adversaire et sa cheville droite se tord en dedans. Le dehors de la cheville gonfle aussitôt et une ecchymose s'étend vers le petit orteil. Il marche en boitant, et l'os lui-même n'est pas douloureux à la palpation."
+   },
+   "tests": [
+    "ankle-drawer",
+    "talar-tilt",
+    "ottawa"
+   ]
+  },
+  {
+   "id": "high-sprain",
+   "affected": [
+    "Anterior tibiofibular ligament"
+   ],
+   "involved": [
+    "Interosseous membrane of leg",
+    "Posterior tibiofibular ligament",
+    "Transverse tibiofibular ligament",
+    "Tibiocalcaneal ligament"
+   ],
+   "marks": [
+    "Lateral malleolus",
+    "Medial malleolus"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": 18,
+      "ankle.R/inv": -15
+     },
+     {
+      "ankle.R/flex": 18,
+      "ankle.R/inv": -15
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The foot is forced up and out (dorsiflexion with external rotation, here shown as dorsiflexion and eversion): the talus wedges the tibia and fibula apart and tears the ligaments that hold them together. The model cannot turn the foot outward under the leg.",
+    "fr": "Le pied est forcé vers le haut et en dehors (flexion dorsale et rotation externe, montrées ici en flexion dorsale et éversion) : le talus écarte le tibia et la fibula et rompt les ligaments qui les unissent. Le modèle ne peut pas tourner le pied en dehors sous la jambe."
+   },
+   "refs": [
+    "Sman AD et al. Diagnostic accuracy of clinical tests for diagnosis of ankle syndesmosis injury: a systematic review. Br J Sports Med 2013;47:620-628",
+    "van Dijk CN et al. Classification and diagnosis of acute isolated syndesmotic injuries: ESSKA-AFAS consensus and guidelines. Knee Surg Sports Traumatol Arthrosc 2016;24:1200-1216",
+    "Williams GN, Allen EJ. Rehabilitation of syndesmotic (high) ankle sprains. Sports Health 2010;2:460-470"
+   ],
+   "en": {
+    "name": "High ankle sprain",
+    "aka": "Syndesmosis injury, distal tibiofibular sprain",
+    "summary": "An injury to the ligaments that hold the lower ends of the tibia and fibula together: the anterior inferior tibiofibular ligament first, then the interosseous ligament and membrane and the posterior ligament. Much less common than a lateral sprain but often missed, and it takes about twice as long to recover. Unstable injuries need surgery.",
+    "sections": {
+     "causes": [
+      "External rotation of the foot with dorsiflexion: a player falling over a planted foot, a skier, contact sports (football, rugby, ice hockey)",
+      "Often with a fracture or a deltoid ligament tear"
+     ],
+     "symptoms": [
+      "Pain at the front of the ankle, above the joint line, rather than in front of the lateral malleolus",
+      "Pain on pushing off and on twisting; less swelling than one would expect",
+      "Difficulty bearing weight"
+     ],
+     "exam": [
+      "Tenderness over the anterior tibiofibular ligament and how far up the leg it goes",
+      "Squeeze test and external rotation test (pain at the syndesmosis)",
+      "Pain and weakness on a single-leg heel raise or hop",
+      "Check the deltoid ligament and the upper fibula"
+     ],
+     "imaging": [
+      "Weight-bearing X-rays: widening between tibia and fibula, or between talus and medial malleolus",
+      "X-ray of the whole fibula if the upper leg hurts",
+      "MRI shows the ligaments; arthroscopy or stress views decide stability"
+     ],
+     "differential": [
+      "Lateral ankle sprain",
+      "Ankle fracture, Maisonneuve fracture (upper fibula)",
+      "Deltoid ligament injury",
+      "Osteochondral lesion of the talus"
+     ],
+     "treatment": [
+      "Stable injury: boot or brace and protected weight bearing, then progressive rehabilitation (range of motion, strength, balance, then running and cutting)",
+      "Unstable injury (widening, deltoid tear, fracture): surgical fixation with a screw or suture button",
+      "Return to sport often takes 6 to 8 weeks or more"
+     ],
+     "redflags": [
+      "Unable to bear weight, bony tenderness: X-ray",
+      "Pain at the top of the fibula: Maisonneuve fracture",
+      "Widening on X-ray: surgical opinion"
+     ],
+     "prognosis": "Recovery takes about twice as long as a lateral sprain. Missed unstable injuries can lead to lasting pain and early ankle osteoarthritis."
+    },
+    "case": "A 24-year-old rugby player was tackled while his right foot was planted and turned outward. He has pain at the front of the ankle, a few centimetres above the joint, little swelling, and squeezing his calf hurts down at the ankle."
+   },
+   "fr": {
+    "name": "Entorse de la syndesmose",
+    "aka": "Entorse haute de la cheville, entorse tibio-fibulaire inférieure",
+    "summary": "Une lésion des ligaments qui unissent les extrémités inférieures du tibia et de la fibula : d'abord le ligament tibio-fibulaire antérieur, puis le ligament et la membrane interosseux et le ligament postérieur. Bien moins fréquente que l'entorse latérale mais souvent méconnue, elle met environ deux fois plus de temps à guérir. Les lésions instables sont opérées.",
+    "sections": {
+     "causes": [
+      "Rotation externe du pied en flexion dorsale : joueur qui tombe par-dessus un pied bloqué au sol, ski, sports de contact (football, rugby, hockey sur glace)",
+      "Souvent associée à une fracture ou à une rupture du ligament deltoïdien"
+     ],
+     "symptoms": [
+      "Douleur à l'avant de la cheville, au-dessus de l'interligne, plutôt qu'en avant de la malléole latérale",
+      "Douleur à la propulsion et en torsion ; moins de gonflement qu'on ne l'attendrait",
+      "Appui difficile"
+     ],
+     "exam": [
+      "Douleur à la palpation du ligament tibio-fibulaire antérieur, et jusqu'où elle remonte sur la jambe",
+      "Squeeze test et test de rotation externe (douleur à la syndesmose)",
+      "Douleur et faiblesse en montée sur pointe ou saut unipodal",
+      "Examiner le ligament deltoïdien et la fibula proximale"
+     ],
+     "imaging": [
+      "Radiographies en charge : diastasis entre tibia et fibula, ou entre talus et malléole médiale",
+      "Radiographie de toute la fibula si le haut de la jambe est douloureux",
+      "L'IRM montre les ligaments ; l'arthroscopie ou les clichés dynamiques décident de la stabilité"
+     ],
+     "differential": [
+      "Entorse latérale de la cheville",
+      "Fracture de la cheville, fracture de Maisonneuve (fibula proximale)",
+      "Lésion du ligament deltoïdien",
+      "Lésion ostéochondrale du talus"
+     ],
+     "treatment": [
+      "Lésion stable : botte ou attelle et appui protégé, puis rééducation progressive (mobilité, force, équilibre, puis course et changements de direction)",
+      "Lésion instable (diastasis, rupture du deltoïdien, fracture) : fixation chirurgicale par vis ou ancillaire à bouton (suture button)",
+      "La reprise du sport demande souvent 6 à 8 semaines ou plus"
+     ],
+     "redflags": [
+      "Appui impossible, douleur osseuse : radiographie",
+      "Douleur en haut de la fibula : fracture de Maisonneuve",
+      "Diastasis à la radiographie : avis chirurgical"
+     ],
+     "prognosis": "La guérison prend environ deux fois plus de temps qu'une entorse latérale. Une lésion instable méconnue peut laisser des douleurs durables et une arthrose précoce de la cheville."
+    },
+    "case": "Un rugbyman de 24 ans est plaqué alors que son pied droit, bloqué au sol, est tourné en dehors. Il a mal à l'avant de la cheville, quelques centimètres au-dessus de l'articulation, avec peu de gonflement, et presser son mollet réveille la douleur en bas, à la cheville."
+   },
+   "tests": [
+    "squeeze-test",
+    "external-rotation",
+    "ottawa"
+   ]
+  },
+  {
+   "id": "ankle-fracture",
+   "affected": [
+    "Fibula"
+   ],
+   "involved": [
+    "Anterior tibiofibular ligament",
+    "Tibiocalcaneal ligament",
+    "Tibionavicular ligament"
+   ],
+   "marks": [
+    "Lateral malleolus",
+    "Medial malleolus",
+    "Tuberosity of fifth metatarsal",
+    "Tuberosity of navicular"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": -10,
+      "ankle.R/inv": 32
+     },
+     {
+      "ankle.R/flex": -10,
+      "ankle.R/inv": 32
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "Most ankle fractures come from the same twist as a sprain, with more force: the foot turns under the leg and the lateral malleolus breaks. The circles are the four points of the Ottawa rules.",
+    "fr": "La plupart des fractures de la cheville viennent de la même torsion qu'une entorse, avec plus de force : le pied tourne sous la jambe et la malléole latérale se rompt. Les cercles sont les quatre points des règles d'Ottawa."
+   },
+   "refs": [
+    "Stiell IG et al. Decision rules for the use of radiography in acute ankle injuries: refinement and prospective validation. JAMA 1993;269:1127-1132",
+    "Bachmann LM et al. Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review. BMJ 2003;326:417",
+    "Kortekangas T et al. Three week versus six week immobilisation for stable Weber B type ankle fractures: randomised, multicentre, non-inferiority clinical trial. BMJ 2019;364:k5432",
+    "Willett K et al. Close contact casting vs surgery for initial treatment of unstable ankle fractures in older adults: a randomized clinical trial. JAMA 2016;316:1455-1463"
+   ],
+   "en": {
+    "name": "Ankle fracture",
+    "aka": "Malleolar fracture (Weber A, B, C); the Ottawa ankle rules",
+    "summary": "A break of one or both malleoli, most often the lateral malleolus (fibula). The Weber classification uses the level of the fibular fracture: below the syndesmosis (A), at it (B, the most common) or above it (C, the syndesmosis is torn). The question is whether the ankle is stable: an isolated lateral malleolus fracture with an intact medial side is usually stable. The Ottawa rules tell who needs an X-ray after an ankle injury.",
+    "sections": {
+     "causes": [
+      "A twisting injury (inversion or external rotation), a fall from a height, sport",
+      "Osteoporosis (older women), diabetes, obesity"
+     ],
+     "symptoms": [
+      "Pain, swelling and bruising, often on both sides of the ankle",
+      "Usually unable to walk",
+      "Sometimes a visible deformity"
+     ],
+     "exam": [
+      "Ottawa ankle rules: X-ray if there is pain in the malleolar zone and tenderness at the back edge or tip of the lower 6 cm of either malleolus, or if the patient cannot take 4 steps",
+      "Foot X-ray if there is midfoot pain and tenderness at the base of the fifth metatarsal or the navicular, or if the patient cannot take 4 steps",
+      "Feel the whole fibula; check pulses, sensation and the skin"
+     ],
+     "imaging": [
+      "X-rays of the ankle (and foot) when the Ottawa rules say so; weight-bearing or stress views to judge stability",
+      "CT for complex fractures"
+     ],
+     "differential": [
+      "Lateral ankle sprain",
+      "High ankle (syndesmosis) sprain",
+      "Fracture of the base of the fifth metatarsal",
+      "Talar or calcaneal fracture"
+     ],
+     "treatment": [
+      "Stable fractures (most isolated Weber B): boot or cast, weight bearing as tolerated; 3 weeks of immobilisation is as good as 6",
+      "Unstable fractures (both malleoli, syndesmosis or deltoid torn, talar shift): open reduction and internal fixation; in older adults close contact casting gives similar function to surgery",
+      "Then rehabilitation: range of motion (dorsiflexion), strength, balance, walking pattern"
+     ],
+     "redflags": [
+      "Dislocated ankle, skin tented or broken (open fracture): urgent reduction and orthopaedic care",
+      "Cold, pale foot or numbness",
+      "Severe pain out of proportion, pain on stretching the toes: compartment syndrome"
+     ],
+     "prognosis": "Most stable fractures heal in about 6 weeks, but stiffness and swelling can last for months. A poorly reduced unstable fracture raises the risk of ankle osteoarthritis."
+    },
+    "case": "A 58-year-old woman slipped on a wet step and twisted her right ankle. She could not take a single step afterwards, the ankle swelled on both sides, and the tip of the lateral malleolus is very tender to touch."
+   },
+   "fr": {
+    "name": "Fracture de la cheville",
+    "aka": "Fracture malléolaire (Weber A, B, C) ; les règles d'Ottawa",
+    "summary": "Une fracture d'une ou des deux malléoles, le plus souvent la malléole latérale (fibula). La classification de Weber repose sur la hauteur du trait fibulaire : sous la syndesmose (A), à son niveau (B, la plus fréquente) ou au-dessus (C, la syndesmose est rompue). La question est la stabilité : une fracture isolée de la malléole latérale avec un côté médial intact est en général stable. Les règles d'Ottawa disent qui a besoin d'une radiographie après un traumatisme de la cheville.",
+    "sections": {
+     "causes": [
+      "Une torsion (inversion ou rotation externe), une chute de hauteur, le sport",
+      "Ostéoporose (femmes âgées), diabète, obésité"
+     ],
+     "symptoms": [
+      "Douleur, gonflement et ecchymose, souvent des deux côtés de la cheville",
+      "En général impossible de marcher",
+      "Parfois une déformation visible"
+     ],
+     "exam": [
+      "Règles d'Ottawa de la cheville : radiographie s'il y a une douleur de la zone malléolaire et une douleur à la palpation du bord postérieur ou de la pointe des 6 cm inférieurs de l'une des malléoles, ou si le patient ne peut pas faire 4 pas",
+      "Radiographie du pied s'il y a une douleur du médio-pied et une douleur à la palpation de la base du cinquième métatarsien ou de l'os naviculaire, ou si le patient ne peut pas faire 4 pas",
+      "Palper toute la fibula ; vérifier les pouls, la sensibilité et la peau"
+     ],
+     "imaging": [
+      "Radiographies de la cheville (et du pied) quand les règles d'Ottawa l'indiquent ; clichés en charge ou dynamiques pour juger de la stabilité",
+      "Scanner pour les fractures complexes"
+     ],
+     "differential": [
+      "Entorse latérale de la cheville",
+      "Entorse de la syndesmose",
+      "Fracture de la base du cinquième métatarsien",
+      "Fracture du talus ou du calcanéus"
+     ],
+     "treatment": [
+      "Fractures stables (la plupart des Weber B isolées) : botte ou plâtre, appui selon tolérance ; 3 semaines d'immobilisation valent 6 semaines",
+      "Fractures instables (bimalléolaire, syndesmose ou deltoïdien rompus, translation du talus) : réduction et ostéosynthèse ; chez le sujet âgé, un plâtre moulé bien ajusté donne une fonction comparable à la chirurgie",
+      "Puis rééducation : mobilité (flexion dorsale), force, équilibre, schéma de marche"
+     ],
+     "redflags": [
+      "Cheville luxée, peau tendue ou ouverte (fracture ouverte) : réduction urgente et prise en charge orthopédique",
+      "Pied froid, pâle ou engourdi",
+      "Douleur intense disproportionnée, douleur à l'étirement des orteils : syndrome des loges"
+     ],
+     "prognosis": "La plupart des fractures stables consolident en 6 semaines environ, mais la raideur et le gonflement peuvent durer des mois. Une fracture instable mal réduite augmente le risque d'arthrose de la cheville."
+    },
+    "case": "Une femme de 58 ans glisse sur une marche mouillée et se tord la cheville droite. Elle n'a pas pu faire un seul pas ensuite, la cheville a gonflé des deux côtés, et la pointe de la malléole latérale est très douloureuse à la palpation."
+   },
+   "tests": [
+    "squeeze-test",
+    "ottawa"
+   ]
+  },
+  {
+   "id": "achilles-tendinopathy",
+   "affected": [
+    "Calcaneal tendon"
+   ],
+   "involved": [
+    "Soleus",
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius",
+    "Subtendinous calcaneal bursa"
+   ],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/flex": 15
+     },
+     {
+      "ankle.R/flex": -40
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {}
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "en": "Loading the tendon brings on the pain: pushing off onto the toes and landing back onto the heel, as in running, hopping and climbing stairs.",
+    "fr": "Mettre le tendon en charge réveille la douleur : pousser sur la pointe du pied et redescendre sur le talon, comme en course, en saut et dans les escaliers."
+   },
+   "refs": [
+    "Martin RL et al. Achilles pain, stiffness, and muscle power deficits: midportion Achilles tendinopathy revision 2018. J Orthop Sports Phys Ther 2018;48:A1-A38",
+    "Alfredson H et al. Heavy-load eccentric calf muscle training for the treatment of chronic Achilles tendinosis. Am J Sports Med 1998;26:360-366",
+    "Beyer R et al. Heavy slow resistance versus eccentric training as treatment for Achilles tendinopathy: a randomized controlled trial. Am J Sports Med 2015;43:1704-1711"
+   ],
+   "en": {
+    "name": "Achilles tendinopathy",
+    "aka": "Achilles tendinitis (midportion or insertional)",
+    "summary": "Pain and stiffness of the Achilles (calcaneal) tendon from overload, without true inflammation. Midportion tendinopathy hurts 2 to 6 cm above the heel, where the tendon thickens; insertional tendinopathy hurts where it attaches to the heel bone, often with a bursitis in front of the tendon. It is common in runners and in middle age. Loading exercise is the treatment.",
+    "sections": {
+     "causes": [
+      "A sudden increase in running, hills or jumping",
+      "Age 30 to 50, stiff or weak calves, overweight, diabetes, fluoroquinolone antibiotics"
+     ],
+     "symptoms": [
+      "Morning stiffness of the tendon, pain at the start of exercise that may ease as it warms up, then returns after",
+      "A tender, thickened tendon",
+      "Pain on hopping and climbing stairs"
+     ],
+     "exam": [
+      "Tenderness and thickening 2 to 6 cm above the insertion (midportion) or at the insertion",
+      "Arc sign and Royal London Hospital test (the tender spot moves with the tendon, or hurts less when the ankle is bent up)",
+      "Single-leg heel raises: count them and compare sides; hop test"
+     ],
+     "imaging": [
+      "Not needed to diagnose it; ultrasound or MRI if the diagnosis is unclear or to look for a partial tear"
+     ],
+     "differential": [
+      "Partial Achilles tear",
+      "Retrocalcaneal bursitis, Haglund deformity",
+      "Posterior ankle impingement",
+      "Sural nerve irritation",
+      "Inflammatory arthritis (spondyloarthritis), especially if both sides"
+     ],
+     "treatment": [
+      "Education and load management: reduce, do not stop; pain up to about 3 to 5 out of 10 during exercise is acceptable if it settles by the next morning",
+      "Calf loading programme for at least 12 weeks: eccentric (Alfredson) or heavy slow resistance training work equally well",
+      "For insertional pain: avoid stretching onto a step (do the exercises on flat ground); heel lifts",
+      "Shockwave therapy if it fails; avoid steroid injections into the tendon (risk of rupture)"
+     ],
+     "redflags": [
+      "Sudden pain, a snap or a gap: rupture (Thompson test)",
+      "Both sides, with other joints or back pain at night: inflammatory disease",
+      "On fluoroquinolones: stop them, risk of rupture"
+     ],
+     "prognosis": "Most improve over 3 to 6 months of loading exercise, but symptoms can last longer and come back with overload."
+    },
+    "case": "A 42-year-old runner started training for a marathon and added hill sessions. For six weeks the back of his right heel has been stiff every morning; the tendon is thick and tender about four centimetres above the heel bone, and the pain eases after the first kilometre."
+   },
+   "fr": {
+    "name": "Tendinopathie d'Achille",
+    "aka": "Tendinopathie calcanéenne (corporéale ou d'insertion)",
+    "summary": "Douleur et raideur du tendon d'Achille (tendon calcanéen) par surcharge, sans véritable inflammation. La tendinopathie corporéale fait mal 2 à 6 cm au-dessus du talon, là où le tendon s'épaissit ; la tendinopathie d'insertion fait mal à son attache sur le calcanéus, souvent avec une bursite en avant du tendon. Fréquente chez les coureurs et à l'âge moyen. Le traitement repose sur des exercices de mise en charge.",
+    "sections": {
+     "causes": [
+      "Augmentation brutale de la course, des côtes ou des sauts",
+      "Âge de 30 à 50 ans, mollets raides ou faibles, surpoids, diabète, antibiotiques de la famille des fluoroquinolones"
+     ],
+     "symptoms": [
+      "Raideur matinale du tendon, douleur au début de l'effort qui peut s'atténuer à l'échauffement puis revient après",
+      "Un tendon épaissi et douloureux",
+      "Douleur en sautillant et dans les escaliers"
+     ],
+     "exam": [
+      "Douleur et épaississement 2 à 6 cm au-dessus de l'insertion (corporéale) ou à l'insertion",
+      "Signe de l'arc et test du Royal London Hospital (le point douloureux suit le tendon, ou fait moins mal cheville fléchie vers le haut)",
+      "Montées sur pointe unipodales : les compter et comparer les côtés ; test de saut"
+     ],
+     "imaging": [
+      "Inutiles au diagnostic ; échographie ou IRM si le diagnostic est incertain ou pour chercher une rupture partielle"
+     ],
+     "differential": [
+      "Rupture partielle du tendon d'Achille",
+      "Bursite rétro-calcanéenne, maladie de Haglund",
+      "Conflit postérieur de cheville",
+      "Irritation du nerf sural",
+      "Rhumatisme inflammatoire (spondyloarthrite), surtout si bilatéral"
+     ],
+     "treatment": [
+      "Éducation et gestion de la charge : réduire, pas arrêter ; une douleur jusqu'à 3 à 5 sur 10 pendant l'effort est acceptable si elle est calmée le lendemain matin",
+      "Programme de renforcement du mollet pendant au moins 12 semaines : excentrique (Alfredson) ou renforcement lourd et lent (heavy slow resistance), aussi efficaces l'un que l'autre",
+      "Pour une douleur d'insertion : éviter l'étirement sur une marche (exercices au sol) ; talonnettes",
+      "Ondes de choc en cas d'échec ; éviter les infiltrations de corticoïdes dans le tendon (risque de rupture)"
+     ],
+     "redflags": [
+      "Douleur brutale, claquement ou encoche : rupture (test de Thompson)",
+      "Bilatéral, avec d'autres articulations ou des douleurs lombaires nocturnes : maladie inflammatoire",
+      "Sous fluoroquinolones : les arrêter, risque de rupture"
+     ],
+     "prognosis": "La plupart s'améliorent en 3 à 6 mois d'exercices de mise en charge, mais les symptômes peuvent durer plus longtemps et revenir avec la surcharge."
+    },
+    "case": "Un coureur de 42 ans prépare un marathon et a ajouté des séances de côtes. Depuis six semaines, l'arrière de son talon droit est raide chaque matin ; le tendon est épaissi et douloureux environ quatre centimètres au-dessus du calcanéus, et la douleur s'atténue après le premier kilomètre."
+   },
+   "tests": [
+    "heel-raise"
+   ]
+  },
+  {
+   "id": "achilles-rupture",
+   "affected": [
+    "Calcaneal tendon"
+   ],
+   "involved": [
+    "Soleus",
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius",
+    "Plantaris"
+   ],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "move": {
+    "frames": [
+     {
+      "knee.R/flex": 10,
+      "ankle.R/flex": 15
+     },
+     {
+      "knee.R/flex": 5,
+      "ankle.R/flex": -30
+     },
+     {
+      "knee.R/flex": 5,
+      "ankle.R/flex": -30
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "A sudden push-off, the knee straight and the ankle bent up, then driving onto the toes: the tendon snaps under the full force of the calf.",
+    "fr": "Une impulsion brutale, genou tendu et cheville fléchie vers le haut, puis poussée sur la pointe : le tendon cède sous toute la force du mollet."
+   },
+   "refs": [
+    "Maffulli N. The clinical diagnosis of subcutaneous tear of the Achilles tendon: a prospective study in 174 patients. Am J Sports Med 1998;26:266-270",
+    "Costa ML et al. Plaster cast versus functional brace for non-surgical treatment of Achilles tendon rupture (UKSTAR): a multicentre randomised controlled trial and economic evaluation. Lancet 2020;395:441-448",
+    "Ochen Y et al. Operative treatment versus nonoperative treatment of Achilles tendon ruptures: systematic review and meta-analysis. BMJ 2019;364:k5120"
+   ],
+   "en": {
+    "name": "Achilles tendon rupture",
+    "aka": "Ruptured Achilles tendon",
+    "summary": "A complete tear of the Achilles tendon, usually 2 to 6 cm above the heel, during a sudden push-off. Typically a man in his 30s to 50s playing occasional sport (badminton, squash, football). People often feel as if kicked in the back of the leg. Up to one in five is missed at first, because the patient can still walk and point the foot weakly with the other muscles.",
+    "sections": {
+     "causes": [
+      "Sudden push-off or landing: racquet sports, football, sprinting",
+      "Age 30 to 50, occasional sport, previous tendinopathy, fluoroquinolones, steroid injections"
+     ],
+     "symptoms": [
+      "A snap, the feeling of being kicked or hit in the calf",
+      "Weak push-off, a flat-footed limp; cannot stand on tiptoe on that leg",
+      "Swelling and bruising above the heel"
+     ],
+     "exam": [
+      "A palpable gap in the tendon",
+      "Thompson (Simmonds) test: squeezing the calf does not point the foot",
+      "Matles test: lying face down with the knees bent, the foot hangs straighter than the other",
+      "Weak plantarflexion remains (long toe flexors, tibialis posterior): do not be fooled"
+     ],
+     "imaging": [
+      "Clinical diagnosis; ultrasound if unsure or to measure the gap"
+     ],
+     "differential": [
+      "Calf muscle tear (medial gastrocnemius, \"tennis leg\")",
+      "Partial tear or tendinopathy",
+      "Ankle fracture",
+      "Deep vein thrombosis"
+     ],
+     "treatment": [
+      "Non-operative treatment with a functional brace or boot, the foot pointed down at first, early weight bearing and accelerated rehabilitation gives function similar to surgery",
+      "Surgery lowers the re-rupture risk slightly, at the cost of wound complications; often chosen for late diagnosis or athletes",
+      "Rehabilitation over 6 to 12 months: progressive calf strengthening, avoid over-stretching the healing tendon early"
+     ],
+     "redflags": [
+      "Late diagnosis (more than 2 weeks): surgical opinion",
+      "Calf swelling and pain afterwards: deep vein thrombosis risk during immobilisation"
+     ],
+     "prognosis": "Most return to walking normally within 3 to 6 months and to sport within a year, but the calf often stays a little weaker than the other."
+    },
+    "case": "A 38-year-old man playing squash lunged for the ball and felt as if someone had kicked him in the back of the right heel. He can walk flat-footed but cannot rise on his toes on that side, and there is a dip in the tendon above the heel."
+   },
+   "fr": {
+    "name": "Rupture du tendon d'Achille",
+    "aka": "Rupture du tendon calcanéen",
+    "summary": "Une rupture complète du tendon d'Achille, en général 2 à 6 cm au-dessus du talon, lors d'une impulsion brutale. Typiquement un homme de 30 à 50 ans, sportif occasionnel (badminton, squash, football). On a souvent l'impression d'avoir reçu un coup de pied derrière la jambe. Jusqu'à une sur cinq est méconnue au début, car le patient peut encore marcher et pointer faiblement le pied avec les autres muscles.",
+    "sections": {
+     "causes": [
+      "Impulsion ou réception brutale : sports de raquette, football, sprint",
+      "Âge de 30 à 50 ans, sport occasionnel, tendinopathie antérieure, fluoroquinolones, infiltrations de corticoïdes"
+     ],
+     "symptoms": [
+      "Un claquement, l'impression d'un coup de pied ou d'un coup dans le mollet",
+      "Impulsion faible, boiterie pied à plat ; impossible de se mettre sur la pointe de ce pied",
+      "Gonflement et ecchymose au-dessus du talon"
+     ],
+     "exam": [
+      "Une encoche palpable dans le tendon",
+      "Test de Thompson (Simmonds) : presser le mollet ne fait pas pointer le pied",
+      "Test de Matles : à plat ventre genoux fléchis, le pied pend plus droit que l'autre",
+      "Une flexion plantaire faible persiste (fléchisseurs des orteils, tibial postérieur) : ne pas s'y tromper"
+     ],
+     "imaging": [
+      "Diagnostic clinique ; échographie en cas de doute ou pour mesurer l'écart"
+     ],
+     "differential": [
+      "Déchirure du mollet (gastrocnémien médial, « tennis leg »)",
+      "Rupture partielle ou tendinopathie",
+      "Fracture de la cheville",
+      "Thrombose veineuse profonde"
+     ],
+     "treatment": [
+      "Le traitement non opératoire avec une botte ou une orthèse fonctionnelle, pied d'abord en équin, appui précoce et rééducation accélérée donne une fonction comparable à la chirurgie",
+      "La chirurgie diminue un peu le risque de re-rupture, au prix de complications cicatricielles ; souvent choisie en cas de diagnostic tardif ou chez le sportif",
+      "Rééducation sur 6 à 12 mois : renforcement progressif du mollet, éviter d'étirer trop tôt le tendon en cicatrisation"
+     ],
+     "redflags": [
+      "Diagnostic tardif (plus de 2 semaines) : avis chirurgical",
+      "Mollet gonflé et douloureux ensuite : risque de thrombose veineuse pendant l'immobilisation"
+     ],
+     "prognosis": "La plupart remarchent normalement en 3 à 6 mois et reprennent le sport en un an, mais le mollet reste souvent un peu plus faible que l'autre."
+    },
+    "case": "Un homme de 38 ans jouant au squash se fend pour rattraper la balle et a l'impression qu'on lui a donné un coup de pied derrière le talon droit. Il marche pied à plat mais ne peut pas monter sur la pointe de ce côté, et il y a un creux dans le tendon au-dessus du talon."
+   },
+   "tests": [
+    "thompson",
+    "matles"
+   ]
+  },
+  {
+   "id": "plantar-heel-pain",
+   "affected": [],
+   "involved": [
+    "Flexor digitorum brevis",
+    "Abductor hallucis"
+   ],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "view": [
+    0.55,
+    -0.45,
+    0.2
+   ],
+   "move": {
+    "frames": [
+     {
+      "ankle.R/flex": -10
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {
+      "ankle.R/flex": 15
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "The first steps of the morning stretch the plantar fascia as the ankle bends up: that is when it hurts most.",
+    "fr": "Les premiers pas du matin étirent l'aponévrose plantaire quand la cheville se fléchit vers le haut : c'est là que la douleur est la plus vive."
+   },
+   "refs": [
+    "Koc TA Jr et al. Heel pain - plantar fasciitis: revision 2023. J Orthop Sports Phys Ther 2023;53:CPG1-CPG39",
+    "Rathleff MS et al. High-load strength training improves outcome in patients with plantar fasciitis: a randomized controlled trial with 12-month follow-up. Scand J Med Sci Sports 2015;25:e292-e300",
+    "Buchbinder R. Plantar fasciitis. N Engl J Med 2004;350:2159-2166"
+   ],
+   "en": {
+    "name": "Plantar heel pain",
+    "aka": "Plantar fasciitis, plantar fasciopathy",
+    "summary": "Pain under the heel where the plantar fascia attaches to the medial tubercle of the calcaneus, from overload of the fascia (a degenerative, not inflammatory, change). The most common cause of heel pain in adults. Note: the model has no plantar fascia; the short muscles of the sole that start beside it on the heel are shown in amber.",
+    "sections": {
+     "causes": [
+      "Standing or walking for long hours, running",
+      "Overweight, age 40 to 60, a stiff calf (reduced ankle dorsiflexion), flat or high-arched feet"
+     ],
+     "symptoms": [
+      "Sharp pain under the heel with the first steps in the morning or after sitting, easing after a few minutes",
+      "Worse after long standing",
+      "Rarely pain at night or at rest"
+     ],
+     "exam": [
+      "Tenderness at the medial tubercle of the calcaneus",
+      "Pain on stretching the fascia (toes bent up: windlass test)",
+      "Reduced ankle dorsiflexion; calf strength"
+     ],
+     "imaging": [
+      "Usually not needed; ultrasound shows a thickened fascia (over 4 mm)",
+      "X-ray or MRI if it does not settle or suggests a stress fracture; a heel spur is common without pain and is not the cause"
+     ],
+     "differential": [
+      "Calcaneal stress fracture (pain on squeezing the heel from both sides)",
+      "Fat pad atrophy (pain in the centre of the heel)",
+      "Entrapment of the first branch of the lateral plantar nerve (Baxter), tarsal tunnel syndrome",
+      "Spondyloarthritis (both heels, morning stiffness elsewhere)",
+      "Achilles insertional tendinopathy"
+     ],
+     "treatment": [
+      "Education, load management, supportive shoes",
+      "Calf and plantar fascia stretching; high-load strength training (slow heel raises with the toes on a towel)",
+      "Taping and heel cups or insoles for short-term relief; night splints for some",
+      "Shockwave therapy for pain lasting over 3 months; a steroid injection gives short-term relief but risks fascia rupture and fat pad atrophy"
+     ],
+     "redflags": [
+      "Pain at night or at rest, fever, weight loss",
+      "Numbness or burning in the sole",
+      "Pain on squeezing the heel after a rise in walking or running: stress fracture"
+     ],
+     "prognosis": "About 80% are better within a year with simple treatment, but it can take months; the longer it has lasted, the slower it settles."
+    },
+    "case": "A 50-year-old nurse who works 12-hour shifts has had pain under her left heel for three months. The first steps out of bed are the worst, it eases after a few minutes, and pressing on the inner front edge of the heel reproduces the pain."
+   },
+   "fr": {
+    "name": "Talalgie plantaire",
+    "aka": "Fasciite plantaire, aponévropathie plantaire",
+    "summary": "Une douleur sous le talon à l'insertion de l'aponévrose plantaire sur le tubercule médial du calcanéus, par surcharge de l'aponévrose (une atteinte dégénérative, non inflammatoire). La cause la plus fréquente de douleur du talon chez l'adulte. À noter : le modèle n'a pas d'aponévrose plantaire ; les muscles courts de la plante qui s'insèrent à côté sur le talon sont montrés en orange.",
+    "sections": {
+     "causes": [
+      "Station debout ou marche prolongées, course à pied",
+      "Surpoids, âge de 40 à 60 ans, mollet raide (flexion dorsale de cheville diminuée), pied plat ou creux"
+     ],
+     "symptoms": [
+      "Douleur vive sous le talon aux premiers pas du matin ou après la position assise, qui s'atténue en quelques minutes",
+      "Pire après une station debout prolongée",
+      "Rarement des douleurs la nuit ou au repos"
+     ],
+     "exam": [
+      "Douleur à la palpation du tubercule médial du calcanéus",
+      "Douleur à la mise en tension de l'aponévrose (orteils relevés : test de Windlass)",
+      "Flexion dorsale de cheville diminuée ; force du mollet"
+     ],
+     "imaging": [
+      "Le plus souvent inutile ; l'échographie montre une aponévrose épaissie (plus de 4 mm)",
+      "Radiographie ou IRM si la douleur persiste ou évoque une fracture de fatigue ; une épine calcanéenne est fréquente sans douleur et n'en est pas la cause"
+     ],
+     "differential": [
+      "Fracture de fatigue du calcanéus (douleur en pressant le talon des deux côtés)",
+      "Atrophie du coussinet graisseux (douleur au centre du talon)",
+      "Compression de la première branche du nerf plantaire latéral (nerf de Baxter), syndrome du canal tarsien",
+      "Spondyloarthrite (les deux talons, raideur matinale ailleurs)",
+      "Tendinopathie d'insertion du tendon d'Achille"
+     ],
+     "treatment": [
+      "Éducation, gestion de la charge, chaussures adaptées",
+      "Étirements du mollet et de l'aponévrose plantaire ; renforcement à charge lourde (montées sur pointe lentes, orteils relevés sur une serviette)",
+      "Strapping et talonnettes ou semelles pour un soulagement à court terme ; attelles de nuit pour certains",
+      "Ondes de choc pour une douleur de plus de 3 mois ; une infiltration de corticoïdes soulage à court terme mais expose à la rupture de l'aponévrose et à l'atrophie du coussinet"
+     ],
+     "redflags": [
+      "Douleur nocturne ou au repos, fièvre, amaigrissement",
+      "Engourdissement ou brûlure de la plante",
+      "Douleur en pressant le talon après une augmentation de la marche ou de la course : fracture de fatigue"
+     ],
+     "prognosis": "Environ 80 % vont mieux en un an avec un traitement simple, mais cela peut prendre des mois ; plus elle dure, plus elle met de temps à se calmer."
+    },
+    "case": "Une infirmière de 50 ans qui fait des gardes de 12 heures a mal sous le talon gauche depuis trois mois. Les premiers pas au lever sont les pires, la douleur s'atténue en quelques minutes, et appuyer sur le bord antéro-interne du talon la reproduit."
+   },
+   "tests": []
+  },
+  {
+   "id": "ptt-dysfunction",
+   "affected": [
+    "Tibialis posterior"
+   ],
+   "involved": [
+    "Plantar calcaneonavicular ligament",
+    "Tibionavicular ligament"
+   ],
+   "marks": [
+    "Medial malleolus",
+    "Tuberosity of navicular"
+   ],
+   "view": [
+    0.9,
+    0.25,
+    0.35
+   ],
+   "move": {
+    "frames": [
+     {},
+     {
+      "ankle.R/inv": -20
+     },
+     {
+      "ankle.R/inv": -20
+     },
+     {}
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "en": "As the tendon fails, the arch collapses and the heel rolls out under load (eversion; also the forefoot turning out). The tendon hurts where it runs behind the medial malleolus to the navicular.",
+    "fr": "Quand le tendon lâche, l'arche s'affaisse et le talon bascule en dehors sous la charge (éversion ; l'avant-pied se tourne aussi en dehors). Le tendon fait mal là où il passe derrière la malléole médiale jusqu'à l'os naviculaire."
+   },
+   "refs": [
+    "Johnson KA, Strom DE. Tibialis posterior tendon dysfunction. Clin Orthop Relat Res 1989;239:196-206",
+    "Myerson MS et al. Classification and nomenclature: progressive collapsing foot deformity. Foot Ankle Int 2020;41:1271-1276",
+    "Kulig K et al. Nonsurgical management of posterior tibial tendon dysfunction with orthoses and resistive exercise: a randomized controlled trial. Phys Ther 2009;89:26-37"
+   ],
+   "en": {
+    "name": "Tibialis posterior tendon dysfunction",
+    "aka": "Adult acquired flatfoot, progressive collapsing foot deformity",
+    "summary": "The tibialis posterior tendon holds up the arch and swings the heel inward when rising onto the toes. When it degenerates, the arch slowly collapses: the heel rolls out, the forefoot turns out, and later the spring and deltoid ligaments give way. The most common cause of a flatfoot appearing in adulthood, typically in women over 40.",
+    "sections": {
+     "causes": [
+      "Degeneration of the tendon behind the medial malleolus",
+      "Women over 40, overweight, diabetes, high blood pressure, steroid injections, a flat foot to start with"
+     ],
+     "symptoms": [
+      "Pain and swelling along the inner ankle, behind the medial malleolus",
+      "The arch flattens; shoes wear on the inside",
+      "Tired, aching foot on walking; later pain on the outside of the ankle as the heel hits the fibula"
+     ],
+     "exam": [
+      "Swelling and tenderness along the tendon",
+      "Too-many-toes sign from behind",
+      "Single-leg heel raise: cannot do it, or the heel does not swing inward",
+      "Weak resisted inversion; is the deformity still flexible?"
+     ],
+     "imaging": [
+      "Weight-bearing X-rays of the foot and ankle",
+      "Ultrasound or MRI to see the tendon"
+     ],
+     "differential": [
+      "Flexible flatfoot from childhood",
+      "Midfoot osteoarthritis",
+      "Tarsal coalition",
+      "Tarsal tunnel syndrome",
+      "Inflammatory arthritis"
+     ],
+     "treatment": [
+      "Early stages: arch-supporting insoles or an ankle-foot orthosis, and progressive resistance exercises for tibialis posterior; weight loss",
+      "A boot for a short time in an acute flare",
+      "Surgery when it fails or the deformity is stiff: tendon transfer, bone realignment, fusion in late stages"
+     ],
+     "redflags": [
+      "Sudden loss of the arch with a pop: tendon rupture",
+      "Hot, red, swollen midfoot with diabetes and no pain: Charcot foot"
+     ],
+     "prognosis": "Most early cases do well with insoles and exercise; once the deformity is stiff, surgery is usually needed."
+    },
+    "case": "A 56-year-old woman has had aching along the inside of her right ankle for a year, and her right foot looks flatter than the left. From behind, more toes show beside the right heel, and she cannot rise onto the toes of that foot alone."
+   },
+   "fr": {
+    "name": "Dysfonction du tendon tibial postérieur",
+    "aka": "Pied plat acquis de l'adulte, déformation progressive du pied en affaissement",
+    "summary": "Le tendon du tibial postérieur soutient l'arche et fait basculer le talon en dedans quand on monte sur la pointe. Quand il dégénère, l'arche s'affaisse lentement : le talon bascule en dehors, l'avant-pied se tourne en dehors, puis le ligament glénoïdien (calcanéo-naviculaire plantaire) et le deltoïdien cèdent. La cause la plus fréquente de pied plat apparu à l'âge adulte, typiquement chez la femme de plus de 40 ans.",
+    "sections": {
+     "causes": [
+      "Dégénérescence du tendon derrière la malléole médiale",
+      "Femmes de plus de 40 ans, surpoids, diabète, hypertension, infiltrations de corticoïdes, pied plat au départ"
+     ],
+     "symptoms": [
+      "Douleur et gonflement le long de la face interne de la cheville, derrière la malléole médiale",
+      "L'arche s'aplatit ; les chaussures s'usent à l'intérieur",
+      "Pied fatigué et douloureux à la marche ; plus tard douleur au dehors de la cheville quand le talon vient buter contre la fibula"
+     ],
+     "exam": [
+      "Gonflement et douleur le long du tendon",
+      "Signe des « trop d'orteils » vu de derrière",
+      "Montée sur pointe unipodale : impossible, ou le talon ne bascule pas en dedans",
+      "Inversion contrariée faible ; la déformation est-elle encore souple ?"
+     ],
+     "imaging": [
+      "Radiographies du pied et de la cheville en charge",
+      "Échographie ou IRM pour voir le tendon"
+     ],
+     "differential": [
+      "Pied plat souple depuis l'enfance",
+      "Arthrose du médio-pied",
+      "Synostose du tarse",
+      "Syndrome du canal tarsien",
+      "Rhumatisme inflammatoire"
+     ],
+     "treatment": [
+      "Stades précoces : semelles de soutien de l'arche ou orthèse cheville-pied, et renforcement progressif du tibial postérieur ; perte de poids",
+      "Une botte pendant une courte période en cas de poussée aiguë",
+      "Chirurgie en cas d'échec ou de déformation raide : transfert tendineux, ostéotomies de réaxation, arthrodèse aux stades tardifs"
+     ],
+     "redflags": [
+      "Affaissement brutal de l'arche avec un claquement : rupture du tendon",
+      "Médio-pied chaud, rouge et gonflé chez un diabétique sans douleur : pied de Charcot"
+     ],
+     "prognosis": "La plupart des formes précoces évoluent bien avec semelles et exercices ; une fois la déformation raide, la chirurgie est en général nécessaire."
+    },
+    "case": "Une femme de 56 ans a mal le long de la face interne de la cheville droite depuis un an, et son pied droit paraît plus plat que le gauche. Vue de derrière, on voit plus d'orteils à côté du talon droit, et elle ne peut pas monter sur la pointe de ce seul pied."
+   },
+   "tests": [
+    "heel-raise",
+    "too-many-toes"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "ankle-drawer",
+   "tested": [
+    "Anterior talofibular ligament"
+   ],
+   "involved": [
+    "Calcaneofibular ligament"
+   ],
+   "marks": [
+    "Lateral malleolus"
+   ],
+   "frames": [
+    {},
+    {
+     "ankle.R/flex": -15
+    }
+   ],
+   "conditions": [
+    "lateral-sprain"
+   ],
+   "view": [
+    -0.9,
+    0.25,
+    0.35
+   ],
+   "refs": [
+    "van Dijk CN et al. Physical examination is sufficient for the diagnosis of sprained ankles. J Bone Joint Surg Br 1996;78:958-962",
+    "Croy T et al. Anterior talocrural joint laxity: diagnostic accuracy of the anterior drawer test of the ankle. J Orthop Sports Phys Ther 2013;43:911-919"
+   ],
+   "en": {
+    "name": "Anterior drawer test of the ankle",
+    "aka": "",
+    "purpose": "Anterior talofibular ligament",
+    "how": [
+     "Patient sitting or lying, knee slightly bent, ankle in about 10 to 20° of plantarflexion",
+     "One hand steadies the lower leg, the other cups the heel",
+     "The examiner draws the heel and foot forward under the tibia, comparing with the other ankle"
+    ],
+    "positive": "More forward glide than on the other side, a soft end point, sometimes a dimple in front of the lateral malleolus (suction sign)",
+    "notes": [
+     "Most accurate 4 to 5 days after the injury: with tenderness over the ATFL and bruising, it detects a ligament tear well",
+     "The model does not show the talus gliding forward: only the position"
+    ]
+   },
+   "fr": {
+    "name": "Tiroir antérieur de la cheville",
+    "aka": "",
+    "purpose": "Ligament talo-fibulaire antérieur",
+    "how": [
+     "Patient assis ou allongé, genou légèrement fléchi, cheville en flexion plantaire de 10 à 20° environ",
+     "Une main stabilise le bas de la jambe, l'autre empaume le talon",
+     "L'examinateur tire le talon et le pied vers l'avant sous le tibia, en comparant avec l'autre cheville"
+    ],
+    "positive": "Plus de translation antérieure que de l'autre côté, un arrêt mou, parfois une dépression en avant de la malléole latérale (signe de la ventouse)",
+    "notes": [
+     "Plus fiable 4 à 5 jours après l'accident : avec la douleur à la palpation du LTFA et l'ecchymose, il dépiste bien une rupture ligamentaire",
+     "Le modèle ne montre pas le glissement antérieur du talus : seulement la position"
+    ]
+   }
+  },
+  {
+   "id": "talar-tilt",
+   "tested": [
+    "Calcaneofibular ligament"
+   ],
+   "involved": [
+    "Anterior talofibular ligament"
+   ],
+   "marks": [
+    "Lateral malleolus"
+   ],
+   "frames": [
+    {},
+    {
+     "ankle.R/inv": 30
+    }
+   ],
+   "conditions": [
+    "lateral-sprain"
+   ],
+   "view": [
+    -0.75,
+    0.2,
+    0.6
+   ],
+   "refs": [
+    "Hertel J et al. Talocrural and subtalar joint instability after lateral ankle sprain. Med Sci Sports Exerc 1999;31:1501-1508",
+    "Vuurberg G et al. Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline. Br J Sports Med 2018;52:956"
+   ],
+   "en": {
+    "name": "Talar tilt test",
+    "aka": "Inversion stress test",
+    "purpose": "Calcaneofibular ligament (and anterior talofibular ligament)",
+    "how": [
+     "Patient lying or sitting, ankle in neutral (foot at right angles to the leg) to test the calcaneofibular ligament",
+     "One hand steadies the lower leg, the other holds the heel",
+     "The examiner tilts the heel and talus into inversion, comparing with the other side; in plantarflexion it stresses the ATFL more"
+    ],
+    "positive": "More inversion than on the other side, a soft end point, pain over the lateral ligaments",
+    "notes": [
+     "Less reliable than the anterior drawer; stress X-rays are rarely needed",
+     "The model turns the whole foot inward (inversion)"
+    ]
+   },
+   "fr": {
+    "name": "Test du bâillement latéral",
+    "aka": "Talar tilt test, varus forcé de la cheville",
+    "purpose": "Ligament calcanéo-fibulaire (et ligament talo-fibulaire antérieur)",
+    "how": [
+     "Patient allongé ou assis, cheville en position neutre (pied à angle droit) pour tester le ligament calcanéo-fibulaire",
+     "Une main stabilise le bas de la jambe, l'autre tient le talon",
+     "L'examinateur bascule le talon et le talus en inversion, en comparant avec l'autre côté ; en flexion plantaire, il sollicite davantage le LTFA"
+    ],
+    "positive": "Plus d'inversion que de l'autre côté, un arrêt mou, une douleur sur les ligaments latéraux",
+    "notes": [
+     "Moins fiable que le tiroir antérieur ; les radiographies dynamiques sont rarement utiles",
+     "Le modèle tourne tout le pied en dedans (inversion)"
+    ]
+   }
+  },
+  {
+   "id": "squeeze-test",
+   "tested": [
+    "Interosseous membrane of leg",
+    "Anterior tibiofibular ligament"
+   ],
+   "involved": [
+    "Posterior tibiofibular ligament"
+   ],
+   "marks": [],
+   "frames": [
+    {},
+    {
+     "hip.R/flex": 60,
+     "knee.R/flex": 90
+    }
+   ],
+   "conditions": [
+    "high-sprain",
+    "ankle-fracture"
+   ],
+   "view": [
+    -0.75,
+    0.25,
+    0.6
+   ],
+   "refs": [
+    "Hopkinson WJ et al. Syndesmosis sprains of the ankle. Foot Ankle 1990;10:325-330",
+    "Sman AD et al. Diagnostic accuracy of clinical tests for diagnosis of ankle syndesmosis injury: a systematic review. Br J Sports Med 2013;47:620-628"
+   ],
+   "en": {
+    "name": "Squeeze test",
+    "aka": "Hopkinson squeeze test",
+    "purpose": "Syndesmosis (distal tibiofibular ligaments)",
+    "how": [
+     "Patient sitting with the knee bent and the leg relaxed",
+     "The examiner squeezes the fibula against the tibia at mid-calf",
+     "Then a little lower, then a little higher"
+    ],
+    "positive": "Pain down at the ankle, over the syndesmosis, not where the calf is squeezed",
+    "notes": [
+     "Specific but not very sensitive: a negative test does not rule out a syndesmosis injury",
+     "Pain at the squeezed spot itself: think of a fibular fracture"
+    ]
+   },
+   "fr": {
+    "name": "Squeeze test",
+    "aka": "Test de compression de Hopkinson",
+    "purpose": "Syndesmose (ligaments tibio-fibulaires inférieurs)",
+    "how": [
+     "Patient assis, genou fléchi et jambe détendue",
+     "L'examinateur comprime la fibula contre le tibia à mi-mollet",
+     "Puis un peu plus bas, puis un peu plus haut"
+    ],
+    "positive": "Douleur en bas, à la cheville, sur la syndesmose, et non là où le mollet est comprimé",
+    "notes": [
+     "Spécifique mais peu sensible : un test négatif n'élimine pas une lésion de la syndesmose",
+     "Douleur à l'endroit même de la compression : penser à une fracture de la fibula"
+    ]
+   }
+  },
+  {
+   "id": "external-rotation",
+   "tested": [
+    "Anterior tibiofibular ligament"
+   ],
+   "involved": [
+    "Tibiocalcaneal ligament",
+    "Tibionavicular ligament",
+    "Posterior tibiotalar ligament"
+   ],
+   "marks": [
+    "Medial malleolus"
+   ],
+   "frames": [
+    {
+     "hip.R/flex": 60,
+     "knee.R/flex": 90
+    },
+    {
+     "hip.R/flex": 60,
+     "knee.R/flex": 90,
+     "ankle.R/flex": 12
+    }
+   ],
+   "conditions": [
+    "high-sprain"
+   ],
+   "view": [
+    -0.55,
+    0.3,
+    0.78
+   ],
+   "refs": [
+    "Kleiger B. The mechanism of ankle injuries. J Bone Joint Surg Am 1956;38:59-70",
+    "Sman AD et al. Diagnostic accuracy of clinical tests for diagnosis of ankle syndesmosis injury: a systematic review. Br J Sports Med 2013;47:620-628"
+   ],
+   "en": {
+    "name": "External rotation test",
+    "aka": "Kleiger test",
+    "purpose": "Syndesmosis; deltoid ligament",
+    "how": [
+     "Patient sitting, knee bent at 90°, leg hanging",
+     "One hand steadies the lower leg, the other holds the foot in neutral or slight dorsiflexion",
+     "The examiner turns the foot outward under the leg"
+    ],
+    "positive": "Pain at the front of the ankle above the joint (syndesmosis); pain on the inner side points to the deltoid ligament",
+    "notes": [
+     "Of the syndesmosis tests, it is among the more useful, together with tenderness over the anterior tibiofibular ligament",
+     "The model cannot turn the foot outward under the leg: only the position"
+    ]
+   },
+   "fr": {
+    "name": "Test de rotation externe",
+    "aka": "Test de Kleiger",
+    "purpose": "Syndesmose ; ligament deltoïdien",
+    "how": [
+     "Patient assis, genou fléchi à 90°, jambe pendante",
+     "Une main stabilise le bas de la jambe, l'autre tient le pied en position neutre ou en légère flexion dorsale",
+     "L'examinateur tourne le pied en dehors sous la jambe"
+    ],
+    "positive": "Douleur à l'avant de la cheville au-dessus de l'interligne (syndesmose) ; une douleur interne oriente vers le ligament deltoïdien",
+    "notes": [
+     "Parmi les tests de la syndesmose, l'un des plus utiles, avec la douleur à la palpation du ligament tibio-fibulaire antérieur",
+     "Le modèle ne peut pas tourner le pied en dehors sous la jambe : seulement la position"
+    ]
+   }
+  },
+  {
+   "id": "thompson",
+   "tested": [
+    "Calcaneal tendon"
+   ],
+   "involved": [
+    "Soleus",
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius"
+   ],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "frames": [
+    {
+     "knee.R/flex": 90
+    },
+    {
+     "knee.R/flex": 90,
+     "ankle.R/flex": -25
+    }
+   ],
+   "conditions": [
+    "achilles-rupture"
+   ],
+   "view": [
+    -0.75,
+    0.2,
+    -0.6
+   ],
+   "refs": [
+    "Thompson TC, Doherty JH. Spontaneous rupture of tendon of Achilles: a new clinical diagnostic test. J Trauma 1962;2:126-129",
+    "Maffulli N. The clinical diagnosis of subcutaneous tear of the Achilles tendon: a prospective study in 174 patients. Am J Sports Med 1998;26:266-270"
+   ],
+   "en": {
+    "name": "Thompson test",
+    "aka": "Simmonds test, calf squeeze test",
+    "purpose": "Achilles tendon (complete rupture)",
+    "how": [
+     "Patient lying face down with the feet over the end of the couch, or kneeling on a chair",
+     "The examiner squeezes the calf muscles",
+     "And watches the foot, comparing with the other side"
+    ],
+    "positive": "The foot does not point down (no plantarflexion) when the calf is squeezed: complete rupture",
+    "notes": [
+     "Very sensitive and specific for a complete rupture",
+     "The model shows the normal response: squeezing the calf points the foot"
+    ]
+   },
+   "fr": {
+    "name": "Test de Thompson",
+    "aka": "Test de Simmonds, test de la pression du mollet",
+    "purpose": "Tendon d'Achille (rupture complète)",
+    "how": [
+     "Patient à plat ventre, pieds dépassant du bout de la table, ou à genoux sur une chaise",
+     "L'examinateur presse les muscles du mollet",
+     "Et observe le pied, en comparant avec l'autre côté"
+    ],
+    "positive": "Le pied ne se pointe pas (pas de flexion plantaire) quand on presse le mollet : rupture complète",
+    "notes": [
+     "Très sensible et très spécifique d'une rupture complète",
+     "Le modèle montre la réponse normale : presser le mollet fait pointer le pied"
+    ]
+   }
+  },
+  {
+   "id": "matles",
+   "tested": [
+    "Calcaneal tendon"
+   ],
+   "involved": [],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "frames": [
+    {
+     "ankle.R/flex": -15
+    },
+    {
+     "knee.R/flex": 90,
+     "ankle.R/flex": -15
+    }
+   ],
+   "conditions": [
+    "achilles-rupture"
+   ],
+   "view": [
+    -0.95,
+    0.2,
+    0.1
+   ],
+   "refs": [
+    "Matles AL. Rupture of the tendo Achilles: another diagnostic sign. Bull Hosp Joint Dis 1975;36:48-51",
+    "Maffulli N. The clinical diagnosis of subcutaneous tear of the Achilles tendon: a prospective study in 174 patients. Am J Sports Med 1998;26:266-270"
+   ],
+   "en": {
+    "name": "Matles test",
+    "aka": "",
+    "purpose": "Achilles tendon (complete rupture)",
+    "how": [
+     "Patient lying face down, feet over the end of the couch",
+     "The patient bends both knees to 90°",
+     "The examiner looks at the resting angle of each foot"
+    ],
+    "positive": "The foot on the injured side falls to neutral or into dorsiflexion, while the healthy foot stays slightly pointed",
+    "notes": [
+     "Simple and sensitive; use it with the Thompson test and feeling for a gap",
+     "The model shows the normal foot, which stays slightly pointed"
+    ]
+   },
+   "fr": {
+    "name": "Test de Matles",
+    "aka": "",
+    "purpose": "Tendon d'Achille (rupture complète)",
+    "how": [
+     "Patient à plat ventre, pieds dépassant du bout de la table",
+     "Le patient fléchit les deux genoux à 90°",
+     "L'examinateur regarde l'angle de repos de chaque pied"
+    ],
+    "positive": "Le pied du côté blessé tombe en position neutre ou en flexion dorsale, alors que le pied sain reste légèrement en flexion plantaire",
+    "notes": [
+     "Simple et sensible ; à associer au test de Thompson et à la palpation d'une encoche",
+     "Le modèle montre le pied normal, qui reste légèrement pointé"
+    ]
+   }
+  },
+  {
+   "id": "heel-raise",
+   "tested": [
+    "Tibialis posterior"
+   ],
+   "involved": [
+    "Calcaneal tendon",
+    "Soleus"
+   ],
+   "marks": [
+    "Medial malleolus"
+   ],
+   "frames": [
+    {},
+    {
+     "ankle.R/flex": -35,
+     "ankle.R/inv": 12
+    }
+   ],
+   "conditions": [
+    "ptt-dysfunction",
+    "achilles-tendinopathy"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "refs": [
+    "Johnson KA, Strom DE. Tibialis posterior tendon dysfunction. Clin Orthop Relat Res 1989;239:196-206",
+    "Hébert-Losier K et al. Updated reliability and normative values for the standing heel-rise test in healthy adults. Physiotherapy 2017;103:446-452"
+   ],
+   "en": {
+    "name": "Single-leg heel raise",
+    "aka": "Heel-rise test",
+    "purpose": "Tibialis posterior; calf and Achilles tendon endurance",
+    "how": [
+     "Patient stands on one leg, fingertips on a wall for balance",
+     "Rises as high as possible onto the toes, then lowers, at a steady pace",
+     "The examiner watches the heel from behind and counts the repetitions"
+    ],
+    "positive": "Cannot rise, or the heel does not swing inward as it rises (tibialis posterior dysfunction); far fewer repetitions or pain than on the other side (Achilles tendinopathy, calf weakness)",
+    "notes": [
+     "Healthy adults usually manage about 20 to 30 repetitions",
+     "The model raises the foot in the air: the heel turns inward as it points"
+    ]
+   },
+   "fr": {
+    "name": "Montée sur pointe unipodale",
+    "aka": "Heel-rise test",
+    "purpose": "Tibial postérieur ; endurance du mollet et du tendon d'Achille",
+    "how": [
+     "Patient debout sur une jambe, le bout des doigts contre un mur pour l'équilibre",
+     "Il monte le plus haut possible sur la pointe, puis redescend, à rythme régulier",
+     "L'examinateur regarde le talon de derrière et compte les répétitions"
+    ],
+    "positive": "Impossible de monter, ou le talon ne bascule pas en dedans en montant (dysfonction du tibial postérieur) ; beaucoup moins de répétitions ou une douleur par rapport à l'autre côté (tendinopathie d'Achille, faiblesse du mollet)",
+    "notes": [
+     "Un adulte sain en réalise en général 20 à 30",
+     "Le modèle lève le pied en l'air : le talon tourne en dedans quand il se pointe"
+    ]
+   }
+  },
+  {
+   "id": "too-many-toes",
+   "tested": [
+    "Tibialis posterior"
+   ],
+   "involved": [
+    "Plantar calcaneonavicular ligament"
+   ],
+   "marks": [
+    "Calcaneal tuberosity"
+   ],
+   "frames": [
+    {},
+    {
+     "ankle.R/inv": -18
+    }
+   ],
+   "conditions": [
+    "ptt-dysfunction"
+   ],
+   "view": [
+    0.08,
+    0.3,
+    -0.95
+   ],
+   "refs": [
+    "Johnson KA, Strom DE. Tibialis posterior tendon dysfunction. Clin Orthop Relat Res 1989;239:196-206"
+   ],
+   "en": {
+    "name": "Too-many-toes sign",
+    "aka": "",
+    "purpose": "Tibialis posterior; flatfoot",
+    "how": [
+     "Patient standing barefoot, relaxed, weight on both feet",
+     "The examiner looks at both feet from behind",
+     "And counts the toes visible beside each heel"
+    ],
+    "positive": "More toes show beside the heel on the affected side: the heel has rolled out and the forefoot turned out",
+    "notes": [
+     "Compare sides: a flat foot from childhood may show it on both sides",
+     "The model shows the heel rolling out (eversion)"
+    ]
+   },
+   "fr": {
+    "name": "Signe des « trop d'orteils »",
+    "aka": "Too many toes sign",
+    "purpose": "Tibial postérieur ; pied plat",
+    "how": [
+     "Patient debout pieds nus, détendu, en appui sur les deux pieds",
+     "L'examinateur regarde les deux pieds de derrière",
+     "Et compte les orteils visibles à côté de chaque talon"
+    ],
+    "positive": "On voit plus d'orteils à côté du talon du côté atteint : le talon a basculé en dehors et l'avant-pied s'est tourné en dehors",
+    "notes": [
+     "Comparer les côtés : un pied plat depuis l'enfance peut le montrer des deux côtés",
+     "Le modèle montre le talon qui bascule en dehors (éversion)"
+    ]
+   }
+  },
+  {
+   "id": "ottawa",
+   "tested": [],
+   "involved": [],
+   "marks": [
+    "Lateral malleolus",
+    "Medial malleolus",
+    "Tuberosity of fifth metatarsal",
+    "Tuberosity of navicular"
+   ],
+   "frames": [
+    {}
+   ],
+   "conditions": [
+    "ankle-fracture",
+    "lateral-sprain",
+    "high-sprain"
+   ],
+   "view": [
+    0.05,
+    0.45,
+    0.9
+   ],
+   "refs": [
+    "Stiell IG et al. Decision rules for the use of radiography in acute ankle injuries: refinement and prospective validation. JAMA 1993;269:1127-1132",
+    "Bachmann LM et al. Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review. BMJ 2003;326:417"
+   ],
+   "en": {
+    "name": "Ottawa ankle rules",
+    "aka": "",
+    "purpose": "Who needs an X-ray after an ankle injury",
+    "how": [
+     "Press along the back edge and tip of the lower 6 cm of the lateral malleolus, then of the medial malleolus",
+     "Press on the base of the fifth metatarsal and on the navicular",
+     "Ask the patient to take 4 steps (limping is fine)"
+    ],
+    "positive": "Ankle X-ray if there is malleolar pain and tenderness at either malleolus, or the patient cannot take 4 steps both right after the injury and when examined; foot X-ray likewise for the fifth metatarsal and the navicular",
+    "notes": [
+     "Almost 100% sensitive: a negative rule safely avoids an X-ray, and they cut ankle X-rays by about a third",
+     "Not reliable with intoxication, head injury, numbness or other painful injuries"
+    ]
+   },
+   "fr": {
+    "name": "Règles d'Ottawa de la cheville",
+    "aka": "",
+    "purpose": "Qui a besoin d'une radiographie après un traumatisme de la cheville",
+    "how": [
+     "Palper le bord postérieur et la pointe des 6 cm inférieurs de la malléole latérale, puis de la malléole médiale",
+     "Palper la base du cinquième métatarsien et l'os naviculaire",
+     "Demander au patient de faire 4 pas (une boiterie est acceptée)"
+    ],
+    "positive": "Radiographie de la cheville s'il y a une douleur malléolaire et une douleur à la palpation d'une malléole, ou si le patient ne peut pas faire 4 pas juste après l'accident et à l'examen ; radiographie du pied de même pour le cinquième métatarsien et l'os naviculaire",
+    "notes": [
+     "Sensibilité proche de 100 % : une règle négative évite sans risque la radiographie, et elles réduisent d'environ un tiers les radiographies de cheville",
+     "Non fiables en cas d'intoxication, de traumatisme crânien, d'engourdissement ou d'autres lésions douloureuses"
+    ]
+   }
+  }
+ ]
+}

@@ -342,6 +342,16 @@ def compute(parts: list[Part]) -> dict | None:
         an = 0.5 * (mm + lm)
         pivots[f"foot.{s}"] = an
         an_axis = _signed(lm - mm, fwd, up)
+        # ---- inversion / eversion: the whole foot turns about an oblique axis, the foot's
+        # long axis tilted up and in like the subtalar axis (gentler: inversion with a little
+        # adduction, the way an ankle rolls in a sprain)
+        cal, met = get(f"{side} calcaneus"), get(f"{side} second metatarsal bone")
+        foot_fwd = fwd
+        if cal is not None and met is not None:
+            foot_fwd = met[np.argmax(met[:, 2])] - cal[np.argmin(cal[:, 2])]
+            foot_fwd[1] = 0
+            foot_fwd = _unit(foot_fwd)
+        inv_axis = _signed(_unit(foot_fwd + 0.45 * up - 0.2 * lat), down, -lat)   # the sole turns inward
 
         hum_axis = _unit(el - gh)
         fem_axis = _unit(kn - hip)
@@ -377,7 +387,8 @@ def compute(parts: list[Part]) -> dict | None:
             {"id": f"knee.{s}", "label": f"{side_label} knee", "seg": SEG[f"leg.{s}"],
              "dofs": [{"id": "flex", "label": "Flexion", "axis": kn_axis, "min": 0, "max": 140}]},
             {"id": f"ankle.{s}", "label": f"{side_label} ankle", "seg": SEG[f"foot.{s}"],
-             "dofs": [{"id": "flex", "label": "Plantarflexion / Dorsiflexion", "axis": an_axis, "min": -50, "max": 20}]},
+             "dofs": [{"id": "flex", "label": "Plantarflexion / Dorsiflexion", "axis": an_axis, "min": -50, "max": 20},
+                      {"id": "inv", "label": "Eversion / Inversion", "axis": inv_axis, "min": -20, "max": 35}]},
         ]
     for j in joints:
         for d in j["dofs"]:

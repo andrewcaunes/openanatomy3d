@@ -47,6 +47,7 @@ L = [
     ("Sustentaculum tali", "Calcaneus", (0.45, 1), (-1, 0.3, 0.3), "y", 1.0),
     ("Tuberosity of fifth metatarsal", "Fifth metatarsal bone", (0, 0.25), (1, 0, -0.5), "front", 1.0),
     ("Head of talus", "Talus", (0, 1), (-0.3, 0, 1), "y", 1.2),
+    ("Tuberosity of navicular", "Navicular bone of foot", (0, 1), (-1, -0.3, -0.2), "y", 1.0),
     # humerus
     ("Head of humerus", "Humerus", (0.88, 1), (-0.8, 0.6, -0.3), "y", 2.0),
     ("Greater tubercle", "Humerus", (0.85, 1), (1, 0.3, 0.2), "y", 1.6),

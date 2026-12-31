@@ -12,7 +12,7 @@ export interface Fact {
   /** bone group names (exactly as in groups.json skeletal / connective lists) this attachment is on, for 3D highlighting; [] for actions / when none applies (fascia, skin) */
   bones?: string[];
   /** for actions only: the rig movement that demonstrates it, if one exists (see below) */
-  move?: { joint: 'shoulder' | 'elbow' | 'wrist' | 'hip' | 'knee' | 'ankle'; dof: 'abd' | 'flex' | 'rot' | 'dev'; angle: number };
+  move?: { joint: 'shoulder' | 'elbow' | 'wrist' | 'hip' | 'knee' | 'ankle'; dof: 'abd' | 'flex' | 'rot' | 'dev' | 'inv'; angle: number };
 }
 export interface MuscleFacts {
   name: string;            // textbook muscle name, e.g. "Biceps brachii"
@@ -125,8 +125,8 @@ const KN_FLEX = (label = 'Flexion of the knee (leg)', angle = 90) => ac(label, '
 const KN_EXT = (label = 'Extension of the knee (leg)') => ac(label, 'knee exten | leg exten');
 const DORSI = (label = 'Dorsiflexion of the ankle') => ac(label, 'dorsi flex | dorsal flex | ankle exten', mv('ankle', 'flex', 15));
 const PLANTAR = (label = 'Plantarflexion of the ankle') => ac(label, 'plantar flex', mv('ankle', 'flex', -40));
-const EVERT = (label = 'Eversion of the foot') => ac(label, 'ever');
-const INVERT = (label = 'Inversion of the foot') => ac(label, 'inver');
+const EVERT = (label = 'Eversion of the foot') => ac(label, 'ever', mv('ankle', 'inv', -20));
+const INVERT = (label = 'Inversion of the foot') => ac(label, 'inver', mv('ankle', 'inv', 30));
 
 // Shared attachment facts -----------------------------------------------------
 const PES = at('Superior part of the medial surface of the tibia (pes anserinus)', 'pes | anserin | medial surface tibia | medial side tibia | superomedial tibia', ['Tibia']);
