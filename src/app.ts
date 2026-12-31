@@ -7,6 +7,7 @@ import { h } from './ui/dom';
 import { icon } from './ui/icons';
 import { wikiSummary } from './ui/wiki';
 import { checkGraphics } from './ui/problems';
+import { LANG, LANGS, loadNames, namesFr, setLang, t, tf, tn, type Lang } from './i18n';
 
 /** a phone (touch, small screen): its graphics chip cannot draw the whole human body smoothly, so it
  * starts with the muscles and the skeleton; the other systems load when shown from the Layers list */
@@ -34,7 +35,7 @@ const OPAQUE = 255;
 function muscleLabel(v: number) {
   let best = MUSCLE_PRESETS[0];
   for (const p of MUSCLE_PRESETS) if (Math.abs(p[1] - v) < Math.abs(best[1] - v)) best = p;
-  return best[0];
+  return t(best[0]);
 }
 
 interface HashState {
@@ -103,30 +104,30 @@ export class App {
   // dom
   private el = {
     models: h('div.models'),
-    modelPick: h('select.model-pick.only-mobile', { title: 'Model', 'aria-label': 'Model' }) as HTMLSelectElement,
+    modelPick: h('select.model-pick.only-mobile', { title: t('Model'), 'aria-label': t('Model') }) as HTMLSelectElement,
     layers: h('div.layers'),
-    search: h('input', { type: 'search', placeholder: 'Search structures…  ( / )', spellcheck: false }) as HTMLInputElement,
+    search: h('input', { type: 'search', placeholder: t('Search structures…  ( / )'), spellcheck: false }) as HTMLInputElement,
     results: h('div.results', { style: { display: 'none' } }),
     stage: h('main.stage'),
     info: h('div.overlay.info', { style: { display: 'none' } }),
     tooltip: h('div.tooltip'),
-    loading: h('div.overlay.loading', {}, h('div', {}, 'Loading…'), h('div.bar', {}, h('div'))),
+    loading: h('div.overlay.loading', {}, h('div', {}, t('Loading…')), h('div.bar', {}, h('div'))),
     stats: h('div.overlay.stats'),
     musclePanel: h('div.overlay.muscle-panel', { style: { display: 'none' } }),
     muscleSlider: h('input', { type: 'range', min: -0.5, max: 1.5, step: 0.01, value: 0 }) as HTMLInputElement,
     muscleVal: h('span.val'),
     presets: h('div.presets'),
     posePanel: h('div.pose', { style: { display: 'none' } }),
-    explode: h('input', { type: 'range', min: 0, max: 1.2, step: 0.01, value: 0, title: 'Explode' }) as HTMLInputElement,
-    clipAxis: h('select', { title: 'Cross-section' }, h('option', { value: '' }, 'No section'), h('option', { value: 'x' }, 'Sagittal'), h('option', { value: 'z' }, 'Coronal'), h('option', { value: 'y' }, 'Transverse')) as HTMLSelectElement,
-    clipPos: h('input', { type: 'range', min: 0, max: 1, step: 0.002, value: 0.5, title: 'Section position', disabled: true }) as HTMLInputElement,
-    clipFlip: h('button.icon-btn', { title: 'Flip section side', 'aria-label': 'Flip section side' }, icon('flip', 17)),
+    explode: h('input', { type: 'range', min: 0, max: 1.2, step: 0.01, value: 0, title: t('Explode') }) as HTMLInputElement,
+    clipAxis: h('select', { title: t('Cross-section') }, h('option', { value: '' }, t('No section')), h('option', { value: 'x' }, t('Sagittal')), h('option', { value: 'z' }, t('Coronal')), h('option', { value: 'y' }, t('Transverse'))) as HTMLSelectElement,
+    clipPos: h('input', { type: 'range', min: 0, max: 1, step: 0.002, value: 0.5, title: t('Section position'), disabled: true }) as HTMLInputElement,
+    clipFlip: h('button.icon-btn', { title: t('Flip section side'), 'aria-label': t('Flip section side') }, icon('flip', 17)),
     clipBox: h('span.tl.clip'),
-    peelBtn: h('button.icon-btn', { title: 'Peel mode: a click hides the structure under it (or Alt+click)' }, icon('scissors', 17), h('span.t', {}, 'Peel')),
+    peelBtn: h('button.icon-btn', { title: t('Peel mode: a click hides the structure under it (or Alt+click)') }, icon('scissors', 17), h('span.t', {}, t('Peel'))),
     help: h('div.modal'),
     bodySum: h('span.sum'),
-    bodyTitle: h('span.ttl', {}, 'Body & pose'),
-    installBtn: h('button.icon-btn.install', { style: { display: 'none' }, title: 'Install the app on this device (works offline afterwards)' }, icon('install', 17), h('span', {}, 'Install')),
+    bodyTitle: h('span.ttl', {}, t('Body & pose')),
+    installBtn: h('button.icon-btn.install', { style: { display: 'none' }, title: t('Install the app on this device (works offline afterwards)') }, icon('install', 17), h('span', {}, t('Install'))),
   };
 
   constructor(root: HTMLElement) {
@@ -134,14 +135,15 @@ export class App {
     const header = h(
       'header',
       {},
-      h('button.icon-btn.only-mobile.side-btn', { onclick: () => document.body.classList.toggle('side-open'), title: 'Layers & search', 'aria-label': 'Layers and search' }, icon('layers', 20)),
+      h('button.icon-btn.only-mobile.side-btn', { onclick: () => document.body.classList.toggle('side-open'), title: t('Layers & search'), 'aria-label': t('Layers and search') }, icon('layers', 20)),
       h('div.brand', {}, 'OpenAnatomy', h('span', {}, '3D')),
       el.models,
       el.modelPick,
       h('div.spacer'),
       el.installBtn,
-      h('button.quiz-btn', { onclick: () => this.quiz.toggle(), title: 'Quiz yourself: name, pick or find structures (Q)' }, icon('cap', 19), h('span', {}, 'Quiz')),
-      h('button.icon-btn.round', { onclick: () => this.showHelp(), title: 'Help, controls & credits', 'aria-label': 'Help' }, icon('help', 19)),
+      h('button.quiz-btn', { onclick: () => this.quiz.toggle(), title: t('Quiz yourself: name, pick or find structures (Q)') }, icon('cap', 19), h('span', {}, t('Quiz'))),
+      langPick(),
+      h('button.icon-btn.round', { onclick: () => this.showHelp(), title: t('Help, controls & credits'), 'aria-label': t('Help') }, icon('help', 19)),
     );
     const side = h('aside.side', {}, h('div.search', {}, el.search, el.results), el.layers);
     const scrim = h('div.scrim.only-mobile', { onclick: () => document.body.classList.remove('side-open') });
@@ -149,7 +151,7 @@ export class App {
     // body panel: muscularity + pose, collapsible to its title bar
     const head = h(
       'button.panel-head',
-      { onclick: () => this.setBodyOpen(!this.bodyOpen), title: 'Show / hide the body & pose controls', 'aria-expanded': String(this.bodyOpen) },
+      { onclick: () => this.setBodyOpen(!this.bodyOpen), title: t('Show / hide the body & pose controls'), 'aria-expanded': String(this.bodyOpen) },
       icon('body', 18),
       el.bodyTitle,
       el.bodySum,
@@ -160,21 +162,21 @@ export class App {
       h(
         'div.panel-body',
         {},
-        h('div.sec', {}, h('div.sec-t', {}, h('span', {}, 'Muscularity'), el.muscleVal), el.muscleSlider, el.presets),
+        h('div.sec', {}, h('div.sec-t', {}, h('span', {}, t('Muscularity')), el.muscleVal), el.muscleSlider, el.presets),
         el.posePanel,
       ),
     );
     for (const [name, v] of MUSCLE_PRESETS)
-      el.presets.append(h('button', { onclick: () => this.setMuscularity(v, true), 'data-v': v }, name));
+      el.presets.append(h('button', { onclick: () => this.setMuscularity(v, true), 'data-v': v }, t(name)));
     el.muscleSlider.addEventListener('input', () => this.setMuscularity(Number(el.muscleSlider.value)));
     this.setBodyOpen(this.bodyOpen);
     // toolbar
-    const views: [string, ViewName, string][] = [['Front', 'front', '1'], ['Back', 'back', '2'], ['Left side', 'left', '3'], ['Right side', 'right', '4'], ['Top', 'top', '5'], ['Bottom', 'bottom', '6']];
+    const views: [string, ViewName, string][] = [[t('Front'), 'front', '1'], [t('Back'), 'back', '2'], [t('Left side'), 'left', '3'], [t('Right side'), 'right', '4'], [t('Top'), 'top', '5'], [t('Bottom'), 'bottom', '6']];
     const viewMenu = h('div.menu', { role: 'menu' }, ...views.map(([label, v, key]) => h('button', { role: 'menuitem', onclick: () => (this.viewer.setView(v), viewWrap.classList.remove('open')) }, label, h('kbd', {}, key))));
     const viewWrap = h(
       'div.menu-wrap',
       {},
-      h('button.icon-btn', { onclick: (e: Event) => (e.stopPropagation(), viewWrap.classList.toggle('open')), title: 'Camera views (1–6; double-click the background: front)', 'aria-haspopup': 'menu' }, icon('cube', 17), h('span.t', {}, 'View'), icon('chevron', 13)),
+      h('button.icon-btn', { onclick: (e: Event) => (e.stopPropagation(), viewWrap.classList.toggle('open')), title: t('Camera views (1–6; double-click the background: front)'), 'aria-haspopup': 'menu' }, icon('cube', 17), h('span.t', {}, t('View')), icon('chevron', 13)),
       viewMenu,
     );
     document.addEventListener('pointerdown', (e) => {
@@ -186,16 +188,16 @@ export class App {
       {},
       viewWrap,
       h('div.sep'),
-      h('label.tl', { title: 'Explode: spread the structures apart' }, icon('explode', 17), h('span.t', {}, 'Explode'), el.explode),
+      h('label.tl', { title: t('Explode: spread the structures apart') }, icon('explode', 17), h('span.t', {}, t('Explode')), el.explode),
       h('div.sep'),
       el.clipBox,
       h('div.sep'),
       el.peelBtn,
-      h('button.icon-btn', { onclick: () => this.xray(), title: 'X-ray: make every visible structure see-through (X)' }, icon('xray', 17), h('span.t', {}, 'X-ray')),
+      h('button.icon-btn', { onclick: () => this.xray(), title: t('X-ray: make every visible structure see-through (X)') }, icon('xray', 17), h('span.t', {}, t('X-ray'))),
       h('div.sep'),
-      h('button.icon-btn', { onclick: () => this.undo(), title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo' }, icon('undo', 17)),
-      h('button.icon-btn', { onclick: () => this.reset(), title: 'Show everything & reset (Shift+H)', 'aria-label': 'Reset' }, icon('reset', 17)),
-      h('button.icon-btn', { onclick: () => this.screenshot(), title: 'Save a screenshot', 'aria-label': 'Save a screenshot' }, icon('camera', 17)),
+      h('button.icon-btn', { onclick: () => this.undo(), title: t('Undo (Ctrl+Z)'), 'aria-label': t('Undo') }, icon('undo', 17)),
+      h('button.icon-btn', { onclick: () => this.reset(), title: t('Show everything & reset (Shift+H)'), 'aria-label': t('Reset') }, icon('reset', 17)),
+      h('button.icon-btn', { onclick: () => this.screenshot(), title: t('Save a screenshot'), 'aria-label': t('Save a screenshot') }, icon('camera', 17)),
     );
     el.stage.append(el.musclePanel, toolbar, el.info, el.tooltip, el.loading, el.stats);
     root.append(header, side, scrim, el.stage, el.help);
@@ -283,7 +285,7 @@ export class App {
     const whole = mf.parts.length > 1;
     const allIds = whole ? m.parts.map((x, i) => (x.sys === 'muscular' && mf.parts.some((g) => g.toLowerCase() === x.group.toLowerCase()) && (!side || !x.side || x.side === side) ? i : -1)).filter((i) => i >= 0) : [];
     let shown = !!this.boneShow;
-    const showBtn = h('button.mini', { class: shown ? 'on' : '' }, 'Show on the bones');
+    const showBtn = h('button.mini', { class: shown ? 'on' : '' }, t('Show on the bones'));
     const bonesOf = (facts: Fact[]) => {
       const names = new Set(facts.flatMap((f) => f.bones ?? []).map((b) => b.toLowerCase()));
       return m.parts.map((x, i) => ((x.sys === 'skeletal' || x.sys === 'connective') && names.has(x.group.toLowerCase()) && (!x.side || !side || x.side === side) ? i : -1)).filter((i) => i >= 0);
@@ -332,34 +334,34 @@ export class App {
         'div.mf-sec',
         {},
         h('div.mf-t', {}, color ? h('i', { style: { background: color } }) : null, title),
-        facts.map((f) => h('div.mf-l', {}, h('span', {}, f.label), playable && f.move ? h('button.play', { onclick: () => play(f), title: 'Play this movement' }, '▶') : null)),
+        facts.map((f) => h('div.mf-l', {}, h('span', {}, tf(f.label)), playable && f.move ? h('button.play', { onclick: () => play(f), title: t('Play this movement') }, '▶') : null)),
       );
     return h(
       'div.mfacts',
       {},
-      whole ? h('div.mf-whole', {}, `Part of the ${mf.name.toLowerCase()}`, ids.length < allIds.length ? h('button.mini', { onclick: () => this.select(allIds) }, 'Select whole muscle') : null) : null,
-      list('Origin', mf.origin, ORIGIN_C),
-      list('Insertion', mf.insertion, INSERTION_C),
+      whole ? h('div.mf-whole', {}, t('Part of the {muscle}', { muscle: LANG === 'en' ? mf.name.toLowerCase() : tn(mf.name) }), ids.length < allIds.length ? h('button.mini', { onclick: () => this.select(allIds) }, t('Select whole muscle')) : null) : null,
+      list(t('Origin'), mf.origin, ORIGIN_C),
+      list(t('Insertion'), mf.insertion, INSERTION_C),
       h('div.mf-btns', {}, showBtn),
-      list('Actions', mf.actions, undefined, true),
-      list('Nerve', mf.nerve),
+      list(t('Actions'), mf.actions, undefined, true),
+      list(t('Nerve'), mf.nerve),
     );
   }
 
   // ---------------------------------------------------------------------------------------------
   private async init() {
     try {
-      const r = await fetch(`${BASE}/models/index.json`);
+      const [r] = await Promise.all([fetch(`${BASE}/models/index.json`), loadNames(BASE)]);
       this.models = (await r.json()).models;
     } catch {
-      this.el.loading.firstChild!.textContent = 'No models found. Run `npm run models` (see README).';
+      this.el.loading.firstChild!.textContent = t('No models found. Run `npm run models` (see README).');
       return;
     }
-    for (const m of this.models) this.el.modelPick.append(h('option', { value: m.id }, `${m.icon} ${m.title}`));
+    for (const m of this.models) this.el.modelPick.append(h('option', { value: m.id }, `${m.icon} ${tn(m.title)}`));
     this.el.modelPick.addEventListener('change', () => this.loadModel(this.el.modelPick.value));
     for (const m of this.models)
       this.el.models.append(
-        h('button', { 'data-id': m.id, onclick: () => this.loadModel(m.id), title: `${m.title} · ${(m.triangles / 1e6).toFixed(1)}M triangles · ${(m.bytes / 1e6).toFixed(0)} MB download`, 'aria-label': m.title }, h('span.ico', {}, m.icon), h('span.mt', {}, m.title)),
+        h('button', { 'data-id': m.id, onclick: () => this.loadModel(m.id), title: t('{model} · {tri}M triangles · {mb} MB download', { model: tn(m.title), tri: num(m.triangles / 1e6, 1), mb: num(m.bytes / 1e6, 0) }), 'aria-label': tn(m.title) }, h('span.ico', {}, m.icon), h('span.mt', {}, tn(m.title))),
       );
     const st = readHash();
     await this.loadModel(st.model && this.models.some((m) => m.id === st.model) ? st.model : this.models[0].id, st);
@@ -371,7 +373,7 @@ export class App {
     for (const b of this.el.models.querySelectorAll('button')) b.classList.toggle('active', (b as HTMLElement).dataset.id === id);
     this.el.modelPick.value = id;
     this.el.loading.style.display = '';
-    this.el.loading.firstChild!.textContent = 'Loading…';
+    this.el.loading.firstChild!.textContent = t('Loading…');
     this.setProgress(0);
     this.el.info.style.display = 'none';
     // the bar follows the bytes: a phone can take a minute for the ~40 MB of the human body
@@ -384,10 +386,10 @@ export class App {
         all += size;
       }
       this.setProgress(all ? got / all : 0);
-      this.el.loading.firstChild!.textContent = `Loading the model… ${(got / 1e6).toFixed(1)} / ${(all / 1e6).toFixed(0)} MB`;
+      this.el.loading.firstChild!.textContent = t('Loading the model… {got} / {all} MB', { got: num(got / 1e6, 1), all: num(all / 1e6, 0) });
     };
     const heavy = (this.models.find((m) => m.id === id)?.triangles ?? 0) > 1.5e6;   // the human bodies, not the animals
-    const model = await AnatomyModel.load(`${BASE}/models/${id}`, onDownload, PHONE && heavy ? PHONE_LAYERS : undefined);
+    const [model] = await Promise.all([AnatomyModel.load(`${BASE}/models/${id}`, onDownload, PHONE && heavy ? PHONE_LAYERS : undefined), loadNames(BASE)]);
     if (token !== this.loadToken) return model.dispose();
     assignZones(model.manifest);
     this.model = model;
@@ -404,7 +406,7 @@ export class App {
     this.viewer.setView('front', false);
     this.setMuscularity(hasM ? (st.m ?? this.muscularity) : 0);
     this.buildPosePanel(st.pose ?? {});
-    this.el.bodyTitle.textContent = model.manifest.rig ? 'Body & pose' : 'Body';
+    this.el.bodyTitle.textContent = model.manifest.rig ? t('Body & pose') : t('Body');
     const total = model.manifest.systems.filter((s) => s.visible).reduce((a, s) => a + s.gzipBytes, 0);
     let done = 0;
     model.onSystemLoaded = (s) => {
@@ -429,7 +431,7 @@ export class App {
   private updateStats() {
     if (!this.model) return;
     const tri = this.model.loadedTriangles();
-    this.el.stats.textContent = `${(tri / 1e6).toFixed(2)}M triangles · ${this.viewer.stats.lastFrameMs.toFixed(1)} ms CPU/frame · renders only on change`;
+    this.el.stats.textContent = t('{tri}M triangles · {ms} ms CPU/frame · renders only on change', { tri: num(tri / 1e6, 2), ms: num(this.viewer.stats.lastFrameMs, 1) });
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -443,7 +445,6 @@ export class App {
   /** Bone names for the conflict warning. */
   private segLabel(name: string) {
     const [kind, side] = name.split('.');
-    const s = side === 'L' ? 'left ' : side === 'R' ? 'right ' : '';
     const n: Record<string, string> = {
       trunk: 'spine, ribs or pelvis',
       clavicle: 'clavicle',
@@ -455,7 +456,9 @@ export class App {
       leg: 'tibia / fibula',
       foot: 'foot bones',
     };
-    return kind === 'trunk' ? n.trunk : s + (n[kind] ?? kind);
+    const bone = n[kind] ?? kind;
+    if (kind === 'trunk' || !side) return t(bone);
+    return t(side === 'L' ? 'left {bone}' : 'right {bone}', { bone: t(bone) });
   }
 
   private showConflicts() {
@@ -469,7 +472,7 @@ export class App {
       seen.add(k);
       items.push(`${this.segLabel(segs[c.a].name)} ↔ ${this.segLabel(segs[c.b].name)} (${Math.round(c.depth * 1000)} mm)`);
     }
-    this.conflictEl.textContent = items.length ? `⚠ Bones collide: ${items.slice(0, 3).join(', ')}` : '';
+    this.conflictEl.textContent = items.length ? t('⚠ Bones collide: {list}', { list: items.slice(0, 3).join(', ') }) : '';
     this.conflictEl.style.display = items.length ? '' : 'none';
   }
 
@@ -515,20 +518,20 @@ export class App {
     m.setPose(initial);
     this.showConflicts();
     const kinds = [...new Set(rig.joints.map((j) => j.id.split('.')[0]))];
-    const label = (k: string) => k[0].toUpperCase() + k.slice(1);
-    const sel = h('select', { title: 'Joint' }, ...kinds.map((k) => h('option', { value: k }, label(k)))) as HTMLSelectElement;
+    const label = (k: string) => t(k[0].toUpperCase() + k.slice(1));
+    const sel = h('select', { title: t('Joint') }, ...kinds.map((k) => h('option', { value: k }, label(k)))) as HTMLSelectElement;
     sel.value = kinds.includes(this.poseJoint) ? this.poseJoint : kinds[0];
-    const mirror = h('label.chk', { title: 'Move left and right together' }, h('input', { type: 'checkbox', checked: this.poseMirror }), 'Both sides') as HTMLElement;
+    const mirror = h('label.chk', { title: t('Move left and right together') }, h('input', { type: 'checkbox', checked: this.poseMirror }), t('Both sides')) as HTMLElement;
     const stop = h(
       'label.chk',
-      { title: 'Stop a movement where bones would run into each other (a warning is shown either way)' },
+      { title: t('Stop a movement where bones would run into each other (a warning is shown either way)') },
       h('input', { type: 'checkbox', checked: this.poseStop, onchange: (e: Event) => (this.poseStop = (e.target as HTMLInputElement).checked) }),
-      'Stop at bone contact',
+      t('Stop at bone contact'),
     ) as HTMLElement;
     if (!m.collider) stop.style.display = 'none';
     const sliders = h('div.dofs');
     const presets = h('div.presets');
-    for (const [name, p] of POSE_PRESETS) presets.append(h('button', { onclick: () => this.animatePose(expandPose(p)), 'data-name': name }, name));
+    for (const [name, p] of POSE_PRESETS) presets.append(h('button', { onclick: () => this.animatePose(expandPose(p)), 'data-name': name }, t(name)));
     const render = () => {
       this.poseJoint = sel.value;
       sliders.replaceChildren();
@@ -536,7 +539,7 @@ export class App {
       for (const side of sides) {
         const j = rig.joints.find((x) => x.id === `${sel.value}.${side}`);
         if (!j) continue;
-        if (!this.poseMirror) sliders.append(h('div.side', {}, side === 'L' ? 'Left' : 'Right'));
+        if (!this.poseMirror) sliders.append(h('div.side', {}, side === 'L' ? t('Left') : t('Right')));
         for (const d of j.dofs) {
           const key = `${j.id}/${d.id}`;
           const val = h('span.val');
@@ -561,7 +564,7 @@ export class App {
             inp.dispatchEvent(new Event('input'));
             this.writeHash();
           });
-          sliders.append(h('div.dof', { title: `${d.label} (double-click: 0°)` }, h('span.lbl', {}, d.label), h('div.dof-row', {}, inp, val)));
+          sliders.append(h('div.dof', { title: t('{dof} (double-click: 0°)', { dof: tn(d.label) }) }, h('span.lbl', {}, tn(d.label)), h('div.dof-row', {}, inp, val)));
         }
       }
     };
@@ -574,12 +577,12 @@ export class App {
     const adjust = h(
       'details.adjust',
       { open: this.adjustOpen, ontoggle: () => localStorage.setItem('oa3d.adjust', (this.adjustOpen = adjust.open) ? '1' : '0') },
-      h('summary', {}, 'Move one joint'),
+      h('summary', {}, t('Move one joint')),
       h('div.row', {}, sel, mirror),
       sliders,
       h('div.row.opts', {}, stop),
     ) as HTMLDetailsElement;
-    box.append(h('div.sec-t', {}, h('span', {}, 'Pose'), h('button.link', { onclick: () => this.animatePose({}), title: 'Back to the anatomical position' }, 'Reset')), presets, this.conflictEl, adjust);
+    box.append(h('div.sec-t', {}, h('span', {}, t('Pose')), h('button.link', { onclick: () => this.animatePose({}), title: t('Back to the anatomical position') }, t('Reset'))), presets, this.conflictEl, adjust);
     this.posePresets = presets;
     render();
     this.updateBodySummary();
@@ -599,7 +602,7 @@ export class App {
   private updateBodySummary() {
     const name = this.model?.manifest.rig ? this.poseName() : null;
     for (const b of this.posePresets?.querySelectorAll('button') ?? []) b.classList.toggle('active', (b as HTMLElement).dataset.name === name);
-    const pose = this.model?.manifest.rig ? ` · ${name ?? 'custom pose'}` : '';
+    const pose = this.model?.manifest.rig ? ` · ${name ? t(name) : t('custom pose')}` : '';
     this.el.bodySum.textContent = muscleLabel(this.muscularity) + pose;
   }
   private setBodyOpen(open: boolean) {
@@ -688,7 +691,7 @@ export class App {
       if (!arr) groups.set(g, (arr = []));
       arr.push(i);
     }
-    return [...groups.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+    return [...groups.entries()].sort((x, y) => tn(x[0]).localeCompare(tn(y[0]), LANG));
   }
 
   private renderLayers() {
@@ -700,12 +703,12 @@ export class App {
       h(
         'h4',
         {},
-        'Layers',
+        t('Layers'),
         h(
           'span.hbtns',
           {},
-          h('button', { onclick: () => (this.pushUndo(), m.hideAll(), this.renderLayers()), title: 'Hide every structure (Shift+A)' }, 'Hide all'),
-          h('button', { onclick: () => this.reset(), title: 'Show the default layers (Shift+H)' }, 'Show all'),
+          h('button', { onclick: () => (this.pushUndo(), m.hideAll(), this.renderLayers()), title: t('Hide every structure (Shift+A)') }, t('Hide all')),
+          h('button', { onclick: () => this.reset(), title: t('Show the default layers (Shift+H)') }, t('Show all')),
         ),
       ),
       this.globalDepthSlider(),
@@ -721,10 +724,10 @@ export class App {
         { class: open ? 'open' : '', onclick: () => this.toggleOpen(s.id) },
         h('span.caret', {}, '▶'),
         h('span.sw', { style: { background: s.color } }),
-        h('span.lbl', {}, s.label, h('span.st', {}, status)),
+        h('span.lbl', {}, tn(s.label), h('span.st', {}, status)),
         h('span.cnt', {}, n),
-        h('button.tog.ghost', { class: mode === 'ghost' ? 'on' : '', title: mode === 'ghost' ? 'Make this layer solid again' : 'See-through: ghost this layer', 'aria-label': `Ghost ${s.label}`, 'aria-pressed': String(mode === 'ghost'), onclick: (e: Event) => (e.stopPropagation(), this.toggleSystem(s.id, 'ghost')) }, icon('ghost', 18)),
-        h('button.tog.eye', { class: mode === 'hidden' ? '' : 'on', title: mode === 'hidden' ? 'Show this layer' : 'Hide this layer', 'aria-label': `Show or hide ${s.label}`, 'aria-pressed': String(mode !== 'hidden'), onclick: (e: Event) => (e.stopPropagation(), this.toggleSystem(s.id, 'eye')) }, icon(mode === 'hidden' ? 'eyeOff' : mode === 'mixed' ? 'eyeHalf' : 'eye', 18)),
+        h('button.tog.ghost', { class: mode === 'ghost' ? 'on' : '', title: mode === 'ghost' ? t('Make this layer solid again') : t('See-through: ghost this layer'), 'aria-label': t('Ghost {layer}', { layer: tn(s.label) }), 'aria-pressed': String(mode === 'ghost'), onclick: (e: Event) => (e.stopPropagation(), this.toggleSystem(s.id, 'ghost')) }, icon('ghost', 18)),
+        h('button.tog.eye', { class: mode === 'hidden' ? '' : 'on', title: mode === 'hidden' ? t('Show this layer') : t('Hide this layer'), 'aria-label': t('Show or hide {name}', { name: tn(s.label) }), 'aria-pressed': String(mode !== 'hidden'), onclick: (e: Event) => (e.stopPropagation(), this.toggleSystem(s.id, 'eye')) }, icon(mode === 'hidden' ? 'eyeOff' : mode === 'mixed' ? 'eyeHalf' : 'eye', 18)),
       );
       L.append(row);
       if (n > 3) L.append(this.depthSlider(s.id));
@@ -752,8 +755,8 @@ export class App {
       max: '1000',
       step: '1',
       value: String(Math.round(m.depthLevelOf(targets) * 1000)),
-      title: 'All layers in view at once: build the body up from the deepest structures to the surface',
-      'aria-label': 'Depth of all layers',
+      title: t('All layers in view at once: build the body up from the deepest structures to the surface'),
+      'aria-label': t('Depth of all layers'),
     }) as HTMLInputElement;
     const start = () => {
       this.pushUndo();
@@ -763,7 +766,7 @@ export class App {
     input.addEventListener('keydown', start);
     input.addEventListener('input', () => m.setDepthLevelOf(targets, Number(input.value) / 1000));
     input.addEventListener('change', () => this.renderLayers());
-    return h('div.depth.all', {}, h('span.all-lbl', {}, 'All layers'), h('span', {}, 'deep'), input, h('span', {}, 'surface'));
+    return h('div.depth.all', {}, h('span.all-lbl', {}, t('All layers')), h('span', {}, t('deep')), input, h('span', {}, t('surface')));
   }
 
   /** Deep-to-superficial slider: 0 = nothing, 1 = the whole layer, adding structures from the deepest. */
@@ -775,14 +778,14 @@ export class App {
       max: '1000',
       step: '1',
       value: String(Math.round(m.depthLevel(sys) * 1000)),
-      title: 'Build the layer up from the deepest structures to the most superficial',
-      'aria-label': 'Layer depth',
+      title: t('Build the layer up from the deepest structures to the most superficial'),
+      'aria-label': t('Layer depth'),
     }) as HTMLInputElement;
     input.addEventListener('pointerdown', () => this.pushUndo());
     input.addEventListener('keydown', () => this.pushUndo());
     input.addEventListener('input', () => m.setDepthLevel(sys, Number(input.value) / 1000));
     input.addEventListener('change', () => this.renderLayers());
-    return h('div.depth', {}, h('span', { title: 'deep' }, 'deep'), input, h('span', { title: 'superficial' }, 'surface'));
+    return h('div.depth', {}, h('span', { title: t('deep') }, t('deep')), input, h('span', { title: t('superficial') }, t('surface')));
   }
 
   private renderGroups(sys: string) {
@@ -790,12 +793,12 @@ export class App {
     const wrap = h('div.groups');
     const groups = this.groupsOf(sys);
     const list = h('div');
-    const filter = h('input', { type: 'search', placeholder: `Filter ${groups.length} structures…` }) as HTMLInputElement;
+    const filter = h('input', { type: 'search', placeholder: t('Filter {n} structures…', { n: groups.length }) }) as HTMLInputElement;
     const draw = () => {
-      const q = filter.value.trim().toLowerCase();
+      const q = fold(filter.value.trim());
       const frag = document.createDocumentFragment();
       for (const [name, ids] of groups) {
-        if (q && !name.toLowerCase().includes(q)) continue;
+        if (q && !fold(name).includes(q) && !fold(tn(name)).includes(q)) continue;
         const visible = ids.some((i) => m.alpha[i] > 0);
         const sel = ids.some((i) => m.selected.has(i));
         frag.append(
@@ -803,13 +806,13 @@ export class App {
             'div.grp',
             {
               class: `${visible ? '' : 'off'} ${sel ? 'sel' : ''}`,
-              title: ids.length > 1 ? `${name} (${ids.length} parts)` : m.parts[ids[0]].name,
+              title: ids.length > 1 ? t('{name} ({n} parts)', { name: tn(name), n: ids.length }) : tn(m.parts[ids[0]].name),
               onclick: (e: MouseEvent) => this.select(ids, false, e.ctrlKey || e.metaKey || e.shiftKey),
               ondblclick: () => this.viewer.focus(ids),
             },
             h('span.sw', { style: { background: m.parts[ids[0]].color } }),
-            h('span.lbl', {}, name, ids.length > 1 ? h('span.cnt', {}, ` ×${ids.length}`) : null),
-            h('button.tog.eye', { class: visible ? 'on' : '', title: visible ? 'Hide' : 'Show', 'aria-label': `Show or hide ${name}`, onclick: (e: Event) => (e.stopPropagation(), this.pushUndo(), m.setAlpha(ids, visible ? 0 : OPAQUE), this.renderLayers()) }, icon(visible ? 'eye' : 'eyeOff', 16)),
+            h('span.lbl', {}, tn(name), ids.length > 1 ? h('span.cnt', {}, ` ×${ids.length}`) : null),
+            h('button.tog.eye', { class: visible ? 'on' : '', title: visible ? t('Hide') : t('Show'), 'aria-label': t('Show or hide {name}', { name: tn(name) }), onclick: (e: Event) => (e.stopPropagation(), this.pushUndo(), m.setAlpha(ids, visible ? 0 : OPAQUE), this.renderLayers()) }, icon(visible ? 'eye' : 'eyeOff', 16)),
           ),
         );
       }
@@ -882,40 +885,40 @@ export class App {
     const actions = h(
       'div.actions',
       {},
-      h('button', { onclick: () => this.hideSelected() }, 'Hide', h('kbd', {}, 'H')),
-      h('button', { onclick: () => this.isolateSelected() }, 'Isolate', h('kbd', {}, 'I')),
-      h('button', { onclick: () => this.ghostOthers() }, 'X-ray others', h('kbd', {}, 'G')),
-      h('button', { onclick: () => this.viewer.focus(m.selected) }, 'Focus', h('kbd', {}, 'F')),
+      h('button', { onclick: () => this.hideSelected() }, t('Hide'), h('kbd', {}, 'H')),
+      h('button', { onclick: () => this.isolateSelected() }, t('Isolate'), h('kbd', {}, 'I')),
+      h('button', { onclick: () => this.ghostOthers() }, t('X-ray others'), h('kbd', {}, 'G')),
+      h('button', { onclick: () => this.viewer.focus(m.selected) }, t('Focus'), h('kbd', {}, 'F')),
     );
-    const close = h('button.tog.close', { onclick: () => this.select([]), title: 'Close (Esc)', 'aria-label': 'Close' }, icon('close', 18));
+    const close = h('button.tog.close', { onclick: () => this.select([]), title: t('Close (Esc)'), 'aria-label': t('Close') }, icon('close', 18));
     if (ids.length > 1) {
       const same = ids.every((i) => m.parts[i].group === p.group);
       box.replaceChildren(
         close,
-        h('h3', {}, same ? p.group : `${ids.length} structures`),
-        h('div.multi', {}, same ? `${ids.length} parts` : ids.slice(0, 8).map((i) => m.parts[i].name).join(', ') + (ids.length > 8 ? '…' : '')),
+        h('h3', {}, same ? tn(p.group) : t('{n} structures', { n: ids.length })),
+        h('div.multi', {}, same ? t('{n} parts', { n: ids.length }) : ids.slice(0, 8).map((i) => tn(m.parts[i].name)).join(', ') + (ids.length > 8 ? '…' : '')),
         actions,
       );
       if (!same) return;
     } else {
       const pair = this.groupsOf(p.sys).find(([g]) => g === p.group)?.[1] ?? [];
-      if (pair.length > 1) actions.append(h('button', { onclick: () => this.select(pair) }, `Select all ${pair.length}`));
+      if (pair.length > 1) actions.append(h('button', { onclick: () => this.select(pair) }, t('Select all {n}', { n: pair.length })));
       const chips = h(
         'div.meta',
         {},
-        h('span.chip', {}, h('i', { style: { background: sys.color } }), sys.label),
-        p.zone ? h('span.chip', { title: p.region?.replace(/-/g, ' ') }, ZONE_LABEL[p.zone as Zone]) : p.region ? h('span.chip', {}, p.region.replace(/-/g, ' ')) : null,
-        p.side ? h('span.chip', {}, p.side) : null,
-        p.fma ? h('span.chip', { title: 'Foundational Model of Anatomy ID' }, p.fma) : null,
+        h('span.chip', {}, h('i', { style: { background: sys.color } }), tn(sys.label)),
+        p.zone ? h('span.chip', { title: t(p.region?.replace(/-/g, ' ') ?? '') }, t(ZONE_LABEL[p.zone as Zone])) : p.region ? h('span.chip', {}, t(p.region.replace(/-/g, ' ')).replace(/^./, (c) => c.toUpperCase())) : null,
+        p.side ? h('span.chip', {}, t(p.side)) : null,
+        p.fma ? h('span.chip', { title: t('Foundational Model of Anatomy ID') }, p.fma) : null,
       );
-      box.replaceChildren(close, h('h3', {}, p.name), h('div.latin'), chips, actions);
+      box.replaceChildren(close, h('h3', {}, tn(p.name)), h('div.latin'), chips, actions);
     }
     const mf = m.manifest.kind === 'human' && p.sys === 'muscular' ? MUSCLE_OF.get(p.group.toLowerCase()) : undefined;
     if (mf) box.append(this.muscleFacts(mf, ids));
     const desc = h('div', {}, h('p', { style: { color: 'var(--muted)' } }, '…'));
     box.append(desc);
     const src = p.src !== undefined ? m.manifest.sources[p.src] : m.manifest.kind === 'human' ? m.manifest.sources[0] : null;
-    if (src) box.append(h('div.src', {}, 'Model: ', src.url ? h('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.name) : src.name, src.license ? ` · ${src.license}` : ''));
+    if (src) box.append(h('div.src', {}, t('Model: '), src.url ? h('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.name) : src.name, src.license ? ` · ${src.license}` : ''));
     const token = ids.join(',');
     m.getInfo().then(async (info) => {
       if ([...m.selected].join(',') !== token) return;
@@ -929,13 +932,13 @@ export class App {
       const w = await wikiSummary(ids.length > 1 ? p.group : p.name);
       if ([...m.selected].join(',') !== token) return;
       if (!w) {
-        desc.replaceChildren(inf.concepts?.length ? h('p.src', {}, 'Part of: ' + inf.concepts.join(', ')) : '');
+        desc.replaceChildren(inf.concepts?.length ? h('p.src', {}, t('Part of: ') + inf.concepts.map(tn).join(', ')) : '');
         return;
       }
       desc.replaceChildren(
         h('p', {}, w.extract),
-        h('div.src', {}, 'From ', h('a', { href: w.url, target: '_blank', rel: 'noopener' }, `Wikipedia: ${w.title}`), ' · CC BY-SA 4.0'),
-        inf.concepts?.length ? h('p.src', { style: { marginTop: '6px' } }, 'Part of: ' + inf.concepts.join(', ')) : '',
+        h('div.src', {}, t('From '), h('a', { href: w.url, target: '_blank', rel: 'noopener' }, `Wikipedia: ${w.title}`), w.lang !== LANG ? t(' (in English)') : '', ' · CC BY-SA 4.0'),
+        inf.concepts?.length ? h('p.src', { style: { marginTop: '6px' } }, t('Part of: ') + inf.concepts.map(tn).join(', ')) : '',
       );
     });
   }
@@ -1016,7 +1019,7 @@ export class App {
   private runSearch(q: string) {
     const m = this.model;
     const box = this.el.results;
-    q = q.trim().toLowerCase();
+    q = fold(q.trim());
     if (!m || q.length < 2) {
       box.style.display = 'none';
       return;
@@ -1024,9 +1027,12 @@ export class App {
     const words = q.split(/\s+/);
     const hits: { p: PartEntry; i: number; score: number }[] = [];
     m.parts.forEach((p, i) => {
-      const n = p.name.toLowerCase();
-      if (!words.every((w) => n.includes(w) || p.id.toLowerCase() === w || p.fma?.toLowerCase() === w)) return;
-      hits.push({ p, i, score: (n.startsWith(q) ? 0 : 10) + n.length / 100 });
+      const n = fold(tn(p.name));
+      const en = LANG === 'en' ? n : fold(p.name);   // English names are found too
+      const old = LANG === 'en' ? '' : fold(namesFr(p.name).slice(1).join(' | '));   // and the older French ones (omoplate, rotule…)
+      const has = (x: string) => words.every((w) => x.includes(w) || p.id.toLowerCase() === w || p.fma?.toLowerCase() === w);
+      if (!has(n) && !has(en) && !has(old)) return;
+      hits.push({ p, i, score: (n.startsWith(q) ? 0 : en.startsWith(q) ? 2 : has(n) ? 10 : 12) + n.length / 100 });
     });
     // collapse left/right into groups
     const groups = new Map<string, { ids: number[]; score: number; p: PartEntry }>();
@@ -1037,7 +1043,7 @@ export class App {
       else groups.set(key, { ids: [x.i], score: x.score, p: x.p });
     }
     const list = [...groups.values()].slice(0, 60);
-    const sysLabel = new Map(m.manifest.systems.map((s) => [s.id, s.label]));
+    const sysLabel = new Map(m.manifest.systems.map((s) => [s.id, tn(s.label)]));
     box.replaceChildren(
       ...(list.length
         ? list.map((g) =>
@@ -1045,11 +1051,11 @@ export class App {
               'div',
               { onclick: () => this.pickResult(g.ids) },
               h('span.sw', { style: { background: g.p.color, width: '9px', height: '9px', borderRadius: '2px', flex: 'none', display: 'inline-block' } }),
-              g.ids.length > 1 ? `${g.p.group} (×${g.ids.length})` : g.p.name,
+              g.ids.length > 1 ? `${tn(g.p.group)} (×${g.ids.length})` : tn(g.p.name),
               h('small', {}, sysLabel.get(g.p.sys) ?? ''),
             ),
           )
-        : [h('div', { style: { color: 'var(--muted)', cursor: 'default' } }, 'No match')]),
+        : [h('div', { style: { color: 'var(--muted)', cursor: 'default' } }, t('No match'))]),
     );
     box.style.display = '';
   }
@@ -1207,7 +1213,7 @@ export class App {
       tt.style.display = 'none';
       return;
     }
-    tt.textContent = this.model.parts[id].name;
+    tt.textContent = tn(this.model.parts[id].name);
     tt.style.left = `${this.lastPointer.x - rect.left}px`;
     tt.style.top = `${this.lastPointer.y - rect.top}px`;
     tt.style.display = 'block';
@@ -1253,12 +1259,13 @@ export class App {
         'div.card',
         {},
         h('h2', {}, 'OpenAnatomy3D'),
-        h('p', {}, 'A fast anatomy explorer. Show, hide or ghost (see-through) whole layers in the Layers list, click structures to read about them, peel them away to look underneath. On human models, the Body & pose card morphs the body from skinny to Mr. Olympia and poses the skeleton; a selected muscle shows its origin, insertion, actions (▶ plays them on the model) and nerve. The Quiz button turns it all into games.'),
-        h('table', {}, keys.map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v)))),
-        h('h2', {}, 'Credits & licences'),
+        h('p', {}, t('A fast anatomy explorer. Show, hide or ghost (see-through) whole layers in the Layers list, click structures to read about them, peel them away to look underneath. On human models, the Body & pose card morphs the body from skinny to Mr. Olympia and poses the skeleton; a selected muscle shows its origin, insertion, actions (▶ plays them on the model) and nerve. The Quiz button turns it all into games.')),
+        h('table', {}, keys.map(([k, v]) => h('tr', {}, h('td', {}, t(k)), h('td', {}, t(v))))),
+        h('h2', {}, t('Credits & licences')),
         m ? h('ul', {}, m.manifest.sources.map((s) => h('li', {}, s.url ? h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.name) : s.name, s.license ? ` · ${s.license}` : ''))) : null,
-        h('p', { style: { color: 'var(--muted)' } }, 'The bodybuilder morph is procedural (an artistic approximation, not scanned anatomy). Descriptions of human structures come from Wikipedia (CC BY-SA); muscle attachments, actions and innervation follow standard anatomy textbooks. Educational use only, not for diagnosis.'),
-        h('button.icon-btn', { onclick: () => this.el.help.classList.remove('show') }, 'Close'),
+        h('p', { style: { color: 'var(--muted)' } }, t('The bodybuilder morph is procedural (an artistic approximation, not scanned anatomy). Descriptions of human structures come from Wikipedia (CC BY-SA); muscle attachments, actions and innervation follow standard anatomy textbooks. Educational use only, not for diagnosis.')),
+        LANG === 'fr' ? h('p', { style: { color: 'var(--muted)' } }, t('French names: current international nomenclature (Terminologia Anatomica); the quiz also accepts the traditional French names and the English ones.')) : null,
+        h('button.icon-btn', { onclick: () => this.el.help.classList.remove('show') }, t('Close')),
       ),
     );
     this.el.help.classList.add('show');
@@ -1274,3 +1281,21 @@ function mdInline(s: string) {
   return esc.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 }
 
+
+/** lower case, accents off: "Fémur" is found by "femur" */
+/** a number for display: decimal comma in French */
+function num(x: number, d: number) {
+  return x.toLocaleString(LANG, { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function fold(s: string) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+/** the language picker of the header (the page reloads in the new language) */
+function langPick() {
+  const sel = h('select.lang', { title: 'Language · Langue', 'aria-label': 'Language · Langue' }, ...LANGS.map(([id, name]) => h('option', { value: id, title: name }, id.toUpperCase()))) as HTMLSelectElement;
+  sel.value = LANG;
+  sel.addEventListener('change', () => setLang(sel.value as Lang));
+  return sel;
+}

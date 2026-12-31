@@ -12,7 +12,8 @@ export type Zone =
   | 'shoulder' | 'arm' | 'forearm' | 'hand'
   | 'hip' | 'thigh' | 'leg' | 'foot';
 
-/** coarse regions (ids kept from the first version: 'head' is the head and neck) and their zones */
+/** coarse regions (ids kept from the first version: 'head' is the head and neck) and their zones;
+ * labels and descriptions in English, shown through t() (French in src/i18n/fr-quiz.ts) */
 export const REGIONS: { id: string; label: string; zones: [Zone, string, string][] }[] = [
   { id: 'head', label: 'Head & neck', zones: [['head', 'Head', 'Skull, face, brain, eye and ear'], ['neck', 'Neck', 'Larynx, thyroid, cervical spine and the muscles around them']] },
   { id: 'trunk', label: 'Trunk', zones: [['thorax', 'Thorax', 'Chest wall, heart, lungs and mediastinum'], ['abdomen', 'Abdomen', 'Abdominal wall and organs, down to the pelvic brim'], ['back', 'Back', 'Thoracic and lumbar spine, back muscles'], ['pelvis', 'Pelvis', 'Pelvic cavity, pelvic floor and perineum']] },

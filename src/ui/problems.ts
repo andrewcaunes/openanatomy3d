@@ -2,6 +2,7 @@
  * empty screen): uncaught errors, shaders the graphics chip refuses, lost or full graphics memory. */
 import type * as THREE from 'three';
 import { h } from './dom';
+import { t } from '../i18n';
 
 const problems: string[] = [];
 let box: HTMLElement | null = null;
@@ -17,7 +18,7 @@ export function reportProblem(msg: string) {
   box = h(
     'div.problems',
     { role: 'alert' },
-    h('div.ph', {}, h('b', {}, 'Something went wrong'), h('button', { 'aria-label': 'Close', onclick: () => box?.remove() }, '×')),
+    h('div.ph', {}, h('b', {}, t('Something went wrong')), h('button', { 'aria-label': t('Close'), onclick: () => box?.remove() }, '×')),
     h('ul', {}, ...problems.map((p) => h('li', {}, p))),
     gpu ? h('div.gpu', {}, gpu) : '',
   );
@@ -47,7 +48,7 @@ export function watchRenderer(renderer: THREE.WebGLRenderer) {
     reportProblem(`The graphics chip could not compile a shader: ${log || 'no details given'}`);
   };
   renderer.domElement.addEventListener('webglcontextlost', () =>
-    reportProblem('The browser stopped the 3D view (WebGL context lost): usually the graphics memory is full. Reload, and hide systems you do not need.'),
+    reportProblem(t('The browser stopped the 3D view (WebGL context lost): usually the graphics memory is full. Reload, and hide systems you do not need.')),
   );
 }
 
@@ -56,5 +57,5 @@ export function checkGraphics() {
   if (!gl) return;
   const e = gl.getError();
   // other errors follow from a failure already reported (or from the optional outline pass)
-  if (e === gl.OUT_OF_MEMORY) reportProblem('The graphics memory is full (WebGL OUT_OF_MEMORY): part of the model could not be drawn.');
+  if (e === gl.OUT_OF_MEMORY) reportProblem(t('The graphics memory is full (WebGL OUT_OF_MEMORY): part of the model could not be drawn.'));
 }

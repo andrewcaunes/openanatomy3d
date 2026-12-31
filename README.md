@@ -8,6 +8,7 @@ A fast, free, open-data 3D anatomy explorer in the browser.
 - **Tissue shading**: each system has its own look (striated muscle with pale tendons, ivory bone, glossy vessels and organs, skin, fur for animals).
 - **Animals**: cat, dog, horse and cow (skeleton, muscles, organs, skin).
 - **Explore**: toggle or x-ray whole systems, click any structure to read about it, peel layers away (Alt+click), isolate, explode, cut cross-sections, search, and share the view through the URL.
+- **English and French** (picker in the header): every screen, all ~2,600 structure names (current Terminologia Anatomica French, with the traditional names as alternatives) and the 885 muscle facts. The quiz accepts answers in either language, and descriptions come from the French Wikipedia when it has the article.
 
 It's built for speed. A model opens in a second or two, idles at ~0 % GPU, and stays smooth with 2.6M triangles on screen. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how that works.
 
@@ -89,10 +90,24 @@ pipeline/            Python asset pipeline (runs offline, once)
 src/                 the web app (TypeScript, Three.js, no UI framework)
   viewer/            renderer, GPU picking, tissue shaders, model loading (web workers)
   ui/                small DOM helpers, Wikipedia lookups
+  quiz/              quiz modes, answer matching (match.ts: English and French), groups, muscle facts
+  i18n.ts            language choice, t() for interface text, tn() for structure names
+  i18n/fr-*.ts       French interface text (English text → French)
   app.ts             UI, interactions, URL state
+public/i18n/fr/      names.json (structure names: {English: [French, gender, ...older names]}),
+                     facts.json (muscle facts: {English label: [French label, French answer keys]})
 public/models/       generated model files (committed so the site deploys without Python)
 docs/                architecture, data format, deployment notes
 ```
+
+### Adding or changing a translation
+
+English is the source language: the code and the quiz data are in English, and `t('English text')`
+looks the French up in `src/i18n/fr-*.ts` (the dev build logs any missing text in `window.i18nMissing`).
+A structure's French name is in `public/i18n/fr/names.json`. Left and right structures are written once,
+without the side (`"Femur": ["Fémur", "m"]`); the gender code (`m`, `f`, `mp`, `fp`) agrees the side word,
+and `{s}` marks where it goes when it does not go at the end. Extra entries after the code are the
+older names the quiz also accepts (`"Péroné|m"` gives an older name its own gender).
 
 ## Deploying (later)
 

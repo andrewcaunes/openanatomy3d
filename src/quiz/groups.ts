@@ -2,6 +2,8 @@
  * Muscle and bone groups for the "Groups" game: select every member on the model.
  * Members are the model's group names (structure names without left / right); `optional`
  * members are accepted when selected but not required (e.g. plantaris in the triceps surae).
+ * Names and notes stay English here (the quiz compares them); the quiz shows them through t(),
+ * their French is in src/i18n/fr-quiz.ts.
  */
 import type { Zone } from './zones';
 
@@ -38,7 +40,7 @@ export const GROUPS: StructureGroup[] = [
   { name: 'Triceps brachii', sys: 'muscular', zone: 'arm', members: ['Long head of triceps brachii', 'Lateral head of triceps brachii', 'Medial head of triceps brachii'], note: 'Three heads, radial nerve. The anconeus nearby helps it but is a muscle of its own.' },
   { name: 'Superficial forearm flexors', sys: 'muscular', zone: 'forearm', members: ['Humeral head of pronator teres', 'Flexor carpi radialis', 'Palmaris longus', 'Flexor digitorum superficialis', 'Humeral head of flexor carpi ulnaris'], optional: ['Ulnar head of pronator teres', 'Ulnar head of flexor carpi ulnaris'], note: 'From the medial epicondyle (common flexor origin).' },
   { name: 'Forearm extensors from the lateral epicondyle', sys: 'muscular', zone: 'forearm', members: ['Extensor carpi radialis brevis', 'Extensor digitorum', 'Extensor digiti minimi', 'Extensor carpi ulnaris'], optional: ['Extensor carpi radialis longus', 'Brachioradialis', 'Anconeus', 'Supinator'], note: 'Common extensor origin.' },
-  { name: 'Thenar muscles', sys: 'muscular', zone: 'hand', members: ['Abductor pollicis brevis', 'Superficial head of flexor pollicis brevis|Flexor pollicis brevis', 'Opponens pollicis'], optional: ['Flexor pollicis brevis'], note: 'Median nerve (recurrent branch). The adductor pollicis lies deeper, supplied by the ulnar nerve: not a thenar muscle.' },
+  { name: 'Thenar muscles', sys: 'muscular', zone: 'hand', members: ['Abductor pollicis brevis', 'Superficial head of flexor pollicis brevis|Flexor pollicis brevis', 'Opponens pollicis'], optional: ['Flexor pollicis brevis', 'Oblique head of adductor pollicis', 'Transverse head of adductor pollicis'], note: 'Median nerve (recurrent branch). The adductor pollicis lies deeper and is supplied by the ulnar nerve: English texts leave it out, French ones count it in the thenar eminence (accepted, not required).' },
   { name: 'Hypothenar muscles', sys: 'muscular', zone: 'hand', members: ['Abductor digiti minimi of hand', 'Flexor digiti minimi brevis of hand', 'Opponens digiti minimi of hand'] },
   { name: 'Carpal bones', sys: 'skeletal', zone: 'hand', members: ['Scaphoid', 'Lunate', 'Triquetral', 'Pisiform', 'Trapezium', 'Trapezoid', 'Capitate', 'Hamate'], note: '"Some lovers try positions that they can\'t handle".' },
   // trunk

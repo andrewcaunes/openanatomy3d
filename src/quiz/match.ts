@@ -1,4 +1,7 @@
-/** Answer checking for the quizzes: forgiving name matching and fact (keyword) matching. */
+/** Answer checking for the quizzes: forgiving name matching and fact (keyword) matching.
+ * In French, an answer is right if it names the structure in French (current or traditional name)
+ * or in English: each language is checked with its own rules (FR below), the better verdict wins. */
+import { LANG, factFr, namesFr, tn } from '../i18n';
 
 const DROP = new Set(['left', 'right', 'the', 'a', 'an', 'of', 'muscle', 'muscles', 'm', 'mm', 'set', 'bone']);
 const SYNONYMS: [RegExp, string][] = [
@@ -49,17 +52,94 @@ const CONTRASTS: string[][] = [
   ['axillary', 'maxillary'], ['lingual', 'lingular'], ['carpal', 'tarsal'], ['perineal', 'peroneal'],
   ['precommunicating', 'postcommunicating'], ['molar', 'premolar'], ['brachial', 'bronchial', 'antebrachial'], ['cochlear', 'trochlear'], ['splenic', 'splenial'],
 ];
-const CONTRAST_OF = new Map<string, string[][]>();
-for (const g of CONTRASTS) for (const w of g) CONTRAST_OF.set(w, [...(CONTRAST_OF.get(w) ?? []), g]);
-const ALL_CONTRAST = [...CONTRAST_OF.keys()];
+const contrastMap = (groups: string[][]) => {
+  const m = new Map<string, string[][]>();
+  for (const g of groups) for (const w of g) m.set(w, [...(m.get(w) ?? []), g]);
+  return m;
+};
+const CONTRAST_OF = contrastMap(CONTRASTS);
+
+/** the rules of one language for name matching */
+interface Profile {
+  drop: Set<string>;
+  synonyms: [RegExp, string][];
+  contrastOf: Map<string, string[][]>;
+  allContrast: string[];
+  /** the kind of structure, which may be left out ("common carotid" for the common carotid artery) */
+  kind: RegExp;
+  /** one spelling for the forms of a word (French: gender and number) */
+  fold?: (w: string) => string;
+}
+const EN: Profile = {
+  drop: DROP,
+  synonyms: SYNONYMS,
+  contrastOf: CONTRAST_OF,
+  allContrast: [...CONTRAST_OF.keys()],
+  kind: /\b(artery|arteries|vein|veins|nerve|nerves|sinus|ligament|tendon|gland|cartilage|bone|trunk)\b/,
+};
+
+// French ----------------------------------------------------------------------------------------
+/** "supérieures", "supérieure" -> "superieur"; "latéraux" -> "lateral" (the word is already unaccented) */
+function foldFr(w: string): string {
+  if (w.length > 4 && w.endsWith('aux')) w = w.slice(0, -3) + 'al';
+  if (w.length > 3 && /[sx]$/.test(w)) w = w.slice(0, -1);
+  if (w.length > 3 && w.endsWith('e')) w = w.slice(0, -1);
+  return FOLD_FIX[w] ?? w;
+}
+const FOLD_FIX: Record<string, string> = { longu: 'long', bref: 'brev', gross: 'gros', fraich: 'frai' };
+const unaccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').toLowerCase();
+const ORD_FR = ['premier|premiere|1er|1re|1ere', 'deuxieme|second|seconde|2nd|2nde', 'troisieme', 'quatrieme', 'cinquieme', 'sixieme', 'septieme', 'huitieme', 'neuvieme', 'dixieme', 'onzieme', 'douzieme'];
+const SYNONYMS_FR: [RegExp, string][] = [
+  ...ORD_FR.map((w, i): [RegExp, string] => [new RegExp(`\\b(${w})\\b`, 'g'), String(i + 1)]),
+  [/\b(\d{1,2})(e|eme|er|re|ere|nd|nde)\b/g, '$1'],
+  [/\bm\.\s*/g, ''],
+  [/\bmusculus\b/g, ''],
+  [/\bscm\b/g, 'sternocleidomastoidien'],
+  [/\btfl\b/g, 'tenseur du fascia lata'],
+  [/\bpecs?\b/g, 'pectoral'],
+  [/\bperoniers?\b/g, 'fibulaire'],
+  // sus- and sous- are supra- and sub- (the infra-épineux keeps its old name "sous-épineux" as an alternative)
+  [/\b(supra|infra|sub|sous|sus)(?=[a-z]{3,})/g, '$1 '],
+  [/\bsus\b/g, 'supra'],
+  [/\bsous\b/g, 'sub'],
+  // T12, C7, L5
+  [/\bt(\d{1,2})\b/g, 'vertebre thoracique $1'],
+  [/\bc1\b/g, 'atlas'],
+  [/\bc2\b/g, 'axis'],
+  [/\bc(\d)\b/g, 'vertebre cervicale $1'],
+  [/\bl(\d)\b/g, 'vertebre lombaire $1'],
+];
+const CONTRASTS_FR: string[][] = [
+  ['supérieur', 'inférieur'], ['antérieur', 'postérieur'], ['interne', 'externe'], ['médial', 'latéral', 'intermédiaire'],
+  ['majeur', 'mineur'], ['grand', 'moyen', 'petit'], ['gros', 'petit'], ['long', 'court'], ['biceps', 'triceps', 'quadriceps'],
+  ['abducteur', 'adducteur'], ['fléchisseur', 'extenseur'], ['supinateur', 'pronateur'], ['élévateur', 'abaisseur'], ['pouce', 'hallux'],
+  ['métacarpien', 'métatarsien'], ['index', 'majeur', 'annulaire', 'auriculaire'], ['condyle', 'épicondyle'], ['ilium', 'iléon'],
+  ['radial', 'ulnaire'], ['profond', 'superficiel'], ['proximal', 'distal'], ['ascendant', 'descendant', 'transverse', 'sigmoïde'],
+  ['oblique', 'transverse'], ['commun', 'interne', 'externe'], ['veine', 'artère', 'nerf'], ['main', 'pied'], ['palmaire', 'plantaire', 'dorsal'],
+  ['tibial', 'fibulaire'], ['ulna', 'radius'], ['tibia', 'fibula'], ['humérus', 'fémur'], ['scapula', 'clavicule'],
+  ['ventricule', 'atrium', 'oreillette'], ['trapèze', 'trapézoïde'], ['basilaire', 'basilique'], ['cérébral', 'cérébelleux'],
+  ['iléal', 'iliaque'], ['carotide', 'parotide'], ['axillaire', 'maxillaire'], ['lingual', 'lingulaire'], ['carpien', 'tarsien'],
+  ['précommunicant', 'postcommunicant'], ['molaire', 'prémolaire'], ['brachial', 'bronchique', 'antébrachial'], ['cochléaire', 'trochléaire'],
+  ['splénique', 'splénial'], ['supra', 'infra', 'sub'], ['primaire', 'secondaire'], ['cervical', 'thoracique', 'lombaire', 'sacral'],
+  ['tête', 'col', 'corps'], ['frontal', 'pariétal', 'temporal', 'occipital'],
+].map((g) => g.map((w) => foldFr(unaccent(w))));
+const CONTRAST_OF_FR = contrastMap(CONTRASTS_FR);
+const FR: Profile = {
+  drop: new Set(['le', 'la', 'l', 'de', 'du', 'd', 'un', 'une', 'des', 'les', 'et', 'en', 'au', 'aux', 'a', 'muscl', 'm', 'mm', 'os', 'gauch', 'ensembl']),   // folded forms
+  synonyms: SYNONYMS_FR,
+  contrastOf: CONTRAST_OF_FR,
+  allContrast: [...CONTRAST_OF_FR.keys()],
+  kind: /\b(arter|vein|nerf|sinu|ligament|tendon|gland|cartilag|tronc)\b/,
+  fold: foldFr,
+};
 /** the contrast word a typed word stands for: itself, or the one it is a one-letter slip of (closer than to any rival) */
-function contrastWord(w: string): string | null {
-  if (CONTRAST_OF.has(w)) return w;
+function contrastWord(w: string, P: Profile = EN): string | null {
+  if (P.contrastOf.has(w)) return w;
   if (w.length < 4) return null;
   let best: string | null = null;
   let bd = 2;
   let tie = false;
-  for (const c of ALL_CONTRAST) {
+  for (const c of P.allContrast) {
     if (c[0] !== w[0] || Math.abs(c.length - w.length) > 1) continue;
     const d = levenshtein(w, c);
     if (d < bd) [best, bd, tie] = [c, d, false];
@@ -72,22 +152,26 @@ const ORDINAL = ['zero', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth',
 /** lower case, no accents, no punctuation, synonyms unified, filler words (left, muscle...) dropped */
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
 
-export function normalize(s: string): string {
-  let t = s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[-_/]/g, ' ');
-  for (const [re, by] of SYNONYMS) t = t.replace(re, by);
+export function normalize(s: string, P: Profile = EN): string {
+  // French compounds are one word whether typed with hyphens or not: "sterno-cléido-mastoïdien"
+  let t = unaccent(s);
+  t = P === FR ? t.replace(/(\w)-(?=\w)/g, '$1').replace(/[-_/'’]/g, ' ') : t.replace(/[-_/]/g, ' ');
+  for (const [re, by] of P.synonyms) t = t.replace(re, by);
   // roman numerals (segment II, CN VI) and digits both become ordinal words
   t = t.replace(/\b(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\b/g, (m) => String(ROMAN.indexOf(m) + 1));
   t = t.replace(/\b(\d{1,2})\b/g, (m, d) => ORDINAL[Number(d)] ?? m);
   t = t.replace(/[^a-z0-9 ]+/g, ' ');
-  return t
-    .split(/\s+/)
-    .filter((w) => w && !DROP.has(w))
-    .join(' ');
+  let words = t.split(/\s+/).filter(Boolean);
+  if (P.fold) words = words.map(P.fold);
+  // French: the side word ends the name ("droit fémoral droit"); "droit" elsewhere is part of the name
+  if (P === FR) while (words.length && /^(gauch|droit)$/.test(words[words.length - 1])) words.pop();   // (folded: gauche, droite)
+  return words.filter((w) => !P.drop.has(w)).join(' ');
 }
+
+const normalizeP = (s: string, P: Profile) => normalize(s, P);
+const parentNameP = (s: string, P: Profile) => parentName(s, P);
+const nameVariantsAll = (s: string) => nameVariants(s);
+const contrastWordP = (w: string, P: Profile) => contrastWord(w, P);
 
 /** edit distance where swapping two neighbouring letters counts as one slip (brachailis, brachialis) */
 export function levenshtein(a: string, b: string): number {
@@ -119,6 +203,7 @@ function distance(answer: string, expected: string): number {
 /** A typo misspells words, it never swaps one for another (premolar for molar, splenial for splenic):
  * every word on each side must be a near spelling of a word on the other (or of two run together). */
 function sameWords(a: string, b: string): boolean {
+  if (a.replace(/ /g, '') === b.replace(/ /g, '')) return true;   // "sterno cleido mastoidien" / "sternocleidomastoidien"
   const near = (w: string, e: string) => levenshtein(w, e) <= Math.max(1, Math.floor(e.length / 4));
   // word k of `from` is fine if it is near a word of `to`, near two of them run together,
   // or if it run together with its neighbour is near a word of `to` (thoraco acromial / thoracoacromial)
@@ -133,7 +218,12 @@ function sameWords(a: string, b: string): boolean {
 }
 
 /** The whole structure a part belongs to: "Acromial part of deltoid" -> "deltoid". */
-export function parentName(name: string): string | null {
+export function parentName(name: string, P: Profile = EN): string | null {
+  if (P === FR) {
+    // "Partie abdominale du grand pectoral" -> "grand pectoral"
+    const f = name.match(/^(?:partie|chef|ventre|portion|fibres|faisceau|segment|lobe|branche|rameau|affluent)\b.*?\s(?:du|de la|de l'|des|d')\s*(.+)$/i);
+    return f ? f[1] : null;
+  }
   const m = name.match(/^(?:.+? )?(?:part|head|belly|portion|fibres|fibers|segment|lobe|branch|tributary) of (?:the )?(.+)$/i);
   return m ? m[1] : null;
 }
@@ -146,6 +236,9 @@ export function nameVariants(name: string): string[] {
   // "Facial nerve VII": also "facial nerve", "cranial nerve VII", "CN VII"
   const cn = name.match(/^(.+ nerve) ([IVX]+)$/);
   if (cn) out.push(cn[1], `cranial nerve ${cn[2]}`, `CN ${cn[2]}`);
+  // "Nerf facial (VII)", "Nerf facial gauche VII": also "nerf facial", "nerf crânien VII", "NC VII"
+  const nf = name.match(/^(Nerf .+?)\s*\(?([IVX]+)\)?(\s+(?:gauche|droite?))?$/);
+  if (nf) out.push(nf[1] + (nf[3] ?? ''), `nerf crânien ${nf[2]}`, `NC ${nf[2]}`);
   return out;
 }
 
@@ -163,6 +256,20 @@ export interface NameVerdict {
  * alternatives). Small typos pass; naming the whole muscle for one of its parts gets half.
  */
 export function checkName(answer: string, names: string[], rivals: string[] = []): NameVerdict {
+  const en = checkNameIn(answer, names, rivals, EN);
+  if (LANG !== 'fr' || en.score === 1) return en;
+  const frNames = [...new Set(names.flatMap((n) => { const f = namesFr(n); return f.length ? f : [tn(n)]; }))];
+  const fr = checkNameIn(answer, frNames, rivals.map(tn), FR);
+  if (fr.score !== en.score) return fr.score > en.score ? fr : en;
+  return { score: fr.score, typo: fr.typo && en.typo, close: fr.close || en.close };
+}
+
+function checkNameIn(answer: string, names: string[], rivals: string[], P: Profile): NameVerdict {
+  const normalize = (x: string) => normalizeP(x, P);
+  const nameVariants = (x: string) => nameVariantsAll(x);
+  const parentName = (x: string) => parentNameP(x, P);
+  const CONTRAST_OF = P.contrastOf;
+  const contrastWord = (w: string) => contrastWordP(w, P);
   const a = normalize(answer);
   // a misspelling counts only if no other structure is as close to it (axillary vs maxillary, molar vs premolar)
   const own = new Set(names.flatMap(nameVariants).map(normalize));
@@ -202,7 +309,7 @@ export function checkName(answer: string, names: string[], rivals: string[] = []
     return A.every((y, j) => !y.k || used.has(j));
   };
   // "common carotid" for the common carotid artery: the kind of structure may be left out
-  const KIND = /\b(artery|arteries|vein|veins|nerve|nerves|sinus|ligament|tendon|gland|cartilage|bone|trunk)\b/;
+  const KIND = P.kind;
   const bare = (x: string) => x.replace(new RegExp(KIND, 'g'), '').replace(/\s+/g, ' ').trim();
   let best = 1;
   for (const n of names.flatMap(nameVariants)) {
@@ -271,7 +378,7 @@ function stemIn(stem: string, words: string[]): boolean {
   if (stem.startsWith('!')) return !stemIn(stem.slice(1), words);
   const s = stem.toLowerCase();
   // roman numerals and very short stems: whole words only (cn VI is not cn VII)
-  if (/^[ivxl]+$/.test(s) || s.length <= 2) return words.includes(s);
+  if (/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$/.test(s) || s.length <= 2) return words.includes(s);   // not "ili" (iliac)
   // a stem matches the start of a word (or the whole of a short one), or anywhere in a long word
   // with a one-letter slip allowed for stems of 6+ letters
   // (the slip keeps the first three letters and the last: adduct is not a slip of abduct, nor medial of median)
@@ -297,6 +404,7 @@ const OPPOSITE: Record<string, string[]> = {
   dorsiflex: ['plantarflex'], plantarflex: ['dorsiflex'], mrot: ['lrot'], lrot: ['mrot'], rdev: ['udev'], udev: ['rdev'],
   flex: ['exten', 'latflex'], exten: ['flex'], latflex: ['flex'], abduct: ['adduct'], adduct: ['abduct'], elevat: ['depress'], depress: ['elevat'],
   pronat: ['supinat'], supinat: ['pronat'], inver: ['ever'], ever: ['inver'], protract: ['retract'], retract: ['protract'],
+  sonlat: ['sonmed'], sonmed: ['sonlat'], intors: ['extors'], extors: ['intors'],
 };
 /** the movements a text names (not muscle names such as "adductor", nor states such as "the flexed knee") */
 export function movesOf(text: string): Set<string> {
@@ -312,13 +420,87 @@ export function movesOf(text: string): Set<string> {
   return out;
 }
 
-/** Which facts the answer names (each clause may name several facts). */
+// French facts ------------------------------------------------------------------------------------
+const ACTION_FR = /\b(flex|flech|exten|etend|abduct|adduct|rotat|tourn|elev|abaiss|pronat|supinat|invers|evers|antepuls|retropuls|protract|retract|inclin|devi|opposi|ecart|rapproch)\w*/g;
+const JOINT_FR = /\b(hanche|genou|cheville|epaule|coude|poignet|bras|cuisse|jambe|pied|main|doigts?|pouce|orteils?|tronc|rachis|colonne|vertebral\w*|cou|tete|scapula|omoplate|mandibule|machoire|oeil|globe|hallux|metacarpo\w*|interphalang\w*|mcp|ip|ipp|ipd)\b/g;
+const ORD_WORDS_FR = ['premier', 'deuxieme', 'troisieme', 'quatrieme', 'cinquieme', 'sixieme', 'septieme', 'huitieme', 'neuvieme', 'dixieme', 'onzieme', 'douzieme'];
+
+/** clauses() for a French answer: the same cuts, with " et " for "and" */
+export function clausesFr(answer: string): string[] {
+  const text = unaccent(answer)
+    .replace(/['’-]/g, ' ')
+    // cranial nerve numbers: "nc 7", "nerf crânien 7", "7e nerf crânien", "septième nerf crânien" -> roman
+    .replace(/\bnc\s*(\d{1,2})\b/g, (_, d) => `nc ${ROMAN[Number(d) - 1] ?? d}`)
+    .replace(/\bnerfs? craniens?\s*(\d{1,2})\b/g, (_, d) => `nerf cranien ${ROMAN[Number(d) - 1] ?? d}`)
+    .replace(/\b(\d{1,2})(e|eme|er|ere)?(?= nerfs? cranien)/g, (_, d) => ROMAN[Number(d) - 1] ?? d)
+    .replace(new RegExp(`\\b(${ORD_WORDS_FR.join('|')})(?= nerfs? cranien)`, 'g'), (w) => ROMAN[ORD_WORDS_FR.indexOf(w)]);
+  const flat = text.replace(/\(([^)]*)\)/g, (_, x: string) => `(${x.replace(/[,;+]/g, ' ')})`);
+  const out: string[] = [];
+  for (const c of flat.split(/[,;\n+]/).map((x) => x.trim()).filter(Boolean)) {
+    const pieces = c.split(/\bet\b|&/).map((x) => x.trim()).filter(Boolean);
+    const acts = pieces.map((p) => p.match(ACTION_FR) ?? []);
+    const joints = pieces.map((p) => p.match(JOINT_FR) ?? []);
+    if (pieces.length < 2 || pieces.some((_, k) => !acts[k].length && !joints[k].length)) {
+      out.push(c);
+      continue;
+    }
+    const near = (k: number, of: string[][]) => {
+      for (let d = 1; d < pieces.length; d++) for (const j of [k + d, k - d]) if (of[j]?.length) return of[j];
+      return [];
+    };
+    pieces.forEach((p, k) => out.push([p, ...(acts[k].length ? [] : near(k, acts)), ...(joints[k].length ? [] : near(k, joints))].join(' ')));
+  }
+  return out;
+}
+
+const MOVES_FR: [string, RegExp][] = [
+  ['dorsiflex', /flexion\s+dorsale|dorsi\s?flex|flechi\w*\s+dorsal/], ['plantarflex', /flexion\s+plantaire|plantar\s?flex|flechi\w*\s+plantaire/],
+  ['latflex', /(inclinaison|flexion)\s+lateral|incline\w*\s+lateral|lateroflex/],
+  ['mrot', /rotation\s+(medial|interne|en dedans)|rotat\w*\s+(medial|interne)|(medial|interne)\w*\s+rotat|tourn\w*\s+en dedans/],
+  ['lrot', /rotation\s+(lateral|externe|en dehors)|rotat\w*\s+(lateral|externe)|(lateral|externe)\w*\s+rotat|tourn\w*\s+en dehors/],
+  ['rdev', /(deviation|inclinaison)\s+radial/], ['udev', /(deviation|inclinaison)\s+(ulnaire|cubital)/],
+  ['sonlat', /sonnette\s+lateral|sonnette\s+externe/], ['sonmed', /sonnette\s+medial|sonnette\s+interne/],
+  ['intors', /intorsion/], ['extors', /extorsion/],
+  ['flex', /flex|flech/], ['exten', /exten|etend/], ['abduct', /abduct|ecart/], ['adduct', /adduct|rapproch/],
+  ['elevat', /elev|souleve|hausse/], ['depress', /abaiss|depress/], ['pronat', /pronat/], ['supinat', /supinat/],
+  ['inver', /\binver/], ['ever', /\bever/], ['protract', /antepuls|protract|protrus|propuls/], ['retract', /retropuls|retract|retrus|\brecul/],
+];
+/** movesOf() for French text */
+export function movesOfFr(text: string): Set<string> {
+  let t = ` ${unaccent(text)} `.replace(/\b\w+(eur|eurs|rice|rices)\b/g, ' ').replace(/\b(flechie?s?|etendue?s?)\b/g, ' ');
+  const out = new Set<string>();
+  for (const [id, re] of MOVES_FR) {
+    const g = new RegExp(re.source, 'g');
+    if (g.test(t)) {
+      out.add(id);
+      t = t.replace(g, ' ');
+    }
+  }
+  return out;
+}
+
+/** "a b | c" -> [['a','b'],['c']] */
+const keysOf = (s: string): string[][] => s.split('|').map((a) => a.trim().toLowerCase().split(/\s+/).filter(Boolean)).filter((a) => a.length);
+
+/** Which facts the answer names (each clause may name several facts); in French, in either language. */
 export function checkFacts(answer: string, facts: KeyedFact[]): boolean[] {
-  const raw = clauses(answer);
+  const en = checkFactsIn(answer, facts, false);
+  if (LANG !== 'fr') return en;
+  const fr = facts.map((f): KeyedFact => {
+    const x = factFr(f.label);
+    return x ? { label: x[0], keys: keysOf(x[1]) } : { label: f.label, keys: [] };
+  });
+  const frHits = checkFactsIn(answer, fr, true);
+  return en.map((v, i) => v || frHits[i]);
+}
+
+function checkFactsIn(answer: string, facts: KeyedFact[], fr: boolean): boolean[] {
+  const movesOfL = fr ? movesOfFr : movesOf;
+  const raw = fr ? clausesFr(answer) : clauses(answer);
   const cs = raw.map((c) => c.split(/[^a-z0-9]+/).filter(Boolean));
-  const mv = raw.map(movesOf);
+  const mv = raw.map(movesOfL);
   return facts.map((f) => {
-    const own = movesOf(f.label);
+    const own = movesOfL(f.label);
     // a clause naming the opposite movement (and not this one) does not name this fact
     const against = (k: number) => [...mv[k]].some((x) => (OPPOSITE[x] ?? []).some((o) => own.has(o))) && ![...mv[k]].some((x) => own.has(x));
     const ok = cs.filter((_, k) => !against(k));
