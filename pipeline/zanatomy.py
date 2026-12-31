@@ -382,6 +382,33 @@ def _bone_name(n: str) -> str:
     return f"{side} {base}".strip()
 
 
+def _floating(x, ttree, tx, reach: float = 0.06, step: float = 0.002, hit: float = 0.0025):
+    """Points of a nerve's centre line outside the body's tissue: a ray from each point, away from
+    the nearest structure, meets nothing within `reach` (a deep nerve between two
+    muscles meets the other one). Returns that mask and the distance to the nearest tissue."""
+    d, j = ttree.query(x, workers=-1)
+    u = (x - tx[j]) / np.maximum(d, 1e-9)[:, None]
+    blocked = np.zeros(len(x), bool)
+    for s in np.arange(step, reach, step):
+        blocked |= ttree.query(x + u * s, workers=-1)[0] < hit
+    return ~blocked, d, j
+
+
+def _line_onto_tissue(line, edges, gap, ttree, tx, iters: int = 16):
+    """Stretches of a nerve left floating in the air by the warp (the Z-Anatomy thigh is bulkier
+    than the BodyParts3D one: the posterior femoral cutaneous nerve ended 3 cm off the hamstrings)
+    laid back on the structure under them, `gap` off it, the move spread along the line."""
+    x = line.copy()
+    for _ in range(iters):
+        fl, d, j = _floating(x, ttree, tx)
+        need = np.where(fl & (d > gap + 1e-4), d - gap, 0.0)
+        if not (need > 5e-4).any():
+            break
+        disp = (tx[j] - x) / np.maximum(d, 1e-9)[:, None] * need[:, None]
+        x = x + 0.5 * disp + 0.5 * _smooth_along(disp, edges, 3)
+    return x
+
+
 def _smooth_along(disp: np.ndarray, edges: np.ndarray, iters: int = 12) -> np.ndarray:
     """Displacements averaged along a polyline graph: the curve keeps its own shape (no zigzag where
     neighbouring anchors disagree by a few millimetres)."""
@@ -516,6 +543,10 @@ def add_nerves(parts: list[Part]) -> list[Part]:
     print(f"  Z-Anatomy nerve warp: {rep}")
     bx, bn = surface_samples([p for p in parts if p.system == "skeletal"])
     btree = cKDTree(bx)
+    # everything a nerve can lie on or between: organs and vessels too (the vagus on the oesophagus),
+    # the brain and spinal cord (cranial nerves, cauda equina)
+    tx, _ = surface_samples([p for p in parts if p.system != "integumentary"], spacing=0.002)
+    ttree = cKDTree(tx)
     zn = np.load(NERVES)
     def key(name: str) -> str:
         """'Left optic nerve II' and 'Left optic nerve' are the same nerve; so are 'Central canal''
@@ -530,6 +561,7 @@ def add_nerves(parts: list[Part]) -> list[Part]:
             continue
         src = _to_y_up(zn["v|" + n])
         line = src + _smooth_along(warp(src) - src, zn["e|" + n])
+        line = _line_onto_tissue(line, zn["e|" + n], nerve_radius(n) + 0.0015, ttree, tx)
         line = _line_out_of_bone(line, zn["e|" + n], nerve_radius(n) + 0.0008, btree, bx, bn)
         v, tri = _tubes(line, zn["e|" + n], nerve_radius(n))
         if len(tri) == 0:

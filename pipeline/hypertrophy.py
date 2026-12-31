@@ -32,6 +32,9 @@ from scipy.spatial import cKDTree
 from common import Part, vertex_normals
 
 GAIN = 1.15  # growth at muscularity 1, in units of mean muscle thickness
+# thin sheets (lats, abs, serratus, obliques) grow at least as if they were this thick (x body
+# height), at most 3x their own thickness: growth in proportion to thickness alone left them flat
+GROW_FLOOR = 0.006
 FAT_REDUCTION = 0.55  # fraction of the skin→muscle gap removed at muscularity 1
 
 # (regex on lower-case name with '-'/'_' as spaces, factor). First match wins.
@@ -48,7 +51,10 @@ FACTORS: list[tuple[str, float]] = [
     (r"orbicularis|zygomatic|buccinat|mentalis|nasalis|risorius|depressor|levator labii|levator anguli|procerus|frontal|occipitofront|corrugator|platysma|epicranius", 0.1),
     (r"rotator|multifid|intertransvers|interspin|obliquus capitis|rectus capitis|longus colli|longus capitis", 0.2),
     (r"interosse|lumbrical|of (left |right )?(hand|foot)|hallucis brevis|pollicis brevis|digiti minimi|quadratus plantae|flexor accessorius|adductor pollicis|abductor hallucis|opponens|palmaris brevis|digitorum brevis", 0.15),
-    (r"psoas|iliacus|iliopsoas|quadratus lumborum|transversus abdominis|internal oblique|obliquus internus", 0.05),
+    # deep trunk muscles grow too, a little: organs do not move out of their way
+    (r"psoas|iliacus|iliopsoas|transversus abdominis", 0.15),
+    (r"internal oblique|obliquus internus", 0.25),
+    (r"quadratus lumborum", 0.3),
     (r"masseter|temporal|pterygoid|digastric|mylohyoid|geniohyoid|stylohyoid|omohyoid|sternohyoid|thyrohyoid|sternothyroid", 0.25),
     # the show muscles
     (r"delt", 1.35),
@@ -59,7 +65,7 @@ FACTORS: list[tuple[str, float]] = [
     (r"brachialis|brachial", 1.3),
     (r"triceps|anconeus", 1.35),
     (r"brachioradialis", 1.1),
-    (r"rectus femoris|vastus|quadriceps", 1.2),
+    (r"rectus femoris|vastus|quadriceps", 1.1),
     (r"gastrocnem", 1.15),
     (r"soleus", 0.9),
     (r"gluteus maximus|gluteobiceps|superficial gluteal|gluteus superficialis", 0.85),
@@ -67,18 +73,19 @@ FACTORS: list[tuple[str, float]] = [
     (r"biceps femoris|semitend|semimembr|hamstring", 0.85),
     (r"teres major", 1.0),
     (r"infraspinat|supraspinat|teres minor|subscap", 0.6),
-    (r"serratus", 0.7),
-    (r"rectus abdominis", 0.3),
-    (r"external oblique|obliquus externus", 0.12),
-    (r"sternocleido|sternomastoid|cleidomastoid|brachiocephalic|splenius", 0.7),
-    (r"iliocostal|longissim|spinalis|erector|epaxial|semispinalis", 0.6),
+    (r"serratus", 0.8),
+    # abs thicken with training (bodybuilders' blocks stand out), less than the limbs
+    (r"rectus abdominis|pyramidalis", 0.6),
+    (r"external oblique|obliquus externus", 0.4),
+    (r"sternocleido|sternomastoid|cleidomastoid|brachiocephalic|splenius", 0.8),
+    (r"iliocostal|longissim|spinalis|erector|epaxial|semispinalis", 0.8),
     (r"rhomboid|levator scapulae", 0.55),
     (r"extensor carpi|flexor carpi|extensor digitorum|flexor digitorum|pronator|supinator|palmaris|extensor pollicis|abductor pollicis longus|flexor pollicis", 0.85),
-    (r"tibialis|peroneus|fibularis|extensor hallucis|flexor hallucis|plantaris|popliteus", 0.55),
+    (r"tibialis|peroneus|fibularis|extensor hallucis|flexor hallucis|plantaris|popliteus", 0.7),
     (r"adductor|gracilis|pectineus|sartorius|tensor fasciae|obturator|gemellus|piriformis|quadratus femoris", 0.5),
     (r"pectoralis minor|subclavius|coracobrachialis", 0.5),
 ]
-DEFAULT_FACTOR = 0.45
+DEFAULT_FACTOR = 0.55
 DEBUG: dict = {}  # last skin_follow internals (dev inspection)
 _FACTORS = [(re.compile(rx), f) for rx, f in FACTORS]
 
@@ -552,6 +559,7 @@ def compute(parts: list[Part], muscle_system: str = "muscular", verbose: bool = 
         f = muscle_factor(p.name)
         vol, area = mesh_volume_area(p.positions, p.indices)
         T = float(np.clip(2 * vol / max(area, 1e-12), T_MIN, T_MAX))
+        T = min(max(T, GROW_FLOOR * H), 3 * T)
         dist, bi = bone_tree.query(p.positions, workers=-1)
         to_out = p.positions - bone_pts[bi]
         to_out /= np.maximum(np.linalg.norm(to_out, axis=1, keepdims=True), 1e-9)

@@ -58,11 +58,9 @@ export const FR_APP: Record<string, string> = {
   Nerve: 'Innervation',
 
   // body & pose
-  Skinny: 'Mince',
-  Average: 'Moyen',
-  Athletic: 'Athlétique',
-  Bodybuilder: 'Culturiste',
-  'Mr. Olympia': 'Mr. Olympia',
+  '{n}%': '{n} %',
+  'Muscles {pct}': 'Muscles {pct}',
+  'Leaner or more muscular (double-click: back to average)': 'Plus fin ou plus musclé (double-clic : retour à la moyenne)',
   Pose: 'Posture',
   Anatomical: 'Anatomique',
   'Arms up': 'Bras levés',
@@ -196,8 +194,8 @@ export const FR_APP: Record<string, string> = {
   'Anatomy quiz: name it, multiple choice, find it, groups, bone landmarks, attachments, actions, innervation': "Quiz d'anatomie : nommer, choix multiple, trouver, groupes, repères osseux, insertions, actions, innervation",
   'Enter · 1–4': 'Entrée · 1–4',
   'Quiz: check / next · pick a choice': 'Quiz : valider / suivant · choisir une réponse',
-  'A fast anatomy explorer. Show, hide or ghost (see-through) whole layers in the Layers list, click structures to read about them, peel them away to look underneath. On human models, the Body & pose card morphs the body from skinny to Mr. Olympia and poses the skeleton; a selected muscle shows its origin, insertion, actions (▶ plays them on the model) and nerve. The Quiz button turns it all into games.':
-    "Un explorateur d'anatomie rapide. Affichez, masquez ou rendez translucides des couches entières dans la liste des couches, cliquez sur une structure pour en savoir plus, disséquez pour voir en dessous. Sur les modèles humains, le panneau Corps et posture fait varier la musculature de mince à Mr. Olympia et met le squelette en mouvement ; un muscle sélectionné montre son origine, sa terminaison, ses actions (▶ les joue sur le modèle) et son innervation. Le bouton Quiz transforme le tout en jeux.",
+  'A fast anatomy explorer. Show, hide or ghost (see-through) whole layers in the Layers list, click structures to read about them, peel them away to look underneath. On human models, the Body & pose card makes the muscles leaner or bigger and poses the skeleton; a selected muscle shows its origin, insertion, actions (▶ plays them on the model) and nerve. The Quiz button turns it all into games.':
+    "Un explorateur d'anatomie rapide. Affichez, masquez ou rendez translucides des couches entières dans la liste des couches, cliquez sur une structure pour en savoir plus, disséquez pour voir en dessous. Sur les modèles humains, le panneau Corps et posture rend les muscles plus fins ou plus volumineux et met le squelette en mouvement ; un muscle sélectionné montre son origine, sa terminaison, ses actions (▶ les joue sur le modèle) et son innervation. Le bouton Quiz transforme le tout en jeux.",
   'Credits & licences': 'Crédits et licences',
   'The bodybuilder morph is procedural (an artistic approximation, not scanned anatomy). Descriptions of human structures come from Wikipedia (CC BY-SA); muscle attachments, actions and innervation follow standard anatomy textbooks. Educational use only, not for diagnosis.':
     "La variation de musculature est procédurale (une approximation artistique, pas une anatomie scannée). Les descriptions des structures humaines viennent de Wikipédia (CC BY-SA) ; les insertions, actions et innervations des muscles suivent les manuels d'anatomie de référence. Usage pédagogique uniquement, pas pour le diagnostic.",

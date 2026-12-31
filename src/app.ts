@@ -23,19 +23,12 @@ const ORIGIN_C = '#3ccf78';
 const INSERTION_C = '#ff9f40';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const MUSCLE_PRESETS: [string, number][] = [
-  ['Skinny', -0.4],
-  ['Average', 0],
-  ['Athletic', 0.4],
-  ['Bodybuilder', 0.85],
-  ['Mr. Olympia', 1.3],
-];
 const OPAQUE = 255;
 
-function muscleLabel(v: number) {
-  let best = MUSCLE_PRESETS[0];
-  for (const p of MUSCLE_PRESETS) if (Math.abs(p[1] - v) < Math.abs(best[1] - v)) best = p;
-  return t(best[0]);
+/** muscularity as a signed percentage: "+40%" ("+40 %" in French) */
+function musclePct(v: number) {
+  const n = Math.round(v * 100);
+  return t('{n}%', { n: (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) });
 }
 
 interface HashState {
@@ -114,9 +107,8 @@ export class App {
     loading: h('div.overlay.loading', {}, h('div', {}, t('Loading…')), h('div.bar', {}, h('div'))),
     stats: h('div.overlay.stats'),
     musclePanel: h('div.overlay.muscle-panel', { style: { display: 'none' } }),
-    muscleSlider: h('input', { type: 'range', min: -0.5, max: 1.5, step: 0.01, value: 0 }) as HTMLInputElement,
+    muscleSlider: h('input', { type: 'range', min: -0.5, max: 1.5, step: 0.01, value: 0, title: t('Leaner or more muscular (double-click: back to average)') }) as HTMLInputElement,
     muscleVal: h('span.val'),
-    presets: h('div.presets'),
     posePanel: h('div.pose', { style: { display: 'none' } }),
     explode: h('input', { type: 'range', min: 0, max: 1.2, step: 0.01, value: 0, title: t('Explode') }) as HTMLInputElement,
     clipAxis: h('select', { title: t('Cross-section') }, h('option', { value: '' }, t('No section')), h('option', { value: 'x' }, t('Sagittal')), h('option', { value: 'z' }, t('Coronal')), h('option', { value: 'y' }, t('Transverse'))) as HTMLSelectElement,
@@ -162,12 +154,11 @@ export class App {
       h(
         'div.panel-body',
         {},
-        h('div.sec', {}, h('div.sec-t', {}, h('span', {}, t('Muscularity')), el.muscleVal), el.muscleSlider, el.presets),
+        h('div.sec', {}, h('div.sec-t', {}, h('span', {}, t('Muscularity')), el.muscleVal), el.muscleSlider),
         el.posePanel,
       ),
     );
-    for (const [name, v] of MUSCLE_PRESETS)
-      el.presets.append(h('button', { onclick: () => this.setMuscularity(v, true), 'data-v': v }, t(name)));
+    el.muscleSlider.addEventListener('dblclick', () => this.setMuscularity(0, true));
     el.muscleSlider.addEventListener('input', () => this.setMuscularity(Number(el.muscleSlider.value)));
     this.setBodyOpen(this.bodyOpen);
     // toolbar
@@ -603,7 +594,7 @@ export class App {
     const name = this.model?.manifest.rig ? this.poseName() : null;
     for (const b of this.posePresets?.querySelectorAll('button') ?? []) b.classList.toggle('active', (b as HTMLElement).dataset.name === name);
     const pose = this.model?.manifest.rig ? ` · ${name ? t(name) : t('custom pose')}` : '';
-    this.el.bodySum.textContent = muscleLabel(this.muscularity) + pose;
+    this.el.bodySum.textContent = t('Muscles {pct}', { pct: musclePct(this.muscularity) }) + pose;
   }
   private setBodyOpen(open: boolean) {
     this.bodyOpen = open;
@@ -656,8 +647,7 @@ export class App {
       u.value = x;
       this.muscularity = x;
       this.el.muscleSlider.value = String(x);
-      this.el.muscleVal.textContent = `${x >= 0 ? '+' : ''}${Math.round(x * 100)}%`;
-      for (const b of this.el.presets.querySelectorAll('button')) b.classList.toggle('active', Math.abs(Number((b as HTMLElement).dataset.v) - x) < 0.02);
+      this.el.muscleVal.textContent = musclePct(x);
       this.updateBodySummary();
       this.viewer.requestRender();
     };
@@ -1259,7 +1249,7 @@ export class App {
         'div.card',
         {},
         h('h2', {}, 'OpenAnatomy3D'),
-        h('p', {}, t('A fast anatomy explorer. Show, hide or ghost (see-through) whole layers in the Layers list, click structures to read about them, peel them away to look underneath. On human models, the Body & pose card morphs the body from skinny to Mr. Olympia and poses the skeleton; a selected muscle shows its origin, insertion, actions (▶ plays them on the model) and nerve. The Quiz button turns it all into games.')),
+        h('p', {}, t('A fast anatomy explorer. Show, hide or ghost (see-through) whole layers in the Layers list, click structures to read about them, peel them away to look underneath. On human models, the Body & pose card makes the muscles leaner or bigger and poses the skeleton; a selected muscle shows its origin, insertion, actions (▶ plays them on the model) and nerve. The Quiz button turns it all into games.')),
         h('table', {}, keys.map(([k, v]) => h('tr', {}, h('td', {}, t(k)), h('td', {}, t(v))))),
         h('h2', {}, t('Credits & licences')),
         m ? h('ul', {}, m.manifest.sources.map((s) => h('li', {}, s.url ? h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.name) : s.name, s.license ? ` · ${s.license}` : ''))) : null,

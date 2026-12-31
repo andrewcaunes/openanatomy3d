@@ -4,7 +4,7 @@ A fast, free, open-data 3D anatomy explorer in the browser.
 
 - **Human male & female**: about 2,300 selectable structures each (bones, muscles, vessels, nerves, organs, skin), from BodyParts3D 4.0 and the Human Reference Atlas, plus the head and neck muscles (masseter, temporalis, facial expression muscles...) from Z-Anatomy.
 - **Textured skin**: a MakeHuman body surface with a CC0 skin texture, fitted around the anatomy.
-- **Bodybuilder morph**: one slider takes the body from *Skinny* to *Mr. Olympia*. Muscles grow procedurally on the GPU, the skin follows, and subcutaneous fat shrinks.
+- **Muscularity**: one slider makes the body leaner or more muscular. Every skeletal muscle grows (limbs, shoulders and back the most, the abs a little), procedurally on the GPU; the skin follows and subcutaneous fat shrinks.
 - **Tissue shading**: each system has its own look (striated muscle with pale tendons, ivory bone, glossy vessels and organs, skin, fur for animals).
 - **Animals**: cat, dog, horse and cow (skeleton, muscles, organs, skin).
 - **Explore**: toggle or x-ray whole systems, click any structure to read about it, peel layers away (Alt+click), isolate, explode, cut cross-sections, search, and share the view through the URL.
