@@ -86,7 +86,7 @@ export class App {
   private model: AnatomyModel | null = null;
   private models: ModelIndexEntry[] = [];
   private undoStack: Uint8Array[] = [];
-  private openSystems = new Set<string>(['muscular']);
+  private openSystems = new Set<string>();   // every list starts closed: the names flood the panel
   private peel = false;
   private muscularity = 0;
   private loadToken = 0;
