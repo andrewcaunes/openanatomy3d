@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { DecodedSystem, Manifest, PartEntry, PartInfo, SystemEntry } from '../types';
 import { COAT, makeMaterial, matForSystem, MAT, MAX_DOFS, type SharedUniforms } from './materials';
 import DecodeWorker from './decode.worker?worker';
-import { computeBones, computeDofs, identityBones, type Pose } from './pose';
+import { computeBones, computeDofs, identityBones, SPINE_LEVELS, withoutSpine, type Pose } from './pose';
 import { BoneCollider, type Conflict } from './collide';
 import { reportProblem } from '../ui/problems';
 
@@ -156,6 +156,7 @@ export class AnatomyModel {
       uCorr: { value: new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType) },
       uCorrW: { value: 1 },
       uDofs: { value: Array.from({ length: MAX_DOFS }, () => new THREE.Vector4()) },
+      uSpine: { value: identityBones(SPINE_LEVELS) },
     };
     for (const s of manifest.systems) {
       this.systems.set(s.id, { entry: s, state: 'idle', ghostCount: 0 });
@@ -184,7 +185,8 @@ export class AnatomyModel {
       for (const s of manifest.systems) if (!lite.has(s.id)) s.visible = false;
     const model = new AnatomyModel(manifest, baseUrl);
     if (onDownload) model.onDownload = () => onDownload(model);
-    await Promise.all([model.loadCorrectives(), model.loadCollider()]);
+    model.spineReady = model.loadSpine();
+    await Promise.all([model.loadCorrectives(), model.loadCollider(), model.spineReady]);
     return model;
   }
 
@@ -231,12 +233,28 @@ export class AnatomyModel {
     if (bytes) this.collider = new BoneCollider(c, bytes, this.manifest.rig!.segments.length);
   }
 
+  private bonesOf(pose: Pose): THREE.Vector4[] {
+    const bones = identityBones();
+    computeBones(this.manifest.rig!, pose, bones);
+    return bones;
+  }
+
   /** Bone conflicts a pose would have (without applying it). */
   conflictsOf(pose: Pose): Conflict[] {
     if (!this.collider || !this.manifest.rig) return [];
     const bones = identityBones();
-    computeBones(this.manifest.rig, pose, bones);
+    computeBones(this.manifest.rig, withoutSpine(pose), bones);
     return this.collider.check(bones);
+  }
+
+  /** per-vertex spine levels, all rigged systems (see Rig.spine) */
+  private spineLevels: Uint8Array | null = null;
+  /** systems are built once the spine levels are in (their geometry takes them as an attribute) */
+  private spineReady: Promise<void> = Promise.resolve();
+  private async loadSpine() {
+    const sp = this.manifest.rig?.spine;
+    if (!sp) return;
+    this.spineLevels = await this.fetchGz(sp.file);
   }
 
   private async loadCorrectives() {
@@ -270,7 +288,7 @@ export class AnatomyModel {
       const f = Math.min(1, b / (encoded ? raw : s.entry.gzipBytes));
       s.loaded = f * s.entry.gzipBytes;
       this.track(s.entry.file, s.loaded, s.entry.gzipBytes);
-    }), tex])
+    }), tex, this.spineReady])
       .then(([data, texture]) => {
         if (this.disposed) {
           texture?.dispose();
@@ -327,6 +345,10 @@ export class AnatomyModel {
       g.setAttribute('skin', new THREE.InterleavedBufferAttribute(ib, 4, 0, false));
       g.setAttribute('skinw', new THREE.InterleavedBufferAttribute(ib, 4, 4, true));
     }
+    const sp = this.manifest.rig?.spine;
+    const spOff = sp?.offsets[s.entry.id];
+    const hasSpine = !!(d.skn && this.spineLevels && spOff != null);
+    if (hasSpine) attr('spine', new THREE.BufferAttribute(this.spineLevels!.subarray(spOff!, spOff! + s.entry.vertexCount), 1, false));
     if (d.skn && d.cor) attr('cor', new THREE.BufferAttribute(d.cor, 4, true));
     const hasCorr = this.hasCorr && !!d.cix;
     if (hasCorr) {
@@ -348,6 +370,7 @@ export class AnatomyModel {
       hasUv: !!d.uv,
       hasFiber: !!d.fib,
       hasSkin: !!d.skn,
+      spineScale: hasSpine ? sp!.scale : 0,
       corScale: d.skn && d.cor ? s.entry.corScale ?? 0 : 0,
       hasCorr,
       coat: COAT[this.manifest.coat ?? 'plain'] ?? 0,
@@ -387,9 +410,10 @@ export class AnatomyModel {
   setPose(pose: Pose) {
     this.pose = { ...pose };
     if (this.manifest.rig) {
-      computeBones(this.manifest.rig, this.pose, this.shared.uBones.value);
+      computeBones(this.manifest.rig, this.pose, this.shared.uBones.value, this.shared.uSpine.value);
       computeDofs(this.manifest.rig, this.pose, this.shared.uDofs.value);
-      this.conflicts = this.collider ? this.collider.check(this.shared.uBones.value) : [];
+      const bent = Object.keys(this.pose).some((k) => (k.startsWith('trunk/') || k.startsWith('neck/')) && this.pose[k]);
+      this.conflicts = this.collider ? this.collider.check(bent ? this.bonesOf(withoutSpine(this.pose)) : this.shared.uBones.value) : [];
     }
     this.onChange();
   }

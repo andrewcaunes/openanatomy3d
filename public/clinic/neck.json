@@ -305,14 +305,20 @@
       "shoulder.R/abd": 110,
       "shoulder.R/rot": 60,
       "wrist.R/flex": -50
+     },
+     {
+      "shoulder.R/abd": 110,
+      "shoulder.R/rot": 60,
+      "wrist.R/flex": -50,
+      "neck/lat": -25
      }
     ],
     "hot": [
      3,
      4
     ],
-    "en": "The upper limb tension test: shoulder abduction and external rotation, wrist extension, then elbow extension pull the median nerve and the C5 to C7 roots; in a radiculopathy this brings back the arm pain. The model cannot tilt the head away, which adds tension.",
-    "fr": "Le test de tension neurale du membre supérieur : abduction et rotation latérale de l'épaule, extension du poignet, puis extension du coude mettent en tension le nerf médian et les racines C5 à C7 ; dans une névralgie cervico-brachiale, la douleur de bras réapparaît. Le modèle ne peut pas incliner la tête du côté opposé, ce qui ajoute de la tension."
+    "en": "The upper limb tension test: shoulder abduction and external rotation, wrist extension, then elbow extension pull the median nerve and the C5 to C7 roots; in a radiculopathy this brings back the arm pain. Bending the head away adds tension.",
+    "fr": "Le test de tension neurale du membre supérieur : abduction et rotation latérale de l'épaule, extension du poignet, puis extension du coude mettent en tension le nerf médian et les racines C5 à C7 ; dans une névralgie cervico-brachiale, la douleur de bras réapparaît. L'inclinaison de la tête du côté opposé ajoute de la tension."
    },
    "refs": [
     "Wainner RS et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine 2003;28:52-62",
@@ -1193,16 +1199,28 @@
     "Vertebra prominens (spinous process of C7)",
     "Mastoid process"
    ],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "neck/lat": 30,
+     "neck/rot": 20,
+     "neck/flex": -12
+    },
+    {
+     "neck/lat": 30,
+     "neck/rot": 20,
+     "neck/flex": -12
+    }
+   ],
    "conditions": [
     "cervical-radiculopathy"
    ],
    "view": [
-    -0.55,
-    0.3,
-    0.78
+    -0.5,
+    0.25,
+    0.83
    ],
-   "radius": 0.2,
+   "radius": 0.22,
    "refs": [
     "Spurling RG, Scoville WB. Lateral rupture of the cervical intervertebral discs: a common cause of shoulder and arm pain. Surg Gynecol Obstet 1944;78:350-358",
     "Tong HC, Haig AJ, Yamakawa K. The Spurling test and cervical radiculopathy. Spine 2002;27:156-159",
@@ -1222,7 +1240,7 @@
     "notes": [
      "Specific (about 90%) but not very sensitive (30 to 50%): positive, it supports a radiculopathy; part of the Wainner cluster",
      "Do not perform if a fracture, instability, myelopathy or arterial problem is suspected",
-     "The head and neck cannot move in the model: the roots and discs are lit"
+     "The model bends, turns and slightly extends the head to the right, the side tested; the roots and discs are lit"
     ]
    },
    "fr": {
@@ -1238,7 +1256,7 @@
     "notes": [
      "Spécifique (environ 90 %) mais peu sensible (30 à 50 %) : positif, il conforte le diagnostic ; il fait partie du groupe de Wainner",
      "À ne pas réaliser en cas de suspicion de fracture, d'instabilité, de myélopathie ou d'atteinte artérielle",
-     "La tête et le cou ne bougent pas dans le modèle : les racines et les disques sont éclairés"
+     "Le modèle incline, tourne et étend légèrement la tête vers la droite, le côté testé ; les racines et les disques sont éclairés"
     ]
    }
   },
@@ -1276,6 +1294,12 @@
      "shoulder.R/abd": 110,
      "shoulder.R/rot": 60,
      "wrist.R/flex": -50
+    },
+    {
+     "shoulder.R/abd": 110,
+     "shoulder.R/rot": 60,
+     "wrist.R/flex": -50,
+     "neck/lat": -25
     }
    ],
    "conditions": [
@@ -1304,7 +1328,7 @@
     "positive": "Reproduces the patient's arm symptoms, with a difference from the other side, and the symptoms change with neck side bending (structural differentiation)",
     "notes": [
      "Very sensitive (about 97%) but not specific: a negative test helps rule out a cervical radiculopathy (Wainner)",
-     "The model shows the arm sequence: abduction, external rotation, wrist extension, elbow extension; it cannot depress the shoulder, supinate or bend the neck"
+     "The model shows the arm sequence: abduction, external rotation, wrist extension, elbow extension, then the head bending away; it cannot depress the shoulder or supinate"
     ]
    },
    "fr": {
@@ -1319,7 +1343,7 @@
     "positive": "Reproduit les symptômes du bras, avec une différence par rapport à l'autre côté, et les symptômes varient avec l'inclinaison du cou (différenciation structurelle)",
     "notes": [
      "Très sensible (environ 97 %) mais peu spécifique : négatif, il aide à éliminer une névralgie cervico-brachiale (Wainner)",
-     "Le modèle montre la séquence du bras : abduction, rotation latérale, extension du poignet, extension du coude ; il ne peut ni abaisser l'épaule, ni supiner, ni incliner le cou"
+     "Le modèle montre la séquence du bras : abduction, rotation latérale, extension du poignet, extension du coude, puis l'inclinaison de la tête du côté opposé ; il ne peut ni abaisser l'épaule, ni supiner"
     ]
    }
   },
@@ -1616,7 +1640,16 @@
     {
      "shoulder.R/abd": 15,
      "shoulder.R/flex": -15,
-     "shoulder.R/rot": 20
+     "shoulder.R/rot": 20,
+     "neck/rot": 45,
+     "neck/flex": -25
+    },
+    {
+     "shoulder.R/abd": 15,
+     "shoulder.R/flex": -15,
+     "shoulder.R/rot": 20,
+     "neck/rot": 45,
+     "neck/flex": -25
     }
    ],
    "conditions": [
@@ -1644,7 +1677,7 @@
     "positive": "The radial pulse weakens or disappears, with reproduction of the symptoms",
     "notes": [
      "The pulse fades in a good share of healthy people: only the reproduction of the symptoms counts, and this test alone cannot make the diagnosis",
-     "The model shows the arm position; it cannot turn or extend the head"
+     "The model places the arm, then turns the head towards the tested side and extends it"
     ]
    },
    "fr": {
@@ -1659,7 +1692,7 @@
     "positive": "Le pouls radial diminue ou disparaît, avec reproduction des symptômes",
     "notes": [
      "Le pouls s'efface chez une bonne partie des sujets sains : seule la reproduction des symptômes compte, et ce test seul ne fait pas le diagnostic",
-     "Le modèle montre la position du bras ; il ne peut pas tourner ni étendre la tête"
+     "Le modèle place le bras, puis tourne la tête du côté testé et l'étend"
     ]
    }
   },
@@ -1750,17 +1783,37 @@
     "Inferior angle of scapula",
     "Vertebra prominens (spinous process of C7)"
    ],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "pelvis/tilt": 25,
+     "trunk/flex": 20,
+     "shoulder.R/flex": 40,
+     "shoulder.L/flex": 40
+    },
+    {
+     "pelvis/tilt": 50,
+     "trunk/flex": 40,
+     "shoulder.R/flex": 88,
+     "shoulder.L/flex": 88
+    },
+    {
+     "pelvis/tilt": 50,
+     "trunk/flex": 40,
+     "shoulder.R/flex": 88,
+     "shoulder.L/flex": 88
+    }
+   ],
    "conditions": [
     "idiopathic-scoliosis",
     "scheuermann"
    ],
    "view": [
-    0.08,
-    0.3,
-    -0.95
+    0.5,
+    0.55,
+    -0.67
    ],
-   "radius": 0.3,
+   "radius": 0.35,
    "refs": [
     "Bunnell WP. An objective criterion for scoliosis screening. J Bone Joint Surg Am 1984;66:1381-1387",
     "Côté P et al. A study of the diagnostic accuracy and reliability of the Scoliometer and Adam's forward bend test. Spine 1998;23:796-802",
@@ -1778,7 +1831,7 @@
     "positive": "A rib or lumbar hump on one side: structural scoliosis; an angle of trunk rotation of 5 to 7° or more calls for an X-ray. From the side, a sharp angle in the thoracic curve suggests Scheuermann disease",
     "notes": [
      "A postural curve disappears on bending forward; a curve from a short leg disappears sitting",
-     "The trunk cannot bend in the model: the apical vertebrae and ribs of a right thoracic curve are lit"
+     "The model bends forward at the hips and along the spine, the arms hanging; it has no scoliosis: the apical vertebrae and ribs of a right thoracic curve are lit"
     ]
    },
    "fr": {
@@ -1793,7 +1846,7 @@
     "positive": "Une gibbosité thoracique ou lombaire d'un côté : scoliose structurale ; un angle de rotation du tronc de 5 à 7° ou plus impose une radiographie. De profil, un angle marqué de la cyphose thoracique évoque une maladie de Scheuermann",
     "notes": [
      "Une attitude scoliotique disparaît en antéflexion ; une courbure due à une jambe courte disparaît en position assise",
-     "Le tronc ne peut pas se pencher dans le modèle : les vertèbres apicales et les côtes d'une courbure thoracique droite sont éclairées"
+     "Le modèle se penche en avant aux hanches et le long du rachis, bras pendants ; il n'a pas de scoliose : les vertèbres apicales et les côtes d'une courbure thoracique droite sont éclairées"
     ]
    }
   },
@@ -1872,7 +1925,19 @@
     "Scalenus anterior"
    ],
    "marks": [],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "neck/flex": 7
+    },
+    {
+     "neck/flex": 14
+    },
+    {
+     "neck/flex": 14
+    },
+    {}
+   ],
    "conditions": [
     "neck-pain",
     "cervicogenic-headache",
@@ -1900,7 +1965,7 @@
     "positive": "Unable to reach or hold the higher stages without substituting the superficial flexors; most people with neck pain stop below 26 mmHg",
     "notes": [
      "A test and a training exercise: the same task is progressed in treatment",
-     "The head cannot nod in the model: the deep neck flexors are lit, the superficial ones in amber"
+     "The model makes the small nod standing rather than lying; the deep neck flexors are lit, the superficial ones in amber"
     ]
    },
    "fr": {
@@ -1915,7 +1980,7 @@
     "positive": "Impossible d'atteindre ou de tenir les paliers supérieurs sans compensation par les fléchisseurs superficiels ; la plupart des cervicalgiques s'arrêtent sous 26 mmHg",
     "notes": [
      "C'est à la fois un test et un exercice : la même tâche est progressée en rééducation",
-     "La tête ne peut pas faire « oui » dans le modèle : les fléchisseurs profonds sont éclairés, les superficiels en orange"
+     "Le modèle fait le petit « oui » debout plutôt qu'allongé ; les fléchisseurs profonds sont éclairés, les superficiels en orange"
     ]
    }
   },
@@ -1936,16 +2001,35 @@
     "Mastoid process",
     "Spinous process of axis"
    ],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "neck/flex": 45
+    },
+    {
+     "neck/flex": 45,
+     "neck/rot": 44
+    },
+    {
+     "neck/flex": 45
+    },
+    {
+     "neck/flex": 45,
+     "neck/rot": -44
+    },
+    {
+     "neck/flex": 45
+    }
+   ],
    "conditions": [
     "cervicogenic-headache"
    ],
    "view": [
-    -0.5,
-    0.25,
-    -0.82
+    -0.55,
+    0.45,
+    0.7
    ],
-   "radius": 0.16,
+   "radius": 0.2,
    "refs": [
     "Hall TM et al. Intertester reliability and diagnostic validity of the cervical flexion-rotation test. J Manipulative Physiol Ther 2008;31:293-300",
     "Ogince M et al. The diagnostic validity of the cervical flexion-rotation test in C1/2-related cervicogenic headache. Man Ther 2007;12:256-262"
@@ -1962,7 +2046,7 @@
     "positive": "Rotation under about 32°, or more than 10° less than the other side, on the headache side",
     "notes": [
      "Good reliability and accuracy for C1-C2 related cervicogenic headache (sensitivity and specificity about 90% in specialist settings)",
-     "The head cannot turn in the model: the atlas, the axis and the suboccipital muscles are lit"
+     "The model bends the neck fully, then turns the head about 44° to each side (upright rather than lying); the atlas, the axis and the suboccipital muscles are lit"
     ]
    },
    "fr": {
@@ -1977,7 +2061,7 @@
     "positive": "Rotation inférieure à 32° environ, ou inférieure de plus de 10° à l'autre côté, du côté de la céphalée",
     "notes": [
      "Bonne fiabilité et bonne valeur diagnostique pour la céphalée cervicogénique d'origine C1-C2 (sensibilité et spécificité d'environ 90 % en milieu spécialisé)",
-     "La tête ne peut pas tourner dans le modèle : l'atlas, l'axis et les muscles sous-occipitaux sont éclairés"
+     "Le modèle fléchit complètement le cou, puis tourne la tête d'environ 44° de chaque côté (debout plutôt qu'allongé) ; l'atlas, l'axis et les muscles sous-occipitaux sont éclairés"
     ]
    }
   }

@@ -104,6 +104,8 @@ export interface RigJoint {
   /** segment rotated by this joint (about the segment's pivot) */
   seg: number;
   dofs: RigDof[];
+  /** a movement of the spine (trunk, neck) or of the pelvis over the hips, see Rig.spine */
+  spine?: boolean;
   /** shoulder girdle following the arm: clavicle / scapula rotation tables over (elevation, plane), see pipeline/shoulder.py */
   rhythm?: { clav: number; scap: number; sx: number; theta: number[]; phi: number[]; qc: number[]; qs: number[] };
 }
@@ -111,6 +113,17 @@ export interface RigJoint {
 export interface Rig {
   segments: { name: string; parent: number | null; pivot: [number, number, number] }[];
   joints: RigJoint[];
+  /** the trunk bending at the 25 joints of the spine (see pipeline/spine.py): per vertex a level
+   * along the spine (file: one byte per vertex, scale * level, the rigged systems from their offsets) */
+  spine?: {
+    file: string;
+    scale: number;
+    offsets: Record<string, number>;
+    /** level the arms hang from (the sternoclavicular joints) */
+    arm: number;
+    joints: { name: string; group: 'trunk' | 'neck'; c: number[]; up: number[]; lat: number[]; fwd: number[]; w: [number, number, number, number] }[];
+    hips: number[][];
+  };
   /** baked soft-tissue correctives (see pipeline/posebake.py) */
   corr?: { file: string; width: number; height: number; dofs: { g: number; joint: string; dof: string; angles: number[] }[] };
   /** bone-collision grids and samples (see pipeline/collide.py) */

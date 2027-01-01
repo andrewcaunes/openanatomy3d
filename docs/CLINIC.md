@@ -77,7 +77,7 @@ practising physiotherapists is welcome.
  "fr": {...}}
 ```
 
-- `frames`: 2+ poses. Use `[]` for a test with no visible movement (Tinel, Schober, spirometry, 6-minute walk test,
+- `frames`: 2+ poses. Use `[]` for a test with no visible movement (Tinel, spirometry, 6-minute walk test,
   Ottawa-type decision rules...); those are not used in "name the test".
 - Tests can be used for conditions of other regions (FABER for hip and sacroiliac) by id.
 
@@ -116,9 +116,28 @@ Pose keys are `"<joint>.<R|L>/<dof>": degrees`. Joints and ranges (sign conventi
 | ankle.R/inv | -20..35 | + inversion, - eversion |
 
 Same for `.L`. Several dofs of one joint compose (e.g. `{"shoulder.R/abd": 90, "shoulder.R/rot": 60}`).
-**Nothing else moves**: not the trunk, spine, neck, head, jaw, fingers, thumb, toes, scapula alone, nor forearm
-pronation/supination, nor any translation (drawers, glides). The body always stands: a test done lying down is shown
-by its joint angles only (the existing knee tests do this). When a test or mechanism needs what cannot move, show what
-can (e.g. SLR = hip flexion with the knee straight; ULTT = shoulder abduction + external rotation + elbow extension +
-wrist extension) or use `frames: []`, and say in `notes` what the model cannot show.
+
+The trunk, neck and pelvis have one set of keys (no side):
+
+| key | range | meaning |
+|---|---|---|
+| trunk/flex | -30..85 | + flexion (bending forward), - extension |
+| trunk/lat | -35..35 | + side bending to the right, - to the left |
+| trunk/rot | -40..40 | + rotation to the right, - to the left |
+| neck/flex | -70..50 | + flexion (chin to chest), - extension |
+| neck/lat | -45..45 | + side bending to the right, - to the left |
+| neck/rot | -80..80 | + rotation to the right (the face turns right), - to the left |
+| pelvis/tilt | -15..90 | + the trunk bends forward at the hips (the legs stay), - backward |
+
+Each movement is shared between the 25 joints of the spine (pipeline/spine.py): trunk movements mostly lumbar and
+thoracic, neck movements cervical with half the rotation at C1-C2. The arms follow the thorax: when the trunk bends
+90° forward (e.g. `{"pelvis/tilt": 50, "trunk/flex": 40}`), add about 90° of shoulder flexion for the arms to hang.
+A sitting test is hip and knee flexion at 90°, with the trunk and neck free above.
+
+**Nothing else moves**: not the jaw, fingers, thumb, toes, scapula alone, nor forearm pronation/supination, nor a
+sideways tilt of the pelvis, nor any translation (drawers, glides, traction). The body always stands: a test done lying
+down is shown by its joint angles only (the existing knee tests do this). When a test or mechanism needs what cannot
+move, show what can (e.g. SLR = hip flexion with the knee straight; ULTT = shoulder abduction + external rotation +
+elbow extension + wrist extension, then the head bending away) or use `frames: []`, and say in `notes` what the model
+cannot show.
 

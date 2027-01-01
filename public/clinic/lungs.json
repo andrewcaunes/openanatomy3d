@@ -1334,12 +1334,26 @@
      "hip.L/flex": 90,
      "knee.L/flex": 90
     },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.L/flex": 90,
+     "pelvis/tilt": 30
+    },
     {},
     {
      "hip.R/flex": 90,
      "knee.R/flex": 90,
      "hip.L/flex": 90,
      "knee.L/flex": 90
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 90,
+     "hip.L/flex": 90,
+     "knee.L/flex": 90,
+     "pelvis/tilt": 30
     },
     {}
    ],
@@ -1371,7 +1385,7 @@
     "positive": "Fewer repetitions than the age and sex reference values (healthy adults about 50 to 20 from age 20 to 80); a change of about 3 repetitions is clinically meaningful in COPD; desaturation during the test",
     "notes": [
      "Correlates well with the 6-minute walk test and also shows exertional desaturation; quick, needs little space, usable at home or by teleconsultation",
-     "The model shows the movement with both legs; the trunk does not lean forward as it would in real life"
+     "The model shows the movement with both legs, leaning the trunk forward to rise"
     ]
    },
    "fr": {
@@ -1386,7 +1400,7 @@
     "positive": "Moins de répétitions que les normes selon l'âge et le sexe (environ 50 à 20 chez l'adulte sain de 20 à 80 ans) ; une variation d'environ 3 répétitions est cliniquement pertinente dans la BPCO ; une désaturation pendant le test",
     "notes": [
      "Bien corrélé au test de marche de 6 minutes, il montre aussi la désaturation à l'effort ; rapide, peu encombrant, utilisable à domicile ou en téléconsultation",
-     "Le modèle montre le mouvement avec les deux jambes ; le tronc ne se penche pas en avant comme dans la réalité"
+     "Le modèle montre le mouvement avec les deux jambes, le tronc penché en avant pour se lever"
     ]
    },
    "radius": 0.75

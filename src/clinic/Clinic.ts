@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AnatomyModel } from '../viewer/AnatomyModel';
-import { computeBones, identityBones, type Pose } from '../viewer/pose';
+import { computeBones, identityBones, levelAt, movesSpine, posePoint, spineLevelOfBone, SPINE_LEVELS, type Pose } from '../viewer/pose';
 import { h } from '../ui/dom';
 import { LANG, t, tn } from '../i18n';
 import type { QuizHost } from '../quiz/Quiz';
@@ -168,6 +168,8 @@ interface TestQuizState {
 interface Mark {
   p: THREE.Vector3;
   seg: number;
+  /** on the trunk: its level along the spine */
+  lv: number | null;
   r: number;
   text: string;
 }
@@ -187,13 +189,7 @@ interface Scene {
 
 /** a rest-pose point carried by segment `seg` in the posed body (bones: dual quaternions) */
 function posedPoint(bones: THREE.Vector4[], seg: number, p: THREE.Vector3): THREE.Vector3 {
-  if (seg <= 0) return p.clone();
-  const br = bones[2 * seg];
-  const bd = bones[2 * seg + 1];
-  const r = new THREE.Quaternion(br.x, br.y, br.z, br.w);
-  // x -> r x r* + 2 d r*
-  const d = new THREE.Quaternion(bd.x, bd.y, bd.z, bd.w).multiply(r.clone().invert());
-  return p.clone().applyQuaternion(r).add(new THREE.Vector3(2 * d.x, 2 * d.y, 2 * d.z));
+  return posePoint(bones, null, Math.max(0, seg), p);
 }
 
 const txt = (c: Condition): Text => (LANG === 'fr' && c.fr) || c.en;
@@ -351,6 +347,7 @@ export class Clinic {
     if (!this.active) return;
     const V = this.host.viewer;
     const bones = this.host.model()?.shared.uBones.value;
+    const spine = this.host.model()?.shared.uSpine.value ?? null;
     if (this.follow && bones) {
       const p = posedPoint(bones, this.follow.seg, this.follow.pivot);
       const d = p.clone().sub(this.follow.last);
@@ -368,7 +365,7 @@ export class Clinic {
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
     this.marks.forEach((mk, k) => {
       const el = this.overlay.children[k] as HTMLElement;
-      const p = bones ? posedPoint(bones, mk.seg, mk.p) : mk.p;
+      const p = bones ? posePoint(bones, spine, mk.seg, mk.p, mk.lv) : mk.p;
       const a = p.clone().project(cam);
       const b = p.clone().addScaledVector(right, mk.r).project(cam);
       const x = ((a.x + 1) / 2) * w;
@@ -469,7 +466,36 @@ export class Clinic {
       this.follow = { seg: k, pivot, last: posedPoint(m.shared.uBones.value, k, pivot) };
       center = center.clone().add(this.follow.last.clone().sub(pivot));   // wherever the limb is posed now
     }
-    if (s.frames?.length && s.limb && !s.limb.segs && s.limb.radius) radius = s.limb.radius;
+    if (s.frames?.length && rig?.spine && s.frames.some(movesSpine)) {
+      // the trunk or the neck moves: frame where the structures go in every pose
+      const box = new THREE.Box3();
+      const bones = identityBones();
+      const spine = identityBones(SPINE_LEVELS);
+      const lv: (number | null)[] = [
+        ...lms.map((l) => spineLevelOfBone(rig, l.bone) ?? levelAt(rig, new THREE.Vector3(...l.p))),
+        ...[...red, ...amber].map((i) => (m.parts[i].sys === 'skeletal' ? spineLevelOfBone(rig, m.parts[i].group) : null) ?? levelAt(rig, new THREE.Vector3(...m.parts[i].c))),
+      ];
+      const all = [...lms.map((l) => new THREE.Vector3(...l.p)), ...[...red, ...amber].map((i) => new THREE.Vector3(...m.parts[i].c))];
+      const segOfPt = all.map(() => 0);
+      // and the body that moves: the head, the thorax, the limbs' joints
+      const keys = [...new Set(s.frames.flatMap((f) => Object.keys(f)))];
+      const sj = rig.spine.joints;
+      const jc = (i: number) => new THREE.Vector3(...sj[i].c);
+      const add = (p: THREE.Vector3, sg: number, l: number | null) => (all.push(p), segOfPt.push(sg), lv.push(l));
+      if (keys.some((k) => /^(neck|trunk|pelvis)\//.test(k))) add(jc(sj.length - 1).add(new THREE.Vector3(0, 0.08, 0.02)), 0, SPINE_LEVELS - 1);
+      if (keys.some((k) => /^(trunk|pelvis)\//.test(k))) [0, 6, 17].forEach((i) => add(jc(i), 0, i + 0.5));
+      for (const k of keys) {
+        const j = rig.joints.find((x) => !x.spine && x.id === k.split('/')[0]);
+        if (!j) continue;
+        for (const sg of [j.seg, ...rig.segments.flatMap((x, i) => (x.parent === j.seg ? [i] : []))]) add(new THREE.Vector3(...rig.segments[sg].pivot), sg, null);
+      }
+      for (const f of [{}, ...s.frames]) {
+        computeBones(rig, f, bones, spine);
+        all.forEach((p, k) => box.expandByPoint(posePoint(bones, spine, segOfPt[k], p, lv[k])));
+      }
+      center = box.getCenter(new THREE.Vector3());
+      radius = Math.max(s.radius, (box.getSize(new THREE.Vector3()).length() / 2) * 0.95);
+    } else if (s.frames?.length && s.limb && !s.limb.segs && s.limb.radius) radius = s.limb.radius;
     else if (s.frames?.length && rig && s.limb?.segs && seg(s.limb.segs[0]) > 0 && seg(s.limb.segs[1]) > 0) {
       const fa = seg(s.limb.segs[0]),
         ha = seg(s.limb.segs[1]);
@@ -523,7 +549,7 @@ export class Clinic {
     const dir = new THREE.Vector3(...(s.view ?? [-0.75, 0.3, 0.6])).normalize();
     V.flyTo(center, radius, dir);
     V.animateFor(1200);
-    this.setMarks(s.hide ? [] : lms.map((l) => ({ p: new THREE.Vector3(...l.p), seg: this.segOf(l), r: Math.max(0.008, l.r * 0.6), text: tn(l.name) })));
+    this.setMarks(s.hide ? [] : lms.map((l) => ({ p: new THREE.Vector3(...l.p), seg: this.segOf(l), lv: this.levelOf(l), r: Math.max(0.008, l.r * 0.6), text: tn(l.name) })));
     this.host.refresh();
   }
 
@@ -547,6 +573,13 @@ export class Clinic {
       if (t > -0.03 && t < len + 0.05 && v.addScaledVector(axis, -t).length() < 0.13) return k;
     }
     return 0;
+  }
+
+  /** the spine level of a landmark on the trunk */
+  private levelOf(l: Landmark): number | null {
+    const rig = this.host.model()?.manifest.rig;
+    if (!rig?.spine || this.segOf(l) > 0) return null;
+    return spineLevelOfBone(rig, l.bone) ?? levelAt(rig, new THREE.Vector3(...l.p));
   }
 
   private segOf(l: Landmark): number {

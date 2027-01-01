@@ -534,11 +534,13 @@ export class App {
     const render = () => {
       this.poseJoint = sel.value;
       sliders.replaceChildren();
-      const sides = this.poseMirror ? ['L'] : ['L', 'R'];
+      const mid = rig.joints.find((x) => x.id === sel.value);
+      mirror.style.display = mid ? 'none' : '';
+      const sides = mid ? [''] : this.poseMirror ? ['L'] : ['L', 'R'];
       for (const side of sides) {
-        const j = rig.joints.find((x) => x.id === `${sel.value}.${side}`);
+        const j = mid ?? rig.joints.find((x) => x.id === `${sel.value}.${side}`);
         if (!j) continue;
-        if (!this.poseMirror) sliders.append(h('div.side', {}, side === 'L' ? t('Left') : t('Right')));
+        if (!this.poseMirror && !mid) sliders.append(h('div.side', {}, side === 'L' ? t('Left') : t('Right')));
         for (const d of j.dofs) {
           const key = `${j.id}/${d.id}`;
           const val = h('span.val');
@@ -548,7 +550,7 @@ export class App {
           inp.addEventListener('input', () => {
             const v = Number(inp.value);
             let next = { ...m.pose, [key]: v };
-            if (this.poseMirror) next[key.replace('.L/', '.R/')] = v;
+            if (this.poseMirror && !mid) next[key.replace('.L/', '.R/')] = v;
             next = this.limitPose(m.pose, next);
             if (next[key] !== v) inp.value = String(next[key]);
             m.setPose(next);

@@ -637,8 +637,8 @@
       "hip.L/abd": 8,
       "shoulder.R/abd": 25,
       "shoulder.L/abd": 25,
-      "hip.R/flex": -5,
-      "hip.L/flex": -5
+      "pelvis/tilt": -8,
+      "trunk/flex": -6
      },
      {
       "knee.R/flex": 20,
@@ -649,8 +649,8 @@
       "hip.L/abd": 8,
       "shoulder.R/abd": 25,
       "shoulder.L/abd": 25,
-      "hip.R/flex": -5,
-      "hip.L/flex": -5
+      "pelvis/tilt": -8,
+      "trunk/flex": -6
      },
      {}
     ],
@@ -658,8 +658,8 @@
      1,
      2
     ],
-    "en": "The posture of the post-fall syndrome (psychomotor disadaptation): knees bent, feet ahead of the body, wide base, arms out, the trunk held behind the vertical (backward lean). The model cannot tilt the trunk: here the hips are slightly extended and the ankles bent up instead.",
-    "fr": "La posture du syndrome post-chute (désadaptation psychomotrice) : genoux fléchis, pieds en avant du corps, base élargie, bras écartés, tronc en arrière de la verticale (rétropulsion). Le modèle ne peut pas incliner le tronc : les hanches sont ici légèrement en extension et les chevilles en flexion dorsale à la place."
+    "en": "The posture of the post-fall syndrome (psychomotor disadaptation): knees bent, feet ahead of the body, wide base, arms out, the trunk held behind the vertical (backward lean).",
+    "fr": "La posture du syndrome post-chute (désadaptation psychomotrice) : genoux fléchis, pieds en avant du corps, base élargie, bras écartés, tronc en arrière de la verticale (rétropulsion)."
    },
    "refs": [
     "Montero-Odasso M et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing 2022;51:afac205",

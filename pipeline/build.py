@@ -778,6 +778,8 @@ def main(argv: list[str]) -> None:
         if mid in ("male", "female"):
             import landmarks   # bone landmarks for the quiz, from the built model
             print(f"  {landmarks.write(mid)} bone landmarks")
+            import spine       # the trunk bending along the spine, from the built model
+            print(f"  {spine.write(mid)} spine joints")
     ordered = [index[m] for m in MODELS if m in index]
     write_json(index_path, {"models": ordered})
 

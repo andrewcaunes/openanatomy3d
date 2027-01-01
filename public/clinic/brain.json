@@ -2097,7 +2097,15 @@
     "Fifth cervical vertebra"
    ],
    "marks": [],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "neck/flex": 45
+    },
+    {
+     "neck/flex": 45
+    }
+   ],
    "conditions": [
     "multiple-sclerosis",
     "cervical-myelopathy"
@@ -2107,7 +2115,7 @@
     0.2,
     0.3
    ],
-   "radius": 0.15,
+   "radius": 0.2,
    "refs": [
     "Lhermitte J, Bollak, Nicolas M. Les douleurs à type de décharge électrique consécutives à la flexion céphalique dans la sclérose en plaques. Rev Neurol (Paris) 1924;42:56-62",
     "Al-Araji AH, Oger J. Reappraisal of Lhermitte's sign in multiple sclerosis. Mult Scler 2005;11:398-402"
@@ -2125,7 +2133,7 @@
     "notes": [
      "More a symptom than a test: about a third of people with multiple sclerosis feel it at some point",
      "Not specific to multiple sclerosis",
-     "No movement shown: the model cannot bend the neck; the central canal and cervical vertebrae stand in for the cervical cord"
+     "The model bends the neck; it has no spinal cord: the central canal and cervical vertebrae stand in for the cervical cord"
     ]
    },
    "fr": {
@@ -2141,7 +2149,7 @@
     "notes": [
      "Plus un symptôme qu'un test : environ un tiers des personnes atteintes de SEP le ressentent à un moment",
      "Non spécifique de la SEP",
-     "Aucun mouvement montré : le modèle ne peut pas fléchir le cou ; le canal central et les vertèbres cervicales représentent la moelle cervicale"
+     "Le modèle fléchit le cou ; il n'a pas de moelle épinière : le canal central et les vertèbres cervicales la représentent"
     ]
    }
   },

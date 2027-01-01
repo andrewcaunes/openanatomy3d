@@ -707,14 +707,27 @@
    "marks": [
     "Mastoid process"
    ],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "neck/rot": 45
+    },
+    {
+     "neck/rot": 45,
+     "neck/flex": -20
+    },
+    {
+     "neck/rot": 45,
+     "neck/flex": -20
+    }
+   ],
    "conditions": [
     "bppv"
    ],
    "view": [
-    -1,
-    0.1,
-    0.3
+    -0.7,
+    0.2,
+    0.7
    ],
    "refs": [
     "Dix MR, Hallpike CS. The pathology, symptomatology and diagnosis of certain common disorders of the vestibular system. Proc R Soc Med 1952;45:341-354",
@@ -736,7 +749,7 @@
      "The bedside reference test; sensitivity about 80% and specificity about 75%",
      "Check the neck first (extension and rotation); with a stiff neck or a vascular risk, use the side-lying test (the Sémont position)",
      "Atypical nystagmus (pure downbeat, no delay, does not fade) suggests a central cause",
-     "The head cannot move and the body does not lie down on the model: no movement is shown"
+     "The model turns the head 45° to the right and extends it; the body does not lie down"
     ]
    },
    "fr": {
@@ -754,9 +767,10 @@
      "Le test de référence au lit du patient ; sensibilité d'environ 80 % et spécificité d'environ 75 %",
      "Vérifier d'abord le cou (extension et rotation) ; si le cou est raide ou en cas de risque vasculaire, utiliser le test en décubitus latéral (la position de Sémont)",
      "Un nystagmus atypique (vertical inférieur pur, sans latence, non épuisable) évoque une cause centrale",
-     "La tête ne bouge pas et le corps ne s'allonge pas sur le modèle : aucun mouvement n'est montré"
+     "Le modèle tourne la tête de 45° à droite et l'étend ; le corps ne s'allonge pas"
     ]
-   }
+   },
+   "radius": 0.2
   },
   {
    "id": "supine-roll",
@@ -771,14 +785,32 @@
    "marks": [
     "Mastoid process"
    ],
-   "frames": [],
+   "frames": [
+    {
+     "neck/flex": 25
+    },
+    {
+     "neck/flex": 25,
+     "neck/rot": 80
+    },
+    {
+     "neck/flex": 25
+    },
+    {
+     "neck/flex": 25,
+     "neck/rot": -80
+    },
+    {
+     "neck/flex": 25
+    }
+   ],
    "conditions": [
     "bppv"
    ],
    "view": [
-    -1,
-    0.1,
-    0.3
+    -0.4,
+    0.5,
+    0.77
    ],
    "refs": [
     "Bhattacharyya N et al. Clinical practice guideline: benign paroxysmal positional vertigo (update). Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47",
@@ -797,7 +829,7 @@
     "notes": [
      "Horizontal canal BPPV is about 10 to 15% of BPPV; do this test when the Dix-Hallpike is negative but the history is positional",
      "Telling the side can be difficult",
-     "Not shown on the model (the head does not move)"
+     "The model turns the head to each side, upright rather than lying (the neck turns about 80°)"
     ]
    },
    "fr": {
@@ -813,9 +845,10 @@
     "notes": [
      "Le VPPB du canal horizontal représente environ 10 à 15 % des VPPB ; faire ce test quand le Dix-Hallpike est négatif mais que l'histoire est positionnelle",
      "Le côté atteint peut être difficile à déterminer",
-     "Non montré sur le modèle (la tête ne bouge pas)"
+     "Le modèle tourne la tête de chaque côté, debout plutôt qu'allongé (le cou tourne d'environ 80°)"
     ]
-   }
+   },
+   "radius": 0.2
   },
   {
    "id": "head-impulse",
@@ -832,14 +865,32 @@
    "marks": [
     "Mastoid process"
    ],
-   "frames": [],
+   "frames": [
+    {
+     "neck/flex": 15
+    },
+    {
+     "neck/flex": 15,
+     "neck/rot": 18
+    },
+    {
+     "neck/flex": 15
+    },
+    {
+     "neck/flex": 15,
+     "neck/rot": -18
+    },
+    {
+     "neck/flex": 15
+    }
+   ],
    "conditions": [
     "vestibular-neuritis"
    ],
    "view": [
-    -1,
-    0.1,
-    0.3
+    -0.4,
+    0.4,
+    0.82
    ],
    "refs": [
     "Halmagyi GM, Curthoys IS. A clinical sign of canal paresis. Arch Neurol 1988;45:737-739",
@@ -860,7 +911,7 @@
      "In an acute continuous vertigo, a positive test is reassuring (peripheral); a normal test with spontaneous nystagmus is a warning sign of stroke (HINTS)",
      "Bedside saccades can be hidden (covert); the video head impulse test is more sensitive",
      "Never on an unstable or painful neck",
-     "Not shown on the model (the head does not move)"
+     "The model shows the small head turns, not their speed"
     ]
    },
    "fr": {
@@ -877,9 +928,10 @@
      "Devant un vertige aigu continu, un test positif rassure (périphérique) ; un test normal avec un nystagmus spontané est un signe d'alarme d'AVC (HINTS)",
      "Au lit du patient, les saccades peuvent être cachées (covert) ; le vidéo-test (vHIT) est plus sensible",
      "Jamais sur un cou instable ou douloureux",
-     "Non montré sur le modèle (la tête ne bouge pas)"
+     "Le modèle montre les petites rotations de la tête, pas leur vitesse"
     ]
-   }
+   },
+   "radius": 0.2
   },
   {
    "id": "scat",

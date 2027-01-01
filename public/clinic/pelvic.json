@@ -1199,15 +1199,26 @@
     "Rectus abdominis@B"
    ],
    "marks": [],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "trunk/flex": 20,
+     "neck/flex": 35
+    },
+    {
+     "trunk/flex": 20,
+     "neck/flex": 35
+    },
+    {}
+   ],
    "conditions": [
     "diastasis-recti",
     "postpartum"
    ],
    "view": [
-    0,
-    0.1,
-    1
+    -0.85,
+    0.2,
+    0.5
    ],
    "refs": [
     "Mota P, Pascoal AG, Sancho F, Bø K. Test-retest and intrarater reliability of 2-dimensional ultrasound measurements of distance between rectus abdominis in women. J Orthop Sports Phys Ther 2012;42:940-946",
@@ -1228,7 +1239,7 @@
     "notes": [
      "Finger widths are reliable for the same examiner but not precise; ultrasound is the best measure; cut-offs vary between studies",
      "The tension of the linea alba may matter more than the gap",
-     "The trunk cannot curl up on the model"
+     "The model curls the head and trunk forward standing rather than lying"
     ]
    },
    "fr": {
@@ -1245,9 +1256,10 @@
     "notes": [
      "Les travers de doigt sont fiables pour un même examinateur mais peu précis ; l'échographie est la meilleure mesure ; les seuils varient selon les études",
      "La tension de la ligne blanche compte peut-être plus que l'écart",
-     "Le tronc ne peut pas s'enrouler sur le modèle"
+     "Le modèle enroule la tête et le tronc debout plutôt qu'allongé"
     ]
-   }
+   },
+   "radius": 0.35
   },
   {
    "id": "pop-q",

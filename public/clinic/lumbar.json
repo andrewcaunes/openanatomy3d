@@ -1352,16 +1352,33 @@
     },
     {
      "hip.R/flex": 90,
-     "knee.R/flex": 90
+     "knee.R/flex": 90,
+     "trunk/flex": 35
     },
     {
      "hip.R/flex": 90,
-     "knee.R/flex": 25
+     "knee.R/flex": 90,
+     "trunk/flex": 35,
+     "neck/flex": 45
     },
     {
      "hip.R/flex": 90,
      "knee.R/flex": 25,
-     "ankle.R/flex": 15
+     "trunk/flex": 35,
+     "neck/flex": 45
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 25,
+     "ankle.R/flex": 15,
+     "trunk/flex": 35,
+     "neck/flex": 45
+    },
+    {
+     "hip.R/flex": 90,
+     "knee.R/flex": 25,
+     "ankle.R/flex": 15,
+     "trunk/flex": 35
     }
    ],
    "conditions": [
@@ -1390,7 +1407,7 @@
     "positive": "Reproduces the leg pain, and it eases when the neck is released (structural differentiation): the pain is neural, not muscular",
     "notes": [
      "More sensitive than the straight leg raise in some studies (about 84%, specificity about 83%)",
-     "The model cannot slump the trunk or bend the neck: it shows the hips at 90°, the knee straightening and the ankle dorsiflexing"
+     "The model slumps the trunk, bends the neck, straightens the knee, pulls the foot up, then lifts the head (standing on the other leg rather than sitting)"
     ]
    },
    "fr": {
@@ -1405,9 +1422,10 @@
     "positive": "Reproduit la douleur de jambe, qui diminue quand on relâche la nuque (différenciation structurelle) : la douleur est neurale, pas musculaire",
     "notes": [
      "Plus sensible que le Lasègue dans certaines études (environ 84 %, spécificité environ 83 %)",
-     "Le modèle ne peut ni avachir le tronc ni fléchir la nuque : il montre les hanches à 90°, le genou qui se tend et la cheville qui se fléchit"
+     "Le modèle avachit le tronc, fléchit la nuque, tend le genou, fléchit la cheville, puis relève la tête (debout sur l'autre jambe plutôt qu'assis)"
     ]
-   }
+   },
+   "radius": 0.55
   },
   {
    "id": "femoral-stretch",
@@ -1496,17 +1514,37 @@
     "Posterior superior iliac spine",
     "Spinous process of L5"
    ],
-   "frames": [],
+   "frames": [
+    {},
+    {
+     "pelvis/tilt": 20,
+     "trunk/flex": 30,
+     "shoulder.R/flex": 45,
+     "shoulder.L/flex": 45
+    },
+    {
+     "pelvis/tilt": 45,
+     "trunk/flex": 60,
+     "shoulder.R/flex": 100,
+     "shoulder.L/flex": 100
+    },
+    {
+     "pelvis/tilt": 45,
+     "trunk/flex": 60,
+     "shoulder.R/flex": 100,
+     "shoulder.L/flex": 100
+    }
+   ],
    "conditions": [
     "axial-spa",
     "low-back-pain"
    ],
    "view": [
-    0.08,
-    0.3,
-    -0.95
+    0.75,
+    0.35,
+    -0.55
    ],
-   "radius": 0.25,
+   "radius": 0.3,
    "refs": [
     "Macrae IF, Wright V. Measurement of back movement. Ann Rheum Dis 1969;28:584-589",
     "Jenkinson TR et al. Defining spinal mobility in ankylosing spondylitis (AS): the Bath AS Metrology Index. J Rheumatol 1994;21:1694-1698"
@@ -1523,7 +1561,7 @@
     "positive": "An increase of less than about 5 cm (10 cm becoming less than 15 cm; written \"10 + 5\" when normal) shows reduced lumbar flexion",
     "notes": [
      "Reliable and simple; it measures lumbar mobility, not the cause of back pain",
-     "The trunk cannot bend in the model: the circles show the landmarks used"
+     "The model bends forward; the circles show the landmarks, which move apart as the lumbar spine bends"
     ]
    },
    "fr": {
@@ -1538,7 +1576,7 @@
     "positive": "Un allongement de moins de 5 cm environ (10 cm devenant moins de 15 cm ; noté « 10 + 5 » quand il est normal) traduit une flexion lombaire diminuée",
     "notes": [
      "Fiable et simple ; il mesure la mobilité lombaire, pas la cause de la douleur",
-     "Le tronc ne peut pas se fléchir dans le modèle : les cercles montrent les repères utilisés"
+     "Le modèle se penche en avant ; les cercles montrent les repères, qui s'écartent quand le rachis lombaire se fléchit"
     ]
    }
   },

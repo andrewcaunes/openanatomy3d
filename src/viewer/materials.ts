@@ -34,11 +34,16 @@ export interface SharedUniforms {
   uCorr: { value: THREE.Texture };
   uCorrW: { value: number };
   uDofs: { value: THREE.Vector4[] };
+  /** per spine level (pelvis .. head): rotation quaternion, dual part */
+  uSpine: { value: THREE.Vector4[] };
 }
 
 export const MAX_DOFS = 32;
 
 export const MAX_SEGMENTS = 24;
+
+/** levels along the spine: 0 = pelvis ... 25 = head (see pipeline/spine.py) */
+export const SPINE_LEVELS = 26;
 
 export const MAT = {
   generic: 0,
@@ -114,6 +119,23 @@ vec4 corrAt(uint i) { return texelFetch(uCorr, ivec2(int(i % uint(uCorrW)), int(
 in vec4 skin;
 in vec4 skinw;
 uniform vec4 uBones[${MAX_SEGMENTS * 2}];
+#ifdef HAS_SPINE
+// the trunk's transform at this vertex's level along the spine (see pipeline/spine.py)
+in float spine;
+uniform vec4 uSpine[${SPINE_LEVELS * 2}];
+void spineDQ(float s, out vec4 r, out vec4 d) {
+  s /= SPINE_SCALE;
+  int k = clamp(int(floor(s)), 0, ${SPINE_LEVELS - 1});
+  int k1 = min(k + 1, ${SPINE_LEVELS - 1});
+  float f = clamp(s - float(k), 0.0, 1.0);
+  vec4 ra = uSpine[2 * k], rb = uSpine[2 * k1];
+  float sg = dot(ra, rb) < 0.0 ? -1.0 : 1.0;
+  r = mix(ra, rb * sg, f);
+  d = mix(uSpine[2 * k + 1], uSpine[2 * k1 + 1] * sg, f);
+  float l = length(r);
+  r /= l; d /= l;
+}
+#endif
 vec3 dqPoint(vec4 r, vec4 d, vec3 p) {
   return p + 2.0 * cross(r.xyz, cross(r.xyz, p) + r.w * p) + 2.0 * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz));
 }
@@ -199,6 +221,11 @@ void main() {
     // dual-quaternion skinning.
     ivec4 b = ivec4(skin + 0.5);
     vec4 r0 = uBones[2 * b.x];
+#ifdef HAS_SPINE
+    vec4 sr, sd;
+    spineDQ(spine, sr, sd);
+    if (b.x == 0) r0 = sr;
+#endif
     vec4 r = vec4(0.0), d = vec4(0.0);
 #ifdef HAS_COR
     vec3 c = p0 + cor.xyz * uCorScale;
@@ -208,6 +235,9 @@ void main() {
       float wi = skinw[i];
       if (wi <= 0.0) continue;
       vec4 ri = uBones[2 * b[i]], di = uBones[2 * b[i] + 1];
+#ifdef HAS_SPINE
+      if (b[i] == 0) { ri = sr; di = sd; }
+#endif
       float sg = dot(r0, ri) < 0.0 ? -1.0 : 1.0;
       r += (wi * sg) * ri;
       d += (wi * sg) * di;
@@ -535,6 +565,8 @@ export interface MaterialOptions {
   hasUv?: boolean;
   hasFiber?: boolean;
   hasSkin?: boolean;
+  /** per-vertex spine levels (attribute "spine", scale * level) */
+  spineScale?: number;
   corScale?: number;    // > 0: centre-of-rotation skinning (cor attribute)
   hasCorr?: boolean;
   shell?: number;      // fur shell offset (m)
@@ -551,6 +583,10 @@ export function makeMaterial(shared: SharedUniforms, pass: 0 | 1 | 2, o: Materia
   if (o.hasUv) defines.HAS_UV = 1;
   if (o.hasFiber) defines.HAS_FIBER = 1;
   if (o.hasSkin) defines.HAS_SKIN = 1;
+  if (o.hasSkin && o.spineScale) {
+    defines.HAS_SPINE = 1;
+    defines.SPINE_SCALE = o.spineScale.toFixed(1) as unknown as number;
+  }
   if (o.hasSkin && (o.corScale ?? 0) > 0) defines.HAS_COR = 1;
   if (o.hasCorr) defines.HAS_CORR = 1;
   if (o.mat === MAT.fur) defines.COAT = o.coat ?? 0;
